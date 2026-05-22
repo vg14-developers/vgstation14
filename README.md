@@ -23,6 +23,40 @@ Contributions are welcome. Before you start, read:
 - [docs/vg/divergence-policy.md](docs/vg/divergence-policy.md) — how divergence
   is kept isolated so upstream merges stay cheap.
 
+## AI-generated contributions
+
+Upstream Space Station 14 [does not accept AI-generated
+contributions](https://github.com/space-wizards/space-station-14#ai-generated-contributions-disclaimer).
+vgstation14 takes the opposite position: **AI-generated and AI-assisted code is
+explicitly allowed and welcome.** The fork is built with agentic development by
+design.
+
+The reasoning is practical. vgstation14 is re-implementing a large BYOND/SS13
+game in an entirely new C#/ECS codebase, and the volume of features to port
+forward is enormous. Modern LLMs are genuinely good at writing C# — a
+statically typed, well-tooled language with a large training corpus — and they
+let that backlog move at a realistic pace. Crucially, this is only safe because
+**every LLM-produced change passes through the same high level of human review,
+build, and CI as any other contribution.** Generated code earns its merge on
+merit; how it was produced gives it no shortcut.
+
+This permission is not unconditional:
+
+- **Code only — assets are still prohibited.** AI-generated artwork, sprites,
+  sound files, or other assets are not accepted, exactly as upstream forbids
+  them. This section covers code (including YAML prototypes) only.
+- **Review and understand what you submit.** You are responsible for every line
+  in your PR. Read the generated diff, confirm it does what you intend, and be
+  ready to explain and defend it in review. Do not fire off PRs you have not
+  read and understood.
+- **Upstream's rules still bind upstream.** Any contribution forwarded to
+  [Space Station 14](https://github.com/space-wizards/space-station-14) must
+  comply with upstream's AI-generated contributions disclaimer. Because that
+  disclaimer forbids AI-generated code, this repository explicitly blocks
+  agents from opening pull requests against upstream — a `PreToolUse` hook in
+  [`.claude/settings.json`](.claude/settings.json) enforces it, and
+  [AGENTS.md](AGENTS.md) documents the rule.
+
 ## Building
 
 Requires the .NET 10 SDK.

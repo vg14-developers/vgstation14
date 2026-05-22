@@ -23,7 +23,8 @@
 #       scheduled and manual alike — so the process can be paused without code.
 #   - Variable VG_AGENT_MODEL (optional) - Claude model id; defaults to
 #       claude-sonnet-4-6 (a Claude Sonnet model).
-#   - An "Up Next" column on the project board for the PM agent to populate.
+#   - The org project board exists with its default Status options; the PM
+#     agent promotes the next batch from Backlog to To Do (no new column).
 #   - A pinned "Parity Roadmap" issue for the PM agent to maintain.
 
 name: "VG: PM agent"

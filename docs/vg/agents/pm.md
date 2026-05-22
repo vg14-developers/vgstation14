@@ -21,7 +21,8 @@ record it in the digest instead.
   tier labels off and flag the issue in the digest for maintainer attention.
 - Link orphan PR-sized issues (those under no epic) to the correct parity-area
   epic as a sub-issue.
-- Move each Projects board card into the column matching its lifecycle label.
+- Ensure every PR-sized issue is on the project board; issues not yet started
+  (no linked PR) belong in the Backlog status.
 - Flag likely duplicates and issues with no activity for 30+ days in the digest.
 
 ## Job 2 - Parity tracking
@@ -46,8 +47,8 @@ Produce two recommendations:
   unmet `Blocked by #nnn` dependency. Rank the rest by: priority/value, fan-out
   (an issue that unblocks others ranks higher), area focus (prefer finishing a
   near-complete area over scattering), and tier (group `tier:upstream-edit`
-  issues together, since they serialize). Move the top batch into the board's
-  "Up Next" column.
+  issues together, since they serialize). Promote the top batch from the
+  Backlog status to To Do.
 - **Next area to scan.** Identify parity areas with low coverage and no recent
   Parity area scan. Recommend running `/vg-parity <area>` on them.
 

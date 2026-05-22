@@ -7,27 +7,25 @@
 # without a human.
 #
 # Manual setup prerequisites (repo-admin actions — not code, not in this PR):
-#   - Secret   ANTHROPIC_API_KEY   - Anthropic API key (used by both vg-agent-*).
-#   - Secret   VG_AGENTS_TOKEN     - GitHub token the agent uses for `gh`. Use a
-#                                    fine-grained PAT (or GitHub App token)
-#                                    scoped to THIS repository only, granting
-#                                    Issues: read/write — and nothing else.
-#                                    (The same secret is shared with the PM
-#                                    agent, which additionally needs Projects:
-#                                    read/write; see vg-agent-pm.yml.)
-#                                    Withholding Pull requests and Contents:
-#                                    write keeps the agent unable to open PRs
-#                                    or push code even if subverted by issue
-#                                    text.
-#   - Variable VG_AGENTS_ENABLED    - Set to `true` to enable the agents. While
-#                                    it is unset (or any other value) the agent
-#                                    job is skipped on every run — scheduled
-#                                    and manual alike — so the process can be
-#                                    paused without editing code.
-#   - Variable VG_SPEC_MAX_ISSUES   - Optional. Max `needs-spec` issues to
-#                                    process per run; defaults to 5 when unset.
-#   - Variable VG_AGENT_MODEL       - Optional. Claude model id; defaults to
-#                                    claude-sonnet-4-6 (a Claude Sonnet model).
+#   - An Actions Environment named `agents`, with its deployment-branch rule
+#     restricted to `master` so only runs on the default branch can read its
+#     secrets. Do NOT add a required-reviewers rule — it would block every
+#     scheduled run. Both secrets below are stored ON that environment.
+#   - Environment secret ANTHROPIC_API_KEY - Anthropic API key (both vg-agent-*).
+#   - Environment secret VG_AGENTS_TOKEN - GitHub token the agent uses for `gh`.
+#       Use a fine-grained PAT (or GitHub App token) scoped to THIS repository
+#       only, granting Issues: read/write — and nothing else. (The same secret
+#       is shared with the PM agent, which additionally needs Projects:
+#       read/write; see vg-agent-pm.yml.) Withholding Pull requests and
+#       Contents: write keeps the agent unable to open PRs or push code even if
+#       subverted by issue text.
+#   - Variable VG_AGENTS_ENABLED - Set to `true` to enable the agents. While it
+#       is unset (or any other value) the agent job is skipped on every run —
+#       scheduled and manual alike — so the process can be paused without code.
+#   - Variable VG_SPEC_MAX_ISSUES (optional) - Max `needs-spec` issues to
+#       process per run; defaults to 5 when unset.
+#   - Variable VG_AGENT_MODEL (optional) - Claude model id; defaults to
+#       claude-sonnet-4-6 (a Claude Sonnet model).
 
 name: "VG: Spec agent"
 
@@ -51,6 +49,9 @@ jobs:
     # (workflow_dispatch) runs alike.
     if: ${{ vars.VG_AGENTS_ENABLED == 'true' }}
     runs-on: ubuntu-latest
+    # ANTHROPIC_API_KEY and VG_AGENTS_TOKEN are secrets on this Environment;
+    # its deployment-branch rule confines them to workflow runs on `master`.
+    environment: agents
     timeout-minutes: 45
     steps:
       - name: Checkout

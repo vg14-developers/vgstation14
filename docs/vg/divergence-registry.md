@@ -21,6 +21,9 @@ are not required here.
 | `.gitignore` | Ignores `/docs/superpowers/` | Agentic-development specs and plans are local design artifacts, not committed |
 | `.github/PULL_REQUEST_TEMPLATE.md` | Replaced with the vgstation13 PR template | Project workflow; GitHub fixes this path, no `_VG/` alternative |
 | `.github/ISSUE_TEMPLATE/config.yml` | Dropped the "Request a Feature" contact link | Project workflow; GitHub fixes this path, no `_VG/` alternative |
+| `.github/workflows/build-test-debug.yml` | Adds `paths-ignore` (`docs/**`, `**.md`) to the `push` and `pull_request` triggers | Skip full CI builds for docs-only changes; GitHub fixes this path, no `_VG/` alternative |
+| `.github/workflows/build-map-renderer.yml` | Adds `paths-ignore` (`docs/**`, `**.md`) to the `push` and `pull_request` triggers | Skip full CI builds for docs-only changes; GitHub fixes this path, no `_VG/` alternative |
+| `.github/workflows/yaml-linter.yml` | Adds `paths-ignore` (`docs/**`, `**.md`) to the `push` and `pull_request` triggers | Skip full CI builds for docs-only changes; GitHub fixes this path, no `_VG/` alternative |
 
 ## Deleted files
 

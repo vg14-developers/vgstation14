@@ -2,8 +2,6 @@
 
 vgstation14 uses a set of repo-committed agent roles that any contributor can
 run. This directory holds the canonical, tool-agnostic definition of each role.
-The full design rationale is in
-`docs/superpowers/specs/2026-05-22-agentic-development-process-design.md`.
 
 ## The five roles
 

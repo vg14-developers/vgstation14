@@ -17,6 +17,7 @@ do not create conflict surface and are not required here.
 | `CONTRIBUTING.md` | Rebranded; links to divergence policy | Project identity |
 | `SECURITY.md` | Rebranded contact info | Project identity |
 | `.github/workflows/no-submodule-update.yml` | Skips `automated/upstream-sync*` branches | Upstream sync PRs must bump the RobustToolbox submodule |
+| `.gitignore` | Ignores `/docs/superpowers/` | Agentic-development specs and plans are local design artifacts, not committed |
 
 ## Deleted files
 

@@ -13,7 +13,7 @@ do not create conflict surface and are not required here.
 
 | File | Change | Reason |
 |------|--------|--------|
-| `README.md` | Rebranded for vgstation14 | Project identity |
+| `README.md` | Rebranded for vgstation14; adds an AI-generated contributions section | Project identity; fork-specific AI contribution policy |
 | `CONTRIBUTING.md` | Rebranded; links to divergence policy | Project identity |
 | `SECURITY.md` | Rebranded contact info | Project identity |
 | `.github/workflows/no-submodule-update.yml` | Skips `automated/upstream-sync*` branches | Upstream sync PRs must bump the RobustToolbox submodule |

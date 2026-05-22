@@ -49,6 +49,11 @@ dotnet run --project Content.Client                  # run a local client
 ## Pull requests
 
 - Branch from `master`; never open a PR from your `master` branch.
+- Open PRs against `vg14-developers/vgstation14` **only** — never against the
+  upstream `space-wizards/space-station-14`. Always pass `--repo
+  vg14-developers/vgstation14` to `gh pr create`; without it the GitHub CLI
+  defaults to the upstream parent repo. A `PreToolUse` hook in
+  `.claude/settings.json` enforces this for agents.
 - One PR = one issue-sized change.
 - Label the PR `tier:additive` or `tier:upstream-edit`.
 - CI (`Build & Test Debug`, `VG: Divergence check`) must pass.

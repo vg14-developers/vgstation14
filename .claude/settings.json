@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "in=$(cat); case \"$in\" in *'gh pr create'*) printf '%s' \"$in\" | grep -qE -- '--repo[ =]vg14-developers/vgstation14' || printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Blocked: gh pr create must target the project repo. Re-run with --repo vg14-developers/vgstation14. Never open PRs against upstream space-wizards/space-station-14.\"}}' ;; esac",
+            "statusMessage": "Verifying gh pr create target repo"
+          }
+        ]
+      }
+    ]
+  }
+}

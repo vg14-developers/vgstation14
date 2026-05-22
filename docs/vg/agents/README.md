@@ -12,7 +12,7 @@ The full design rationale is in
 | [Parity](parity.md) | Local (`/vg-parity`) | Finds vgstation13 feature gaps, proposes issues |
 | [PM](pm.md) | CI, daily | Triages the backlog, tracks parity coverage, recommends sequence |
 | [Spec](spec.md) | CI, daily | Turns `needs-spec` issues into implementation-ready specs |
-| [Work-item](work-item.md) | Local (`/vg-implement`) | Implements a `specced` issue into a draft PR |
+| [Work-item](work-item.md) | Local (`/vg-implement`) | Implements an `agent-ready` issue into a draft PR |
 | [Reviewer](reviewer.md) | Local (`/vg-review`) | Pre-reviews a PR against policy before human review |
 
 ## The human-approval rule
@@ -25,11 +25,11 @@ organize and enrich existing items, which is why they can run unattended.
 
 ## Issue lifecycle
 
-PR-sized issues move forward through these labels:
+PR-sized issues move forward through these states:
 
 ```
-new issue -> untriaged -> needs-spec -> specced -> (draft PR) -> needs review -> merged
-            [PM]          [PM ok'd]    [Spec]      [Work-item]   [labeler]       [human]
+needs-spec  ->  agent-ready  ->  draft PR  ->  merged
+[03_dev_task]   [Spec agent]    [Work-item]   [human review]
 ```
 
 The lifecycle is monotonic — agents only move issues forward, never back — which

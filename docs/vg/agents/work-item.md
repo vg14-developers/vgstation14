@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Implement one `specced` issue, end to end, into a draft pull request.
+Implement one `agent-ready` issue, end to end, into a draft pull request.
 
 ## Where it runs
 
@@ -11,7 +11,7 @@ request, so creation is gated on the contributor's approval.
 
 ## Process
 
-1. Read the issue and its Spec comment. If the issue is not labelled `specced`,
+1. Read the issue and its Spec comment. If the issue is not labelled `agent-ready`,
    stop and tell the contributor it needs the Spec agent first.
 2. Create a branch off `master`. Never commit to or open a PR from `master`
    (see `AGENTS.md`). Name the branch after the issue, e.g. `issue-123-<slug>`.

@@ -79,16 +79,13 @@ files). The PR that delivers this process is therefore cleanly `tier:additive`.
 
 ## The handoff contract
 
-The repo already has a labeler system (`labeler-untriaged.yml`,
-`labeler-needsreview.yml`, `labeler-conflict.yml`, …) and the `03_dev_task`
-template already stamps `needs-spec`. The agents cooperate with those labels
-rather than inventing parallel ones. The lifecycle reuses existing labels and
-adds exactly one new label: `specced`.
+The `03_dev_task` issue template already stamps new dev tasks with `needs-spec`.
+The agents reuse the repo's existing curated labels — `needs-spec`,
+`agent-ready`, `tier:additive`, `tier:upstream-edit` — and add no new ones.
 
 ```
-new issue ──▶ untriaged ──▶ needs-spec ──▶ specced ──▶ (draft PR) ──▶ needs review ──▶ merged
-             [PM triages]   [PM ok'd]     [Spec]      [Work-item]    [existing       [human]
-                                                                      labeler]
+needs-spec ──▶ agent-ready ──▶ draft PR ──▶ merged
+[03_dev_task]  [Spec agent]    [Work-item]   [human review]
 ```
 
 The lifecycle moves forward monotonically, which keeps agents from
@@ -112,7 +109,7 @@ that area are its native GitHub **sub-issues**. The epic carries:
 
 GitHub's native sub-issue rollup ("7 / 19 done") gives per-area progress for
 free. Epics are containers, not work items: they do not pass through the
-`needs-spec` → `specced` → PR lifecycle. Only their sub-issues do.
+`needs-spec` → `agent-ready` → PR lifecycle. Only their sub-issues do.
 
 The epic is the **interface between Parity and PM**: Parity populates areas with
 sub-issues; PM reads the rollup to compute coverage and recommend sequence.
@@ -160,7 +157,7 @@ and parsed by PM for sequencing.
 
 PM has three jobs:
 
-**1. Backlog hygiene.** Triages `untriaged` issues, applies tier labels, links
+**1. Backlog hygiene.** Ensures every issue carries a lifecycle and tier label, links
 orphan PR-sized issues to their parity-area epic, moves board cards into the
 correct column for each item's lifecycle state, and flags stale items and
 likely duplicates.
@@ -172,7 +169,7 @@ coverage table.
 
 **3. Sequencing recommendation.** Produces a two-level recommendation:
 
-- *Next implementation batch* — from the pool of `specced` issues whose
+- *Next implementation batch* — from the pool of `agent-ready` issues whose
   dependencies are all merged, ranked by value, fan-out (issues that unblock
   others go first), area focus (finish a near-complete area before scattering),
   and tier (group `upstream-edit`s, which serialize). PM moves the recommended
@@ -195,7 +192,7 @@ assignment.
 - **Produces:** for each `needs-spec` issue, a structured spec posted as a
   **comment** — the `_VG/` zones and files to be created, the implementation
   approach, refined acceptance criteria, and tier confirmation. Then swaps
-  `needs-spec` for `specced`. Posts a comment rather than editing the issue body,
+  `needs-spec` for `agent-ready`. Posts a comment rather than editing the issue body,
   so the change is non-destructive and preserves the reporter's original text.
   Never creates issues or PRs.
 - **Approval gate:** none — enrich-only.
@@ -207,7 +204,7 @@ assignment.
 ### Work-item
 
 - **Where:** `/vg-implement <issue#>` — local, invocable.
-- **Trigger:** a contributor runs it on a `specced` issue.
+- **Trigger:** a contributor runs it on an `agent-ready` issue.
 - **Reads:** the issue and its spec comment, `AGENTS.md`, the divergence policy,
   the codebase.
 - **Produces:** a branch off `master` (per `AGENTS.md`, never a PR from
@@ -253,7 +250,7 @@ Work-item implements additively → Reviewer catches violations → the
   (Spec handles at most 5 issues per run, tunable via a repo variable); a
   concurrency guard so runs do not overlap.
 - **Idempotency.** PM and Spec check for their own prior output — skip
-  already-`specced` issues, never double-post a spec comment — so daily reruns
+  already-`agent-ready` issues, never double-post a spec comment — so daily reruns
   do not duplicate work.
 - **Kill switch.** A `vars.VG_AGENTS_ENABLED` repo variable that the workflows
   check, plus the standard GitHub Actions disable toggle.
@@ -263,8 +260,9 @@ Work-item implements additively → Reviewer catches violations → the
 ## Build order
 
 1. **Foundation.** `docs/vg/agents/` — a README, the five role definitions, and
-   the documented label/lifecycle contract. Create the `specced` label, an
-   "Up Next" board column, and the pinned "Parity Roadmap" issue. Everything
+   the documented label/lifecycle contract. No new labels are needed (the repo
+   already has `needs-spec`, `agent-ready`, and the `tier:*` labels). Create an
+   "Up Next" board column and the pinned "Parity Roadmap" issue. Everything
    else depends on this.
 2. **Local agents.** `.claude/commands/` for `/vg-parity`, `/vg-implement`,
    `/vg-review`. No API key, human-gated, low risk; lets the role definitions be

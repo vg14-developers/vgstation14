@@ -36,7 +36,7 @@
 | `.claude/commands/vg-implement.md` | Local slash-command wrapper for the Work-item agent |
 | `.claude/commands/vg-review.md` | Local slash-command wrapper for the Reviewer agent |
 
-One GitHub-side change: a new `specced` label (Task 7).
+One GitHub-side check: confirm the existing `agent-ready` label (Task 7).
 
 ---
 
@@ -64,7 +64,7 @@ The full design rationale is in
 | [Parity](parity.md) | Local (`/vg-parity`) | Finds vgstation13 feature gaps, proposes issues |
 | [PM](pm.md) | CI, daily | Triages the backlog, tracks parity coverage, recommends sequence |
 | [Spec](spec.md) | CI, daily | Turns `needs-spec` issues into implementation-ready specs |
-| [Work-item](work-item.md) | Local (`/vg-implement`) | Implements a `specced` issue into a draft PR |
+| [Work-item](work-item.md) | Local (`/vg-implement`) | Implements an `agent-ready` issue into a draft PR |
 | [Reviewer](reviewer.md) | Local (`/vg-review`) | Pre-reviews a PR against policy before human review |
 
 ## The human-approval rule
@@ -77,11 +77,11 @@ organize and enrich existing items, which is why they can run unattended.
 
 ## Issue lifecycle
 
-PR-sized issues move forward through these labels:
+PR-sized issues move forward through these states:
 
 ```
-new issue -> untriaged -> needs-spec -> specced -> (draft PR) -> needs review -> merged
-            [PM]          [PM ok'd]    [Spec]      [Work-item]   [labeler]       [human]
+needs-spec  ->  agent-ready  ->  draft PR  ->  merged
+[03_dev_task]   [Spec agent]    [Work-item]   [human review]
 ```
 
 The lifecycle is monotonic — agents only move issues forward, never back — which
@@ -252,11 +252,11 @@ record it in the digest instead.
 
 ## Job 1 - Backlog hygiene
 
-- Triage every issue labelled `untriaged`: confirm it is well-formed, then
-  remove `untriaged`.
+- Ensure every PR-sized issue carries a lifecycle label (`needs-spec` or
+  `agent-ready`); flag any issue that carries neither in the digest.
 - Ensure every PR-sized issue carries exactly one conflict-tier label
   (`tier:additive` or `tier:upstream-edit`). If the tier is unclear, leave the
-  issue `untriaged` and note it in the digest.
+  tier labels off and flag the issue in the digest for maintainer attention.
 - Link orphan PR-sized issues (those under no epic) to the correct parity-area
   epic as a sub-issue.
 - Move each Projects board card into the column matching its lifecycle label.
@@ -280,7 +280,7 @@ Then update the pinned "Parity Roadmap" issue body with an overall coverage tabl
 
 Produce two recommendations:
 
-- **Next implementation batch.** From issues labelled `specced`, drop any with an
+- **Next implementation batch.** From issues labelled `agent-ready`, drop any with an
   unmet `Blocked by #nnn` dependency. Rank the rest by: priority/value, fan-out
   (an issue that unblocks others ranks higher), area focus (prefer finishing a
   near-complete area over scattering), and tier (group `tier:upstream-edit`
@@ -353,7 +353,7 @@ Process at most **5** `needs-spec` issues per run (configurable via the
 1. Research the feature: read the linked vg13 reference, the vgstation13 wiki,
    the relevant vgstation14 `_VG/` code, and any related prototypes.
 2. Post a spec **comment** on the issue (see format below).
-3. Replace the `needs-spec` label with `specced`.
+3. Replace the `needs-spec` label with `agent-ready`.
 
 ## Spec comment format
 
@@ -383,7 +383,7 @@ section must name the upstream file and include the exact line to add to
 ## Idempotency
 
 The Spec agent runs daily and must be safe to re-run. Skip any issue already
-labelled `specced` or that already has a Spec comment from this agent. Never post
+labelled `agent-ready` or that already has a Spec comment from this agent. Never post
 a second spec comment on the same issue.
 
 ## Divergence policy
@@ -421,7 +421,7 @@ Create `docs/vg/agents/work-item.md` with exactly this content:
 
 ## Purpose
 
-Implement one `specced` issue, end to end, into a draft pull request.
+Implement one `agent-ready` issue, end to end, into a draft pull request.
 
 ## Where it runs
 
@@ -430,7 +430,7 @@ request, so creation is gated on the contributor's approval.
 
 ## Process
 
-1. Read the issue and its Spec comment. If the issue is not labelled `specced`,
+1. Read the issue and its Spec comment. If the issue is not labelled `agent-ready`,
    stop and tell the contributor it needs the Spec agent first.
 2. Create a branch off `master`. Never commit to or open a PR from `master`
    (see `AGENTS.md`). Name the branch after the issue, e.g. `issue-123-<slug>`.
@@ -545,25 +545,19 @@ git commit -m "docs: add Reviewer agent role definition"
 
 ---
 
-## Task 7: Create the `specced` label
+## Task 7: Verify the `agent-ready` label
 
-**Files:** none — this is a GitHub-side change.
+**Files:** none — this is a GitHub-side check.
 
-- [ ] **Step 1: Create the label**
+The repo already has a curated `agent-ready` label ("Spec'd enough for
+unattended agent work") that serves as the "spec'd, ready to build" lifecycle
+state. No new label is created.
 
-Run:
+- [ ] **Step 1: Verify the label exists**
 
-```bash
-gh label create specced --color 0E8A16 --description "Has an implementation spec; ready to build"
-```
-
-Expected: `✓ Label "specced" created in vg14-developers/vgstation14`.
-If it already exists, `gh` exits non-zero with `label already exists` — that is acceptable; continue.
-
-- [ ] **Step 2: Verify the label exists**
-
-Run: `gh label list --search specced`
-Expected: a row showing `specced` with the description `Has an implementation spec; ready to build`.
+Run: `gh label list --repo vg14-developers/vgstation14 --limit 200`
+Expected: the output includes a row for `agent-ready`, plus `needs-spec`,
+`tier:additive`, and `tier:upstream-edit`.
 
 (No commit — labels are stored on GitHub, not in the repo.)
 
@@ -623,7 +617,7 @@ Create `.claude/commands/vg-implement.md` with exactly this content:
 
 ````markdown
 ---
-description: Run the vgstation14 Work-item agent — implement a specced issue into a draft PR
+description: Run the vgstation14 Work-item agent — implement an agent-ready issue into a draft PR
 argument-hint: "<issue-number>"
 ---
 
@@ -732,10 +726,10 @@ wrapper is wrong — fix it before finishing.
 
 - [ ] **Step 4: Confirm `/vg-implement` and `/vg-review` load their roles**
 
-These two need a real `specced` issue and a real PR to exercise fully, which do
+These two need a real `agent-ready` issue and a real PR to exercise fully, which do
 not exist yet. For now, run `/vg-implement 999999` and confirm the agent reads
 `docs/vg/agents/work-item.md` and reports that issue #999999 cannot be found or
-is not `specced` — rather than proceeding blindly. Do the same for
+is not `agent-ready` — rather than proceeding blindly. Do the same for
 `/vg-review 999999`.
 
 - [ ] **Step 5: Final confirmation**

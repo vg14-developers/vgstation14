@@ -19,7 +19,7 @@ Process at most **5** `needs-spec` issues per run (configurable via the
 1. Research the feature: read the linked vg13 reference, the vgstation13 wiki,
    the relevant vgstation14 `_VG/` code, and any related prototypes.
 2. Post a spec **comment** on the issue (see format below).
-3. Replace the `needs-spec` label with `specced`.
+3. Replace the `needs-spec` label with `agent-ready`.
 
 ## Spec comment format
 
@@ -49,7 +49,7 @@ section must name the upstream file and include the exact line to add to
 ## Idempotency
 
 The Spec agent runs daily and must be safe to re-run. Skip any issue already
-labelled `specced` or that already has a Spec comment from this agent. Never post
+labelled `agent-ready` or that already has a Spec comment from this agent. Never post
 a second spec comment on the same issue.
 
 ## Divergence policy

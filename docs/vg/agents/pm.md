@@ -14,11 +14,11 @@ record it in the digest instead.
 
 ## Job 1 - Backlog hygiene
 
-- Triage every issue labelled `untriaged`: confirm it is well-formed, then
-  remove `untriaged`.
+- Ensure every PR-sized issue carries a lifecycle label (`needs-spec` or
+  `agent-ready`); flag any issue that carries neither in the digest.
 - Ensure every PR-sized issue carries exactly one conflict-tier label
   (`tier:additive` or `tier:upstream-edit`). If the tier is unclear, leave the
-  issue `untriaged` and note it in the digest.
+  tier labels off and flag the issue in the digest for maintainer attention.
 - Link orphan PR-sized issues (those under no epic) to the correct parity-area
   epic as a sub-issue.
 - Move each Projects board card into the column matching its lifecycle label.
@@ -42,7 +42,7 @@ Then update the pinned "Parity Roadmap" issue body with an overall coverage tabl
 
 Produce two recommendations:
 
-- **Next implementation batch.** From issues labelled `specced`, drop any with an
+- **Next implementation batch.** From issues labelled `agent-ready`, drop any with an
   unmet `Blocked by #nnn` dependency. Rank the rest by: priority/value, fan-out
   (an issue that unblocks others ranks higher), area focus (prefer finishing a
   near-complete area over scattering), and tier (group `tier:upstream-edit`

@@ -22,7 +22,10 @@ record it in the digest instead.
 - Link orphan PR-sized issues (those under no epic) to the correct parity-area
   epic as a sub-issue.
 - Ensure every PR-sized issue is on the project board; issues not yet started
-  (no linked PR) belong in the Backlog status.
+  belong in the Backlog status. An issue counts as started once a pull request
+  cross-references it — detect this from the issue timeline
+  (`gh api repos/<owner>/<repo>/issues/<number>/timeline`), since the agent's
+  token cannot list pull requests directly.
 - Flag likely duplicates and issues with no activity for 30+ days in the digest.
 
 ## Job 2 - Parity tracking

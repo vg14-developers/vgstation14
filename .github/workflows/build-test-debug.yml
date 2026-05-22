@@ -3,10 +3,16 @@ name: Build & Test Debug
 on:
   push:
     branches: [ master, staging, stable ]
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
   merge_group:
   pull_request:
     types: [ opened, reopened, synchronize, ready_for_review ]
     branches: [ master, staging, stable ]
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
 
 jobs:
   build:

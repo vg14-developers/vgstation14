@@ -12,8 +12,10 @@ import sys
 REGISTRY = "docs/vg/divergence-registry.md"
 
 # Additive zones — directory prefixes that never create upstream conflict
-# surface. Anything inside a `_VG/` folder is also additive (handled below).
-ADDITIVE_PREFIXES = ("docs/vg/", "docs/superpowers/")
+# surface. None of these exist upstream: `.claude/` is the Claude Code config
+# tree, `docs/vg/` and `docs/superpowers/` are fork process docs. Anything
+# inside a `_VG/` folder is also additive (handled below).
+ADDITIVE_PREFIXES = (".claude/", "docs/vg/", "docs/superpowers/")
 
 # Fork-specific files that do not exist upstream, so editing them creates no
 # conflict surface either. Mirrors the additive list documented in the header

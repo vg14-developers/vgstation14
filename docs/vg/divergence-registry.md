@@ -5,9 +5,10 @@ This is the fork's conflict surface — when an upstream sync conflicts, it
 conflicts here. Keep it accurate: the `VG: Divergence check` CI job requires
 this file to be updated in any PR that changes an upstream file.
 
-New fork-specific files (additive — `AGENTS.md`, `CLAUDE.md`, `docs/vg/*`,
-`Tools/_VG/*`, `.github/workflows/vg-*.yml`, `.github/ISSUE_TEMPLATE/03_dev_task.yml`)
-do not create conflict surface and are not required here.
+New fork-specific files (additive — `.claude/*`, `AGENTS.md`, `CLAUDE.md`,
+`docs/vg/*`, `Tools/_VG/*`, `.github/workflows/vg-*.yml`,
+`.github/ISSUE_TEMPLATE/03_dev_task.yml`) do not create conflict surface and
+are not required here.
 
 ## Modified files
 

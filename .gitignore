@@ -312,3 +312,6 @@ Resources/MapImages
 
 # C# Dev Kit cache file
 *.lscache
+
+# vgstation14 — agentic-development design artifacts (specs/plans kept local, not committed)
+/docs/superpowers/

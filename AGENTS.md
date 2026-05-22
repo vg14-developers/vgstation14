@@ -52,11 +52,17 @@ dotnet run --project Content.Client                  # run a local client
 - Open PRs against `vg14-developers/vgstation14` **only** — never against the
   upstream `space-wizards/space-station-14`. Always pass `--repo
   vg14-developers/vgstation14` to `gh pr create`; without it the GitHub CLI
-  defaults to the upstream parent repo. A `PreToolUse` hook in
-  `.claude/settings.json` enforces this for agents.
+  defaults to the upstream parent repo.
 - One PR = one issue-sized change.
 - Label the PR `tier:additive` or `tier:upstream-edit`.
+- Edit PRs and issues with the REST API (`gh api`) — `gh pr edit` and
+  `gh issue edit` fail against this repo because `gh` calls the deprecated
+  Projects-classic GraphQL API.
 - CI (`Build & Test Debug`, `VG: Divergence check`) must pass.
+- `PreToolUse` hooks in `.claude/settings.json` enforce the rules above for
+  agents: they block `gh pr create` when it targets the wrong repo or carries
+  an unregistered upstream edit, and block the broken `gh pr edit` /
+  `gh issue edit` commands.
 
 ## Agentic development
 

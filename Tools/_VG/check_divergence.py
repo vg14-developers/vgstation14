@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """vgstation14 divergence check.
 
-Fails when a PR modifies or deletes upstream files outside the additive `_VG/`
+Fails when a PR modifies or deletes upstream files outside the additive
 zones without also updating docs/vg/divergence-registry.md.
 
 Usage: python3 Tools/_VG/check_divergence.py <name-status-file>
@@ -11,16 +11,31 @@ import sys
 
 REGISTRY = "docs/vg/divergence-registry.md"
 
-# A path is "additive" (exempt from registry) if it sits in one of these zones.
+# Additive zones — directory prefixes that never create upstream conflict
+# surface. Anything inside a `_VG/` folder is also additive (handled below).
 ADDITIVE_PREFIXES = ("docs/vg/", "docs/superpowers/")
+
+# Fork-specific files that do not exist upstream, so editing them creates no
+# conflict surface either. Mirrors the additive list documented in the header
+# of docs/vg/divergence-registry.md.
+ADDITIVE_FILES = frozenset((
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".github/ISSUE_TEMPLATE/03_dev_task.yml",
+))
 
 
 def is_additive(path):
-    if path.startswith("_VG/"):
+    if path.startswith("_VG/") or "/_VG/" in path:
         return True
     if path.startswith(ADDITIVE_PREFIXES):
         return True
-    return "/_VG/" in path
+    if path in ADDITIVE_FILES:
+        return True
+    # Fork-specific CI workflows are all prefixed `vg-`.
+    if path.startswith(".github/workflows/vg-") and path.endswith(".yml"):
+        return True
+    return False
 
 
 def parse(lines):
@@ -61,7 +76,7 @@ def main(argv):
     )
 
     if divergent and not registry_updated:
-        print("ERROR: this PR changes upstream files outside the _VG/ zones")
+        print("ERROR: this PR changes upstream files outside the additive zones")
         print(f"but does not update {REGISTRY}.")
         print("Either move the change into a _VG/ folder, or record the")
         print("upstream edit in the divergence registry.")
@@ -75,7 +90,7 @@ def main(argv):
         print(f"OK: {len(divergent)} registered upstream change(s); "
               f"{REGISTRY} updated.")
     else:
-        print("OK: all changes are additive (_VG/ zones only).")
+        print("OK: all changes are additive.")
     return 0
 
 

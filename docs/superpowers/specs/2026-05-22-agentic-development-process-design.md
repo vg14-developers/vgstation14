@@ -21,6 +21,8 @@ agents are bound by the existing divergence policy and conflict-tier system.
   can run them.
 - Cover the full development pipeline: finding work, organizing it, specifying
   it, implementing it, and reviewing it.
+- Track and guide progress toward feature parity with vgstation13 — measure
+  coverage per content area and recommend what to work on next.
 - Keep every issue- or PR-creating action **gated by a human**: the contributor
   running the agent approves its output.
 - Reinforce the divergence policy at every pipeline stage.
@@ -90,19 +92,58 @@ new issue ──▶ untriaged ──▶ needs-spec ──▶ specced ──▶ (
 ```
 
 The lifecycle moves forward monotonically, which keeps agents from
-ping-ponging on each other's output.
+ping-ponging on each other's output. This lifecycle applies to PR-sized
+issues; parity-area epics are containers tracked by sub-issue rollup and do
+not pass through it — see Parity areas below.
+
+## Parity areas
+
+Parity work needs a unit coarser than a single PR-sized issue, so that progress
+toward parity is measurable and the backlog can be sequenced strategically.
+
+A **parity area** is a vgstation13 content domain — chemistry, botany, cargo,
+antagonists, and so on. Each area is an **epic issue**; the PR-sized issues for
+that area are its native GitHub **sub-issues**. The epic carries:
+
+- the area-level vgstation13 wiki reference,
+- a PM-maintained coverage status inside a `<!-- PM:coverage -->` …
+  `<!-- /PM:coverage -->` marker region, so PM edits only its own section,
+- discussion and area-level design notes.
+
+GitHub's native sub-issue rollup ("7 / 19 done") gives per-area progress for
+free. Epics are containers, not work items: they do not pass through the
+`needs-spec` → `specced` → PR lifecycle. Only their sub-issues do.
+
+The epic is the **interface between Parity and PM**: Parity populates areas with
+sub-issues; PM reads the rollup to compute coverage and recommend sequence.
+
+A single pinned **"Parity Roadmap" issue** (created once during setup) gives the
+overview: PM edits it daily with the overall coverage table and its current
+recommendations.
+
+Dependencies between PR-sized issues are recorded as a light convention — a
+`Blocked by #nnn` line in the issue body, written by Parity or Spec when known
+and parsed by PM for sequencing.
 
 ## The five agent roles
 
 ### Parity
 
 - **Where:** `/vg-parity` — local, invocable.
-- **Trigger:** a contributor runs it, optionally scoped (e.g. "scan chemistry").
-- **Reads:** the vgstation13 wiki and source, vgstation14 `_VG/` content, and
-  open issues (to avoid proposing duplicates).
-- **Produces:** draft issues using the `03_dev_task` template — Goal, Acceptance
-  criteria, conflict tier, vg13 reference. New issues enter the lifecycle at
-  `needs-spec` (the template stamps it).
+- **Modes:**
+  - *Census* (`/vg-parity --census`) — a coarse scan that enumerates vg13
+    content areas with rough size estimates, proposing one **epic issue** per
+    area. Bootstraps the parity map.
+  - *Area scan* (`/vg-parity <area>`) — drills into one area, proposing
+    PR-sized issues as **sub-issues** of that area's epic.
+- **Trigger:** a contributor runs it — typically an area scan prompted by PM's
+  "next area to scan" recommendation.
+- **Reads:** the vgstation13 wiki and source, vgstation14 `_VG/` content,
+  existing epics and open issues (to avoid proposing duplicates).
+- **Produces:** draft epic and/or `03_dev_task` issues. PR-sized issues enter
+  the lifecycle at `needs-spec` (the template stamps it) and are linked as
+  sub-issues of their area epic. Records known `Blocked by #nnn` dependencies
+  in the issue body.
 - **Approval gate:** the contributor approves each `gh issue create`.
 - **Divergence role:** frames each feature additively and pre-classifies its
   tier. Per design pillar 3, it defaults to `tier:additive` and explicitly flags
@@ -112,15 +153,37 @@ ping-ponging on each other's output.
 ### PM
 
 - **Where:** `.github/workflows/vg-agent-pm.yml` — CI, daily cron.
-- **Reads:** all open issues and PRs, the Projects board, labels.
-- **Produces:** triages `untriaged` issues, applies area and tier labels, moves
-  board cards into the correct column for each item's lifecycle state, flags
-  stale items and likely duplicates, and writes a daily digest to the workflow
-  run's job summary. Never creates issues or PRs. (The digest goes to the job
-  summary rather than an issue comment precisely because PM does not create
-  issues.)
-- **Approval gate:** none — organize-only.
 - **Model:** Sonnet.
+- **Reads:** all open issues and PRs, parity-area epics and their sub-issue
+  rollups, the Projects board, labels, and `Blocked by` lines.
+- **Approval gate:** none — organize, track, and recommend only.
+
+PM has three jobs:
+
+**1. Backlog hygiene.** Triages `untriaged` issues, applies tier labels, links
+orphan PR-sized issues to their parity-area epic, moves board cards into the
+correct column for each item's lifecycle state, and flags stale items and
+likely duplicates.
+
+**2. Parity tracking.** For each parity-area epic, computes coverage from the
+native sub-issue rollup and writes it into the epic's `<!-- PM:coverage -->`
+marker region. Maintains the pinned "Parity Roadmap" issue with an overall
+coverage table.
+
+**3. Sequencing recommendation.** Produces a two-level recommendation:
+
+- *Next implementation batch* — from the pool of `specced` issues whose
+  dependencies are all merged, ranked by value, fan-out (issues that unblock
+  others go first), area focus (finish a near-complete area before scattering),
+  and tier (group `upstream-edit`s, which serialize). PM moves the recommended
+  batch into the board's "Up Next" column.
+- *Next area to scan* — areas with low coverage and no recent Parity run,
+  surfaced as a prompt to run `/vg-parity <area>`.
+
+All three land in the daily digest (workflow job summary) and the Parity Roadmap
+issue. PM never creates issues or PRs; "next batch" is a recommendation, not an
+assignment.
+
 - **Divergence role:** guarantees every issue carries a tier label; routes
   `tier:upstream-edit` issues to a maintainer-review lane, since those serialize
   rather than parallelize.
@@ -200,11 +263,13 @@ Work-item implements additively → Reviewer catches violations → the
 ## Build order
 
 1. **Foundation.** `docs/vg/agents/` — a README, the five role definitions, and
-   the documented label/lifecycle contract. Create the `specced` label.
-   Everything else depends on this.
+   the documented label/lifecycle contract. Create the `specced` label, an
+   "Up Next" board column, and the pinned "Parity Roadmap" issue. Everything
+   else depends on this.
 2. **Local agents.** `.claude/commands/` for `/vg-parity`, `/vg-implement`,
    `/vg-review`. No API key, human-gated, low risk; lets the role definitions be
-   exercised interactively before they are automated.
+   exercised interactively before they are automated. Run `/vg-parity --census`
+   early to bootstrap the parity-area epics PM will track.
 3. **CI agents.** `vg-agent-pm.yml` then `vg-agent-spec.yml`, once the
    definitions are proven and the `ANTHROPIC_API_KEY` secret is set. PM before
    Spec, since PM's triage feeds Spec's input queue.

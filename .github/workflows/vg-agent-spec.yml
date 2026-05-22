@@ -58,8 +58,10 @@ jobs:
         uses: actions/checkout@v4.2.2
 
       # @v1 is the action's major-version tag; it receives non-breaking fixes.
-      # WebSearch / WebFetch (used for vg13 research) come from the action's
-      # default tool set; they are not separately enabled here.
+      # In headless mode every non-read-only tool must be allow-listed via
+      # claude_args --allowedTools (see below). WebFetch is pinned to the vg13
+      # research domains so a prompt-injected issue cannot make the agent
+      # exfiltrate its credentials to an arbitrary host.
       - name: Run Spec agent
         uses: anthropics/claude-code-action@v1
         env:
@@ -101,8 +103,11 @@ jobs:
             Tools:
               - The `gh` CLI is authenticated and can read and write issues,
                 labels, and comments.
-              - You may use web search and fetch to research vg13 references
-                and the vgstation13 wiki, as spec.md instructs.
+              - You may use web search freely, and web fetch for the
+                vgstation13 wiki (ss13.moe) and GitHub, to research vg13
+                references as spec.md instructs. Fetches to other domains are
+                blocked; if a reference lives elsewhere, note that in the
+                summary rather than retrying.
               - Append a short run summary as Markdown to the file at
                 $GITHUB_STEP_SUMMARY: list each issue specced or skipped, with
                 the reason.
@@ -111,4 +116,5 @@ jobs:
           claude_args: |
             --model ${{ vars.VG_AGENT_MODEL || 'claude-sonnet-4-6' }}
             --max-turns 150
-            --disallowedTools "Bash(gh issue create:*),Bash(gh pr:*),Bash(curl:*),Bash(wget:*),Write,Edit"
+            --allowedTools "Bash,Read,Glob,Grep,WebSearch,WebFetch(domain:ss13.moe),WebFetch(domain:github.com),WebFetch(domain:raw.githubusercontent.com)"
+            --disallowedTools "Bash(gh issue create:*),Bash(gh pr:*),Bash(gh gist:*),Bash(curl:*),Bash(wget:*),Write,Edit"

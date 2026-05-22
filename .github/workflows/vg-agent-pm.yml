@@ -105,4 +105,5 @@ jobs:
           claude_args: |
             --model ${{ vars.VG_AGENT_MODEL || 'claude-sonnet-4-6' }}
             --max-turns 100
-            --disallowedTools "Bash(gh issue create:*),Bash(gh pr:*),Bash(curl:*),Bash(wget:*),Write,Edit"
+            --allowedTools "Bash,Read,Glob,Grep"
+            --disallowedTools "Bash(gh issue create:*),Bash(gh pr:*),Bash(gh gist:*),Bash(curl:*),Bash(wget:*),Write,Edit"

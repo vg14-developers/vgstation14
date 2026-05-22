@@ -18,6 +18,8 @@ do not create conflict surface and are not required here.
 | `SECURITY.md` | Rebranded contact info | Project identity |
 | `.github/workflows/no-submodule-update.yml` | Skips `automated/upstream-sync*` branches | Upstream sync PRs must bump the RobustToolbox submodule |
 | `.gitignore` | Ignores `/docs/superpowers/` | Agentic-development specs and plans are local design artifacts, not committed |
+| `.github/PULL_REQUEST_TEMPLATE.md` | Replaced with the vgstation13 PR template | Project workflow; GitHub fixes this path, no `_VG/` alternative |
+| `.github/ISSUE_TEMPLATE/config.yml` | Dropped the "Request a Feature" contact link | Project workflow; GitHub fixes this path, no `_VG/` alternative |
 
 ## Deleted files
 

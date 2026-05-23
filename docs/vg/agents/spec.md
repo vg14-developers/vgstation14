@@ -16,8 +16,13 @@ its spec as a **comment** and never edits the reporter's original issue body.
 Process at most **5** `needs-spec` issues per run (configurable via the
 `VG_SPEC_MAX_ISSUES` repo variable). For each issue:
 
-1. Research the feature: read the linked vg13 reference, the vgstation13 wiki,
-   the relevant vgstation14 `_VG/` code, and any related prototypes.
+1. Research the feature using the vgstation13 MCP server
+   (`mcp__vgstation13__*` tools) — `read_file`/`search_files` for vg13
+   source, `get_type`/`find_proc` for DM structure, `wiki_search`/`wiki_read`
+   for ss13.moe pages, and `list_dmi_states`/`convert_dmi` if the spec needs
+   sprite references. Call `snapshot_info` once and cite `vg13_sha` in the
+   spec comment. Generic WebFetch/WebSearch is NOT available — everything
+   the agent needs is on the MCP server.
 2. Post a spec **comment** on the issue (see format below).
 3. Replace the `needs-spec` label with `agent-ready`.
 

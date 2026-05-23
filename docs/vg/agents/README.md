@@ -49,3 +49,25 @@ maintains it.
 Every agent is bound by `AGENTS.md` and `docs/vg/divergence-policy.md`. New
 content is additive (`_VG/` zones); upstream edits are a registered exception.
 Each role definition states how that role upholds the policy.
+
+## MCP server: vgstation13
+
+All agents that need vg13 content read it through the **vgstation13 MCP
+server**, not via generic web access. The server is a separate repo
+(`vg14-developers/vgstation13-mcp`) hosted on an Oracle Free Tier VM. It
+exposes vg13 source, a baked DM type/symbol index, snapshotted ss13.moe
+wiki, and on-demand DMI→RSI conversion — all pinned to a specific vg13
+commit SHA per deployment.
+
+- **For local agents** (Parity, Work-item, Reviewer): contributors install
+  with `/vg-mcp-install`. First MCP tool call opens a GitHub OAuth prompt
+  in the browser; the token caches in the OS keyring.
+- **For CI agents** (PM, Spec): authentication via the workflow's
+  `GITHUB_TOKEN` is automatic.
+
+Agents MUST call `snapshot_info` once per session and cite the returned
+`vg13_sha` in any GitHub issue, spec, or PR they produce. This makes every
+agent decision reproducible against an exact vg13 state.
+
+Generic WebFetch/WebSearch is no longer granted to the agent fleet — the
+MCP server is the only authorized path to vg13 content.

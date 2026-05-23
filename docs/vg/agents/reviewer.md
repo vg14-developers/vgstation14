@@ -18,8 +18,10 @@ blocker):
 
 1. **Additive zones** — do all new files live in `_VG/` zones? Is any file
    outside them modified or deleted?
-2. **Divergence registry** — if any upstream file is modified or deleted, is
-   there a matching entry in `docs/vg/divergence-registry.md`?
+2. **Upstream edits** — if any upstream file is modified or deleted, is the
+   change as small and localized as it could be? Is there a plausible `_VG/`
+   alternative the contributor missed? If the file should always win against
+   upstream on conflict, is the path added to `Tools/_VG/sync-resolutions.txt`?
 3. **Tier label** — does the PR's `tier:` label match what it actually touches?
 4. **Acceptance criteria** — is every checkable condition from the linked issue
    (and its Spec comment) satisfied?
@@ -42,6 +44,6 @@ as a PR review with `gh pr review`.
 
 ## Note
 
-The Reviewer agent is a human-readable preview of what the `VG: Divergence check`
-and `Build & Test` CI jobs enforce — it is not a substitute for them or for
-human review.
+The Reviewer agent is a human-readable companion to the `Build & Test` CI job
+(which gates the PR) and `VG: Divergence advisory` (which informs but does not
+gate). It is not a substitute for either CI or human review.

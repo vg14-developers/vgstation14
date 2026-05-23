@@ -43,8 +43,10 @@ Process at most **5** `needs-spec` issues per run (configurable via the
 ```
 
 If the feature genuinely requires an upstream edit, the **Files and zones**
-section must name the upstream file and include the exact line to add to
-`docs/vg/divergence-registry.md`, and the tier must be `tier:upstream-edit`.
+section must name the upstream file and describe the exact change, and the
+tier must be `tier:upstream-edit`. If the change should always win against
+upstream on conflict (fork branding, deleted workflows), the spec must also
+say to add the path to `Tools/_VG/sync-resolutions.txt`.
 
 ## Idempotency
 
@@ -54,6 +56,7 @@ a second spec comment on the same issue.
 
 ## Divergence policy
 
-Every spec defaults to additive (`_VG/` zones only). An upstream-edit spec is
-only valid if it includes the concrete `divergence-registry.md` entry, so the
-implementer cannot forget it.
+Every spec defaults to additive (`_VG/` zones only). An upstream-edit spec
+must spell out which file is being edited and what change is required; the
+implementer does not need to update any registry by hand
+(`.github/vg-divergence.lock` is regenerated automatically post-merge).

@@ -1,5 +1,13 @@
 name: "VG: Upstream sync"
 
+# Merges upstream/master into the fork weekly. On conflict, the resolver:
+#   - Auto-takes 'ours' for paths listed in Tools/_VG/sync-resolutions.txt
+#     (fork branding, deleted-on-purpose workflows, etc.).
+#   - For everything else: snapshots upstream's version under .sync-conflicts/
+#     and keeps 'ours' so the sync branch BUILDS — CI on the PR is meaningful
+#     and the diff is readable.
+# Reviewers then integrate the snapshotted files manually before merge.
+
 on:
   schedule:
     - cron: '0 6 * * 1'   # Mondays 06:00 UTC
@@ -21,31 +29,50 @@ jobs:
           git config user.name "vg14-sync"
           git config user.email "noreply@users.noreply.github.com"
 
-      - name: Merge upstream master
-        id: merge
+      - name: Fetch upstream
         run: |
           git remote add upstream https://github.com/space-wizards/space-station-14.git
           git fetch --no-tags upstream master
+
+      - name: Check whether sync is needed
+        id: needed
+        run: |
           if git merge-base --is-ancestor upstream/master HEAD; then
             echo "Already up to date with upstream/master; nothing to sync."
             echo "skip=true" >> "$GITHUB_OUTPUT"
-            exit 0
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
-          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Merge and resolve
+        if: steps.needed.outputs.skip != 'true'
+        id: merge
+        run: |
           BRANCH="automated/upstream-sync-$(date +'%Y-%m-%d')"
           git switch -c "$BRANCH"
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
-          if git merge --no-edit upstream/master; then
+
+          set +e
+          git merge --no-ff --no-commit upstream/master
+          MERGE_STATUS=$?
+          set -e
+
+          if [ $MERGE_STATUS -eq 0 ]; then
+            git commit --no-edit
             echo "conflicts=false" >> "$GITHUB_OUTPUT"
           else
-            echo "conflicts=true" >> "$GITHUB_OUTPUT"
-            git add -A
+            python3 Tools/_VG/resolve_sync_conflicts.py \
+              --resolutions Tools/_VG/sync-resolutions.txt \
+              --snapshot-dir .sync-conflicts \
+              --report sync-conflict-report.md
             git commit --no-edit
+            echo "conflicts=true" >> "$GITHUB_OUTPUT"
           fi
+
           git push origin "$BRANCH"
 
       - name: Open pull request
-        if: steps.merge.outputs.skip != 'true'
+        if: steps.needed.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ secrets.VG_SYNC_TOKEN }}
         run: |
@@ -53,8 +80,24 @@ jobs:
           if [ "${{ steps.merge.outputs.conflicts }}" = "true" ]; then
             TITLE="[CONFLICTS] $TITLE"
           fi
+
+          BODY_FILE="$(mktemp)"
+          {
+            echo "Automated weekly upstream sync."
+            echo ""
+            if [ "${{ steps.merge.outputs.conflicts }}" = "true" ]; then
+              echo "Conflicts were resolved as follows. The sync branch"
+              echo "**builds** because 'ours' was kept everywhere — review"
+              echo "the snapshots before merging."
+              echo ""
+              cat sync-conflict-report.md
+            else
+              echo "Clean merge — no conflicts."
+            fi
+          } > "$BODY_FILE"
+
           gh pr create \
             --base master \
             --head "${{ steps.merge.outputs.branch }}" \
             --title "$TITLE" \
-            --body "Automated weekly upstream sync. Conflicts present: ${{ steps.merge.outputs.conflicts }}. Review CI and docs/vg/divergence-registry.md before merging. If conflicts are present this branch contains conflict markers — resolve them locally, then update the PR."
+            --body-file "$BODY_FILE"

@@ -24,6 +24,8 @@ are not required here.
 | `.github/workflows/build-test-debug.yml` | Adds `paths-ignore` (`docs/**`, `**.md`) to the `push` and `pull_request` triggers | Skip full CI builds for docs-only changes; GitHub fixes this path, no `_VG/` alternative |
 | `.github/workflows/build-map-renderer.yml` | Adds `paths-ignore` (`docs/**`, `**.md`) to the `push` and `pull_request` triggers | Skip full CI builds for docs-only changes; GitHub fixes this path, no `_VG/` alternative |
 | `.github/workflows/yaml-linter.yml` | Adds `paths-ignore` (`docs/**`, `**.md`) to the `push` and `pull_request` triggers | Skip full CI builds for docs-only changes; GitHub fixes this path, no `_VG/` alternative |
+| `Resources/Maps/oasis.yml` | Surveillance camera renamed from "perma logistics" to "perma cargo" | /vg/ department naming |
+| `Resources/Locale/en-US/ghost/roles/ghost-role-component.ftl` | "logistics" replaced with "cargo" in cargo ghost-role description | /vg/ department naming |
 
 ## Deleted files
 

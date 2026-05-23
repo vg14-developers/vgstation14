@@ -178798,7 +178798,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraSecurity
       nameSet: True
-      id: perma logistics
+      id: perma cargo
   - uid: 30723
     components:
     - type: Transform

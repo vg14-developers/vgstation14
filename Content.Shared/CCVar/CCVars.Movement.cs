@@ -62,6 +62,6 @@ public sealed partial class CCVars
     /// </summary>
     [CVarControl(AdminFlags.VarEdit)]
     public static readonly CVarDef<bool> MovementCrawling =
-        CVarDef.Create("movement.crawling", true, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("movement.crawling", false, CVar.SERVER | CVar.REPLICATED);
 
 }

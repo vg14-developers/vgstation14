@@ -24,6 +24,10 @@ are not required here.
 | `.github/workflows/build-test-debug.yml` | Adds `paths-ignore` (`docs/**`, `**.md`) to the `push` and `pull_request` triggers | Skip full CI builds for docs-only changes; GitHub fixes this path, no `_VG/` alternative |
 | `.github/workflows/build-map-renderer.yml` | Adds `paths-ignore` (`docs/**`, `**.md`) to the `push` and `pull_request` triggers | Skip full CI builds for docs-only changes; GitHub fixes this path, no `_VG/` alternative |
 | `.github/workflows/yaml-linter.yml` | Adds `paths-ignore` (`docs/**`, `**.md`) to the `push` and `pull_request` triggers | Skip full CI builds for docs-only changes; GitHub fixes this path, no `_VG/` alternative |
+| `Content.Shared/CCVar/CCVars.Shuttle.cs` | `EmergencyShuttleAutoCallTime` default changed from 90 to 0 | /vg/ does not auto-call the emergency shuttle |
+| `Content.Shared/CCVar/CCVars.Vote.cs` | `VoteRestartEnabled` and `VotePresetEnabled` defaults changed from true to false | /vg/ disables player-initiated midround votes |
+| `Content.Shared/CCVar/CCVars.Movement.cs` | `MovementCrawling` default changed from true to false | /vg/ soft-crit mobs cannot crawl |
+| `Resources/Prototypes/Entities/Mobs/base.yml` | Removed `ActionCritLastWords` from `MobStateActions` Critical block | /vg/ soft-crit mobs cannot send last words |
 | `Resources/Prototypes/GameRules/events.yml` | Removed `AnomalySpawn` from `BasicCalmEventsTable`; deleted `AnomalySpawn` prototype entity | /vg/ does not run midround anomalies |
 
 ## Deleted files

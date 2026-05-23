@@ -89512,67 +89512,6 @@ entities:
     - type: Transform
       pos: 79.39461,31.340302
       parent: 1
-- proto: PuddleBlood
-  entities:
-  - uid: 18067
-    components:
-    - type: Transform
-      pos: 57.5,33.5
-      parent: 1
-  - uid: 18070
-    components:
-    - type: Transform
-      pos: 61.5,33.5
-      parent: 1
-  - uid: 18071
-    components:
-    - type: Transform
-      pos: 55.5,36.5
-      parent: 1
-  - uid: 18072
-    components:
-    - type: Transform
-      pos: 53.5,38.5
-      parent: 1
-  - uid: 18073
-    components:
-    - type: Transform
-      pos: 54.5,42.5
-      parent: 1
-  - uid: 18074
-    components:
-    - type: Transform
-      pos: 54.5,43.5
-      parent: 1
-  - uid: 18075
-    components:
-    - type: Transform
-      pos: 55.5,43.5
-      parent: 1
-  - uid: 18076
-    components:
-    - type: Transform
-      pos: 60.5,32.5
-      parent: 1
-- proto: PuddleBloodSmall
-  entities:
-  - uid: 18068
-    components:
-    - type: Transform
-      pos: 56.5,33.5
-      parent: 1
-  - uid: 18069
-    components:
-    - type: Transform
-      pos: 57.5,32.5
-      parent: 1
-- proto: PuddleVomit
-  entities:
-  - uid: 18077
-    components:
-    - type: Transform
-      pos: 77.5,21.5
-      parent: 1
 - proto: Rack
   entities:
   - uid: 383
@@ -90288,40 +90227,20 @@ entities:
     - type: Transform
       pos: 57.5,15.5
       parent: 1
-  - uid: 3113
-    components:
-    - type: Transform
-      pos: 58.5,17.5
-      parent: 1
   - uid: 10462
     components:
     - type: Transform
       pos: 69.5,40.5
-      parent: 1
-  - uid: 10827
-    components:
-    - type: Transform
-      pos: 70.5,41.5
       parent: 1
   - uid: 10846
     components:
     - type: Transform
       pos: 73.5,41.5
       parent: 1
-  - uid: 11114
-    components:
-    - type: Transform
-      pos: 72.5,42.5
-      parent: 1
   - uid: 11115
     components:
     - type: Transform
       pos: 69.5,42.5
-      parent: 1
-  - uid: 17497
-    components:
-    - type: Transform
-      pos: 15.5,39.5
       parent: 1
 - proto: RandomSpawner100
   entities:

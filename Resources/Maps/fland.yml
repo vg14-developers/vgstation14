@@ -174611,46 +174611,6 @@ entities:
     - type: Transform
       pos: 60.5,2.5
       parent: 13329
-- proto: PuddleSmear
-  entities:
-  - uid: 31661
-    components:
-    - type: Transform
-      pos: -38.5,62.5
-      parent: 13329
-    - type: SolutionContainerManager
-      solutions:
-        puddle:
-          temperature: 293.15
-          canReact: True
-          maxVol: 1000
-          name: null
-          reagents:
-          - data: null
-            ReagentId: Ale
-            Quantity: 50
-- proto: PuddleVomit
-  entities:
-  - uid: 12075
-    components:
-    - type: Transform
-      pos: -15.5,-21.5
-      parent: 13329
-  - uid: 12128
-    components:
-    - type: Transform
-      pos: -14.5,-19.5
-      parent: 13329
-  - uid: 31655
-    components:
-    - type: Transform
-      pos: -39.5,62.5
-      parent: 13329
-  - uid: 34494
-    components:
-    - type: Transform
-      pos: 63.5,-51.5
-      parent: 13329
 - proto: Rack
   entities:
   - uid: 1354
@@ -177624,320 +177584,160 @@ entities:
     - type: Transform
       pos: -18.5,-22.5
       parent: 13329
-  - uid: 12144
-    components:
-    - type: Transform
-      pos: -17.5,-14.5
-      parent: 13329
   - uid: 12186
     components:
     - type: Transform
       pos: -8.5,-23.5
-      parent: 13329
-  - uid: 13684
-    components:
-    - type: Transform
-      pos: -37.5,-60.5
       parent: 13329
   - uid: 13685
     components:
     - type: Transform
       pos: -40.5,-49.5
       parent: 13329
-  - uid: 20026
-    components:
-    - type: Transform
-      pos: 49.5,-45.5
-      parent: 13329
   - uid: 20027
     components:
     - type: Transform
       pos: 31.5,-43.5
-      parent: 13329
-  - uid: 20028
-    components:
-    - type: Transform
-      pos: 25.5,-51.5
       parent: 13329
   - uid: 20029
     components:
     - type: Transform
       pos: 30.5,-50.5
       parent: 13329
-  - uid: 31656
-    components:
-    - type: Transform
-      pos: -37.5,63.5
-      parent: 13329
   - uid: 31665
     components:
     - type: Transform
       pos: -25.5,68.5
-      parent: 13329
-  - uid: 31666
-    components:
-    - type: Transform
-      pos: -32.5,64.5
       parent: 13329
   - uid: 31729
     components:
     - type: Transform
       pos: 10.5,12.5
       parent: 13329
-  - uid: 31776
-    components:
-    - type: Transform
-      pos: -8.5,-27.5
-      parent: 13329
   - uid: 31801
     components:
     - type: Transform
       pos: -37.5,1.5
-      parent: 13329
-  - uid: 32120
-    components:
-    - type: Transform
-      pos: -23.5,21.5
       parent: 13329
   - uid: 32125
     components:
     - type: Transform
       pos: -18.5,36.5
       parent: 13329
-  - uid: 32455
-    components:
-    - type: Transform
-      pos: 122.5,0.5
-      parent: 13329
   - uid: 33987
     components:
     - type: Transform
       pos: 44.5,47.5
-      parent: 13329
-  - uid: 33988
-    components:
-    - type: Transform
-      pos: 40.5,34.5
       parent: 13329
   - uid: 33989
     components:
     - type: Transform
       pos: 56.5,33.5
       parent: 13329
-  - uid: 33990
-    components:
-    - type: Transform
-      pos: 55.5,14.5
-      parent: 13329
   - uid: 33991
     components:
     - type: Transform
       pos: 53.5,-0.5
-      parent: 13329
-  - uid: 33992
-    components:
-    - type: Transform
-      pos: 42.5,-10.5
       parent: 13329
   - uid: 33993
     components:
     - type: Transform
       pos: 29.5,-15.5
       parent: 13329
-  - uid: 33994
-    components:
-    - type: Transform
-      pos: 21.5,-5.5
-      parent: 13329
   - uid: 33995
     components:
     - type: Transform
       pos: 0.5,-7.5
-      parent: 13329
-  - uid: 33996
-    components:
-    - type: Transform
-      pos: -6.5,4.5
       parent: 13329
   - uid: 33997
     components:
     - type: Transform
       pos: 0.5,20.5
       parent: 13329
-  - uid: 33998
-    components:
-    - type: Transform
-      pos: -10.5,15.5
-      parent: 13329
   - uid: 33999
     components:
     - type: Transform
       pos: -20.5,20.5
-      parent: 13329
-  - uid: 34000
-    components:
-    - type: Transform
-      pos: -4.5,21.5
       parent: 13329
   - uid: 34001
     components:
     - type: Transform
       pos: -1.5,34.5
       parent: 13329
-  - uid: 34002
-    components:
-    - type: Transform
-      pos: 50.5,25.5
-      parent: 13329
   - uid: 34003
     components:
     - type: Transform
       pos: -20.5,46.5
-      parent: 13329
-  - uid: 34004
-    components:
-    - type: Transform
-      pos: -28.5,34.5
       parent: 13329
   - uid: 34005
     components:
     - type: Transform
       pos: -36.5,40.5
       parent: 13329
-  - uid: 34006
-    components:
-    - type: Transform
-      pos: -30.5,58.5
-      parent: 13329
   - uid: 34007
     components:
     - type: Transform
       pos: -5.5,65.5
-      parent: 13329
-  - uid: 34008
-    components:
-    - type: Transform
-      pos: 45.5,26.5
       parent: 13329
   - uid: 34010
     components:
     - type: Transform
       pos: 72.5,14.5
       parent: 13329
-  - uid: 34011
-    components:
-    - type: Transform
-      pos: 90.5,12.5
-      parent: 13329
   - uid: 34012
     components:
     - type: Transform
       pos: 81.5,29.5
-      parent: 13329
-  - uid: 34013
-    components:
-    - type: Transform
-      pos: 94.5,40.5
       parent: 13329
   - uid: 34014
     components:
     - type: Transform
       pos: 65.5,38.5
       parent: 13329
-  - uid: 34015
-    components:
-    - type: Transform
-      pos: 13.5,17.5
-      parent: 13329
   - uid: 34016
     components:
     - type: Transform
       pos: 15.5,27.5
-      parent: 13329
-  - uid: 34156
-    components:
-    - type: Transform
-      pos: 44.5,62.5
       parent: 13329
   - uid: 34157
     components:
     - type: Transform
       pos: 38.5,64.5
       parent: 13329
-  - uid: 34158
-    components:
-    - type: Transform
-      pos: 35.5,55.5
-      parent: 13329
   - uid: 34159
     components:
     - type: Transform
       pos: 33.5,60.5
-      parent: 13329
-  - uid: 34195
-    components:
-    - type: Transform
-      pos: 39.5,60.5
       parent: 13329
   - uid: 34661
     components:
     - type: Transform
       pos: 130.5,-1.5
       parent: 13329
-  - uid: 34663
-    components:
-    - type: Transform
-      pos: 131.5,-0.5
-      parent: 13329
   - uid: 34664
     components:
     - type: Transform
       pos: 131.5,-5.5
-      parent: 13329
-  - uid: 34665
-    components:
-    - type: Transform
-      pos: 132.5,-4.5
       parent: 13329
   - uid: 34666
     components:
     - type: Transform
       pos: 124.5,-7.5
       parent: 13329
-  - uid: 34667
-    components:
-    - type: Transform
-      pos: 125.5,-5.5
-      parent: 13329
   - uid: 34668
     components:
     - type: Transform
       pos: 125.5,-2.5
-      parent: 13329
-  - uid: 35184
-    components:
-    - type: Transform
-      pos: -24.5,13.5
       parent: 13329
   - uid: 35185
     components:
     - type: Transform
       pos: -31.5,12.5
       parent: 13329
-  - uid: 35186
-    components:
-    - type: Transform
-      pos: -33.5,15.5
-      parent: 13329
   - uid: 35187
     components:
     - type: Transform
       pos: -37.5,27.5
-      parent: 13329
-  - uid: 35188
-    components:
-    - type: Transform
-      pos: -35.5,30.5
       parent: 13329
 - proto: RandomVending
   entities:

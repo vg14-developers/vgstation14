@@ -36,6 +36,12 @@ feature:
   line-for-line.
 - Cite the relevant wiki page (or repo source) in the issue's "vg13 reference"
   field.
+- Two earlier /vg/ SS14 attempts are dormant but useful as prior art:
+  [vgstation-coders/vgstation14](https://github.com/vgstation-coders/vgstation14)
+  (WizDen-based, oldest) and
+  [vgstation-coders/vgstation13.5](https://github.com/vgstation-coders/vgstation13.5)
+  (Einstein Engines-based). When their issues or PRs cover the same feature,
+  cite them in a "prior art" body section.
 
 ## Build & test
 

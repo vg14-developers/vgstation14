@@ -25,6 +25,18 @@ are not required here.
 | `.github/workflows/build-map-renderer.yml` | Adds `paths-ignore` (`docs/**`, `**.md`) to the `push` and `pull_request` triggers | Skip full CI builds for docs-only changes; GitHub fixes this path, no `_VG/` alternative |
 | `.github/workflows/yaml-linter.yml` | Adds `paths-ignore` (`docs/**`, `**.md`) to the `push` and `pull_request` triggers | Skip full CI builds for docs-only changes; GitHub fixes this path, no `_VG/` alternative |
 
+| `Resources/Maps/relic.yml` | Removed roundstart reagent puddles; reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/exo.yml` | Removed roundstart reagent puddles; reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/snowball.yml` | Removed roundstart reagent puddles; reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/serpentcrest.yml` | Removed roundstart reagent puddles; reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/bagel.yml` | Reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/box.yml` | Removed roundstart reagent puddles; reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/fland.yml` | Removed roundstart reagent puddles; reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/marathon.yml` | Reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/elkridge.yml` | Reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/packed.yml` | Reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/saltern.yml` | Reduced trash spawner density on station floors | /vg/ stations start clean |
+
 ## Deleted files
 
 | File | Reason |

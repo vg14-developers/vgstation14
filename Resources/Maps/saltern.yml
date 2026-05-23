@@ -53486,40 +53486,20 @@ entities:
     - type: Transform
       pos: -25.5,0.5
       parent: 31
-  - uid: 427
-    components:
-    - type: Transform
-      pos: -17.5,3.5
-      parent: 31
   - uid: 430
     components:
     - type: Transform
       pos: -7.5,5.5
-      parent: 31
-  - uid: 494
-    components:
-    - type: Transform
-      pos: -21.5,12.5
       parent: 31
   - uid: 4382
     components:
     - type: Transform
       pos: 30.5,-10.5
       parent: 31
-  - uid: 4512
-    components:
-    - type: Transform
-      pos: 36.5,-9.5
-      parent: 31
   - uid: 4513
     components:
     - type: Transform
       pos: 24.5,-18.5
-      parent: 31
-  - uid: 4658
-    components:
-    - type: Transform
-      pos: 24.5,-20.5
       parent: 31
   - uid: 5212
     components:
@@ -53527,30 +53507,15 @@ entities:
       rot: -1.5707963267948966 rad
       pos: -8.5,-18.5
       parent: 31
-  - uid: 7593
-    components:
-    - type: Transform
-      pos: -14.5,-11.5
-      parent: 31
   - uid: 7594
     components:
     - type: Transform
       pos: -15.5,-4.5
       parent: 31
-  - uid: 7595
-    components:
-    - type: Transform
-      pos: -8.5,-9.5
-      parent: 31
   - uid: 7603
     components:
     - type: Transform
       pos: -33.5,-11.5
-      parent: 31
-  - uid: 7604
-    components:
-    - type: Transform
-      pos: -33.5,-3.5
       parent: 31
   - uid: 7608
     components:
@@ -53558,72 +53523,35 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -20.5,-14.5
       parent: 31
-  - uid: 7625
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -12.5,-16.5
-      parent: 31
   - uid: 7628
     components:
     - type: Transform
       pos: 2.5,-9.5
-      parent: 31
-  - uid: 7776
-    components:
-    - type: Transform
-      pos: -26.5,13.5
       parent: 31
   - uid: 7784
     components:
     - type: Transform
       pos: -25.5,20.5
       parent: 31
-  - uid: 7844
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -18.5,9.5
-      parent: 31
   - uid: 7865
     components:
     - type: Transform
       pos: 26.5,-22.5
-      parent: 31
-  - uid: 7869
-    components:
-    - type: Transform
-      pos: -16.5,24.5
       parent: 31
   - uid: 7870
     components:
     - type: Transform
       pos: -4.5,20.5
       parent: 31
-  - uid: 7914
-    components:
-    - type: Transform
-      pos: 21.5,0.5
-      parent: 31
   - uid: 7965
     components:
     - type: Transform
       pos: 27.5,-1.5
       parent: 31
-  - uid: 7967
-    components:
-    - type: Transform
-      pos: 38.5,-7.5
-      parent: 31
   - uid: 8797
     components:
     - type: Transform
       pos: -15.5,10.5
-      parent: 31
-  - uid: 9277
-    components:
-    - type: Transform
-      pos: -23.5,-19.5
       parent: 31
   - uid: 9415
     components:
@@ -53631,21 +53559,10 @@ entities:
       rot: -1.5707963267948966 rad
       pos: -3.5,-17.5
       parent: 31
-  - uid: 9469
-    components:
-    - type: Transform
-      pos: -18.5,-32.5
-      parent: 31
   - uid: 10448
     components:
     - type: Transform
       pos: -36.5,-16.5
-      parent: 31
-  - uid: 10464
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -31.5,-18.5
       parent: 31
   - uid: 10466
     components:
@@ -53653,34 +53570,17 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -30.5,-14.5
       parent: 31
-  - uid: 10663
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: 45.5,-10.5
-      parent: 31
   - uid: 10761
     components:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: -39.5,-11.5
       parent: 31
-  - uid: 11028
-    components:
-    - type: Transform
-      pos: -7.5,24.5
-      parent: 31
   - uid: 11228
     components:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: -28.5,-9.5
-      parent: 31
-  - uid: 11231
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -28.5,-11.5
       parent: 31
 - proto: RandomVendingDrinks
   entities:

@@ -24,6 +24,7 @@ are not required here.
 | `.github/workflows/build-test-debug.yml` | Adds `paths-ignore` (`docs/**`, `**.md`) to the `push` and `pull_request` triggers | Skip full CI builds for docs-only changes; GitHub fixes this path, no `_VG/` alternative |
 | `.github/workflows/build-map-renderer.yml` | Adds `paths-ignore` (`docs/**`, `**.md`) to the `push` and `pull_request` triggers | Skip full CI builds for docs-only changes; GitHub fixes this path, no `_VG/` alternative |
 | `.github/workflows/yaml-linter.yml` | Adds `paths-ignore` (`docs/**`, `**.md`) to the `push` and `pull_request` triggers | Skip full CI builds for docs-only changes; GitHub fixes this path, no `_VG/` alternative |
+| `Resources/Prototypes/GameRules/events.yml` | Removed `AnomalySpawn` from `BasicCalmEventsTable`; deleted `AnomalySpawn` prototype entity | /vg/ does not run midround anomalies |
 | `Resources/Maps/relic.yml` | Removed roundstart reagent puddles; reduced trash spawner density on station floors | /vg/ stations start clean |
 | `Resources/Maps/exo.yml` | Removed roundstart reagent puddles; reduced trash spawner density on station floors | /vg/ stations start clean |
 | `Resources/Maps/snowball.yml` | Removed roundstart reagent puddles; reduced trash spawner density on station floors | /vg/ stations start clean |
@@ -35,6 +36,7 @@ are not required here.
 | `Resources/Maps/elkridge.yml` | Reduced trash spawner density on station floors | /vg/ stations start clean |
 | `Resources/Maps/packed.yml` | Reduced trash spawner density on station floors | /vg/ stations start clean |
 | `Resources/Maps/saltern.yml` | Reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/oasis.yml` | Reduced trash spawner density on station floors | /vg/ stations start clean |
 
 ## Deleted files
 

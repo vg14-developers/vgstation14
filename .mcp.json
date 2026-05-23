@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "vgstation13": {
+      "transport": "sse",
+      "url": "https://vgstation13-mcp.<DOMAIN>/sse",
+      "headers": {
+        "Authorization": "Bearer ${GH_TOKEN_FOR_MCP}"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+- type: entity
+  parent: MarkerBase
+  id: RandomFloorPillSpawner
+  name: Random Floor Pill Spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - sprite: Objects/Specific/Chemistry/pills.rsi
+      state: pill1
+  - type: EntityTableSpawner
+    table: !type:NestedSelector
+      tableId: RandomFloorPillTable
+  placement:
+    mode: AlignTileAny
+
+- type: entityTable
+  id: RandomFloorPillTable
+  table: !type:AllSelector
+    children:
+    - id: StrangePill

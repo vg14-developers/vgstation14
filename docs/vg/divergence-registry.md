@@ -29,6 +29,18 @@ are not required here.
 | `Content.Shared/CCVar/CCVars.Movement.cs` | `MovementCrawling` default changed from true to false | /vg/ soft-crit mobs cannot crawl |
 | `Resources/Prototypes/Entities/Mobs/base.yml` | Removed `ActionCritLastWords` from `MobStateActions` Critical block | /vg/ soft-crit mobs cannot send last words |
 | `Resources/Prototypes/GameRules/events.yml` | Removed `AnomalySpawn` from `BasicCalmEventsTable`; deleted `AnomalySpawn` prototype entity | /vg/ does not run midround anomalies |
+| `Resources/Maps/relic.yml` | Removed roundstart reagent puddles; reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/exo.yml` | Removed roundstart reagent puddles; reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/snowball.yml` | Removed roundstart reagent puddles; reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/serpentcrest.yml` | Removed roundstart reagent puddles; reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/bagel.yml` | Reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/box.yml` | Removed roundstart reagent puddles; reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/fland.yml` | Removed roundstart reagent puddles; reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/marathon.yml` | Reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/elkridge.yml` | Reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/packed.yml` | Reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/saltern.yml` | Reduced trash spawner density on station floors | /vg/ stations start clean |
+| `Resources/Maps/oasis.yml` | Reduced trash spawner density on station floors | /vg/ stations start clean |
 
 ## Deleted files
 

@@ -98303,20 +98303,10 @@ entities:
     - type: Transform
       pos: 13.5,21.5
       parent: 2
-  - uid: 14432
-    components:
-    - type: Transform
-      pos: 3.5,1.5
-      parent: 2
   - uid: 14550
     components:
     - type: Transform
       pos: -25.5,-42.5
-      parent: 2
-  - uid: 14553
-    components:
-    - type: Transform
-      pos: -30.5,-42.5
       parent: 2
 - proto: RandomVendingDrinks
   entities:

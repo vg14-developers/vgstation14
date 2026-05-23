@@ -121701,240 +121701,120 @@ entities:
     - type: Transform
       pos: 47.5,0.5
       parent: 60
-  - uid: 2163
-    components:
-    - type: Transform
-      pos: -11.5,-30.5
-      parent: 60
   - uid: 2761
     components:
     - type: Transform
       pos: 13.5,-27.5
-      parent: 60
-  - uid: 3181
-    components:
-    - type: Transform
-      pos: 35.5,-40.5
       parent: 60
   - uid: 3375
     components:
     - type: Transform
       pos: -61.5,-6.5
       parent: 60
-  - uid: 3528
-    components:
-    - type: Transform
-      pos: 59.5,-35.5
-      parent: 60
   - uid: 3529
     components:
     - type: Transform
       pos: 46.5,-40.5
-      parent: 60
-  - uid: 3589
-    components:
-    - type: Transform
-      pos: 8.5,-41.5
       parent: 60
   - uid: 3621
     components:
     - type: Transform
       pos: 1.5,-46.5
       parent: 60
-  - uid: 3757
-    components:
-    - type: Transform
-      pos: 60.5,-27.5
-      parent: 60
   - uid: 3758
     components:
     - type: Transform
       pos: 44.5,-4.5
-      parent: 60
-  - uid: 3759
-    components:
-    - type: Transform
-      pos: 24.5,-50.5
       parent: 60
   - uid: 3760
     components:
     - type: Transform
       pos: 22.5,-42.5
       parent: 60
-  - uid: 3804
-    components:
-    - type: Transform
-      pos: -12.5,-42.5
-      parent: 60
   - uid: 3966
     components:
     - type: Transform
       pos: -4.5,-40.5
-      parent: 60
-  - uid: 4000
-    components:
-    - type: Transform
-      pos: 29.5,-6.5
       parent: 60
   - uid: 4016
     components:
     - type: Transform
       pos: -64.5,7.5
       parent: 60
-  - uid: 4674
-    components:
-    - type: Transform
-      pos: 1.5,-72.5
-      parent: 60
   - uid: 4687
     components:
     - type: Transform
       pos: -17.5,-55.5
-      parent: 60
-  - uid: 4689
-    components:
-    - type: Transform
-      pos: -1.5,-56.5
       parent: 60
   - uid: 4693
     components:
     - type: Transform
       pos: -1.5,-62.5
       parent: 60
-  - uid: 4695
-    components:
-    - type: Transform
-      pos: -7.5,-54.5
-      parent: 60
   - uid: 5329
     components:
     - type: Transform
       pos: -25.5,-32.5
-      parent: 60
-  - uid: 5330
-    components:
-    - type: Transform
-      pos: -37.5,-32.5
       parent: 60
   - uid: 5687
     components:
     - type: Transform
       pos: -41.5,-28.5
       parent: 60
-  - uid: 6237
-    components:
-    - type: Transform
-      pos: -15.5,-44.5
-      parent: 60
   - uid: 6332
     components:
     - type: Transform
       pos: 9.5,12.5
-      parent: 60
-  - uid: 6443
-    components:
-    - type: Transform
-      pos: 16.5,-50.5
       parent: 60
   - uid: 6451
     components:
     - type: Transform
       pos: -33.5,-35.5
       parent: 60
-  - uid: 6811
-    components:
-    - type: Transform
-      pos: -10.5,-45.5
-      parent: 60
   - uid: 7233
     components:
     - type: Transform
       pos: -14.5,-40.5
-      parent: 60
-  - uid: 7598
-    components:
-    - type: Transform
-      pos: -56.5,-19.5
       parent: 60
   - uid: 8303
     components:
     - type: Transform
       pos: -63.5,-12.5
       parent: 60
-  - uid: 8305
-    components:
-    - type: Transform
-      pos: -58.5,-13.5
-      parent: 60
   - uid: 10809
     components:
     - type: Transform
       pos: 5.5,-1.5
       parent: 7536
-  - uid: 11487
-    components:
-    - type: Transform
-      pos: -4.5,-30.5
-      parent: 60
   - uid: 18720
     components:
     - type: Transform
       pos: -36.5,16.5
-      parent: 60
-  - uid: 18721
-    components:
-    - type: Transform
-      pos: -57.5,22.5
       parent: 60
   - uid: 18722
     components:
     - type: Transform
       pos: -61.5,13.5
       parent: 60
-  - uid: 18723
-    components:
-    - type: Transform
-      pos: -59.5,-1.5
-      parent: 60
   - uid: 18724
     components:
     - type: Transform
       pos: -43.5,-13.5
-      parent: 60
-  - uid: 19722
-    components:
-    - type: Transform
-      pos: 29.5,11.5
       parent: 60
   - uid: 19723
     components:
     - type: Transform
       pos: 27.5,18.5
       parent: 60
-  - uid: 19724
-    components:
-    - type: Transform
-      pos: 37.5,20.5
-      parent: 60
   - uid: 19922
     components:
     - type: Transform
       pos: 25.5,-5.5
       parent: 60
-  - uid: 21406
-    components:
-    - type: Transform
-      pos: 31.5,0.5
-      parent: 60
   - uid: 23651
     components:
     - type: Transform
       pos: -47.5,-3.5
-      parent: 60
-  - uid: 23655
-    components:
-    - type: Transform
-      pos: -0.5,-36.5
       parent: 60
 - proto: RandomVending
   entities:

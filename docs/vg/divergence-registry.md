@@ -24,6 +24,7 @@ are not required here.
 | `.github/workflows/build-test-debug.yml` | Adds `paths-ignore` (`docs/**`, `**.md`) to the `push` and `pull_request` triggers | Skip full CI builds for docs-only changes; GitHub fixes this path, no `_VG/` alternative |
 | `.github/workflows/build-map-renderer.yml` | Adds `paths-ignore` (`docs/**`, `**.md`) to the `push` and `pull_request` triggers | Skip full CI builds for docs-only changes; GitHub fixes this path, no `_VG/` alternative |
 | `.github/workflows/yaml-linter.yml` | Adds `paths-ignore` (`docs/**`, `**.md`) to the `push` and `pull_request` triggers | Skip full CI builds for docs-only changes; GitHub fixes this path, no `_VG/` alternative |
+| `Resources/Prototypes/GameRules/events.yml` | Removed `AnomalySpawn` from `BasicCalmEventsTable`; deleted `AnomalySpawn` prototype entity | /vg/ does not run midround anomalies |
 
 ## Deleted files
 

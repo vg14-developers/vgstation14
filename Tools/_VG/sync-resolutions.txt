@@ -1,0 +1,35 @@
+# Auto-resolution rules for .github/workflows/vg-upstream-sync.yml.
+#
+# When upstream/master conflicts with a path matching one of these rules, the
+# resolver takes 'ours' silently. 'Ours' may mean keep-our-edit OR keep-our-
+# deletion; both are correct for files we never want upstream's version of.
+#
+# Format: one rule per line.
+#   path <exact-path>     # reason
+#   glob <fnmatch-glob>   # reason
+# Lines starting with '#' are comments. Blank lines are ignored.
+#
+# Anything NOT matched here gets the snapshot+ours treatment: upstream's
+# version is saved under .sync-conflicts/, our version is kept so the sync
+# branch builds, and the file is listed in the PR body for a human to
+# integrate manually.
+
+# Fork branding — upstream's wording for these never applies.
+path README.md                                  # fork branding
+path CONTRIBUTING.md                            # fork branding
+path SECURITY.md                                # fork branding
+
+# Fork templates — GitHub hardcodes these paths; no _VG/ alternative exists.
+path .github/PULL_REQUEST_TEMPLATE.md           # fork PR template
+path .github/ISSUE_TEMPLATE/config.yml          # fork issue templates
+
+# Fork-specific exclusions and CI policies.
+path .gitignore                                 # fork-specific ignores
+path .github/workflows/no-submodule-update.yml  # skips upstream-sync branches
+
+# Upstream workflows the fork has deleted on purpose — keep them deleted.
+path .github/workflows/publish.yml              # Wizden publish job
+path .github/workflows/publish-testing.yml      # Wizden publish job
+path .github/workflows/build-docfx.yml          # Wizden docs build
+path .github/workflows/benchmarks.yml           # Wizden benchmarks
+glob .github/workflows/labeler-*.yml            # non-curated auto-labeler suite

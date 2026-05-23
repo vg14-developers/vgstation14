@@ -7,14 +7,18 @@ Read this before making any change. The full rules are in `docs/vg/`.
 
 ## Golden rule
 
-**Additive work goes in `_VG/`. Never edit upstream files except as a registered
-exception.**
+**Additive work goes in `_VG/`. Never edit upstream files unless there is no
+additive alternative.**
 
 - New features → new files under `_VG/` folders (`Content.Shared/_VG/`,
   `Resources/Prototypes/_VG/`, etc.). C# namespaces: `Content.Shared._VG.*`.
-- Editing or deleting an existing upstream file → record it in
-  `docs/vg/divergence-registry.md` **in the same PR**, or CI (`VG: Divergence
-  check`) will fail the PR.
+- Editing or deleting an existing upstream file is allowed but discouraged.
+  The `VG: Divergence advisory` CI job prints which upstream files your PR
+  touches; it does not gate the PR. `.github/vg-divergence.lock` is
+  regenerated automatically post-merge — you never edit it by hand.
+- If your edit to an upstream file should always win against upstream on
+  conflict (fork branding, deleted workflows), add the path to
+  `Tools/_VG/sync-resolutions.txt` in the same PR.
 - See `docs/vg/divergence-policy.md` for the full contract and
   `docs/vg/design-pillars.md` for why.
 
@@ -58,11 +62,11 @@ dotnet run --project Content.Client                  # run a local client
 - Edit PRs and issues with the REST API (`gh api`) — `gh pr edit` and
   `gh issue edit` fail against this repo because `gh` calls the deprecated
   Projects-classic GraphQL API.
-- CI (`Build & Test Debug`, `VG: Divergence check`) must pass.
+- CI (`Build & Test Debug`) must pass. `VG: Divergence advisory` is
+  informational, not a gate.
 - `PreToolUse` hooks in `.claude/settings.json` enforce the rules above for
-  agents: they block `gh pr create` when it targets the wrong repo or carries
-  an unregistered upstream edit, and block the broken `gh pr edit` /
-  `gh issue edit` commands.
+  agents: they block `gh pr create` when it targets the wrong repo, and block
+  the broken `gh pr edit` / `gh issue edit` commands.
 
 ## Agentic development
 

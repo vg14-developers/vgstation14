@@ -14,6 +14,20 @@ During the soft-fork era the project tracks upstream Space Station 14 closely;
 all divergence is deliberate and recorded. See [`docs/vg/`](docs/vg/) for the
 design pillars and divergence policy.
 
+## Prior SS14 attempts
+
+vgstation14 is the /vg/ community's third attempt at moving the codebase to
+SS14. Two earlier, now-dormant repos remain useful as prior art when porting
+features and are cited from this repo's parity issues:
+
+- [vgstation-coders/vgstation14](https://github.com/vgstation-coders/vgstation14) —
+  the earliest attempt, built directly on upstream Space Station 14 (the
+  Space Wizards / "WizDen" codebase). Predates the 13.5 attempt.
+- [vgstation-coders/vgstation13.5](https://github.com/vgstation-coders/vgstation13.5) —
+  the next attempt, based on the [Einstein Engines](https://github.com/Simple-Station/Einstein-Engines)
+  fork rather than upstream SS14. Cited as "13.5 prior art" on many parity
+  issues in this repo.
+
 ## Contributing
 
 Contributions are welcome. Before you start, read:

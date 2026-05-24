@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "vgstation13": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/vg14-developers/vgstation13-mcp",
+        "vgstation13-mcp"
+      ]
+    }
+  }
+}

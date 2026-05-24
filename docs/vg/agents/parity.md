@@ -28,9 +28,17 @@ each gap, as a **sub-issue** of that area's epic.
 
 ## Inputs
 
-- The vgstation13 wiki (https://ss13.moe/wiki/) — the style and content guide.
-- The vgstation13 source (https://github.com/vgstation-coders/vgstation13).
-- vgstation14's current `_VG/` content.
+- The vgstation13 MCP server (`mcp__vgstation13__*` tools). All vg13 source,
+  asset, wiki, and DM-index access goes through this server. The agent must
+  NOT use generic WebFetch/WebSearch — those tools are removed from the agent
+  fleet's permissions.
+  - Source: `read_file`, `list_dir`, `search_files`.
+  - DM index: `get_type`, `list_subtypes`, `find_proc`, `find_var`,
+    `path_lookup`.
+  - Wiki: `wiki_search`, `wiki_read`.
+  - Snapshot: call `snapshot_info` once per session and cite the returned
+    `vg13_sha` in every proposed issue.
+- vgstation14's current `_VG/` content (filesystem reads on this repo).
 - Existing epics and open issues — to avoid proposing duplicates.
 
 ## Output

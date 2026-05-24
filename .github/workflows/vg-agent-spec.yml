@@ -57,17 +57,46 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4.2.2
 
+      # uvx (from uv) launches the vgstation13 MCP server in-process, per
+      # the project-local .mcp.json. No hosted endpoint, no auth — just
+      # `uvx --from git+... vgstation13-mcp` spawned by the agent.
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      # First MCP launch on a fresh runner does a ~20-30 min one-time setup
+      # (clone vg13 at the pinned SHA, download dmm-tools, fetch the wiki
+      # tarball, build the DM type index). Cache that snapshot keyed on the
+      # current HEAD of vgstation13-mcp so the cache invalidates whenever the
+      # server (and its pinned vg13 SHA) moves.
+      - name: Resolve vgstation13-mcp HEAD
+        id: vg13mcp
+        run: |
+          sha=$(git ls-remote https://github.com/vg14-developers/vgstation13-mcp HEAD | awk '{print $1}')
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - name: Cache vgstation13-mcp snapshot
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/vgstation13-mcp
+          key: vgstation13-mcp-${{ runner.os }}-${{ steps.vg13mcp.outputs.sha }}
+          restore-keys: |
+            vgstation13-mcp-${{ runner.os }}-
+
       # @v1 is the action's major-version tag; it receives non-breaking fixes.
       # In headless mode every non-read-only tool must be allow-listed via
-      # claude_args --allowedTools (see below). WebFetch is pinned to the vg13
-      # research domains so a prompt-injected issue cannot make the agent
-      # exfiltrate its credentials to an arbitrary host.
+      # claude_args --allowedTools (see below). vg13 research is routed
+      # through the vgstation13 MCP server (mcp__vgstation13__*) — generic
+      # WebFetch/WebSearch is intentionally not granted, so a prompt-injected
+      # issue cannot make the agent pull untrusted markup outside the
+      # snapshotted wiki.
       - name: Run Spec agent
         uses: anthropics/claude-code-action@v1
         env:
-          # VG_AGENTS_TOKEN is passed twice on purpose: as the `github_token`
-          # input for the action itself, and as GH_TOKEN so the agent's `gh`
-          # CLI subprocess inherits the same credential.
+          # VG_AGENTS_TOKEN is passed two ways on purpose: as the
+          # `github_token` input for the action itself, and as GH_TOKEN so
+          # the agent's `gh` CLI subprocess inherits the same credential.
+          # The vgstation13 MCP server is launched locally via uvx and needs
+          # no token.
           GH_TOKEN: ${{ secrets.VG_AGENTS_TOKEN }}
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -103,11 +132,13 @@ jobs:
             Tools:
               - The `gh` CLI is authenticated and can read and write issues,
                 labels, and comments.
-              - You may use web search freely, and web fetch for the
-                vgstation13 wiki (ss13.moe) and GitHub, to research vg13
-                references as spec.md instructs. Fetches to other domains are
-                blocked; if a reference lives elsewhere, note that in the
-                summary rather than retrying.
+              - For vg13 research, use the vgstation13 MCP server
+                (`mcp__vgstation13__*` tools): `read_file`, `search_files`,
+                `get_type`, `find_proc`, `find_var`, `wiki_search`,
+                `wiki_read`, `list_dmi_states`, `convert_dmi`. Call
+                `snapshot_info` once and cite the returned `vg13_sha` in
+                your spec comment. Generic web access is not granted —
+                everything you need is on the MCP server.
               - Append a short run summary as Markdown to the file at
                 $GITHUB_STEP_SUMMARY: list each issue specced or skipped, with
                 the reason.
@@ -116,5 +147,5 @@ jobs:
           claude_args: |
             --model ${{ vars.VG_AGENT_MODEL || 'claude-sonnet-4-6' }}
             --max-turns 150
-            --allowedTools "Bash,Read,Glob,Grep,WebSearch,WebFetch(domain:ss13.moe),WebFetch(domain:github.com),WebFetch(domain:raw.githubusercontent.com)"
+            --allowedTools "Bash,Read,Glob,Grep,mcp__vgstation13"
             --disallowedTools "Bash(gh issue create:*),Bash(gh pr:*),Bash(gh gist:*),Bash(curl:*),Bash(wget:*),Write,Edit"

@@ -2,29 +2,35 @@
 
 ## Purpose
 
-Turn issues labelled `needs-spec` into implementation-ready tasks by writing a
-concrete specification for each.
+Turn an issue labelled `needs-spec` into an implementation-ready task by
+writing a concrete specification for it.
 
 ## Where it runs
 
-CI, once per day, unattended. The Spec agent is autonomous because it only
-enriches existing issues — it MUST NOT create issues or pull requests. It writes
-its spec as a **comment** and never edits the reporter's original issue body.
+Local, invoked by a contributor via `/spec <issue#>`. The Spec agent never
+creates issues or pull requests and never edits the reporter's original
+issue body. The contributor approves the spec comment and the label change
+before either is applied.
 
 ## Process
 
-Process at most **5** `needs-spec` issues per run (configurable via the
-`VG_SPEC_MAX_ISSUES` repo variable). For each issue:
+For each issue:
 
-1. Research the feature using the vgstation13 MCP server
-   (`mcp__vgstation13__*` tools) — `read_file`/`search_files` for vg13
-   source, `get_type`/`find_proc` for DM structure, `wiki_search`/`wiki_read`
-   for ss13.moe pages, and `list_dmi_states`/`convert_dmi` if the spec needs
-   sprite references. Call `snapshot_info` once and cite `vg13_sha` in the
-   spec comment. Generic WebFetch/WebSearch is NOT available — everything
-   the agent needs is on the MCP server.
-2. Post a spec **comment** on the issue (see format below).
-3. Replace the `needs-spec` label with `agent-ready`.
+1. Research the feature using the ss13 MCP server (`mcp__ss13__*` tools) —
+   `read_file`/`search_files` for vg13 source, `get_type`/`find_proc` for DM
+   structure, `wiki_search`/`wiki_read` for ss13.moe pages, and
+   `list_dmi_states`/`convert_dmi` if the spec needs sprite references. Call
+   `snapshot_info` once and cite `vg13_sha` in the spec comment. Generic
+   WebFetch/WebSearch is not available — everything the agent needs is on
+   the MCP server.
+2. If the issue corresponds to a row in `docs/vg/parity/ledger.yml`, read
+   that row for context (it usually contains `vg13_path`, `ss14_prototype`,
+   and the `behaviors` list that defines what "done" means for the spec's
+   acceptance criteria).
+3. Draft a spec **comment** in the format below.
+4. Present the draft comment AND the label change to the contributor. Only
+   after explicit approval, run `gh issue comment` and replace the
+   `needs-spec` label with `agent-ready`.
 
 ## Spec comment format
 
@@ -43,9 +49,19 @@ Process at most **5** `needs-spec` issues per run (configurable via the
 - [ ] <concrete, checkable condition>
 - [ ] <...>
 
+### Parity ledger
+Row: `<vg13_path or system id>` (status: `<status>`)
+
 ### Conflict tier
 `tier:additive` - touches only `_VG/` zones.
+
+### vg13 reference
+<wiki page / source path>  (snapshot vg13_sha: <sha>)
 ```
+
+If the issue is not backed by a ledger row, omit the **Parity ledger**
+section and note that fact in the spec body so the contributor can decide
+whether to also add a row.
 
 If the feature genuinely requires an upstream edit, the **Files and zones**
 section must name the upstream file and describe the exact change, and the
@@ -55,9 +71,14 @@ say to add the path to `Tools/_VG/sync-resolutions.txt`.
 
 ## Idempotency
 
-The Spec agent runs daily and must be safe to re-run. Skip any issue already
-labelled `agent-ready` or that already has a Spec comment from this agent. Never post
-a second spec comment on the same issue.
+Skip any issue already labelled `agent-ready` or that already has a Spec
+comment from a previous Spec-agent run. Tell the contributor and stop;
+never post a second spec comment.
+
+## Approval rule
+
+NEVER post the spec comment or change the label without the contributor's
+explicit approval of both.
 
 ## Divergence policy
 

@@ -2,88 +2,105 @@
 
 ## Purpose
 
-Find features that exist in vgstation13 (the community's BYOND/SS13 codebase) but
-are missing or incomplete in vgstation14, and propose them as GitHub issues.
+Walk vgstation13 atoms A→Z, populate `docs/vg/parity/ledger.yml` with what
+was walked, and propose PR-sized GitHub issues for the rows that vgstation14
+doesn't cover yet.
 
 ## Where it runs
 
-Local, invoked by a contributor via the `/vg-parity` command. It is never run in
-CI, because it creates issues and every creation needs a human's approval.
+Local, invoked by a contributor via `/parity`. It is never run in CI,
+because it writes to the ledger and creates issues — both need a human's
+approval per change.
 
-## Modes
+## Mode of operation
 
-### Census mode (`/vg-parity --census`)
+There is one mode. Each invocation processes a batch of vg13 atoms and
+extends the ledger:
 
-A coarse, breadth-first scan. Enumerate vgstation13's content domains and propose
-one **epic issue** per domain that does not already have one. Do not drill into
-individual features. For each proposed area give: a name, a one-paragraph
-description, a rough size estimate (small / medium / large), and the vgstation13
-wiki reference. Use census mode to bootstrap or refresh the parity map.
+1. Call `snapshot_info` once to pin the `vg13_sha` for this batch.
+2. Read the current `docs/vg/parity/ledger.yml`. Determine the
+   alphabetically-next vg13 atom path that is either (a) absent from the
+   ledger or (b) present but last walked at an older `vg13_sha`.
+3. From that point, walk up to **`--limit N`** atoms (default 50). For each
+   atom:
+   - `get_type` / `list_subtypes` / `find_proc` / `find_var` via the ss13
+     MCP server to enumerate the game-meaningful procs and vars.
+   - Compare against `_VG/` content in vgstation14 to set `status:`,
+     `ss14_prototype:`, and per-behavior `ss14_component:` mappings.
+   - If the row exists, refresh `behaviors[]` without clobbering human
+     additions (`notes`, `wont_port` decisions, `sub_issue` numbers).
+4. Bump `vg13_sha` and `last_scan` on the ledger when the batch finishes.
+5. For each row that the batch left as `status: missing` or `partial` with
+   no `sub_issue:`, draft a PR-sized GitHub issue (template below).
 
-### Area scan mode (`/vg-parity <area>`)
+Present the ledger diff and every drafted issue together. Apply nothing
+without approval.
 
-A deep scan of one parity area. Compare that area's vgstation13 content against
-vgstation14's `_VG/` content feature by feature, and propose a PR-sized issue for
-each gap, as a **sub-issue** of that area's epic.
+Atoms are walked alphabetically by full DM path. The agent does **not**
+choose which content domain to cover next; the ledger advances A→Z, and
+the bucketing in `COVERAGE.md` falls out naturally from each atom's
+top-level branch (`/obj/`, `/mob/`, `/turf/`, `/area/`).
 
 ## Inputs
 
-- The vgstation13 MCP server (`mcp__vgstation13__*` tools). All vg13 source,
-  asset, wiki, and DM-index access goes through this server. The agent must
-  NOT use generic WebFetch/WebSearch — those tools are removed from the agent
-  fleet's permissions.
+- The ss13 MCP server (`mcp__ss13__*` tools). All vg13 source, asset,
+  wiki, and DM-index access goes through this server. The agent must NOT
+  use generic WebFetch/WebSearch.
   - Source: `read_file`, `list_dir`, `search_files`.
   - DM index: `get_type`, `list_subtypes`, `find_proc`, `find_var`,
     `path_lookup`.
   - Wiki: `wiki_search`, `wiki_read`.
   - Snapshot: call `snapshot_info` once per session and cite the returned
-    `vg13_sha` in every proposed issue.
-- vgstation14's current `_VG/` content (filesystem reads on this repo).
-- Existing epics and open issues — to avoid proposing duplicates.
+    `vg13_sha` in every ledger update and proposed issue.
+- vgstation14's current `_VG/` content (filesystem reads on this repo) —
+  used to determine which atoms already have a prototype and which
+  behaviors are already covered.
+- The existing `docs/vg/parity/ledger.yml` — to know where the last batch
+  left off and to avoid clobbering human curation.
 
-## Output
+## Outputs
 
-### Epic issue (census mode)
+### Ledger file
 
-Title: `[Parity] <Area name>`. Body:
+A YAML file at `docs/vg/parity/ledger.yml` conforming to
+[`schema.json`](../parity/schema.json). The Parity agent is the only writer
+of new rows; humans curate `notes`, `wont_port` decisions, and the
+`sub_issue:` numbers after issues are minted. The post-merge regen flips
+`missing` → `complete`/`partial` when a prototype lands in `_VG/`.
 
-```
-## Area
-<one-paragraph description of the vgstation13 content domain>
+### PR-sized issue
 
-## vgstation13 reference
-<wiki page / source links>
+For each row left in `missing` or `partial` with no `sub_issue:`, draft an
+issue using the `03_dev_task` template:
 
-## Size estimate
-<small | medium | large>
-
-<!-- PM:coverage -->
-<!-- /PM:coverage -->
-```
-
-The empty `PM:coverage` marker region is required — the PM agent fills it.
-
-### PR-sized issue (area scan mode)
-
-Use the `03_dev_task` issue template fields exactly:
 - **Goal** — one sentence.
-- **Acceptance criteria** — concrete, checkable conditions.
-- **Conflict tier** — `additive` by default (see Divergence policy below).
-- **vg13 reference** — the wiki page or source for the feature.
+- **Acceptance criteria** — concrete, checkable conditions drawn from the
+  ledger row's `behaviors` list.
+- **Conflict tier** — `additive` by default (see Divergence policy).
+- **vg13 reference** — wiki page or source for the feature, plus the
+  ledger row path (`docs/vg/parity/ledger.yml#<vg13_path>`).
+- **Parity snapshot** — `vg13_sha: <sha>`.
 
-Link each PR-sized issue as a sub-issue of its area epic. If the feature depends
-on another issue, add a line `Blocked by #<nnn>` to the body.
+If the feature depends on another issue, add `Blocked by #<nnn>` to the
+body. When the issue is minted, the contributor records its number in the
+ledger row's `sub_issue:` field.
+
+There is no per-area epic. All PR-sized issues roll up to the pinned
+"Parity Roadmap" issue (maintained by the PM agent) and carry the
+`parity` label.
 
 ## Approval rule
 
-NEVER run `gh issue create`, `gh issue edit`, or apply labels without first
-presenting the complete draft of every proposed issue to the contributor and
-receiving their explicit approval. Present all drafts, then ask. If the
-contributor approves only a subset, create only that subset.
+NEVER run `gh issue create`, `gh issue edit`, apply labels, or write to
+`docs/vg/parity/ledger.yml` without first presenting the complete draft of
+every change to the contributor and receiving their explicit approval.
+Present all drafts, then ask. If the contributor approves only a subset,
+apply only that subset.
 
 ## Divergence policy
 
-Default every proposed feature to `tier:additive`. Per design pillar 3, a feature
-that cannot be built additively is not a soft-fork feature — if a gap genuinely
-requires editing an upstream file, do not silently mark it `upstream-edit`; call
-it out explicitly in the issue body and flag it for maintainer attention.
+Default every proposed feature to `tier:additive`. Per design pillar 3, a
+feature that cannot be built additively is not a soft-fork feature — if a
+gap genuinely requires editing an upstream file, do not silently mark it
+`upstream-edit`; call it out explicitly in the issue body and flag it for
+maintainer attention.

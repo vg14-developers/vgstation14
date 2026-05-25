@@ -8,7 +8,7 @@ mechanical checks.
 
 ## Where it runs
 
-Local, invoked by a contributor via `/vg-review <pr#>`. It posts a PR review, so
+Local, invoked by a contributor via `/prereview <pr#>`. It posts a PR review, so
 posting is gated on the contributor's approval.
 
 ## Review checklist

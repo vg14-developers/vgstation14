@@ -1,0 +1,58 @@
+name: "VG: Sync parity Project board"
+
+# Mirrors `docs/vg/parity/*.yml` onto the vgstation14 parity Projects v2
+# board. One-way sync: the ledger is authoritative, the board reflects it.
+#
+# Runs post-merge only, on the same triggers as the chart regen. Exits 0
+# (with a notice) when PARITY_PROJECT_NUMBER is unset, so this workflow can
+# sit dormant until a maintainer configures the board. See
+# docs/vg/parity/README.md for the one-time bootstrap.
+#
+# Required repo variables:
+#   PARITY_PROJECT_OWNER   org/user that owns the Project (e.g. vg14-developers)
+#   PARITY_PROJECT_NUMBER  the Project number (integer)
+#
+# Required secret:
+#   VG_SYNC_TOKEN          must additionally carry projects: read+write
+#                          on PARITY_PROJECT_OWNER. (The Contents: write it
+#                          already has, for the divergence-lock auto-commit,
+#                          is unused by this workflow.)
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'docs/vg/parity/**.yml'
+      - 'Tools/_VG/parity_project_sync.py'
+      - 'Tools/_VG/parity_ledger.py'
+      - 'docs/vg/parity/schema.json'
+  workflow_dispatch:
+
+concurrency:
+  group: vg-parity-project-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      PARITY_PROJECT_OWNER: ${{ vars.PARITY_PROJECT_OWNER }}
+      PARITY_PROJECT_NUMBER: ${{ vars.PARITY_PROJECT_NUMBER }}
+      GH_TOKEN: ${{ secrets.VG_SYNC_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4.2.2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install dependencies
+        run: pip install --quiet pyyaml jsonschema
+
+      - name: Sync ledger to Project
+        run: python Tools/_VG/parity_project_sync.py

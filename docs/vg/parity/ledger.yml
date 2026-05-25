@@ -1,0 +1,107 @@
+# Parity ledger - vgstation13 atoms and subsystems vgstation14 should reach
+# parity with.
+#
+# Illustrative draft - the Parity agent will extend and rewrite this file
+# end-to-end via /parity batches. Paths and behaviors here are plausible but
+# not yet verified against the MCP type index; the agent's snapshot_info call
+# will pin vg13_sha to the actual walked SHA.
+---
+vg13_sha: "0000000"
+last_scan: "2026-05-25"
+
+systems:
+  - id: reagent_metabolism
+    status: partial
+    ss14_anchor: Content.Server._VG.Chemistry.ReagentMetabolismSystem
+    sub_issue: null
+    notes: |
+      Tick-driven metabolism exists upstream; vg13's per-reagent
+      on_mob_life hooks aren't fully mapped yet. Partial because basic
+      reagents process but pharmaceutical-class reagents do not.
+
+  - id: solution_container_mixing
+    status: complete
+    ss14_anchor: Content.Shared.Chemistry.EntitySystems.SolutionContainerSystem
+    notes: Upstream coverage is adequate; no _VG/ work required.
+
+  - id: smoke_and_foam_dispersal
+    status: missing
+    sub_issue: null
+    notes: |
+      vg13 foam/smoke spread uses an atom-flooding algorithm tied to
+      reagent volume. No equivalent in vgstation14 yet.
+
+entities:
+  - vg13_path: /obj/item/weapon/reagent_containers/glass/beaker
+    ss14_prototype: BeakerVG
+    status: partial
+    sub_issue: null
+    notes: Beaker exists; throw-impact splash and label printing missing.
+    behaviors:
+      - vg13_proc: /obj/item/weapon/reagent_containers/glass/beaker/proc/on_reagent_change
+        ss14_component: SolutionContainerVisualsComponent
+        status: complete
+      - vg13_proc: /obj/item/weapon/reagent_containers/glass/beaker/proc/throw_impact
+        ss14_component: null
+        status: missing
+        notes: Should splat contents on impact and apply them to the target tile.
+      - vg13_proc: /obj/item/weapon/reagent_containers/glass/beaker/proc/attack_self
+        ss14_component: null
+        status: missing
+        notes: Hand-relabel UI (print sticker with reagent name).
+
+  - vg13_path: /obj/item/weapon/reagent_containers/glass/beaker/large
+    ss14_prototype: BeakerLargeVG
+    status: complete
+    behaviors:
+      - vg13_proc: /obj/item/weapon/reagent_containers/glass/beaker/large/Initialize
+        ss14_component: SolutionContainerComponent
+        status: complete
+
+  - vg13_path: /obj/item/weapon/reagent_containers/syringe
+    ss14_prototype: null
+    status: missing
+    sub_issue: null
+    notes: No syringe in _VG/ yet. Blocks any injection-based chemistry play.
+
+  - vg13_path: /obj/item/weapon/reagent_containers/dropper
+    ss14_prototype: null
+    status: missing
+    sub_issue: null
+
+  - vg13_path: /obj/machinery/chem_master
+    ss14_prototype: ChemMasterVG
+    status: partial
+    sub_issue: null
+    notes: |
+      ChemMaster machine exists; pill bottle output and patch-printing
+      sub-modes do not. Buffer transfer works.
+    behaviors:
+      - vg13_proc: /obj/machinery/chem_master/proc/transfer_to_buffer
+        ss14_component: ChemMasterComponent
+        status: complete
+      - vg13_proc: /obj/machinery/chem_master/proc/create_pill
+        ss14_component: ChemMasterComponent
+        status: partial
+        notes: Single pill works; bottle-of-N output is missing.
+      - vg13_proc: /obj/machinery/chem_master/proc/create_patch
+        ss14_component: null
+        status: missing
+
+  - vg13_path: /obj/machinery/chem_dispenser
+    ss14_prototype: null
+    status: missing
+    sub_issue: null
+    notes: Hard blocker for chemistry round-start play. Should be top priority.
+
+  - vg13_path: /obj/structure/reagent_dispensers/watertank
+    ss14_prototype: WaterTankVG
+    status: complete
+
+  - vg13_path: /obj/item/weapon/storage/pill_bottle
+    ss14_prototype: null
+    status: wont_port
+    notes: |
+      Generic /obj/item/storage covers this in vgstation14 via the
+      Storage component + a pill-bottle prototype yaml. No dedicated
+      class needed.

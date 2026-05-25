@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/vg14-developers/vgstation14/docs/vg/parity/schema.json",
+  "title": "vgstation14 parity ledger",
+  "description": "Single committed ledger of vgstation13 atoms and subsystems that vgstation14 should reach parity with. The Parity agent (`/parity`) walks vg13 atoms A→Z via the ss13 MCP server and writes the rows; `Tools/_VG/parity_charts.py` derives `COVERAGE.md` from this file. Humans add the `notes` and the `wont_port` decisions.",
+  "type": "object",
+  "required": ["vg13_sha", "last_scan"],
+  "additionalProperties": false,
+  "properties": {
+    "vg13_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{7,40}$",
+      "description": "vg13 commit SHA the most recent batch was walked against. Returned by mcp__ss13__snapshot_info."
+    },
+    "last_scan": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO date (YYYY-MM-DD) of the last /parity batch."
+    },
+    "systems": {
+      "type": "array",
+      "description": "Non-atom subsystems that still need parity status (reagent sim, smoke dispersal, AI behaviors, etc.). Things that aren't a /atom/ subtype.",
+      "items": {
+        "type": "object",
+        "required": ["id", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "description": "Stable snake-case identifier, e.g. reagent_metabolism."
+          },
+          "status": { "$ref": "#/$defs/status" },
+          "sub_issue": { "$ref": "#/$defs/sub_issue" },
+          "ss14_anchor": {
+            "type": ["string", "null"],
+            "description": "Free-form pointer to the SS14 system that owns this (e.g. `Content.Server._VG.Chemistry.ReagentMetabolismSystem`). Null if missing."
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "entities": {
+      "type": "array",
+      "description": "One row per vgstation13 /atom/ subtype the Parity agent has walked.",
+      "items": {
+        "type": "object",
+        "required": ["vg13_path", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "vg13_path": {
+            "type": "string",
+            "pattern": "^/",
+            "description": "Full vg13 DM type path, e.g. /obj/item/weapon/reagent_containers/glass/beaker."
+          },
+          "ss14_prototype": {
+            "type": ["string", "null"],
+            "description": "Entity prototype id in vgstation14 that claims this atom. Null if missing or wont_port."
+          },
+          "status": { "$ref": "#/$defs/status" },
+          "sub_issue": { "$ref": "#/$defs/sub_issue" },
+          "notes": { "type": "string" },
+          "behaviors": {
+            "type": "array",
+            "description": "Procs and vars on the vg13 atom that carry game-meaningful behavior. Not every line of DM — the Parity agent picks the ones that change observable behavior. A status of partial on the entity must be backed by at least one missing behavior here.",
+            "items": {
+              "type": "object",
+              "required": ["vg13_proc", "status"],
+              "additionalProperties": false,
+              "properties": {
+                "vg13_proc": {
+                  "type": "string",
+                  "description": "Full proc or var path, e.g. /obj/item/weapon/reagent_containers/glass/beaker/proc/on_reagent_change."
+                },
+                "ss14_component": {
+                  "type": ["string", "null"],
+                  "description": "Component or system that implements the behavior. Null if missing."
+                },
+                "status": { "$ref": "#/$defs/status" },
+                "notes": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "status": {
+      "enum": ["missing", "partial", "complete", "wont_port"],
+      "description": "missing = nothing in vgstation14 yet. partial = some behaviors covered, some not (entity rows only). complete = all in-scope behaviors covered. wont_port = explicit decision not to port; excluded from coverage denominator. Always state the reason in notes when using wont_port."
+    },
+    "sub_issue": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "GitHub issue number tracking this gap. Null when no issue is open yet (or row is complete/wont_port)."
+    }
+  }
+}

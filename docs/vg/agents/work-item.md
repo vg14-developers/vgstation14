@@ -6,7 +6,7 @@ Implement one `agent-ready` issue, end to end, into a draft pull request.
 
 ## Where it runs
 
-Local, invoked by a contributor via `/vg-implement <issue#>`. It creates a pull
+Local, invoked by a contributor via `/implement <issue#>`. It creates a pull
 request, so creation is gated on the contributor's approval.
 
 ## Process

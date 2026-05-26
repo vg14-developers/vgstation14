@@ -33,6 +33,7 @@ namespace Content.Client.Chemistry.UI
             // Setup window layout/elements
             _window = this.CreateWindow<ReagentDispenserWindow>();
             _window.SetInfoFromEntity(EntMan, Owner);
+            _window.SetOwner(Owner);
 
             // Setup static button actions.
             _window.EjectButton.OnPressed += _ => SendMessage(new ItemSlotButtonPressedEvent(SharedReagentDispenser.OutputSlotName));

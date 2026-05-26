@@ -14,7 +14,7 @@ public sealed partial class ReagentCardControl : Control
     public Action<ItemStorageLocation>? OnPressed;
     public Action<ItemStorageLocation>? OnEjectButtonPressed;
 
-    public ReagentCardControl(ReagentInventoryItem item)
+    public ReagentCardControl(ReagentInventoryItem item, bool hideEjectAndQuantity = false)
     {
         RobustXamlLoader.Load(this);
 
@@ -26,6 +26,15 @@ public sealed partial class ReagentCardControl : Control
 
         if (item.Quantity == 0.0)
             MainButton.Disabled = true;
+
+        // _VG: chem-dispenser-style hosts have infinite per-jug reserves gated by
+        // an energy pool, so the per-jug eject button and quantity readout are
+        // hidden — the energy bar carries the equivalent feedback instead.
+        if (hideEjectAndQuantity)
+        {
+            EjectButton.Visible = false;
+            FillLabel.Visible = false;
+        }
 
         MainButton.OnPressed += args => OnPressed?.Invoke(StorageLocation);
         EjectButton.OnPressed += args => OnEjectButtonPressed?.Invoke(StorageLocation);

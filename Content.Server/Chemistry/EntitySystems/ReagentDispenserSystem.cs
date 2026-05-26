@@ -15,6 +15,7 @@ using Robust.Shared.Prototypes;
 using Content.Shared.Labels.Components;
 using Content.Shared.Storage;
 using Content.Server.Hands.Systems;
+using Content.Shared._VG.Chemistry;
 
 namespace Content.Server.Chemistry.EntitySystems
 {
@@ -145,10 +146,24 @@ namespace Content.Server.Chemistry.EntitySystems
             {
                 // force open container, if applicable, to avoid confusing people on why it doesn't dispense
                 _openable.SetOpen(storedContainer, true);
+
+                var amount = (float)(int)reagentDispenser.Comp.DispenseAmount;
+
+                // _VG: cap the dispense amount by the available energy pool
+                // (1 energy = UnitsPerEnergy reagent units). The energy itself is
+                // deducted post-transfer in ChemDispenserEnergySystem based on the
+                // actual amount transferred, so partial dispenses bill correctly
+                // when the beaker fills up mid-pour.
+                if (TryComp<ChemDispenserEnergyComponent>(reagentDispenser.Owner, out var energyComp))
+                {
+                    var affordable = energyComp.Energy * energyComp.UnitsPerEnergy;
+                    amount = MathF.Min(amount, affordable);
+                }
+
                 _solutionTransferSystem.Transfer(new SolutionTransferData(reagentDispenser,
                         storedContainer, src.Value,
                         outputContainer.Value, dst.Value,
-                        (int)reagentDispenser.Comp.DispenseAmount));
+                        FixedPoint2.New(amount)));
             }
 
             UpdateUiState(reagentDispenser);
@@ -157,6 +172,12 @@ namespace Content.Server.Chemistry.EntitySystems
 
         private void OnEjectReagentMessage(Entity<ReagentDispenserComponent> reagentDispenser, ref ReagentDispenserEjectContainerMessage message)
         {
+            // _VG: dispensers with an energy/infinite-jug system don't expose
+            // per-jug ejection — chemicals are infinite, gated by energy, so
+            // removing the reservoir would just empty the dispenser.
+            if (HasComp<ChemDispenserEnergyComponent>(reagentDispenser.Owner))
+                return;
+
             if (!TryComp<StorageComponent>(reagentDispenser.Owner, out var storage))
             {
                 return;

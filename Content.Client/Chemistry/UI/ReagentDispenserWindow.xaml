@@ -8,6 +8,26 @@
                       SetSize="800 500">
     <BoxContainer Orientation="Horizontal">
         <BoxContainer Orientation="Vertical" MinWidth="170">
+            <!-- _VG: Energy bar (only visible when entity has ChemDispenserEnergyComponent) -->
+            <BoxContainer Name="EnergyContainer"
+                          Access="Public"
+                          Orientation="Vertical"
+                          Visible="False"
+                          Margin="5 5 5 4">
+                <Label Text="{Loc 'vg-chem-dispenser-energy-label'}"
+                       HorizontalAlignment="Center" />
+                <ProgressBar Name="EnergyBar"
+                             Access="Public"
+                             MinValue="0"
+                             MaxValue="50"
+                             Value="50"
+                             MinSize="0 14" />
+                <Label Name="EnergyValueLabel"
+                       Access="Public"
+                       Text="50 / 50"
+                       HorizontalAlignment="Center"
+                       StyleClasses="LabelSubText" />
+            </BoxContainer>
             <Label Text="{Loc 'reagent-dispenser-window-amount-to-dispense-label'}" HorizontalAlignment="Center" />
             <ui:ButtonGrid
                 Name="AmountGrid"

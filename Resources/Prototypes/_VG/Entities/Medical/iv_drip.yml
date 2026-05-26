@@ -1,0 +1,46 @@
+# VG IV Drip Machine
+# Port of /obj/machinery/iv_drip from vgstation13.
+# Transfers reagents into or draws blood from an attached patient on a ~2 s tick.
+# No power requirement. Portable — not anchored.
+
+- type: entity
+  id: IVDripVG
+  parent: BaseStructureDynamic
+  name: IV drip
+  description: A portable medical device that injects reagents into a patient's bloodstream, or draws blood for storage. Drag a patient onto it to attach them. Click with a beaker to insert reagents.
+  components:
+  - type: IVDrip
+  - type: Sprite
+    noRot: true
+    sprite: _VG/Objects/Medical/iv_drip.rsi
+    layers:
+    - state: unhooked_inject
+      map: ["baseLayer"]
+  - type: GenericVisualizer
+    visuals:
+      enum.Content.Server._VG.Medical.IVDripSystem+IVDripVisuals.Hooked:
+        baseLayer:
+          True: { state: hooked_inject }
+          False: { state: unhooked_inject }
+  - type: Appearance
+  - type: ContainerContainer
+    containers:
+      iv-drip-container: !type:ContainerSlot {}
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Transform
+    noRot: true
+  - type: InteractionOutline

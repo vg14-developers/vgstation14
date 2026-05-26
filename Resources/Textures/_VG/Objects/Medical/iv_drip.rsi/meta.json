@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Ported from vgstation13 (https://github.com/vgstation-coders/vgstation13) under CC-BY-SA-3.0",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "hooked_inject",
+      "directions": 1
+    },
+    {
+      "name": "hooked_draw",
+      "directions": 1
+    },
+    {
+      "name": "unhooked_inject",
+      "directions": 1
+    },
+    {
+      "name": "unhooked_draw",
+      "directions": 1
+    },
+    {
+      "name": "reagent0",
+      "directions": 1
+    },
+    {
+      "name": "reagent10",
+      "directions": 1
+    },
+    {
+      "name": "reagent25",
+      "directions": 1
+    },
+    {
+      "name": "reagent50",
+      "directions": 1
+    },
+    {
+      "name": "reagent75",
+      "directions": 1
+    },
+    {
+      "name": "reagent80",
+      "directions": 1
+    },
+    {
+      "name": "reagent100",
+      "directions": 1
+    }
+  ]
+}

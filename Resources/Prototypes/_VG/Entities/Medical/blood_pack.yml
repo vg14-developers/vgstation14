@@ -11,7 +11,10 @@
     sprite: Objects/Specific/Medical/medical.rsi
     layers:
     - state: bloodpack
-      map: ["base"]
+      map: ["enum.BloodPackLayers.Base"]
+    - state: bloodpack-empty
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
   - type: Item
     sprite: Objects/Specific/Medical/medical.rsi
     inhandVisuals:
@@ -32,10 +35,21 @@
   - type: ExaminableSolution
     solution: solution
     exactVolume: false
+  - type: DrawableSolution
+    solution: solution
+  - type: InjectableSolution
+    solution: solution
   - type: FitsInIVDrip
   - type: BloodPack
     bloodType: "O+"
+  - type: Damageable
   - type: Spillable
     solution: solution
+  - type: Appearance
+  - type: SolutionContainerVisuals
+    maxFillLevels: 5
+    fillBaseName: bloodpack-liquid-
+    emptySpriteName: bloodpack-empty
+    solutionName: solution
   - type: StaticPrice
     price: 50

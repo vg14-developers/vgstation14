@@ -41,3 +41,12 @@ public sealed class SelfBeforeInjectEvent(EntityUid user, EntityUid usedInjector
 [ByRefEvent]
 public sealed class TargetBeforeInjectEvent(EntityUid user, EntityUid usedInjector, EntityUid target, string? overrideMessage = null)
     : BeforeInjectTargetEvent(user, usedInjector, target, overrideMessage);
+
+/// <summary>
+///     Raised on the target after a syringe-style injector successfully completes its
+///     do-after (any of Inject / Draw / Refill). Lets other systems hook the
+///     "needle went in" moment without colliding with <see cref="InjectorSystem"/>'s own
+///     subscription on <see cref="InjectorDoAfterEvent"/>.
+/// </summary>
+[ByRefEvent]
+public readonly record struct InjectorUsedOnTargetEvent(EntityUid User, EntityUid Injector, EntityUid Target);

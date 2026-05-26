@@ -172,12 +172,24 @@ public abstract partial class SharedSleeperSystem : EntitySystem
 
         if (!args.Powered)
         {
+            var occupant = ent.Comp.BodyContainer.ContainedEntity;
+            // Surface a "power lost" cue *before* the UI closes — the server
+            // system overrides OnPowerLost to popup the actor.
+            OnPowerLost(ent, occupant);
             UI.CloseUi(ent.Owner, SleeperUiKey.Key);
             // Spec: "machine breaks on power-loss (BUI closes, eject occurs)."
             EjectOccupant(ent);
         }
 
         UpdateAppearance(ent);
+    }
+
+    /// <summary>
+    /// Hook fired on the SERVER when the sleeper loses power and is about to
+    /// eject its occupant. Default is a no-op; the server overrides to popup.
+    /// </summary>
+    protected virtual void OnPowerLost(Entity<SleeperComponent> ent, EntityUid? occupant)
+    {
     }
 
     /// <summary>

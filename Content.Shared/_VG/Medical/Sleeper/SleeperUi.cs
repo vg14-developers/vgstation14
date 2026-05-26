@@ -27,22 +27,25 @@ public enum SleeperVisualLayers : byte
 
 /// <summary>
 /// Server → client state for the sleeper UI: who's inside, the available drug
-/// list, and how much of each drug the occupant already has on board so the
-/// client can disable inject buttons once the cap is reached.
+/// list, every reagent in the occupant's bloodstream (so the medic can see
+/// existing meds before deciding what to inject), and whether the patient is
+/// currently asleep (gating the Wake button).
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class SleeperUserMessage : BoundUserInterfaceMessage
 {
-    public HealthAnalyzerUiState Health;
-    public bool HasOccupant;
-    public bool Emagged;
-    public FixedPoint2 OverdoseCap;
-    public List<ProtoId<ReagentPrototype>> AvailableReagents;
-    public Dictionary<string, FixedPoint2> BloodstreamReagents;
+    public readonly HealthAnalyzerUiState Health;
+    public readonly bool HasOccupant;
+    public readonly bool IsAsleep;
+    public readonly bool Emagged;
+    public readonly FixedPoint2 OverdoseCap;
+    public readonly List<ProtoId<ReagentPrototype>> AvailableReagents;
+    public readonly Dictionary<string, FixedPoint2> BloodstreamReagents;
 
     public SleeperUserMessage(
         HealthAnalyzerUiState health,
         bool hasOccupant,
+        bool isAsleep,
         bool emagged,
         FixedPoint2 overdoseCap,
         List<ProtoId<ReagentPrototype>> availableReagents,
@@ -50,6 +53,7 @@ public sealed class SleeperUserMessage : BoundUserInterfaceMessage
     {
         Health = health;
         HasOccupant = hasOccupant;
+        IsAsleep = isAsleep;
         Emagged = emagged;
         OverdoseCap = overdoseCap;
         AvailableReagents = availableReagents;

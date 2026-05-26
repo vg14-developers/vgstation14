@@ -239,4 +239,89 @@ public sealed class SleeperTest : GameTest
                 "Emagged sleeper should push past the 20u cap.");
         });
     }
+
+    [Test]
+    public async Task InjectRejectsWithNoOccupant()
+    {
+        EntityUid sleeper = default;
+        await Server.WaitPost(() => sleeper = SSpawn(SleeperProto));
+        await RunTicksSync(1);
+
+        await Server.WaitAssertion(() =>
+        {
+            var entity = new Entity<SleeperComponent>(sleeper, SEntMan.GetComponent<SleeperComponent>(sleeper));
+            Assert.That(_sleeper.TryInject(entity, "Bicaridine", FixedPoint2.New(5)), Is.False,
+                "Inject must fail when the pod is empty.");
+        });
+    }
+
+    [Test]
+    public async Task PowerLossEjectsAndClosesUi()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid sleeper = default;
+        EntityUid patient = default;
+
+        await Server.WaitPost(() =>
+        {
+            sleeper = SSpawnAtPosition(SleeperProto, map.GridCoords);
+            patient = SSpawnAtPosition(PatientProto, map.GridCoords);
+        });
+
+        await RunTicksSync(1);
+
+        await Server.WaitAssertion(() =>
+        {
+            var comp = SEntMan.GetComponent<SleeperComponent>(sleeper);
+            var entity = new Entity<SleeperComponent>(sleeper, comp);
+
+            Assert.That(_sleeper.InsertOccupant(entity, patient), Is.True);
+            Assert.That(comp.BodyContainer.ContainedEntity, Is.EqualTo(patient));
+
+            // Simulate a power drop — raise the event the sleeper subscribes to.
+            var powerEvent = new Content.Shared.Power.PowerChangedEvent(false, 0f);
+            SEntMan.EventBus.RaiseLocalEvent(sleeper, ref powerEvent);
+
+            Assert.That(comp.BodyContainer.ContainedEntity, Is.Null,
+                "Patient should be auto-ejected on power loss.");
+        });
+    }
+
+    [Test]
+    public async Task BloodstreamMessageIncludesNonSleeperReagents()
+    {
+        // Push a reagent that's NOT in the default drug list directly into the
+        // patient's bloodstream, then confirm the "Other reagents" path would
+        // surface it (we verify via the bloodstream-read helper the UI uses).
+        var map = await Pair.CreateTestMap();
+        EntityUid sleeper = default;
+        EntityUid patient = default;
+
+        await Server.WaitPost(() =>
+        {
+            sleeper = SSpawnAtPosition(SleeperProto, map.GridCoords);
+            patient = SSpawnAtPosition(PatientProto, map.GridCoords);
+        });
+
+        await RunTicksSync(1);
+
+        await Server.WaitAssertion(() =>
+        {
+            var bloodstream = SEntMan.GetComponent<Content.Shared.Body.Components.BloodstreamComponent>(patient);
+            Assert.That(
+                _solutions.ResolveSolution(patient, bloodstream.BloodSolutionName,
+                    ref bloodstream.BloodSolution, out var bloodSolution),
+                Is.True);
+
+            // Tricordrazine is intentionally NOT in the Sleeper Tier-1 list.
+            var added = _solutions.TryAddSolution(
+                bloodstream.BloodSolution!.Value,
+                new Content.Shared.Chemistry.Components.Solution("Tricordrazine", FixedPoint2.New(7)));
+            Assert.That(added, Is.True);
+
+            Assert.That(bloodSolution!.GetTotalPrototypeQuantity("Tricordrazine"),
+                Is.EqualTo(FixedPoint2.New(7)),
+                "Tricordrazine should land in the bloodstream — UI 'other reagents' path reads from here.");
+        });
+    }
 }

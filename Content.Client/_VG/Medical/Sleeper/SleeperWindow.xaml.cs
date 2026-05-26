@@ -44,11 +44,18 @@ public sealed partial class SleeperWindow : FancyWindow
 
         EjectButton.Disabled = !msg.HasOccupant;
         EjectButton.ToolTip = msg.HasOccupant ? null : Loc.GetString("sleeper-window-tooltip-no-occupant");
-        WakeButton.Disabled = !msg.HasOccupant;
-        WakeButton.ToolTip = msg.HasOccupant ? null : Loc.GetString("sleeper-window-tooltip-no-occupant");
+
+        var canWake = msg.HasOccupant && msg.IsAsleep;
+        WakeButton.Disabled = !canWake;
+        WakeButton.ToolTip = !msg.HasOccupant
+            ? Loc.GetString("sleeper-window-tooltip-no-occupant")
+            : !msg.IsAsleep
+                ? Loc.GetString("sleeper-window-tooltip-not-asleep")
+                : null;
 
         UpdateStatus(msg);
         BuildDrugList(msg);
+        BuildOtherReagents(msg);
     }
 
     private void UpdateStatus(SleeperUserMessage msg)
@@ -137,6 +144,61 @@ public sealed partial class SleeperWindow : FancyWindow
 
             DrugList.AddChild(row);
         }
+    }
+
+    private void BuildOtherReagents(SleeperUserMessage msg)
+    {
+        OtherReagents.RemoveAllChildren();
+
+        // Reagents present in the bloodstream that aren't in the sleeper's
+        // drug list — surfaces existing tricord / alcohol / etc. so the medic
+        // doesn't double-dose. Server ships the full bloodstream contents.
+        var available = new HashSet<string>(msg.AvailableReagents.Count);
+        foreach (var r in msg.AvailableReagents)
+            available.Add(r.Id);
+
+        var anyShown = false;
+        foreach (var (id, qty) in msg.BloodstreamReagents)
+        {
+            if (available.Contains(id) || qty <= 0)
+                continue;
+
+            var name = id;
+            Color? color = null;
+            if (_proto.TryIndex<ReagentPrototype>(id, out var proto))
+            {
+                name = proto.LocalizedName;
+                color = proto.SubstanceColor;
+            }
+
+            var row = new BoxContainer
+            {
+                Orientation = BoxContainer.LayoutOrientation.Horizontal,
+                HorizontalExpand = true,
+                SeparationOverride = 4,
+            };
+            if (color.HasValue)
+            {
+                row.AddChild(new PanelContainer
+                {
+                    PanelOverride = new Robust.Client.Graphics.StyleBoxFlat(color.Value),
+                    MinWidth = 4,
+                });
+            }
+            row.AddChild(new Label { Text = name, HorizontalExpand = true, ClipText = true, StyleClasses = { "LabelSubText" } });
+            row.AddChild(new Label
+            {
+                Text = Loc.GetString("sleeper-window-drug-status-current", ("current", qty)),
+                MinWidth = 60,
+                Align = Label.AlignMode.Right,
+                StyleClasses = { "LabelSubText" },
+            });
+            OtherReagents.AddChild(row);
+            anyShown = true;
+        }
+
+        OtherReagentsHeader.Visible = anyShown;
+        OtherReagents.Visible = anyShown;
     }
 
     private static Color? GetStatusColor(FixedPoint2 current, FixedPoint2 cap, bool emagged)

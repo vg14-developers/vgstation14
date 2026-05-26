@@ -3,20 +3,28 @@
 sleeper-verb-noun-occupant = Patient
 
 sleeper-popup-overdose = Bloodstream saturation reached — refusing further injection.
+sleeper-popup-no-occupant = No patient in the sleeper.
+sleeper-popup-unknown-reagent = Sleeper is not loaded with that pharmaceutical.
+sleeper-popup-no-bloodstream = Patient has no compatible bloodstream.
+sleeper-popup-not-asleep = Patient isn't sleeping — nothing to wake up.
+sleeper-popup-power-loss = Sleeper just lost power!
 
 sleeper-window-loading = Loading
 sleeper-window-product-name = Nanotrasen SLPR-100
 sleeper-window-product-subtitle = Medical Sleeper Pod
 sleeper-window-section-drugs = Available pharmaceuticals
+sleeper-window-section-other-reagents = Other reagents in bloodstream
 sleeper-window-no-occupant = No patient inside. Drag a mob onto the pod to begin treatment.
 sleeper-window-inject-amount = {$amount}u
 sleeper-window-drug-status = {$current}u / {$cap}u
+sleeper-window-drug-status-current = {$current}u
 sleeper-window-drug-uncapped = {$current}u — OVERDOSE RISK
 sleeper-window-eject = Eject patient
 sleeper-window-wake = Begin wake-up cycle
 
 sleeper-window-tooltip-no-occupant = No patient inside.
 sleeper-window-tooltip-overdose-cap = Bloodstream saturated at overdose cap.
+sleeper-window-tooltip-not-asleep = Patient is already awake.
 
 sleeper-window-status-idle = Awaiting patient
 sleeper-window-status-ready = Ready

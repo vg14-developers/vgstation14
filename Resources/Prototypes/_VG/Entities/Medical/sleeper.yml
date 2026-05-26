@@ -2,7 +2,7 @@
 # Sprite note: this is a stand-in pointing at the upstream cryopod RSI until a
 # dedicated sleeper.rsi (ported from vg13 cryogenics3.dmi) lands as a follow-up.
 - type: entity
-  parent: [BaseStructure, ConstructibleMachine]
+  parent: BaseStructure
   id: Sleeper
   name: sleeper
   description: A medical pod for injecting controlled doses of pharmaceuticals directly into a patient's bloodstream.
@@ -39,8 +39,6 @@
     containers:
       body: !type:ContainerSlot
         showEnts: true
-      machine_board: !type:Container
-      machine_parts: !type:Container
   - type: Appearance
   - type: Damageable
     damageModifierSet: StructuralMetallic
@@ -53,8 +51,9 @@
         damage: 100
       behaviors:
       - !type:EmptyAllContainersBehaviour
-      - !type:ChangeConstructionNodeBehavior
-        node: machineFrame
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: ApcPowerReceiver
@@ -66,11 +65,8 @@
         type: SleeperBoundUserInterface
   - type: ActivatableUI
     key: enum.SleeperUiKey.Key
-    requiresComplex: false
+    requiresComplex: true
   - type: ActivatableUIRequiresPower
-  - type: EmptyOnMachineDeconstruct
-    containers:
-    - body
   - type: Climbable # so ejected bodies don't get stuck on the tile
     vaultable: false
   - type: Sleeper

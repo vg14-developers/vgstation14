@@ -1,5 +1,6 @@
 using Content.Server.Medical;
 using Content.Shared._VG.Medical.Sleeper;
+using Content.Shared.Administration.Logs;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
@@ -9,10 +10,11 @@ using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Database;
 using Content.Shared.FixedPoint;
 using Content.Shared.Popups;
+using Content.Shared.Power;
 using Content.Shared.UserInterface;
-using Robust.Server.GameObjects;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._VG.Medical.Sleeper;
@@ -24,6 +26,7 @@ namespace Content.Server._VG.Medical.Sleeper;
 /// </summary>
 public sealed class SleeperSystem : SharedSleeperSystem
 {
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private HealthAnalyzerSystem _healthAnalyzer = default!;
     [Dependency] private IPrototypeManager _proto = default!;
@@ -31,7 +34,6 @@ public sealed class SleeperSystem : SharedSleeperSystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private SleepingSystem _sleeping = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
 
     public override void Initialize()
     {
@@ -60,7 +62,7 @@ public sealed class SleeperSystem : SharedSleeperSystem
                 if (sleeper.UiUpdateAccumulator >= sleeper.UiUpdateInterval.TotalSeconds)
                 {
                     sleeper.UiUpdateAccumulator = 0f;
-                    UpdateUi((uid, sleeper));
+                    SendUiState((uid, sleeper));
                 }
             }
 
@@ -83,7 +85,8 @@ public sealed class SleeperSystem : SharedSleeperSystem
 
     /// <summary>
     /// Tries to inject the requested reagent into the occupant's bloodstream,
-    /// respecting the overdose cap (unless emagged).
+    /// respecting the overdose cap (unless emagged). Popups every rejection
+    /// path so the medic sees *why* a click did nothing.
     /// </summary>
     public bool TryInject(Entity<SleeperComponent> ent, ProtoId<ReagentPrototype> reagent, FixedPoint2 quantity, EntityUid? actor = null)
     {
@@ -91,20 +94,24 @@ public sealed class SleeperSystem : SharedSleeperSystem
             return false;
 
         if (ent.Comp.BodyContainer.ContainedEntity is not { } patient)
+        {
+            PopupActor(ent.Owner, actor, "sleeper-popup-no-occupant");
             return false;
+        }
 
-        if (!ent.Comp.AvailableReagents.Contains(reagent))
+        if (!ent.Comp.AvailableReagents.Contains(reagent) || !_proto.HasIndex(reagent))
+        {
+            PopupActor(ent.Owner, actor, "sleeper-popup-unknown-reagent");
             return false;
+        }
 
-        if (!_proto.HasIndex(reagent))
-            return false;
-
-        if (!TryComp<BloodstreamComponent>(patient, out var bloodstream))
-            return false;
-
-        if (!_solutionContainer.ResolveSolution(patient, bloodstream.BloodSolutionName,
+        if (!TryComp<BloodstreamComponent>(patient, out var bloodstream)
+            || !_solutionContainer.ResolveSolution(patient, bloodstream.BloodSolutionName,
                 ref bloodstream.BloodSolution, out var bloodSolution))
+        {
+            PopupActor(ent.Owner, actor, "sleeper-popup-no-bloodstream");
             return false;
+        }
 
         var allowed = quantity;
         if (!ent.Comp.Emagged)
@@ -113,8 +120,7 @@ public sealed class SleeperSystem : SharedSleeperSystem
             var headroom = ent.Comp.OverdoseCap - existing;
             if (headroom <= 0)
             {
-                if (actor.HasValue)
-                    _popup.PopupEntity(Loc.GetString("sleeper-popup-overdose"), ent.Owner, actor.Value);
+                PopupActor(ent.Owner, actor, "sleeper-popup-overdose");
                 return false;
             }
 
@@ -123,10 +129,19 @@ public sealed class SleeperSystem : SharedSleeperSystem
 
         var injection = new Solution(reagent.Id, allowed);
         if (!_bloodstream.TryAddToBloodstream(patient, injection))
+        {
+            PopupActor(ent.Owner, actor, "sleeper-popup-no-bloodstream");
             return false;
+        }
 
-        UpdateUi(ent);
+        SendUiState(ent);
         return true;
+    }
+
+    private void PopupActor(EntityUid sleeper, EntityUid? actor, string locKey)
+    {
+        if (actor.HasValue)
+            _popup.PopupEntity(Loc.GetString(locKey), sleeper, actor.Value);
     }
 
     private void ApplyEmagDamage(EntityUid occupant)
@@ -152,7 +167,7 @@ public sealed class SleeperSystem : SharedSleeperSystem
     private void OnEjectMessage(Entity<SleeperComponent> ent, ref SleeperEjectMessage msg)
     {
         TryEjectOccupant(ent, msg.Actor);
-        UpdateUi(ent);
+        SendUiState(ent);
     }
 
     private void OnWakeMessage(Entity<SleeperComponent> ent, ref SleeperWakeMessage msg)
@@ -160,23 +175,52 @@ public sealed class SleeperSystem : SharedSleeperSystem
         if (ent.Comp.BodyContainer.ContainedEntity is not { } patient)
             return;
 
-        _sleeping.TryWaking(patient, force: true, user: msg.Actor);
-        UpdateUi(ent);
+        if (!HasComp<SleepingComponent>(patient))
+        {
+            PopupActor(ent.Owner, msg.Actor, "sleeper-popup-not-asleep");
+            return;
+        }
+
+        if (_sleeping.TryWaking(patient, force: true, user: msg.Actor))
+        {
+            _adminLogger.Add(LogType.Action, LogImpact.Low,
+                $"{ToPrettyString(msg.Actor)} ran the sleeper wake cycle on {ToPrettyString(patient)} via {ToPrettyString(ent.Owner)}");
+        }
+        SendUiState(ent);
     }
 
     private void OnBuiOpened(Entity<SleeperComponent> ent, ref BoundUIOpenedEvent args)
     {
-        UpdateUi(ent);
+        // Send the initial state directly — `IsUiOpen` may not yet report true
+        // when this event fires, so going through `UpdateUi` (which guards on
+        // IsUiOpen) would silently drop the first frame and leave the client
+        // staring at the loading placeholder until the next 1s tick.
+        SendUiState(ent, force: true);
     }
 
     protected override void OnOccupantChanged(Entity<SleeperComponent> ent)
     {
-        UpdateUi(ent);
+        SendUiState(ent);
     }
 
-    private void UpdateUi(Entity<SleeperComponent> ent)
+    protected override void OnEmagged(Entity<SleeperComponent> ent, ref Content.Shared.Emag.Systems.GotEmaggedEvent args)
     {
-        if (!UI.IsUiOpen(ent.Owner, SleeperUiKey.Key))
+        base.OnEmagged(ent, ref args);
+
+        // Refresh open UIs immediately so the medic sees safeties drop without
+        // waiting for the 1s tick.
+        SendUiState(ent);
+    }
+
+    protected override void OnPowerLost(Entity<SleeperComponent> ent, EntityUid? occupant)
+    {
+        if (occupant is { } o)
+            _popup.PopupEntity(Loc.GetString("sleeper-popup-power-loss"), ent.Owner, o);
+    }
+
+    private void SendUiState(Entity<SleeperComponent> ent, bool force = false)
+    {
+        if (!force && !UI.IsUiOpen(ent.Owner, SleeperUiKey.Key))
             return;
 
         var patient = ent.Comp.BodyContainer.ContainedEntity;
@@ -189,22 +233,28 @@ public sealed class SleeperSystem : SharedSleeperSystem
             && _solutionContainer.ResolveSolution(p, bloodstream.BloodSolutionName,
                 ref bloodstream.BloodSolution, out var bloodSolution))
         {
-            foreach (var reagent in ent.Comp.AvailableReagents)
+            // Ship every reagent currently in the bloodstream, not just the
+            // sleeper's drug list. Lets the medic see existing tricord, alcohol
+            // etc. before deciding what to push next.
+            foreach (var reagent in bloodSolution.Contents)
             {
-                var qty = bloodSolution.GetTotalPrototypeQuantity(reagent);
-                if (qty > 0)
-                    bloodstreamReagents[reagent] = qty;
+                var id = reagent.Reagent.Prototype;
+                if (bloodstreamReagents.TryGetValue(id, out var existing))
+                    bloodstreamReagents[id] = existing + reagent.Quantity;
+                else
+                    bloodstreamReagents[id] = reagent.Quantity;
             }
         }
 
         var msg = new SleeperUserMessage(
             health,
             patient.HasValue,
+            patient.HasValue && HasComp<SleepingComponent>(patient.Value),
             ent.Comp.Emagged,
             ent.Comp.OverdoseCap,
-            new List<ProtoId<ReagentPrototype>>(ent.Comp.AvailableReagents),
+            ent.Comp.AvailableReagents,
             bloodstreamReagents);
 
-        _ui.ServerSendUiMessage(ent.Owner, SleeperUiKey.Key, msg);
+        UI.ServerSendUiMessage(ent.Owner, SleeperUiKey.Key, msg);
     }
 }

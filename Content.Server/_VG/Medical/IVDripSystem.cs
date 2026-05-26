@@ -1,4 +1,5 @@
 using Content.Shared._VG.Medical;
+using Content.Shared.Body;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components;
@@ -29,7 +30,7 @@ namespace Content.Server._VG.Medical;
 ///   - Mode toggled by an empty-hand activation (ActivateInWorldEvent / alt-click).
 ///   - Examine shows mode, patient, and container contents.
 /// </summary>
-public sealed class IVDripSystem : EntitySystem
+public sealed partial class IVDripSystem : EntitySystem
 {
     [Dependency] private SharedBloodstreamSystem _bloodstream = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;

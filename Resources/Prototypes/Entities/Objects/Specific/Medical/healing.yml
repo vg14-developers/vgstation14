@@ -209,52 +209,6 @@
     count: 1
 
 - type: entity
-  name: blood pack
-  description: Contains a groundbreaking universal blood replacement created by Nanotrasen's advanced medical science.
-  parent: BaseHealingItem
-  id: Bloodpack
-  suffix: Full
-  components:
-  - type: Item
-    heldPrefix: bloodpack
-  - type: Tag
-    tags:
-    - Bloodpack
-  - type: Sprite
-    state: bloodpack
-  - type: Healing
-    damageContainers:
-      - Biological
-    damage:
-      types:
-        Bloodloss: -0.5 #lowers bloodloss damage
-    modifyBloodLevel: 15 #restores about 5% blood per use on standard humanoids.
-    healingBeginSound:
-      path: "/Audio/Items/Medical/brutepack_begin.ogg"
-      params:
-        volume: 1.0
-        variation: 0.125
-    healingEndSound:
-      path: "/Audio/Items/Medical/brutepack_end.ogg"
-      params:
-        volume: 1.0
-        variation: 0.125
-  - type: Stack
-    stackType: Bloodpack
-    count: 10
-  - type: StackPrice
-    price: 10
-
-- type: entity
-  parent: Bloodpack
-  id: Bloodpack1
-  suffix: Single
-  components:
-  - type: Stack
-    stackType: Bloodpack
-    count: 1
-
-- type: entity
   parent: BaseHealingItem
   id: Tourniquet
   name: tourniquet

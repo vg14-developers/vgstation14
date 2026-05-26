@@ -12,7 +12,7 @@
       children:
       - id: Brutepack
       - id: Ointment
-      - id: Bloodpack
+      - id: BloodPack
       - id: Gauze
         weight: 0.5
 

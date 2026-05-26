@@ -18,8 +18,17 @@ contributor for approval before anything is applied.
 - `docs/vg/parity/COVERAGE.md` (auto-generated; read-only).
 - The pinned **"Parity Roadmap"** issue.
 
-The PM agent does NOT touch `docs/vg/parity/COVERAGE.md` or `ledger.yml` —
-those are the Parity agent's and the chart-regen CI's outputs.
+## Ledger write permissions
+
+The PM agent may curate three fields of `docs/vg/parity/ledger.yml`:
+`notes`, `wont_port`, and `sub_issue`. The PM agent does NOT add or remove
+rows (that is the Parity agent's job) and does NOT touch
+`docs/vg/parity/COVERAGE.md` (regenerated post-merge by CI).
+
+These writes are gated by the `parity_files_guard` hook reading
+`.claude/state/active-skill`; the `/pm` command sets the marker on entry
+and removes it on exit. If you bypass the `/pm` command and try to edit the
+ledger from a generic Claude session, the hook will deny the write.
 
 ## Job 1 - Backlog hygiene
 

@@ -15,10 +15,10 @@ using Robust.Shared.GameObjects;
 namespace Content.IntegrationTests.Tests._VG;
 
 /// <summary>
-/// Integration tests for the VG chem-dispenser energy system (issue #148).
+/// Integration tests for the chem-dispenser energy system (issue #148).
 /// </summary>
 [TestFixture]
-[TestOf(typeof(VGChemDispenserEnergyComponent))]
+[TestOf(typeof(ChemDispenserEnergyComponent))]
 public sealed class ChemDispenserEnergyTest : GameTest
 {
     [SidedDependency(Side.Server)] private readonly SharedSolutionContainerSystem _solutions = default!;
@@ -26,7 +26,7 @@ public sealed class ChemDispenserEnergyTest : GameTest
     [SidedDependency(Side.Server)] private readonly SharedStorageSystem _storage = default!;
 
     /// <summary>
-    /// A ChemDispenser entity should automatically receive <see cref="VGChemDispenserEnergyComponent"/>
+    /// A ChemDispenser entity should automatically receive <see cref="ChemDispenserEnergyComponent"/>
     /// with the correct defaults.
     /// </summary>
     [Test]
@@ -44,8 +44,8 @@ public sealed class ChemDispenserEnergyTest : GameTest
             Assert.That(SEntMan.HasComponent<ReagentDispenserComponent>(dispenser),
                 "ChemDispenser should have ReagentDispenserComponent.");
 
-            Assert.That(SEntMan.TryGetComponent<VGChemDispenserEnergyComponent>(dispenser, out var energy),
-                "ChemDispenser should have VGChemDispenserEnergyComponent after auto-init.");
+            Assert.That(SEntMan.TryGetComponent<ChemDispenserEnergyComponent>(dispenser, out var energy),
+                "ChemDispenser should have ChemDispenserEnergyComponent after auto-init.");
 
             Assert.That(energy!.MaxEnergy, Is.EqualTo(50f), "MaxEnergy should default to 50.");
             Assert.That(energy.RechargeRate, Is.EqualTo(2f), "RechargeRate should default to 2.");
@@ -77,7 +77,7 @@ public sealed class ChemDispenserEnergyTest : GameTest
                 _storage.Insert(dispenser, jug, out _, storageComp: storage);
 
             // Drain the energy pool to zero.
-            var energy = SEntMan.GetComponent<VGChemDispenserEnergyComponent>(dispenser);
+            var energy = SEntMan.GetComponent<ChemDispenserEnergyComponent>(dispenser);
             energy.Energy = 0f;
         });
 
@@ -85,7 +85,7 @@ public sealed class ChemDispenserEnergyTest : GameTest
 
         await Server.WaitAssertion(() =>
         {
-            var energy = SEntMan.GetComponent<VGChemDispenserEnergyComponent>(dispenser);
+            var energy = SEntMan.GetComponent<ChemDispenserEnergyComponent>(dispenser);
             Assert.That(energy.Energy, Is.EqualTo(0f), "Energy should still be 0.");
 
             // Verify parent relationship.
@@ -132,7 +132,7 @@ public sealed class ChemDispenserEnergyTest : GameTest
                 _storage.Insert(dispenser, jug, out _, storageComp: storage);
 
             // Set energy to exactly 1 (just enough for one dispense).
-            var energy = SEntMan.GetComponent<VGChemDispenserEnergyComponent>(dispenser);
+            var energy = SEntMan.GetComponent<ChemDispenserEnergyComponent>(dispenser);
             energy.Energy = 1f;
         });
 
@@ -153,7 +153,7 @@ public sealed class ChemDispenserEnergyTest : GameTest
             Assert.That(volumeAfter, Is.GreaterThan(volumeBefore),
                 "Reagent should have transferred when energy > 0.");
 
-            var energy = SEntMan.GetComponent<VGChemDispenserEnergyComponent>(dispenser);
+            var energy = SEntMan.GetComponent<ChemDispenserEnergyComponent>(dispenser);
             Assert.That(energy.Energy, Is.EqualTo(0f),
                 "Energy should have been deducted by DispenseCost (1) after transfer.");
         });
@@ -172,7 +172,7 @@ public sealed class ChemDispenserEnergyTest : GameTest
             dispenser = SSpawn("ChemDispenser");
 
             // Drain energy to zero.
-            var energy = SEntMan.GetComponent<VGChemDispenserEnergyComponent>(dispenser);
+            var energy = SEntMan.GetComponent<ChemDispenserEnergyComponent>(dispenser);
             energy.Energy = 0f;
 
             // Force powered = true so the recharge can run.
@@ -189,7 +189,7 @@ public sealed class ChemDispenserEnergyTest : GameTest
 
         await Server.WaitAssertion(() =>
         {
-            var energy = SEntMan.GetComponent<VGChemDispenserEnergyComponent>(dispenser);
+            var energy = SEntMan.GetComponent<ChemDispenserEnergyComponent>(dispenser);
             Assert.That(energy.Energy, Is.GreaterThan(0f),
                 "Energy should have recharged above 0 after ~1 second while powered.");
         });
@@ -217,7 +217,7 @@ public sealed class ChemDispenserEnergyTest : GameTest
 
         await Server.WaitAssertion(() =>
         {
-            Assert.That(SEntMan.TryGetComponent<VGChemDispenserEnergyComponent>(dispenser, out var energy),
+            Assert.That(SEntMan.TryGetComponent<ChemDispenserEnergyComponent>(dispenser, out var energy),
                 "Dispenser should have energy component.");
 
             Assert.That(energy!.Emagged, Is.True, "Emagged flag should be true after emag.");

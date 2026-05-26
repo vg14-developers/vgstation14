@@ -12,7 +12,7 @@ namespace Content.Server._VG.Chemistry;
 /// Manages the energy pool and emag-unlock behaviour for chemical dispensers.
 /// Parity with vgstation13's <c>chem_dispenser.dm</c> energy system.
 /// </summary>
-public sealed partial class VGChemDispenserEnergySystem : EntitySystem
+public sealed partial class ChemDispenserEnergySystem : EntitySystem
 {
     [Dependency] private EmagSystem _emag = default!;
 
@@ -20,7 +20,7 @@ public sealed partial class VGChemDispenserEnergySystem : EntitySystem
     {
         base.Initialize();
 
-        // Automatically attach VGChemDispenserEnergyComponent to powered reagent
+        // Automatically attach ChemDispenserEnergyComponent to powered reagent
         // dispensers when they initialise — additive, no upstream YAML edits needed.
         SubscribeLocalEvent<ReagentDispenserComponent, ComponentInit>(OnReagentDispenserInit);
 
@@ -28,11 +28,11 @@ public sealed partial class VGChemDispenserEnergySystem : EntitySystem
         SubscribeLocalEvent<DrainableSolutionComponent, SolutionTransferAttemptEvent>(OnTransferAttempt);
 
         // Emag handling.
-        SubscribeLocalEvent<VGChemDispenserEnergyComponent, GotEmaggedEvent>(OnEmagged);
+        SubscribeLocalEvent<ChemDispenserEnergyComponent, GotEmaggedEvent>(OnEmagged);
     }
 
     /// <summary>
-    /// Adds <see cref="VGChemDispenserEnergyComponent"/> to any powered reagent dispenser on
+    /// Adds <see cref="ChemDispenserEnergyComponent"/> to any powered reagent dispenser on
     /// initialisation, so the energy pool is present without editing upstream YAML.
     /// </summary>
     private void OnReagentDispenserInit(Entity<ReagentDispenserComponent> ent, ref ComponentInit args)
@@ -42,12 +42,12 @@ public sealed partial class VGChemDispenserEnergySystem : EntitySystem
         if (!HasComp<ApcPowerReceiverComponent>(ent.Owner))
             return;
 
-        EnsureComp<VGChemDispenserEnergyComponent>(ent.Owner);
+        EnsureComp<ChemDispenserEnergyComponent>(ent.Owner);
     }
 
     /// <summary>
     /// Intercepts every solution transfer whose SOURCE entity is stored inside a
-    /// dispenser that has a <see cref="VGChemDispenserEnergyComponent"/>.
+    /// dispenser that has a <see cref="ChemDispenserEnergyComponent"/>.
     /// If energy is zero the transfer is cancelled with a localised reason string.
     /// </summary>
     private void OnTransferAttempt(Entity<DrainableSolutionComponent> source, ref SolutionTransferAttemptEvent args)
@@ -62,13 +62,13 @@ public sealed partial class VGChemDispenserEnergySystem : EntitySystem
         // Reagent containers stored in StorageComponent are transform-parented
         // to the storage entity, which in this case is the dispenser.
         var parentUid = Transform(source.Owner).ParentUid;
-        if (!TryComp<VGChemDispenserEnergyComponent>(parentUid, out var energy))
+        if (!TryComp<ChemDispenserEnergyComponent>(parentUid, out var energy))
             return;
 
         if (energy.Energy >= energy.DispenseCost)
         {
             energy.Energy -= energy.DispenseCost;
-            // No Dirty() — VGChemDispenserEnergyComponent is server-only;
+            // No Dirty() — ChemDispenserEnergyComponent is server-only;
             // it gates server-side transfer logic and has no client-visible state.
             return;
         }
@@ -77,7 +77,7 @@ public sealed partial class VGChemDispenserEnergySystem : EntitySystem
         args.Cancel(Loc.GetString("vg-chem-dispenser-no-energy"));
     }
 
-    private void OnEmagged(Entity<VGChemDispenserEnergyComponent> ent, ref GotEmaggedEvent args)
+    private void OnEmagged(Entity<ChemDispenserEnergyComponent> ent, ref GotEmaggedEvent args)
     {
         if (!_emag.CompareFlag(args.Type, EmagType.Interaction))
             return;
@@ -104,7 +104,7 @@ public sealed partial class VGChemDispenserEnergySystem : EntitySystem
     {
         base.Update(frameTime);
 
-        var query = EntityQueryEnumerator<VGChemDispenserEnergyComponent>();
+        var query = EntityQueryEnumerator<ChemDispenserEnergyComponent>();
         while (query.MoveNext(out var uid, out var energy))
         {
             if (energy.Energy >= energy.MaxEnergy)

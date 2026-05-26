@@ -6,7 +6,7 @@ namespace Content.Server._VG.Chemistry;
 /// Also stores the emagged flag that unlocks all reagents.
 /// </summary>
 [RegisterComponent]
-public sealed partial class VGChemDispenserEnergyComponent : Component
+public sealed partial class ChemDispenserEnergyComponent : Component
 {
     /// <summary>
     /// Current energy level.

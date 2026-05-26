@@ -1,0 +1,89 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                      xmlns:health="clr-namespace:Content.Client.HealthAnalyzer.UI"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      MinSize="420 380"
+                      SetSize="460 480"
+                      Resizable="True">
+
+    <Label Name="LoadingPlaceHolder"
+           Text="{Loc 'sleeper-window-loading'}"
+           Align="Center"
+           HorizontalExpand="True"
+           VerticalExpand="True"/>
+
+    <BoxContainer Name="Sections"
+                  Orientation="Vertical"
+                  Visible="False"
+                  Margin="10"
+                  SeparationOverride="8"
+                  VerticalExpand="True">
+
+        <!-- Header -->
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+            <Label Text="{Loc 'sleeper-window-product-name'}"
+                   StyleClasses="FontLarge"/>
+            <Control HorizontalExpand="True"/>
+            <Label Name="StatusLabel"
+                   Text="{Loc 'sleeper-window-status-idle'}"
+                   FontColorOverride="Orange"/>
+        </BoxContainer>
+
+        <Label Text="{Loc 'sleeper-window-product-subtitle'}"
+               StyleClasses="LabelSubText"/>
+
+        <!-- Emag warning -->
+        <PanelContainer Name="EmagWarning" Visible="False" HorizontalExpand="True">
+            <PanelContainer.PanelOverride>
+                <gfx:StyleBoxFlat BackgroundColor="#3a0000" BorderThickness="2" BorderColor="#ff5050"/>
+            </PanelContainer.PanelOverride>
+            <BoxContainer Orientation="Vertical" Margin="8">
+                <Label Text="{Loc 'sleeper-window-error-header'}"
+                       FontColorOverride="#ff5050"
+                       Align="Center"
+                       StyleClasses="FontLarge"/>
+                <Label Text="{Loc 'sleeper-window-emag-warning'}"
+                       FontColorOverride="#ff8080"
+                       Align="Center"/>
+            </BoxContainer>
+        </PanelContainer>
+
+        <!-- Patient health -->
+        <PanelContainer HorizontalExpand="True">
+            <BoxContainer Orientation="Vertical" Margin="6">
+                <Label Name="NoOccupantText"
+                       Text="{Loc 'sleeper-window-no-occupant'}"
+                       FontColorOverride="Gray"
+                       Align="Center"/>
+                <health:HealthAnalyzerControl Name="HealthAnalyzer" Visible="False"/>
+            </BoxContainer>
+        </PanelContainer>
+
+        <!-- Drug list -->
+        <Label Text="{Loc 'sleeper-window-section-drugs'}"
+               StyleClasses="LabelHeading"
+               Margin="0 4 0 2"/>
+        <ScrollContainer HorizontalExpand="True"
+                         VerticalExpand="True"
+                         HScrollEnabled="False">
+            <BoxContainer Name="DrugList"
+                          Orientation="Vertical"
+                          HorizontalExpand="True"
+                          SeparationOverride="4"/>
+        </ScrollContainer>
+
+        <!-- Controls -->
+        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+            <Button Name="WakeButton"
+                    Text="{Loc 'sleeper-window-wake'}"
+                    Disabled="True"
+                    HorizontalExpand="True"
+                    StyleClasses="OpenRight"/>
+            <Button Name="EjectButton"
+                    Text="{Loc 'sleeper-window-eject'}"
+                    Disabled="True"
+                    HorizontalExpand="True"
+                    StyleClasses="OpenLeft"/>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

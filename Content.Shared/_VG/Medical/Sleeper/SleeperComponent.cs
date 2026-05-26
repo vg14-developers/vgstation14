@@ -1,0 +1,89 @@
+using Content.Shared.Chemistry.Reagent;
+using Content.Shared.FixedPoint;
+using Robust.Shared.Containers;
+using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
+
+namespace Content.Shared._VG.Medical.Sleeper;
+
+/// <summary>
+/// A medical pod that accepts a single mob and lets staff inject pre-stocked
+/// reagents directly into the occupant's bloodstream via a UI. Emagging removes
+/// the per-reagent overdose cap and applies passive damage to the occupant.
+/// vg13 parity reference: code/game/machinery/Sleeper.dm.
+/// </summary>
+[RegisterComponent, NetworkedComponent]
+[AutoGenerateComponentState]
+public sealed partial class SleeperComponent : Component
+{
+    /// <summary>
+    /// Name of the container slot that holds the occupant.
+    /// </summary>
+    public const string BodyContainerName = "body";
+
+    /// <summary>
+    /// Reagents that any sleeper can inject. vg13 Tier-1 list: inaprovaline,
+    /// bicaridine, kelotane, dexalin, plus chloral hydrate as the soporific
+    /// stand-in.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public List<ProtoId<ReagentPrototype>> AvailableReagents = new()
+    {
+        "Inaprovaline",
+        "Bicaridine",
+        "Kelotane",
+        "Dexalin",
+        "ChloralHydrate",
+    };
+
+    /// <summary>
+    /// Per-reagent bloodstream cap for non-emagged operation. Once the patient
+    /// has this much of the selected reagent in their bloodstream the sleeper
+    /// refuses to inject more, modelling the vg13 overdose lockout.
+    /// </summary>
+    [DataField]
+    public FixedPoint2 OverdoseCap = 20;
+
+    /// <summary>
+    /// Delay applied when inserting a mob (seconds).
+    /// </summary>
+    [DataField]
+    public float EntryDelay = 2f;
+
+    /// <summary>
+    /// How often the UI is updated while open.
+    /// </summary>
+    [DataField]
+    public TimeSpan UiUpdateInterval = TimeSpan.FromSeconds(1);
+
+    /// <summary>
+    /// Wall-clock accumulator for the UI refresh tick. Server-only.
+    /// </summary>
+    [ViewVariables]
+    public float UiUpdateAccumulator;
+
+    /// <summary>
+    /// Wall-clock accumulator for the emag damage tick. Server-only.
+    /// </summary>
+    [ViewVariables]
+    public float EmagDamageAccumulator;
+
+    /// <summary>
+    /// Seconds between emag-driven damage ticks. Antagonist content.
+    /// </summary>
+    [DataField]
+    public float EmagDamageInterval = 2f;
+
+    /// <summary>
+    /// Whether this sleeper has been emagged. Antagonist content — removes the
+    /// overdose cap and starts ticking heat/toxin damage on the occupant.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool Emagged;
+
+    /// <summary>
+    /// Container ref. Populated in <see cref="SharedSleeperSystem"/> on init.
+    /// </summary>
+    [ViewVariables]
+    public ContainerSlot BodyContainer = default!;
+}

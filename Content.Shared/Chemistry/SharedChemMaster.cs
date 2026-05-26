@@ -15,6 +15,9 @@ namespace Content.Shared.Chemistry
         public const string OutputSlotName = "outputSlot";
         public const string PillSolutionName = "food";
         public const string BottleSolutionName = "drink";
+        // VG: condiment-packet output (CondiMaster variant). Packets reuse the
+        // base condiment-packet "food" solution.
+        public const string PacketSolutionName = "food";
         public const uint LabelMaxLength = 50;
     }
 
@@ -79,6 +82,22 @@ namespace Content.Shared.Chemistry
         public ChemMasterOutputToBottleMessage(uint dosage, string label)
         {
             Dosage = dosage;
+            Label = label;
+        }
+    }
+
+    // VG: condiment-packet creation message (CondiMaster variant).
+    [Serializable, NetSerializable]
+    public sealed class ChemMasterCreatePacketsMessage : BoundUserInterfaceMessage
+    {
+        public readonly uint Dosage;
+        public readonly uint Number;
+        public readonly string Label;
+
+        public ChemMasterCreatePacketsMessage(uint dosage, uint number, string label)
+        {
+            Dosage = dosage;
+            Number = number;
             Label = label;
         }
     }
@@ -198,10 +217,15 @@ namespace Content.Shared.Chemistry
 
         public readonly ChemMasterDrawSource DrawSource;
 
+        // VG: true if this ChemMaster is the CondiMaster variant, which exposes
+        // the condiment-packet output row in the UI.
+        public readonly bool IsCondiMode;
+
         public ChemMasterBoundUserInterfaceState(
             ChemMasterMode mode, ChemMasterSortingType sortingType, ContainerInfo? inputContainerInfo, ContainerInfo? outputContainerInfo,
             IReadOnlyList<ReagentQuantity> bufferReagents, FixedPoint2 bufferCurrentVolume,
-            uint selectedPillType, uint pillDosageLimit, bool updateLabel, ChemMasterDrawSource drawSource)
+            uint selectedPillType, uint pillDosageLimit, bool updateLabel, ChemMasterDrawSource drawSource,
+            bool isCondiMode)
         {
             InputContainerInfo = inputContainerInfo;
             OutputContainerInfo = outputContainerInfo;
@@ -213,6 +237,7 @@ namespace Content.Shared.Chemistry
             PillDosageLimit = pillDosageLimit;
             UpdateLabel = updateLabel;
             DrawSource = drawSource;
+            IsCondiMode = isCondiMode;
         }
     }
 

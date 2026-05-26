@@ -1,0 +1,17 @@
+# VG: Blank condiment packet spawned by the CondiMaster's "Create packet" output.
+# Inherits the base condiment-packet body; CondiMaster overrides the food
+# solution's MaxVolume per dose at spawn-time and labels the resulting packet.
+# Appearance + SolutionContainerVisuals are required for the fill layer to
+# tint with the packaged reagent and for the Openable visualizer (inherited
+# from BaseFoodCondimentPacket) to swap to the opened sprite.
+- type: entity
+  name: condiment packet
+  parent: BaseFoodCondimentPacket
+  id: FoodCondimentPacketCustom
+  suffix: CondiMaster
+  description: A small condiment packet, packaged by a CondiMaster.
+  components:
+  - type: Appearance
+  - type: SolutionContainerVisuals
+    maxFillLevels: 2
+    fillBaseName: packet-trans-

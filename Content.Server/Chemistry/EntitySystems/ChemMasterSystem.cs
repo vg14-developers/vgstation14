@@ -1,6 +1,7 @@
 using Content.Server.Chemistry.Components;
 using Content.Server.Popups;
 using Content.Server.Storage.EntitySystems;
+using Content.Shared._VG.Chemistry.Components;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
@@ -41,6 +42,13 @@ namespace Content.Server.Chemistry.EntitySystems
         [Dependency] private ISharedAdminLogManager _adminLogger = default!;
 
         private static readonly EntProtoId PillPrototypeId = "Pill";
+        // VG: blank condiment packet spawned by the CondiMaster's packet output mode.
+        private static readonly EntProtoId PacketPrototypeId = "FoodCondimentPacketCustom";
+
+        // VG: per-packet capacity cap (vg13 chem_master createpacket caps at 5u/packet).
+        private const int PacketDosageLimit = 5;
+        // VG: per-batch packet cap (vg13 createpacket_multiple caps at 10 packets).
+        private const int PacketNumberLimit = 10;
 
         public override void Initialize()
         {
@@ -62,6 +70,8 @@ namespace Content.Server.Chemistry.EntitySystems
             SubscribeLocalEvent<ChemMasterComponent, ChemMasterCreatePillsMessage>(OnCreatePillsMessage);
             SubscribeLocalEvent<ChemMasterComponent, ChemMasterOutputToBottleMessage>(OnOutputToBottleMessage);
             SubscribeLocalEvent<ChemMasterComponent, ChemMasterOutputDrawSourceMessage>(OnSetDrawSourceMessage);
+            // VG: condiment-packet output (CondiMaster variant only).
+            SubscribeLocalEvent<ChemMasterComponent, ChemMasterCreatePacketsMessage>(OnCreatePacketsMessage);
         }
 
         private void SubscribeUpdateUiState<T>(Entity<ChemMasterComponent> ent, ref T ev)
@@ -82,7 +92,8 @@ namespace Content.Server.Chemistry.EntitySystems
 
             var state = new ChemMasterBoundUserInterfaceState(
                 chemMaster.Mode, chemMaster.SortingType, BuildInputContainerInfo(inputContainer), BuildOutputContainerInfo(outputContainer),
-                bufferReagents, bufferCurrentVolume, chemMaster.PillType, chemMaster.PillDosageLimit, updateLabel, chemMaster.DrawSource);
+                bufferReagents, bufferCurrentVolume, chemMaster.PillType, chemMaster.PillDosageLimit, updateLabel, chemMaster.DrawSource,
+                HasComp<CondiMasterModeComponent>(owner));
 
             _userInterfaceSystem.SetUiState(owner, ChemMasterUiKey.Key, state);
         }
@@ -279,6 +290,47 @@ namespace Content.Server.Chemistry.EntitySystems
             // Log bottle creation by a user
             _adminLogger.Add(LogType.Action, LogImpact.Low,
                 $"{ToPrettyString(user):user} bottled {ToPrettyString(container):bottle} {SharedSolutionContainerSystem.ToPrettyString(solution)}");
+
+            UpdateUiState(chemMaster);
+            ClickSound(chemMaster);
+        }
+
+        // VG: CondiMaster condiment-packet output (parity with vg13 chem_master createpacket).
+        // Spawns up to PacketNumberLimit blank condiment packets, each holding up to
+        // PacketDosageLimit units of the withdrawn solution. Gated on CondiMasterMode.
+        private void OnCreatePacketsMessage(Entity<ChemMasterComponent> chemMaster, ref ChemMasterCreatePacketsMessage message)
+        {
+            var user = message.Actor;
+
+            if (!HasComp<CondiMasterModeComponent>(chemMaster.Owner))
+                return;
+
+            // Clamp inputs to the vg13 caps.
+            if (message.Dosage == 0 || message.Dosage > PacketDosageLimit)
+                return;
+            if (message.Number == 0 || message.Number > PacketNumberLimit)
+                return;
+            if (message.Label.Length > SharedChemMaster.LabelMaxLength)
+                return;
+
+            var needed = message.Dosage * message.Number;
+            if (!WithdrawFromSource(chemMaster, needed, user, out var withdrawal))
+                return;
+
+            var spawnAt = Transform(chemMaster).Coordinates;
+
+            for (var i = 0; i < message.Number; i++)
+            {
+                var packet = Spawn(PacketPrototypeId, spawnAt);
+                _labelSystem.Label(packet, message.Label);
+
+                _solutionContainerSystem.EnsureSolution(packet, SharedChemMaster.PacketSolutionName, out var packetSolution);
+                packetSolution.Comp.Solution.MaxVolume = message.Dosage;
+                _solutionContainerSystem.TryAddSolution(packetSolution, withdrawal.SplitSolution(message.Dosage));
+
+                _adminLogger.Add(LogType.Action, LogImpact.Low,
+                    $"{ToPrettyString(user):user} packaged {ToPrettyString(packet):packet} {SharedSolutionContainerSystem.ToPrettyString(packetSolution.Comp.Solution)}");
+            }
 
             UpdateUiState(chemMaster);
             ClickSound(chemMaster);

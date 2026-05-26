@@ -33,3 +33,10 @@ path .github/workflows/publish-testing.yml      # Wizden publish job
 path .github/workflows/build-docfx.yml          # Wizden docs build
 path .github/workflows/benchmarks.yml           # Wizden benchmarks
 glob .github/workflows/labeler-*.yml            # non-curated auto-labeler suite
+
+# VG CondiMaster — condiment-packet output mode (parity with vg13 condimaster).
+path Content.Shared/Chemistry/SharedChemMaster.cs                   # VG packet output mode
+path Content.Server/Chemistry/EntitySystems/ChemMasterSystem.cs     # VG packet output mode
+path Content.Client/Chemistry/UI/ChemMasterWindow.xaml              # VG packet output mode
+path Content.Client/Chemistry/UI/ChemMasterWindow.xaml.cs           # VG packet output mode
+path Content.Client/Chemistry/UI/ChemMasterBoundUserInterface.cs    # VG packet output mode

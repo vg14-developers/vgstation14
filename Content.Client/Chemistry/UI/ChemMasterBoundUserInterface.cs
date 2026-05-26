@@ -46,6 +46,10 @@ namespace Content.Client.Chemistry.UI
             _window.CreateBottleButton.OnPressed += _ => SendMessage(
                 new ChemMasterOutputToBottleMessage(
                     (uint) _window.BottleDosage.Value, _window.LabelLine));
+            // VG: wire condiment-packet creation button (CondiMaster variant).
+            _window.CreatePacketButton.OnPressed += _ => SendMessage(
+                new ChemMasterCreatePacketsMessage(
+                    (uint) _window.PacketDosage.Value, (uint) _window.PacketNumber.Value, _window.LabelLine));
             _window.BufferSortButton.OnPressed += _ => SendMessage(
                     new ChemMasterSortingTypeCycleMessage());
             _window.OutputBufferDraw.OnPressed += _ => SendMessage(

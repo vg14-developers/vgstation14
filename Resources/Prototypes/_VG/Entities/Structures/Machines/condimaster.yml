@@ -1,0 +1,11 @@
+# VG: CondiMaster Neo — kitchen variant of the ChemMaster that produces
+# custom condiment packets (parity with vg13 /obj/machinery/chem_master/condimaster).
+# The condi-only packet output row in the ChemMaster UI is gated on
+# CondiMasterMode (see ChemMasterSystem / ChemMasterWindow).
+- type: entity
+  parent: ChemMaster
+  id: CondiMaster
+  name: condimaster neo
+  description: An industrial grade condiment dispenser. Loads a beaker of reagents and packages them into single-use condiment packets.
+  components:
+  - type: CondiMasterMode

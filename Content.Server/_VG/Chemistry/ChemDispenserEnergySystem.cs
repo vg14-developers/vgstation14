@@ -21,8 +21,11 @@ public sealed partial class ChemDispenserEnergySystem : EntitySystem
         base.Initialize();
 
         // Automatically attach ChemDispenserEnergyComponent to powered reagent
-        // dispensers when they initialise — additive, no upstream YAML edits needed.
-        SubscribeLocalEvent<ReagentDispenserComponent, ComponentInit>(OnReagentDispenserInit);
+        // dispensers on map init — additive, no upstream YAML edits needed.
+        // Subscribing to MapInitEvent (not ComponentInit) keeps PrototypeSaveTest
+        // happy: prototypes spawned into an uninitialised map don't run MapInit,
+        // so the spawned entity's component set still matches the prototype.
+        SubscribeLocalEvent<ReagentDispenserComponent, MapInitEvent>(OnReagentDispenserInit);
 
         // Gate transfers originating from reagent containers stored inside the dispenser.
         SubscribeLocalEvent<DrainableSolutionComponent, SolutionTransferAttemptEvent>(OnTransferAttempt);
@@ -33,9 +36,9 @@ public sealed partial class ChemDispenserEnergySystem : EntitySystem
 
     /// <summary>
     /// Adds <see cref="ChemDispenserEnergyComponent"/> to any powered reagent dispenser on
-    /// initialisation, so the energy pool is present without editing upstream YAML.
+    /// map init, so the energy pool is present without editing upstream YAML.
     /// </summary>
-    private void OnReagentDispenserInit(Entity<ReagentDispenserComponent> ent, ref ComponentInit args)
+    private void OnReagentDispenserInit(Entity<ReagentDispenserComponent> ent, ref MapInitEvent args)
     {
         // Only apply to powered dispensers (chem dispensers have ApcPowerReceiverComponent;
         // hand-held or unpowered variants do not).

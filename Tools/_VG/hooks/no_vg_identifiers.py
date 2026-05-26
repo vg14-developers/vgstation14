@@ -17,9 +17,8 @@ import sys
 SCOPED_EXTENSIONS = (".cs", ".yml", ".yaml")
 SCOPED_PATH_MARKER = "_VG/"
 
-# Match identifier tokens that contain VG or Vg (uppercase forms).
-# A token is [A-Za-z_][A-Za-z0-9_]*.
-IDENT_RE = re.compile(r"\b[A-Za-z_][A-Za-z0-9_]*(?:VG|Vg)[A-Za-z0-9_]*\b")
+# Match any identifier token; VG/Vg substring check is done in scan_lines.
+IDENT_RE = re.compile(r"\b[A-Za-z_]\w*\b")
 
 # Substrings that are NOT identifiers - strip them before scanning.
 WHITELIST_SUBSTRINGS = ("_VG", "vg13", "vg14", "Tools/_VG")
@@ -59,7 +58,9 @@ def scan_lines(text):
         for sub in WHITELIST_SUBSTRINGS:
             scrubbed = scrubbed.replace(sub, "")
         for match in IDENT_RE.finditer(scrubbed):
-            yield lineno, match.group(0)
+            ident = match.group(0)
+            if "VG" in ident or "Vg" in ident:
+                yield lineno, ident
 
 
 def in_scope(path):

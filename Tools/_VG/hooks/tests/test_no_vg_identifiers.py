@@ -96,3 +96,33 @@ def test_ignores_non_target_extensions(run_hook):
     })
     assert rc == 0
     assert decision is None  # .md not in scope
+
+
+def test_deny_leading_vg_class_name(run_hook):
+    """Regression: identifiers starting with VG (e.g., VGChemDispenser) must be caught."""
+    rc, _, _, decision = run_hook(SCRIPT, "Write", {
+        "file_path": "Content.Shared/_VG/Chemistry/VGChemDispenserEnergyComponent.cs",
+        "content": "namespace Content.Shared._VG.Chemistry;\npublic sealed class VGChemDispenserEnergyComponent {}",
+    })
+    assert rc == 0
+    assert decision == "deny"
+
+
+def test_deny_leading_vg_lowercase_g(run_hook):
+    """Regression: identifiers starting with Vg (capitalized) must be caught."""
+    rc, _, _, decision = run_hook(SCRIPT, "Write", {
+        "file_path": "Content.Shared/_VG/Foo.cs",
+        "content": "namespace Content.Shared._VG.Foo;\npublic class VgSystem {}",
+    })
+    assert rc == 0
+    assert decision == "deny"
+
+
+def test_deny_yaml_leading_vg_entity_id(run_hook):
+    """Regression: YAML entity id like VGBeaker (uppercase-start) must be caught."""
+    rc, _, _, decision = run_hook(SCRIPT, "Write", {
+        "file_path": "Resources/Prototypes/_VG/Catalog/Things.yml",
+        "content": "- type: entity\n  id: VGBeaker\n  parent: Beaker\n",
+    })
+    assert rc == 0
+    assert decision == "deny"

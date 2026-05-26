@@ -14,16 +14,27 @@ namespace Content.Server._VG.Medical;
 /// </list>
 /// Mirrors vg13 <c>/obj/item/weapon/reagent_containers/blood/proc/process</c>.
 /// </summary>
-public sealed class BloodPackServerSystem : SharedBloodPackSystem
+public sealed partial class BloodPackServerSystem : SharedBloodPackSystem
 {
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private readonly PuddleSystem _puddle = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private PuddleSystem _puddle = default!;
 
     /// <summary>Units drained per hole per world tick.</summary>
     private const float DrainPerHolePerSecond = 10f;
 
     /// <summary>Accumulates fractional drain amounts between ticks.</summary>
     private readonly Dictionary<EntityUid, float> _drainAccumulator = new();
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<BloodPackComponent, ComponentShutdown>(OnShutdown);
+    }
+
+    private void OnShutdown(EntityUid uid, BloodPackComponent comp, ComponentShutdown args)
+    {
+        _drainAccumulator.Remove(uid);
+    }
 
     public override void Update(float frameTime)
     {

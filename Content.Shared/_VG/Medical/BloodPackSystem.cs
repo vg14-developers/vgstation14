@@ -10,9 +10,9 @@ namespace Content.Shared._VG.Medical;
 /// Mirrors vg13 <c>/obj/item/weapon/reagent_containers/blood/proc/examine</c> and
 /// <c>proc/on_reagent_change</c>.
 /// </summary>
-public abstract class SharedBloodPackSystem : EntitySystem
+public abstract partial class SharedBloodPackSystem : EntitySystem
 {
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
 
     public override void Initialize()
     {
@@ -61,7 +61,7 @@ public abstract class SharedBloodPackSystem : EntitySystem
         args.PushMarkup(Loc.GetString("blood-pack-examine-type", ("bloodType", comp.BloodType)));
     }
 
-    private void OnHoled(Entity<BloodPackComponent> ent, BloodPackHoledEvent args)
+    private void OnHoled(Entity<BloodPackComponent> ent, ref BloodPackHoledEvent args)
     {
         if (ent.Comp.Cut)
             return;

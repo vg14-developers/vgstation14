@@ -68,7 +68,8 @@ public sealed partial class VGChemDispenserEnergySystem : EntitySystem
         if (energy.Energy >= energy.DispenseCost)
         {
             energy.Energy -= energy.DispenseCost;
-            Dirty(parentUid, energy);
+            // No Dirty() — VGChemDispenserEnergyComponent is server-only;
+            // it gates server-side transfer logic and has no client-visible state.
             return;
         }
 
@@ -86,7 +87,7 @@ public sealed partial class VGChemDispenserEnergySystem : EntitySystem
             return;
 
         ent.Comp.Emagged = true;
-        Dirty(ent.Owner, ent.Comp);
+        // No Dirty() on the energy component — it is server-only state.
 
         // Remove the storage whitelist so any reagent container can be inserted,
         // mirroring vg13's emag_act behaviour.
@@ -121,7 +122,7 @@ public sealed partial class VGChemDispenserEnergySystem : EntitySystem
                 var ticks = MathF.Floor(energy.RechargeAccumulator);
                 energy.RechargeAccumulator -= ticks;
                 energy.Energy = MathF.Min(energy.Energy + energy.RechargeRate * ticks, energy.MaxEnergy);
-                Dirty(uid, energy);
+                // No Dirty() — server-only component.
             }
         }
     }

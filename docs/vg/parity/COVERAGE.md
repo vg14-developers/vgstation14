@@ -9,7 +9,7 @@ _Last regenerated **2026-05-26** by `Tools/_VG/parity_charts.py`. Do not edit by
 ```mermaid
 xychart-beta
     title "Coverage % by atom class"
-    x-axis ["obj", "systems"]
+    x-axis ["area", "obj", "mob", "systems"]
     y-axis "Coverage %" 0 --> 100
     bar [50, 50]
 ```
@@ -40,8 +40,11 @@ Entities with the most missing or partial behaviors — useful as PR-sized start
 
 | Class | vg13 path | Missing behaviors |
 |-------|-----------|------------------:|
-| obj | `/obj/item/weapon/reagent_containers/glass/beaker` | 2 |
-| obj | `/obj/machinery/chem_master` | 2 |
-| obj | `/obj/item/weapon/reagent_containers/syringe` | 1 |
-| obj | `/obj/item/weapon/reagent_containers/dropper` | 1 |
-| obj | `/obj/machinery/chem_dispenser` | 1 |
+| obj | `/obj/machinery/sleeper` | 4 |
+| mob | `/mob/living` | 4 |
+| mob | `/mob/living/carbon/human` | 4 |
+| obj | `/obj/item/weapon/reagent_containers/blood` | 3 |
+| obj | `/obj/machinery/chem_dispenser` | 3 |
+| obj | `/obj/machinery/iv_drip` | 3 |
+| obj | `/obj/machinery/biogenerator` | 3 |
+| area | `/area` | 2 |

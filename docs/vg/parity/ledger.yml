@@ -1,13 +1,10 @@
 # Parity ledger - vgstation13 atoms and subsystems vgstation14 should reach
 # parity with.
 #
-# Illustrative draft - the Parity agent will extend and rewrite this file
-# end-to-end via /parity batches. Paths and behaviors here are plausible but
-# not yet verified against the MCP type index; the agent's snapshot_info call
-# will pin vg13_sha to the actual walked SHA.
+# Batch 1 of /parity walk. Paths verified against vg13_sha below.
 ---
-vg13_sha: "0000000"
-last_scan: "2026-05-25"
+vg13_sha: "8f05182163946c4133aa829e5e4ea96c1abc3d37"
+last_scan: "2026-05-26"
 
 systems:
   - id: reagent_metabolism
@@ -32,75 +29,417 @@ systems:
       reagent volume. No equivalent in vgstation14 yet.
 
 entities:
-  - vg13_path: /obj/item/weapon/reagent_containers/glass/beaker
-    ss14_prototype: BeakerVG
+
+  # --- /area base (game-logic procs) ---
+  - vg13_path: /area
+    ss14_prototype: null
     status: partial
     sub_issue: null
-    notes: Beaker exists; throw-impact splash and label printing missing.
+    notes: |
+      The /area base type has power-management procs (powered, power_change,
+      use_power, addStaticPower), fire-alert procs (firealert, CloseFirelocks),
+      and gravity change (gravitychange). SS14 handles these through
+      PoweredLight, ApcPowerReceiver, and Firelock systems - coverage is
+      structural, not a single prototype. Marking partial pending audit of
+      fire-lock and APC systems.
+    behaviors:
+      - vg13_proc: /area/proc/power_change
+        ss14_component: ApcPowerReceiver
+        status: complete
+        notes: Upstream APC system covers this.
+      - vg13_proc: /area/proc/firealert
+        ss14_component: null
+        status: partial
+        notes: Firelock component exists but area-wide fire-alert broadcast needs audit.
+      - vg13_proc: /area/proc/gravitychange
+        ss14_component: GravityGeneratorComponent
+        status: partial
+        notes: Per-area gravity signalling not fully mapped to SS14 gravity system.
+
+  # --- Chemistry containers ---
+  - vg13_path: /obj/item/weapon/reagent_containers
+    ss14_prototype: null
+    status: complete
+    notes: |
+      Base type. SS14 covers via SolutionContainerSystem +
+      FitsInDispenser/RefillableSolution/DrainableSolution component set.
+      No dedicated prototype needed.
+
+  - vg13_path: /obj/item/weapon/reagent_containers/glass
+    ss14_prototype: BaseBeaker
+    status: complete
+    notes: |
+      Glass container base. Covered by BaseBeaker abstract in chemistry.yml.
+      Heat conductivity / temperature overlay not audited.
+
+  - vg13_path: /obj/item/weapon/reagent_containers/glass/beaker
+    ss14_prototype: Beaker
+    status: partial
+    sub_issue: null
+    notes: |
+      Core beaker exists. vg13 throw_impact splashes reagents on target mob -
+      SS14 DamageOnLand/SpillBehavior spills on tile but does not apply
+      reagents to the hit mob. Label printing (attack_self) not implemented.
     behaviors:
       - vg13_proc: /obj/item/weapon/reagent_containers/glass/beaker/proc/on_reagent_change
-        ss14_component: SolutionContainerVisualsComponent
+        ss14_component: SolutionContainerVisuals
         status: complete
       - vg13_proc: /obj/item/weapon/reagent_containers/glass/beaker/proc/throw_impact
         ss14_component: null
         status: missing
-        notes: Should splat contents on impact and apply them to the target tile.
+        notes: |
+          Should apply reagents to the struck mob, not just spill on tile.
+          DamageOnHighSpeedImpact + SpillBehavior exist but only spill to floor.
       - vg13_proc: /obj/item/weapon/reagent_containers/glass/beaker/proc/attack_self
         ss14_component: null
         status: missing
         notes: Hand-relabel UI (print sticker with reagent name).
 
   - vg13_path: /obj/item/weapon/reagent_containers/glass/beaker/large
-    ss14_prototype: BeakerLargeVG
+    ss14_prototype: LargeBeaker
     status: complete
     behaviors:
       - vg13_proc: /obj/item/weapon/reagent_containers/glass/beaker/large/Initialize
         ss14_component: SolutionContainerComponent
         status: complete
 
-  - vg13_path: /obj/item/weapon/reagent_containers/syringe
-    ss14_prototype: null
-    status: missing
-    sub_issue: null
-    notes: No syringe in _VG/ yet. Blocks any injection-based chemistry play.
+  - vg13_path: /obj/item/weapon/reagent_containers/glass/beaker/bluespace
+    ss14_prototype: BluespaceBeaker
+    status: complete
+    notes: Bluespace beaker with large volume (SolutionGinormous) exists.
+
+  - vg13_path: /obj/item/weapon/reagent_containers/glass/beaker/noreact
+    ss14_prototype: CryostasisBeaker
+    status: complete
+    notes: No-react beaker covered by CryostasisBeaker (canReact=false).
 
   - vg13_path: /obj/item/weapon/reagent_containers/dropper
-    ss14_prototype: null
-    status: missing
-    sub_issue: null
+    ss14_prototype: Dropper
+    status: complete
+    notes: |
+      Dropper exists. vg13 injectable_types whitelist (food, seeds, cigarettes)
+      maps to SS14 Injector with ignoreMobs=true.
+    behaviors:
+      - vg13_proc: /obj/item/weapon/reagent_containers/dropper/proc/afterattack
+        ss14_component: InjectorComponent
+        status: complete
+      - vg13_proc: /obj/item/weapon/reagent_containers/dropper/proc/update_icon
+        ss14_component: SolutionContainerVisuals
+        status: complete
 
-  - vg13_path: /obj/machinery/chem_master
-    ss14_prototype: ChemMasterVG
+  - vg13_path: /obj/item/weapon/reagent_containers/syringe
+    ss14_prototype: Syringe
     status: partial
     sub_issue: null
     notes: |
-      ChemMaster machine exists; pill bottle output and patch-printing
-      sub-modes do not. Buffer transfer works.
+      Syringe exists (BaseSyringe/Syringe). vg13 can_draw_blood / handle_draw
+      maps to SyringeDrawMode; handle_inject to SyringeInjectMode. vg13 also
+      has syringestab (melee stab injection) and injectable_types whitelist
+      for non-mob targets - SS14 does not have stab-injection of food/items.
+    behaviors:
+      - vg13_proc: /obj/item/weapon/reagent_containers/syringe/proc/handle_inject
+        ss14_component: InjectorComponent
+        status: complete
+      - vg13_proc: /obj/item/weapon/reagent_containers/syringe/proc/handle_draw
+        ss14_component: InjectorComponent
+        status: complete
+      - vg13_proc: /obj/item/weapon/reagent_containers/syringe/proc/syringestab
+        ss14_component: null
+        status: missing
+        notes: |
+          Melee stab injects reagents into target. SS14 has no equivalent;
+          syringe is not a melee weapon that applies reagents on hit.
+      - vg13_proc: /obj/item/weapon/reagent_containers/syringe/proc/on_reagent_change
+        ss14_component: SolutionContainerVisuals
+        status: complete
+
+  - vg13_path: /obj/item/weapon/reagent_containers/pill
+    ss14_prototype: Pill
+    status: complete
+    notes: |
+      Pill entity exists. vg13 arcane_act / bless (holy water blessing) is
+      niche vg13-specific content; not flagged for parity.
+    behaviors:
+      - vg13_proc: /obj/item/weapon/reagent_containers/pill/proc/ingest
+        ss14_component: EdibleComponent
+        status: complete
+      - vg13_proc: /obj/item/weapon/reagent_containers/pill/proc/try_feed
+        ss14_component: EdibleComponent
+        status: complete
+
+  - vg13_path: /obj/item/weapon/reagent_containers/spray
+    ss14_prototype: SprayBottle
+    status: partial
+    sub_issue: null
+    notes: |
+      Spray bottle exists. vg13 slime_act (drop a slime extract to unlock
+      a new reagent) and the ignore_spray_types whitelist are not present
+      in the SS14 SprayBottle.
+    behaviors:
+      - vg13_proc: /obj/item/weapon/reagent_containers/spray/proc/afterattack
+        ss14_component: SprayComponent
+        status: complete
+      - vg13_proc: /obj/item/weapon/reagent_containers/spray/proc/make_puff
+        ss14_component: SprayComponent
+        status: complete
+      - vg13_proc: /obj/item/weapon/reagent_containers/spray/proc/slime_act
+        ss14_component: null
+        status: missing
+        notes: Drop slime extract into spray bottle to add a new dispensable reagent.
+
+  - vg13_path: /obj/item/weapon/reagent_containers/hypospray
+    ss14_prototype: Hypospray
+    status: complete
+    notes: |
+      Hypospray exists. vg13 reagent_refill (periodic refill of doctor's delight)
+      is a vg13 peculiarity not worth porting. Core inject behavior covered.
+    behaviors:
+      - vg13_proc: /obj/item/weapon/reagent_containers/hypospray/proc/attack
+        ss14_component: HyposprayComponent
+        status: complete
+
+  - vg13_path: /obj/item/weapon/reagent_containers/blood
+    ss14_prototype: null
+    status: missing
+    sub_issue: null
+    notes: |
+      vg13 blood pack is a 200u reagent container that tracks blood type,
+      can develop holes (process tick), and interfaces with IV drips. SS14
+      has no equivalent entity - blood is only a reagent id, not an item.
+      Blocks blood-type transfusion gameplay.
+    behaviors:
+      - vg13_proc: /obj/item/weapon/reagent_containers/blood/proc/fits_in_iv_drip
+        ss14_component: null
+        status: missing
+      - vg13_proc: /obj/item/weapon/reagent_containers/blood/proc/process
+        ss14_component: null
+        status: missing
+        notes: Tick - blood pack develops holes, draining reagents.
+      - vg13_proc: /obj/item/weapon/reagent_containers/blood/proc/on_reagent_change
+        ss14_component: null
+        status: missing
+
+  - vg13_path: /obj/item/weapon/storage/pill_bottle
+    ss14_prototype: PillCanister
+    status: complete
+    notes: |
+      Covered by PillCanister in chemistry.yml. Storage whitelist (pills only)
+      and quick-gather behavior match vg13 functionality.
+
+  # --- Chemistry machinery ---
+  - vg13_path: /obj/machinery/chem_master
+    ss14_prototype: ChemMaster
+    status: partial
+    sub_issue: null
+    notes: |
+      ChemMaster exists. Pill creation (single + bottle) covered.
+      vg13 create_patch (patch-printing sub-mode) has no SS14 equivalent.
+      Slurpmode (large container draining) not verified.
     behaviors:
       - vg13_proc: /obj/machinery/chem_master/proc/transfer_to_buffer
         ss14_component: ChemMasterComponent
         status: complete
       - vg13_proc: /obj/machinery/chem_master/proc/create_pill
         ss14_component: ChemMasterComponent
-        status: partial
-        notes: Single pill works; bottle-of-N output is missing.
+        status: complete
+        notes: Single pill and bottle-of-N both covered upstream.
       - vg13_proc: /obj/machinery/chem_master/proc/create_patch
         ss14_component: null
         status: missing
+        notes: Patch-printing output mode. No SS14 patch item or output mode.
+      - vg13_proc: /obj/machinery/chem_master/proc/on_reagent_change
+        ss14_component: ChemMasterComponent
+        status: complete
 
   - vg13_path: /obj/machinery/chem_dispenser
+    ss14_prototype: ChemDispenser
+    status: partial
+    sub_issue: null
+    notes: |
+      ChemDispenser/ChemDispenserEmpty exist. vg13 has energy-based dispense
+      rationing (energy/max_energy/rechargerate) and slime_act (slime extract
+      unlock of custom reagents) - neither present in SS14 version.
+      SS14 uses jug-based storage instead of energy-limited dispensing.
+    behaviors:
+      - vg13_proc: /obj/machinery/chem_dispenser/proc/dispense_reagent
+        ss14_component: ReagentDispenserComponent
+        status: complete
+      - vg13_proc: /obj/machinery/chem_dispenser/proc/recharge
+        ss14_component: null
+        status: missing
+        notes: Energy regen tick. SS14 uses unlimited jugs instead.
+      - vg13_proc: /obj/machinery/chem_dispenser/proc/slime_act
+        ss14_component: null
+        status: missing
+        notes: Drop a slime extract to unlock a new dispensable reagent.
+      - vg13_proc: /obj/machinery/chem_dispenser/proc/emag_act
+        ss14_component: null
+        status: missing
+        notes: Emag unlocks all reagents.
+
+  - vg13_path: /obj/machinery/reagentgrinder
+    ss14_prototype: ReagentGrinder
+    status: partial
+    sub_issue: null
+    notes: |
+      ReagentGrinder exists. vg13's blend_items list is large and includes
+      non-food items (metal sheets, cable coils, cells, matches) and has
+      per-item reagent yield rates. SS14 Extractable component covers
+      grown/food items but the non-food material grind list needs audit.
+    behaviors:
+      - vg13_proc: /obj/machinery/reagentgrinder/proc/juice
+        ss14_component: ReagentGrinderComponent
+        status: complete
+      - vg13_proc: /obj/machinery/reagentgrinder/proc/grind
+        ss14_component: ReagentGrinderComponent
+        status: partial
+        notes: |
+          Metal sheet, cable coil, cell, match grinding not confirmed in SS14.
+          Food/plant grinding covered.
+
+  - vg13_path: /obj/machinery/smartfridge
+    ss14_prototype: SmartFridge
+    status: complete
+    notes: |
+      SmartFridge and SmartFridgeMedical exist. Accepted-type whitelist,
+      temperature source, and power behaviour all covered upstream.
+
+  - vg13_path: /obj/machinery/iv_drip
     ss14_prototype: null
     status: missing
     sub_issue: null
-    notes: Hard blocker for chemistry round-start play. Should be top priority.
+    notes: |
+      IV drip in vg13 is a portable machine that attaches to a mob and
+      slowly transfers reagents from a connected container. No SS14 equivalent.
+      Blocks bedside IV administration gameplay. Depends on blood pack
+      (reagent container) also being ported.
+    behaviors:
+      - vg13_proc: /obj/machinery/iv_drip/proc/process
+        ss14_component: null
+        status: missing
+        notes: Tick-driven reagent transfer to attached mob.
+      - vg13_proc: /obj/machinery/iv_drip/proc/detach
+        ss14_component: null
+        status: missing
+      - vg13_proc: /obj/machinery/iv_drip/proc/toggle_mode
+        ss14_component: null
+        status: missing
+        notes: Switch between inject and withdraw modes.
 
-  - vg13_path: /obj/structure/reagent_dispensers/watertank
-    ss14_prototype: WaterTankVG
-    status: complete
-
-  - vg13_path: /obj/item/weapon/storage/pill_bottle
+  - vg13_path: /obj/machinery/biogenerator
     ss14_prototype: null
-    status: wont_port
+    status: missing
+    sub_issue: null
+    notes: |
+      Biogenerator converts biomass (food/plants inserted) into points that
+      can be redeemed for leather, cloth, and other organic products. No SS14
+      equivalent. Important for hydroponics/self-sufficiency gameplay loop.
+    behaviors:
+      - vg13_proc: /obj/machinery/biogenerator/proc/activate
+        ss14_component: null
+        status: missing
+        notes: Process inserted organic items into biomass points.
+      - vg13_proc: /obj/machinery/biogenerator/proc/create_product
+        ss14_component: null
+        status: missing
+        notes: Spend points to produce a leather/cloth/etc item.
+      - vg13_proc: /obj/machinery/biogenerator/proc/eject_produce
+        ss14_component: null
+        status: missing
+
+  # --- Medical machinery ---
+  - vg13_path: /obj/machinery/bodyscanner
+    ss14_prototype: MedicalScanner
+    status: partial
+    sub_issue: null
+    notes: |
+      MedicalScanner exists (medical_scanner.yml). vg13 bodyscanner prints
+      a detailed diagnostic (print_diagnostic) including implant detection,
+      per-organ damage, radiation, toxin levels. SS14 MedicalScanner covers
+      basic damage readout but implant detection and per-organ reporting
+      need audit.
+    behaviors:
+      - vg13_proc: /obj/machinery/bodyscanner/proc/process
+        ss14_component: MedicalScannerComponent
+        status: complete
+        notes: Continuous scan while occupied covered.
+      - vg13_proc: /obj/machinery/bodyscanner/proc/print_diagnostic
+        ss14_component: MedicalScannerComponent
+        status: partial
+        notes: SS14 printout exists but organ-level and implant detail not confirmed.
+      - vg13_proc: /obj/machinery/bodyscanner/proc/emag_act
+        ss14_component: null
+        status: missing
+        notes: Emag disables privacy filter, reveals implants to non-medical crew.
+
+  - vg13_path: /obj/machinery/sleeper
+    ss14_prototype: null
+    status: missing
+    sub_issue: null
+    notes: |
+      vg13 sleeper is a powered pod that injects a selected pharmaceutical
+      (inaprovaline, bicaridine, etc.) to its occupant via UI. It also has
+      plugin slots for upgrades. SS14 StasisBed covers stasis but does NOT
+      inject drugs. No SS14 Sleeper equivalent exists.
+    behaviors:
+      - vg13_proc: /obj/machinery/sleeper/proc/inject_chemical
+        ss14_component: null
+        status: missing
+        notes: Core behavior - UI-selected drug injected to occupant.
+      - vg13_proc: /obj/machinery/sleeper/proc/put_mob
+        ss14_component: null
+        status: missing
+      - vg13_proc: /obj/machinery/sleeper/proc/cook
+        ss14_component: null
+        status: missing
+        notes: Emag behavior - overheats the occupant.
+      - vg13_proc: /obj/machinery/sleeper/proc/process
+        ss14_component: null
+        status: missing
+        notes: Tick-driven auto-inject logic.
+
+  - vg13_path: /obj/machinery/optable
+    ss14_prototype: OperatingTable
+    status: complete
+    notes: |
+      Operating table exists (operating_table.yml). vg13 check_victim, Cross,
+      and TryToThrowOnTable covered by Strap/BuckleComponent in SS14.
+
+  - vg13_path: /obj/machinery/stasis_bed
+    ss14_prototype: StasisBed
+    status: partial
+    sub_issue: null
+    notes: |
+      StasisBed exists. vg13 stasis bed calls enter_stasis on the occupant
+      which sets in_stasis=1 and stops metabolic processing. SS14 StasisBed
+      uses HealOnBuckle + AntiRotOnBuckle for a weaker approximation -
+      it does not fully halt reagent metabolism. Full stasis metabolism halt
+      needs audit.
+    behaviors:
+      - vg13_proc: /obj/machinery/stasis_bed/proc/enter_stasis
+        ss14_component: StasisBedComponent
+        status: partial
+        notes: SS14 slows but may not fully halt metabolism.
+      - vg13_proc: /obj/machinery/stasis_bed/proc/go_out
+        ss14_component: StasisBedComponent
+        status: complete
+
+  - vg13_path: /obj/machinery/cryopod
+    ss14_prototype: CryoPod
+    status: partial
+    sub_issue: null
+    notes: |
+      vg13 cryopod is an ancient pod that thaws an NPC with a randomized
+      role. SS14 CryoPod is a full cryo-sleep pod for players to exit the
+      round. Semantically very different. The vg13 NPC-spawner use case is
+      not needed for parity; the player cryo-exit use case is covered.
+      Marking partial as the role-assignment mechanic is vg13-unique.
+
+  # --- Living mobs ---
+  - vg13_path: /mob/living
+    ss14_prototype: null
+    status: partial
+    sub_issue: null
     notes: |
       Generic /obj/item/storage covers this in vgstation14 via the
       Storage component + a pill-bottle prototype yaml. No dedicated
@@ -123,3 +462,65 @@ entities:
       - vg13_proc: /obj/item/weapon/reagent_containers/blood/proc/examine
         ss14_component: BloodPackSystem (ExaminableSolution + range check)
         status: complete
+      /mob/living is the base for all living entities. Key behaviors that
+      need SS14 parity audit - damage types (brute/oxy/tox/fire/clone/brain),
+      stasis handling, disease processing, reagent metabolism, and the full
+      Life() tick. SS14 handles this via MobStateComponent, DamageableComponent,
+      and various body systems. No single prototype - system-level audit needed.
+    behaviors:
+      - vg13_proc: /mob/living/proc/adjustBruteLoss
+        ss14_component: DamageableComponent
+        status: complete
+      - vg13_proc: /mob/living/proc/adjustOxyLoss
+        ss14_component: DamageableComponent
+        status: partial
+        notes: Oxy loss damage type exists; crit-from-oxy thresholds need audit.
+      - vg13_proc: /mob/living/proc/adjustBrainLoss
+        ss14_component: DamageableComponent
+        status: partial
+        notes: Brain loss has no direct SS14 damage type; mapped to Cellular.
+      - vg13_proc: /mob/living/proc/Life
+        ss14_component: null
+        status: partial
+        notes: |
+          vg13 Life() tick drives metabolism, organ processing, disease, fire,
+          and blood. SS14 uses separate systems for each - needs comprehensive
+          audit rather than a single component mapping.
+      - vg13_proc: /mob/living/proc/handle_virus_updates
+        ss14_component: DiseasesComponent
+        status: partial
+        notes: SS14 disease system exists but vg13 virus2 model differs.
+
+  - vg13_path: /mob/living/carbon/human
+    ss14_prototype: null
+    status: partial
+    sub_issue: null
+    notes: |
+      Human mob. SS14 HumanoidAppearanceComponent + species system covers
+      appearance. Organ system (organs/internal_organs), blood handling,
+      embedded objects, skills, mutations are all partially covered or
+      missing. No single prototype to map - system-level.
+    behaviors:
+      - vg13_proc: /mob/living/carbon/human/proc/handle_chemicals_in_body
+        ss14_component: ReagentEffectSystem
+        status: partial
+        notes: Reagent processing exists; per-reagent hooks not all mapped.
+      - vg13_proc: /mob/living/carbon/human/proc/breathe
+        ss14_component: RespiratorComponent
+        status: complete
+      - vg13_proc: /mob/living/carbon/human/proc/handle_blood
+        ss14_component: BloodstreamComponent
+        status: partial
+        notes: Bloodstream exists; vg13 per-type blood-pack interaction not covered.
+      - vg13_proc: /mob/living/carbon/human/proc/handle_embedded_objects
+        ss14_component: EmbeddingComponent
+        status: partial
+        notes: Embedding exists; vg13 periodic bleed-from-embedded not confirmed.
+      - vg13_proc: /mob/living/carbon/human/proc/vomit
+        ss14_component: null
+        status: missing
+        notes: Vomit behavior (from overdose / nausea reagents) not in SS14.
+
+  - vg13_path: /obj/structure/reagent_dispensers/watertank
+    ss14_prototype: WaterTankVG
+    status: complete

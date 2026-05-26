@@ -315,3 +315,7 @@ Resources/MapImages
 
 # vgstation14 — agentic-development design artifacts (specs/plans kept local, not committed)
 /docs/superpowers/
+
+# Claude Code skill state (active-skill marker, bypass log)
+.claude/state/*
+!.claude/state/.gitkeep

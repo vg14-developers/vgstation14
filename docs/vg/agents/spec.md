@@ -69,6 +69,22 @@ tier must be `tier:upstream-edit`. If the change should always win against
 upstream on conflict (fork branding, deleted workflows), the spec must also
 say to add the path to `Tools/_VG/sync-resolutions.txt`.
 
+## Upstream-first check
+
+If the spec proposes a new entity, the **Approach** section must justify why
+upstream attachment is not viable. The default answer should be: it IS
+viable — attach the new component/system to the upstream prototype directly
+rather than creating a parent-pointing variant (`*Vg : parent FooBase`).
+Entity duplication drifts from upstream over time; modifying the upstream
+prototype with a component attachment is the preferred path. See
+AGENTS.md § "Don't duplicate, attach."
+
+Additionally, any entity ids, component class names, or system class names
+introduced by the spec MUST NOT contain uppercase `VG`/`Vg`. The `_VG/`
+folder + `Content.*._VG.*` namespace are the sole markers; identifier
+prefixing is forbidden. See AGENTS.md § "Naming: no `VG`/`Vg` in
+identifiers."
+
 ## Idempotency
 
 Skip any issue already labelled `agent-ready` or that already has a Spec

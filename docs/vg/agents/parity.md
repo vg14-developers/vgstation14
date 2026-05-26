@@ -89,6 +89,30 @@ There is no per-area epic. All PR-sized issues roll up to the pinned
 "Parity Roadmap" issue (maintained by the PM agent) and carry the
 `parity` label.
 
+### Required: vg13 Source citation block
+
+Every proposed issue body MUST include a `## vg13 Source` heading with at
+least one `path.dm:<line>` citation pulled from the MCP tools (`find_proc`,
+`find_var`, `get_type`). This is hook-enforced — issues without it will be
+blocked at `gh issue create` by `Tools/_VG/hooks/require_vg13_source.py`.
+
+Standard format:
+
+```
+## vg13 Source
+- vg13_sha: <from snapshot_info>
+- procs:
+  - code/modules/chemistry/foo.dm:142 (proc/chem_react)
+- types:
+  - /obj/item/weapon/chempatch (code/modules/.../patch.dm:23)
+```
+
+If you cannot cite a specific proc/type from vg13 source, you do not have
+enough evidence to file the issue. Use MCP tools to find the source, or skip
+the atom. Do not bypass with `--label human-curated` unless the issue is
+genuinely human-curated (you are acting as a scribe for a human-filed
+report, not proposing parity work).
+
 ## Approval rule
 
 NEVER run `gh issue create`, `gh issue edit`, apply labels, or write to

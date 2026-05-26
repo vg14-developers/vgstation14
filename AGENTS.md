@@ -22,6 +22,31 @@ additive alternative.**
 - See `docs/vg/divergence-policy.md` for the full contract and
   `docs/vg/design-pillars.md` for why.
 
+### Don't duplicate, attach
+
+To add behavior to an existing upstream entity, attach components to the
+upstream prototype directly. Do not create a parent-pointing variant
+(`*Vg : parent FooBase`) whose only purpose is to add components. Upstream
+rebase conflicts on a modified prototype are acceptable; entity duplication
+that drifts from upstream is not.
+
+This is a judgment call, not hook-enforced. The Spec agent must justify any
+proposed new entity; the Reviewer agent flags duplication patterns.
+
+### Naming: no `VG`/`Vg` in identifiers
+
+Entity IDs, component/system class names, prefab IDs, and YAML ids SHOULD
+NOT carry a vg-style prefix or suffix at all — the `_VG/` folder and
+`Content.*._VG.*` namespace are the sole markers of vg-divergent content. If
+a disambiguating prefix is genuinely unavoidable (e.g., to distinguish from
+an upstream sibling type with the same conceptual name), use lowercase `vg`.
+Uppercase `VG` or `Vg` in any identifier is forbidden under all
+circumstances.
+
+Enforced by `Tools/_VG/hooks/no_vg_identifiers.py` (PreToolUse on
+Write/Edit under `_VG/` subtrees for `.cs`/`.yml`/`.yaml`). Bypass with a
+same-line `# allow-vg: <reason>` or `// allow-vg: <reason>` comment.
+
 ## Porting from vgstation13
 
 vgstation14 brings content over from [vgstation13](https://github.com/vgstation-coders/vgstation13),
@@ -42,6 +67,28 @@ feature:
   [vgstation-coders/vgstation13.5](https://github.com/vgstation-coders/vgstation13.5)
   (Einstein Engines-based). When their issues or PRs cover the same feature,
   cite them in a "prior art" body section.
+
+### Parity issues require vg13 source citations
+
+Every issue filed under the `parity` or `needs-spec` label must include a
+`## vg13 Source` heading citing at least one `path.dm:<line>` location
+pulled from MCP tools (`find_proc`, `find_var`, `get_type`). This prevents
+agents from hallucinating features that don't exist in vg13.
+
+Standard block format:
+
+```
+## vg13 Source
+- vg13_sha: <from snapshot_info>
+- procs:
+  - code/modules/chemistry/foo.dm:142 (proc/chem_react)
+- types:
+  - /obj/item/weapon/chempatch (code/modules/.../patch.dm:23)
+```
+
+Enforced by `Tools/_VG/hooks/require_vg13_source.py` (PreToolUse on
+`gh issue create`). Bypass for genuinely human-curated issues: add
+`--label human-curated`.
 
 ## Build & test
 
@@ -71,8 +118,26 @@ dotnet run --project Content.Client                  # run a local client
 - CI (`Build & Test Debug`) must pass. `VG: Divergence advisory` is
   informational, not a gate.
 - `PreToolUse` hooks in `.claude/settings.json` enforce the rules above for
-  agents: they block `gh pr create` when it targets the wrong repo, and block
-  the broken `gh pr edit` / `gh issue edit` commands.
+  agents: they block `gh pr create` when it targets the wrong repo, block
+  the broken `gh pr edit` / `gh issue edit` commands, block new uppercase
+  `VG`/`Vg` identifiers in `_VG/` content, block parity/`needs-spec` issues
+  without a vg13 source citation, and gate ledger/coverage writes to
+  `/parity` and `/pm` only.
+
+## Parity files ownership
+
+The parity ledger and coverage view have strict ownership rules to prevent
+merge conflicts across parallel agent runs:
+
+- `docs/vg/parity/ledger.yml` is writable only by `/parity` (adds new rows)
+  and `/pm` (curates `notes`, `wont_port`, and `sub_issue` fields). All
+  other agents must treat it as read-only.
+- `docs/vg/parity/COVERAGE.md` is auto-regenerated post-merge by
+  `Tools/_VG/parity_charts.py` in CI. Never hand-edit.
+
+Enforced by `Tools/_VG/hooks/parity_files_guard.py` via a skill marker file
+at `.claude/state/active-skill` (written by `/parity` and `/pm` on entry,
+deleted on exit; treated as stale after 2 hours).
 
 ## Agentic development
 

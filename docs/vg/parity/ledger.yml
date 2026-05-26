@@ -108,18 +108,18 @@ entities:
 
   - vg13_path: /obj/item/weapon/reagent_containers/blood
     ss14_prototype: BloodPack
-    status: missing
+    status: complete
     sub_issue: 143
     behaviors:
       - vg13_proc: /obj/item/weapon/reagent_containers/blood/proc/on_reagent_change
         ss14_component: BloodPackComponent (examine name update)
-        status: missing
+        status: complete
       - vg13_proc: /obj/item/weapon/reagent_containers/blood/proc/fits_in_iv_drip
         ss14_component: FitsInIVDrip
-        status: missing
+        status: complete
       - vg13_proc: /obj/item/weapon/reagent_containers/blood/proc/process
         ss14_component: BloodPackHoleSystem
-        status: missing
+        status: complete
       - vg13_proc: /obj/item/weapon/reagent_containers/blood/proc/examine
         ss14_component: BloodPackSystem (ExaminableSolution + range check)
-        status: missing
+        status: complete

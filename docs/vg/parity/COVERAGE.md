@@ -4,20 +4,20 @@ _Last regenerated **2026-05-26** by `Tools/_VG/parity_charts.py`. Do not edit by
 
 ## Overall
 
-**Overall coverage:** 62.9% across 31 tracked rows — 13 complete, 13 partial, 5 missing, 0 won't-port.
+**Overall coverage:** 66.1% across 31 tracked rows — 14 complete, 13 partial, 4 missing, 0 won't-port.
 
 ```mermaid
 xychart-beta
     title "Coverage % by atom class"
     x-axis ["area", "obj", "mob", "systems"]
     y-axis "Coverage %" 0 --> 100
-    bar [50, 66, 50, 50]
+    bar [50, 70, 50, 50]
 ```
 
 
 ```
 area     ████████████░░░░░░░░░░░░   50.0%  (0/1)
-obj      ████████████████░░░░░░░░   66.0%  (12/25)
+obj      █████████████████░░░░░░░   70.0%  (13/25)
 mob      ████████████░░░░░░░░░░░░   50.0%  (0/2)
 systems  ████████████░░░░░░░░░░░░   50.0%  (1/3)
 ```
@@ -28,7 +28,7 @@ systems  ████████████░░░░░░░░░░░�
 | Class | Coverage | Complete | Partial | Missing | Won't port |
 |-------|---------:|---------:|--------:|--------:|-----------:|
 | area | 50% | 0 | 1 | 0 | 0 |
-| obj | 66% | 12 | 9 | 4 | 0 |
+| obj | 70% | 13 | 9 | 3 | 0 |
 | mob | 50% | 0 | 2 | 0 | 0 |
 | systems | 50% | 1 | 1 | 1 | 0 |
 
@@ -47,8 +47,8 @@ Entities with the most missing or partial behaviors — useful as PR-sized start
 | obj | `/obj/machinery/sleeper` | 4 |
 | mob | `/mob/living` | 4 |
 | mob | `/mob/living/carbon/human` | 4 |
-| obj | `/obj/item/weapon/reagent_containers/blood` | 3 |
 | obj | `/obj/machinery/chem_dispenser` | 3 |
 | obj | `/obj/machinery/iv_drip` | 3 |
 | obj | `/obj/machinery/biogenerator` | 3 |
 | area | `/area` | 2 |
+| obj | `/obj/item/weapon/reagent_containers/glass/beaker` | 2 |

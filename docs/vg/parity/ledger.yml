@@ -199,25 +199,27 @@ entities:
         status: complete
 
   - vg13_path: /obj/item/weapon/reagent_containers/blood
-    ss14_prototype: null
-    status: missing
-    sub_issue: null
+    ss14_prototype: BloodPack
+    status: complete
+    sub_issue: 143
     notes: |
-      vg13 blood pack is a 200u reagent container that tracks blood type,
-      can develop holes (process tick), and interfaces with IV drips. SS14
-      has no equivalent entity - blood is only a reagent id, not an item.
-      Blocks blood-type transfusion gameplay.
+      vg13 blood pack is a 200u reagent container that tracks blood type
+      and interfaces with IV drips. Ported as BloodPack with
+      BloodPackComponent / BloodPackHoleSystem covering hole-development
+      tick behaviour.
     behaviors:
       - vg13_proc: /obj/item/weapon/reagent_containers/blood/proc/fits_in_iv_drip
-        ss14_component: null
-        status: missing
+        ss14_component: FitsInIVDrip
+        status: complete
       - vg13_proc: /obj/item/weapon/reagent_containers/blood/proc/process
-        ss14_component: null
-        status: missing
-        notes: Tick - blood pack develops holes, draining reagents.
+        ss14_component: BloodPackHoleSystem
+        status: complete
       - vg13_proc: /obj/item/weapon/reagent_containers/blood/proc/on_reagent_change
-        ss14_component: null
-        status: missing
+        ss14_component: BloodPackComponent (examine name update)
+        status: complete
+      - vg13_proc: /obj/item/weapon/reagent_containers/blood/proc/examine
+        ss14_component: BloodPackSystem (ExaminableSolution + range check)
+        status: complete
 
   - vg13_path: /obj/item/weapon/storage/pill_bottle
     ss14_prototype: PillCanister

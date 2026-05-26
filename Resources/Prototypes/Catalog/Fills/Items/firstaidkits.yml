@@ -97,7 +97,7 @@
         children:
         - id: MedicatedSuture
         - id: RegenerativeMesh
-        - id: Bloodpack
+        - id: BloodPack
           amount: 2
 
 - type: entity

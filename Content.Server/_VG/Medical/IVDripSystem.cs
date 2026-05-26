@@ -1,3 +1,4 @@
+using Content.Shared._VG.Medical;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components;
@@ -16,7 +17,6 @@ using Robust.Server.GameObjects;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
-using Robust.Shared.Serialization;
 
 namespace Content.Server._VG.Medical;
 
@@ -39,18 +39,6 @@ public sealed class IVDripSystem : EntitySystem
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private TransformSystem _transform = default!;
     [Dependency] private ContainerSystem _containers = default!;
-
-    /// <summary>
-    /// Net-serialisable visual keys for GenericVisualizer in the YAML prototype.
-    /// </summary>
-    [Serializable, NetSerializable]
-    public enum IVDripVisuals : byte
-    {
-        /// <summary>True when a patient is attached.</summary>
-        Hooked,
-        /// <summary>True when in draw mode.</summary>
-        DrawMode,
-    }
 
     public override void Initialize()
     {
@@ -399,7 +387,14 @@ public sealed class IVDripSystem : EntitySystem
         if (!TryComp<AppearanceComponent>(uid, out var appearance))
             return;
 
-        _appearance.SetData(uid, IVDripVisuals.Hooked, comp.AttachedPatient != null, appearance);
-        _appearance.SetData(uid, IVDripVisuals.DrawMode, comp.DrawMode, appearance);
+        var hooked = comp.AttachedPatient != null;
+        var state = (hooked, comp.DrawMode) switch
+        {
+            (false, false) => IVDripVisualState.UnhookedInject,
+            (false, true)  => IVDripVisualState.UnhookedDraw,
+            (true,  false) => IVDripVisualState.HookedInject,
+            (true,  true)  => IVDripVisualState.HookedDraw,
+        };
+        _appearance.SetData(uid, IVDripVisuals.State, state, appearance);
     }
 }

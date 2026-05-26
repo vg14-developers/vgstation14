@@ -18,10 +18,12 @@
       map: ["baseLayer"]
   - type: GenericVisualizer
     visuals:
-      enum.Content.Server._VG.Medical.IVDripSystem+IVDripVisuals.Hooked:
+      enum.Content.Shared._VG.Medical.IVDripVisuals.State:
         baseLayer:
-          True: { state: hooked_inject }
-          False: { state: unhooked_inject }
+          UnhookedInject: { state: unhooked_inject }
+          UnhookedDraw:   { state: unhooked_draw }
+          HookedInject:   { state: hooked_inject }
+          HookedDraw:     { state: hooked_draw }
   - type: Appearance
   - type: ContainerContainer
     containers:

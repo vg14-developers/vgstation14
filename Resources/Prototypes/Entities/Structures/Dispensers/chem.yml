@@ -16,6 +16,7 @@
       - ChemDispensable
   - type: ApcPowerReceiver
   - type: ExtensionCableReceiver
+  - type: ChemDispenserEnergy
   - type: Destructible
     thresholds:
     - trigger:

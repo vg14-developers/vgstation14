@@ -5,7 +5,7 @@ using Robust.Shared.GameObjects;
 namespace Content.Server._VG.Medical;
 
 /// <summary>
-/// Server-side component for the VG IV drip machine.
+/// Server-side component for the IV drip machine.
 /// Holds a reagent container in a ContainerSlot, attaches to a patient entity,
 /// and on each ~2 s tick either injects reagents into the patient's bloodstream
 /// or draws blood from it into the container.

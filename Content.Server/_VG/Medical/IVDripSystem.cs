@@ -22,7 +22,7 @@ using Robust.Shared.Localization;
 namespace Content.Server._VG.Medical;
 
 /// <summary>
-/// Drives the VG IV drip machine:
+/// Drives the IV drip machine:
 ///   - Accepts a reagent container via InteractUsing.
 ///   - Attaches to a patient via DragDropTarget.
 ///   - On each ~2 s tick, injects reagents into the patient or draws blood out.

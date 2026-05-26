@@ -1,10 +1,10 @@
-# VG IV Drip Machine
+# IV Drip Machine
 # Port of /obj/machinery/iv_drip from vgstation13.
 # Transfers reagents into or draws blood from an attached patient on a ~2 s tick.
 # No power requirement. Portable — not anchored.
 
 - type: entity
-  id: IVDripVG
+  id: IVDrip
   parent: BaseStructureDynamic
   name: IV drip
   description: A portable medical device that injects reagents into a patient's bloodstream, or draws blood for storage. Drag a patient onto it to attach them. Click with a beaker to insert reagents.

@@ -44,16 +44,6 @@ def deny(reason):
     sys.exit(0)
 
 
-def _decode_escape_sequences(s):
-    """Expand literal \\n, \\t, \\r sequences (produced by Python repr()) into real chars.
-
-    When a multiline string is embedded in a shell command via f-string with !r,
-    shlex.split sees the string with literal backslash-n rather than real newlines.
-    This restores them so that regex anchors like ^ work correctly under MULTILINE.
-    """
-    return s.replace("\\n", "\n").replace("\\t", "\t").replace("\\r", "\r")
-
-
 def extract_labels_and_body(command):
     """Return (labels: set[str], body: str | None) from a parsed `gh issue create` command."""
     try:
@@ -74,11 +64,11 @@ def extract_labels_and_body(command):
             i += 1
             continue
         if tok == "--body" and i + 1 < len(tokens):
-            body = _decode_escape_sequences(tokens[i + 1])
+            body = tokens[i + 1]
             i += 2
             continue
         if tok.startswith("--body="):
-            body = _decode_escape_sequences(tok.split("=", 1)[1])
+            body = tok.split("=", 1)[1]
             i += 1
             continue
         if tok == "--body-file" and i + 1 < len(tokens):

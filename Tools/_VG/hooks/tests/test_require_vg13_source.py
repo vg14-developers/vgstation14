@@ -1,4 +1,5 @@
 """Tests for require_vg13_source.py hook."""
+import shlex
 
 SCRIPT = "require_vg13_source.py"
 
@@ -36,35 +37,35 @@ def test_allow_human_curated_bypass(run_hook):
 
 def test_deny_parity_label_without_citation_block(run_hook):
     rc, _, _, decision = run_hook(SCRIPT, "Bash", {
-        "command": f"gh issue create --title 'Foo' --label parity --body {NO_HEADING_BODY!r}",
+        "command": f"gh issue create --title 'Foo' --label parity --body {shlex.quote(NO_HEADING_BODY)}",
     })
     assert decision == "deny"
 
 
 def test_deny_needs_spec_label_without_citation(run_hook):
     rc, _, _, decision = run_hook(SCRIPT, "Bash", {
-        "command": f"gh issue create --title 'Foo' --label needs-spec --body {NO_HEADING_BODY!r}",
+        "command": f"gh issue create --title 'Foo' --label needs-spec --body {shlex.quote(NO_HEADING_BODY)}",
     })
     assert decision == "deny"
 
 
 def test_deny_heading_present_but_no_path_line(run_hook):
     rc, _, _, decision = run_hook(SCRIPT, "Bash", {
-        "command": f"gh issue create --title 'Foo' --label parity --body {NO_CITATION_BODY!r}",
+        "command": f"gh issue create --title 'Foo' --label parity --body {shlex.quote(NO_CITATION_BODY)}",
     })
     assert decision == "deny"
 
 
 def test_allow_valid_citation(run_hook):
     rc, _, _, decision = run_hook(SCRIPT, "Bash", {
-        "command": f"gh issue create --title 'Foo' --label parity --body {VALID_BODY!r}",
+        "command": f"gh issue create --title 'Foo' --label parity --body {shlex.quote(VALID_BODY)}",
     })
     assert decision is None
 
 
 def test_allow_label_with_equals_syntax(run_hook):
     rc, _, _, decision = run_hook(SCRIPT, "Bash", {
-        "command": f"gh issue create --title 'Foo' --label=parity --body {VALID_BODY!r}",
+        "command": f"gh issue create --title 'Foo' --label=parity --body {shlex.quote(VALID_BODY)}",
     })
     assert decision is None
 

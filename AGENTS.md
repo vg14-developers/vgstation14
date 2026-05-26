@@ -110,6 +110,12 @@ dotnet run --project Content.Client                  # run a local client
   upstream `space-wizards/space-station-14`. Always pass `--repo
   vg14-developers/vgstation14` to `gh pr create`; without it the GitHub CLI
   defaults to the upstream parent repo.
+- All other `gh` calls have the same trap: from a fork checkout `gh issue
+  list`, `gh pr list`, `gh release ...`, `gh api repos/...`, etc. resolve to
+  the upstream parent unless you pass `--repo vg14-developers/vgstation14`
+  (or embed the fork in the API path). Never run a `gh` command without it.
+- Never `git push upstream` or `git pull upstream`. The `upstream` remote
+  points at space-wizards; read-only `git fetch upstream` is fine.
 - One PR = one issue-sized change.
 - Label the PR `tier:additive` or `tier:upstream-edit`.
 - Edit PRs and issues with the REST API (`gh api`) — `gh pr edit` and
@@ -118,11 +124,14 @@ dotnet run --project Content.Client                  # run a local client
 - CI (`Build & Test Debug`) must pass. `VG: Divergence advisory` is
   informational, not a gate.
 - `PreToolUse` hooks in `.claude/settings.json` enforce the rules above for
-  agents: they block `gh pr create` when it targets the wrong repo, block
-  the broken `gh pr edit` / `gh issue edit` commands, block new uppercase
-  `VG`/`Vg` identifiers in `_VG/` content, block parity/`needs-spec` issues
-  without a vg13 source citation, and gate ledger/coverage writes to
-  `/parity` and `/pm` only.
+  agents: they block any `gh` command (or explicit URL/path) that would
+  touch the upstream `space-wizards/space-station-14` repo and any
+  `git push` / `git pull` against the `upstream` remote
+  (`Tools/_VG/hooks/forbid_upstream_repo.py`); block the broken
+  `gh pr edit` / `gh issue edit` commands; block new uppercase `VG`/`Vg`
+  identifiers in `_VG/` content; block parity/`needs-spec` issues without a
+  vg13 source citation; and gate ledger/coverage writes to `/parity` and
+  `/pm` only.
 
 ## Parity files ownership
 

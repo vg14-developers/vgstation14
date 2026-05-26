@@ -1,6 +1,6 @@
 # Parity coverage
 
-_Last regenerated **2026-05-26** by `Tools/_VG/parity_charts.py`. Do not edit by hand; the post-merge CI job rewrites this file._
+_Last regenerated **2026-05-26** by `Tools/_VG/parity_charts.py` (run by `/parity` and `/pm`). Do not edit by hand; the next agent run will overwrite it._
 
 ## Overall
 

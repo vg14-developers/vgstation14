@@ -5,19 +5,20 @@ Reads `docs/vg/parity/ledger.yml`, validates it against schema.json,
 computes per-atom-class coverage metrics, and writes a single
 human-readable COVERAGE.md with mermaid charts and tables.
 
-Usage:
-    python Tools/_VG/parity_charts.py            # regenerate in place
-    python Tools/_VG/parity_charts.py --check    # exit 1 if regen would change anything
+Run by the `/parity` and `/pm` agents after they touch the ledger. No CI
+job invokes this script; feature PRs are not expected to keep COVERAGE.md
+current.
 
-Dependencies: pyyaml, jsonschema. Installed by the CI workflow.
+Usage:
+    python Tools/_VG/parity_charts.py    # regenerate in place
+
+Dependencies: pyyaml, jsonschema.
 """
 from __future__ import annotations
 
-import argparse
 import datetime as dt
 import sys
 from dataclasses import dataclass, field
-from pathlib import Path
 
 from parity_ledger import ATOM_CLASSES, PARITY_DIR, REPO_ROOT, atom_class, load_ledger
 
@@ -207,8 +208,9 @@ def render(data: dict) -> str:
     parts: list[str] = [
         "# Parity coverage",
         "",
-        f"_Last regenerated **{today}** by `Tools/_VG/parity_charts.py`. "
-        "Do not edit by hand; the post-merge CI job rewrites this file._",
+        f"_Last regenerated **{today}** by `Tools/_VG/parity_charts.py` "
+        "(run by `/parity` and `/pm`). Do not edit by hand; the next agent "
+        "run will overwrite it._",
         "",
         "## Overall",
         "",
@@ -236,23 +238,8 @@ def render(data: dict) -> str:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--check", action="store_true", help="Exit 1 if COVERAGE.md would change.")
-    args = ap.parse_args()
-
     data = load_ledger()
     rendered = render(data)
-
-    if args.check:
-        existing = OUTPUT_PATH.read_text(encoding="utf-8") if OUTPUT_PATH.exists() else ""
-        if existing != rendered:
-            print(
-                f"COVERAGE.md is out of date. Run: python {Path(__file__).relative_to(REPO_ROOT)}",
-                file=sys.stderr,
-            )
-            return 1
-        return 0
-
     OUTPUT_PATH.write_text(rendered, encoding="utf-8")
     print(f"Wrote {OUTPUT_PATH.relative_to(REPO_ROOT)}.")
     return 0

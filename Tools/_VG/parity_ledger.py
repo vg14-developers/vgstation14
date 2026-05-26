@@ -1,9 +1,8 @@
 """Shared ledger-loading helpers for the parity tooling.
 
-`parity_charts.py` and `parity_project_sync.py` both read
-`docs/vg/parity/ledger.yml`, both validate it against `schema.json`, and
-both need the wont_port-reason rule. Centralising it here keeps the two
-scripts honest about what a "valid ledger row" looks like.
+Reads `docs/vg/parity/ledger.yml` and validates it against `schema.json`.
+The wont_port-requires-notes rule lives in the schema (`$defs/wont_port_requires_notes`);
+this module just runs the schema validator.
 """
 from __future__ import annotations
 
@@ -54,13 +53,6 @@ def load_ledger() -> dict:
             for e in errors
         )
         raise SystemExit(f"{LEDGER_PATH.name} failed schema validation:\n{msgs}")
-
-    for row in data.get("entities", []) + data.get("systems", []):
-        if row.get("status") == "wont_port" and not row.get("notes", "").strip():
-            ident = row.get("vg13_path") or row.get("id")
-            raise SystemExit(
-                f"{LEDGER_PATH.name}: row {ident!r} is wont_port but has no notes; explain the decision."
-            )
     return data
 
 

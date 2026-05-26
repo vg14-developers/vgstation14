@@ -24,8 +24,11 @@ namespace Content.Server._VG.Medical.Sleeper;
 /// patient's bloodstream, runs the UI refresh tick, and applies emag damage.
 /// vg13 parity: code/game/machinery/Sleeper.dm.
 /// </summary>
-public sealed class SleeperSystem : SharedSleeperSystem
+public sealed partial class SleeperSystem : SharedSleeperSystem
 {
+    private static readonly ProtoId<DamageTypePrototype> HeatDamageType = "Heat";
+    private static readonly ProtoId<DamageTypePrototype> PoisonDamageType = "Poison";
+
     [Dependency] private ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private HealthAnalyzerSystem _healthAnalyzer = default!;
@@ -148,9 +151,9 @@ public sealed class SleeperSystem : SharedSleeperSystem
     {
         // Antagonist content — emagged sleepers cook and poison their occupants.
         var damage = new DamageSpecifier();
-        if (_proto.TryIndex<DamageTypePrototype>("Heat", out var heat))
+        if (_proto.TryIndex(HeatDamageType, out var heat))
             damage.DamageDict.Add(heat.ID, 3);
-        if (_proto.TryIndex<DamageTypePrototype>("Poison", out var poison))
+        if (_proto.TryIndex(PoisonDamageType, out var poison))
             damage.DamageDict.Add(poison.ID, 1);
 
         if (damage.DamageDict.Count == 0)

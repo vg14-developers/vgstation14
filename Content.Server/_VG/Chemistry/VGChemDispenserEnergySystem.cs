@@ -1,0 +1,128 @@
+using Content.Server.Chemistry.Components;
+using Content.Server.Power.Components;
+using Content.Server.Power.EntitySystems;
+using Content.Shared.Chemistry.Components;
+using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Emag.Systems;
+using Content.Shared.Storage;
+
+namespace Content.Server._VG.Chemistry;
+
+/// <summary>
+/// Manages the energy pool and emag-unlock behaviour for chemical dispensers.
+/// Parity with vgstation13's <c>chem_dispenser.dm</c> energy system.
+/// </summary>
+public sealed partial class VGChemDispenserEnergySystem : EntitySystem
+{
+    [Dependency] private EmagSystem _emag = default!;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        // Automatically attach VGChemDispenserEnergyComponent to powered reagent
+        // dispensers when they initialise — additive, no upstream YAML edits needed.
+        SubscribeLocalEvent<ReagentDispenserComponent, ComponentInit>(OnReagentDispenserInit);
+
+        // Gate transfers originating from reagent containers stored inside the dispenser.
+        SubscribeLocalEvent<DrainableSolutionComponent, SolutionTransferAttemptEvent>(OnTransferAttempt);
+
+        // Emag handling.
+        SubscribeLocalEvent<VGChemDispenserEnergyComponent, GotEmaggedEvent>(OnEmagged);
+    }
+
+    /// <summary>
+    /// Adds <see cref="VGChemDispenserEnergyComponent"/> to any powered reagent dispenser on
+    /// initialisation, so the energy pool is present without editing upstream YAML.
+    /// </summary>
+    private void OnReagentDispenserInit(Entity<ReagentDispenserComponent> ent, ref ComponentInit args)
+    {
+        // Only apply to powered dispensers (chem dispensers have ApcPowerReceiverComponent;
+        // hand-held or unpowered variants do not).
+        if (!HasComp<ApcPowerReceiverComponent>(ent.Owner))
+            return;
+
+        EnsureComp<VGChemDispenserEnergyComponent>(ent.Owner);
+    }
+
+    /// <summary>
+    /// Intercepts every solution transfer whose SOURCE entity is stored inside a
+    /// dispenser that has a <see cref="VGChemDispenserEnergyComponent"/>.
+    /// If energy is zero the transfer is cancelled with a localised reason string.
+    /// </summary>
+    private void OnTransferAttempt(Entity<DrainableSolutionComponent> source, ref SolutionTransferAttemptEvent args)
+    {
+        // Only gate when this entity is the SOURCE of the transfer.
+        // The output beaker also has DrainableSolutionComponent and is also
+        // parented to the dispenser entity, so we must check args.From to avoid
+        // double-gating or incorrectly gating the target side.
+        if (source.Owner != args.From)
+            return;
+
+        // Reagent containers stored in StorageComponent are transform-parented
+        // to the storage entity, which in this case is the dispenser.
+        var parentUid = Transform(source.Owner).ParentUid;
+        if (!TryComp<VGChemDispenserEnergyComponent>(parentUid, out var energy))
+            return;
+
+        if (energy.Energy >= energy.DispenseCost)
+        {
+            energy.Energy -= energy.DispenseCost;
+            Dirty(parentUid, energy);
+            return;
+        }
+
+        // No energy — cancel the transfer and show a reason in the popup.
+        args.Cancel(Loc.GetString("vg-chem-dispenser-no-energy"));
+    }
+
+    private void OnEmagged(Entity<VGChemDispenserEnergyComponent> ent, ref GotEmaggedEvent args)
+    {
+        if (!_emag.CompareFlag(args.Type, EmagType.Interaction))
+            return;
+
+        // Already emagged — reject without consuming an emag charge.
+        if (ent.Comp.Emagged)
+            return;
+
+        ent.Comp.Emagged = true;
+        Dirty(ent.Owner, ent.Comp);
+
+        // Remove the storage whitelist so any reagent container can be inserted,
+        // mirroring vg13's emag_act behaviour.
+        if (TryComp<StorageComponent>(ent.Owner, out var storage))
+        {
+            storage.Whitelist = null;
+            Dirty(ent.Owner, storage);
+        }
+
+        args.Handled = true;
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var query = EntityQueryEnumerator<VGChemDispenserEnergyComponent>();
+        while (query.MoveNext(out var uid, out var energy))
+        {
+            if (energy.Energy >= energy.MaxEnergy)
+                continue;
+
+            // Only recharge when powered.
+            if (!this.IsPowered(uid, EntityManager))
+                continue;
+
+            energy.RechargeAccumulator += frameTime;
+
+            // Recharge in whole-second increments to avoid float precision drift.
+            if (energy.RechargeAccumulator >= 1f)
+            {
+                var ticks = MathF.Floor(energy.RechargeAccumulator);
+                energy.RechargeAccumulator -= ticks;
+                energy.Energy = MathF.Min(energy.Energy + energy.RechargeRate * ticks, energy.MaxEnergy);
+                Dirty(uid, energy);
+            }
+        }
+    }
+}

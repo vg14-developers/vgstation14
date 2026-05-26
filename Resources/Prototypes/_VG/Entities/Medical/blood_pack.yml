@@ -43,6 +43,8 @@
   - type: BloodPack
     bloodType: "O+"
   - type: Damageable
+  - type: Injurable
+    damageContainer: Inorganic
   - type: Spillable
     solution: solution
   - type: Appearance

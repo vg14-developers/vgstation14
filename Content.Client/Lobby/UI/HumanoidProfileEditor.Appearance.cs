@@ -37,16 +37,6 @@ public sealed partial class HumanoidProfileEditor
         SpeciesInfoButton.StyleIdentifier = style;
     }
 
-    private void UpdateGenderControls()
-    {
-        if (Profile == null)
-        {
-            return;
-        }
-
-        PronounsButton.SelectId((int)Profile.Gender);
-    }
-
     private void UpdateAgeEdit()
     {
         AgeEdit.Text = Profile?.Age.ToString() ?? "";
@@ -215,14 +205,7 @@ public sealed partial class HumanoidProfileEditor
                 break;
         }
 
-        UpdateGenderControls();
         _markingsModel.SetOrganSexes(newSex);
-        ReloadPreview();
-    }
-
-    private void SetGender(Gender newGender)
-    {
-        Profile = Profile?.WithGender(newGender);
         ReloadPreview();
     }
 

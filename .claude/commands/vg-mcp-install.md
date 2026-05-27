@@ -1,8 +1,8 @@
 ---
-description: Install the vgstation13 MCP server into the user's Claude Code config
+description: Install the ss13 MCP server into the user's Claude Code config
 ---
 
-Act as the **vg-mcp-install** assistant. Ensure the `vgstation13` MCP server is
+Act as the **vg-mcp-install** assistant. Ensure the `ss13` MCP server is
 wired into the user's Claude Code MCP config so future agent invocations can
 call its tools.
 
@@ -27,16 +27,15 @@ the entry **user-level** (available in every Claude Code session).
 3. Read `~/.claude/mcp_servers.json` (create it as `{"mcpServers": {}}`
    if it doesn't exist).
 
-4. Merge in this entry under `mcpServers.vgstation13`, preserving any
+4. Merge in this entry under `mcpServers.ss13`, preserving any
    other servers:
    ```json
    {
-     "vgstation13": {
+     "ss13": {
        "command": "uvx",
        "args": [
          "--from",
-         "git+https://github.com/vg14-developers/vgstation13-mcp",
-         "vgstation13-mcp"
+         "git+https://github.com/vg14-developers/ss13-mcp"
        ]
      }
    }
@@ -45,18 +44,19 @@ the entry **user-level** (available in every Claude Code session).
 5. Tell the user:
    - Reload Claude Code (`/clear` or restart the CLI).
    - The **first** MCP tool call kicks off a one-time setup that takes
-     roughly 20–30 minutes: `uvx` clones `vgstation13-mcp`, downloads
+     roughly 20–30 minutes: `uvx` clones `ss13-mcp`, downloads
      `dmm-tools`, fetches the wiki tarball, and builds the DM type index.
      Subsequent launches start in seconds from the cached snapshot
-     (`~/.cache/vgstation13-mcp` on Linux,
-     `~/Library/Caches/vgstation13-mcp` on macOS).
+     (`~/.cache/ss13-mcp` on Linux,
+     `~/Library/Caches/ss13-mcp` on macOS).
    - No browser flow, no token, no secrets — everything runs locally.
 
 ## Idempotency
 
-If `mcpServers.vgstation13` already matches the entry above, report
+If `mcpServers.ss13` already matches the entry above, report
 "already installed" and exit. If it points elsewhere (e.g. an old hosted
-URL from before the local-launch pivot), ask before overwriting.
+URL from before the local-launch pivot, or the legacy `vgstation13` key),
+ask before overwriting.
 
 ## Hard rule
 

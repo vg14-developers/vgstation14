@@ -260,6 +260,7 @@ public abstract partial class SharedMoverController
         tileMovement.CurrentSlideMoveButtons = mover.HeldMoveButtons;
         tileMovement.LastTickLocalCoordinates = localPosition;
         tileMovement.CurrentSlideSpeed = movementSpeed;
+        tileMovement.BlockedThisSlide = false;
     }
 
     private void ApplySlideVelocity(
@@ -314,10 +315,17 @@ public abstract partial class SharedMoverController
         var minDurationPassed = elapsed >= TimeSpan.FromSeconds(minPressedTime);
         var noProgress = tileMovement.LastTickLocalCoordinates != null &&
                          xform.LocalPosition.EqualsApprox(tileMovement.LastTickLocalCoordinates.Value, tileMovement.DestinationTolerance / TileSlideNoProgressDivisor);
+        if (noProgress)
+            tileMovement.BlockedThisSlide = true;
         var hardDurationLimitPassed = elapsed >= TimeSpan.FromSeconds(minPressedTime) * tileMovement.HardDurationLimitMultiplier;
 
+        // BlockedThisSlide latches the moment noProgress first trips. Without it, a key release
+        // on the same tick the body resumes a tiny shove east (after a hardDuration-restart loop
+        // against a wall) leaves the slide active for another 2-3 ticks until noProgress trips
+        // *again* — and the deferred snap then jumps the mob by ~0.35 tiles, cancelling any
+        // doAfter (climb, etc.) the player started immediately after bumping the obstacle.
         return reachedDestination
-               || (stoppedPressing && (minDurationPassed || noProgress))
+               || (stoppedPressing && (minDurationPassed || noProgress || tileMovement.BlockedThisSlide))
                || hardDurationLimitPassed;
     }
 

@@ -52,6 +52,16 @@ public sealed partial class TileMovementComponent : Component
     public Vector2? LastTickLocalCoordinates;
 
     /// <summary>
+    /// Latches true the first tick a slide is detected as making no progress (pinned against
+    /// geometry). Lets the key-release path end the slide on the same tick the player lifts the
+    /// button — otherwise the slide stays active until noProgress trips a second time, and the
+    /// deferred snap-to-tile cancels any doAfter (e.g. climbing the obstacle they just bumped
+    /// into) that started in the meantime.
+    /// </summary>
+    [AutoNetworkedField]
+    public bool BlockedThisSlide;
+
+    /// <summary>
     /// Slide speed used by the kinematic body while a tile slide is in progress. Set at slide
     /// start from <see cref="MovementSpeedModifierComponent"/> (walk or sprint depending on
     /// which the held input maps to), so the per-tile time and downstream physics consumers

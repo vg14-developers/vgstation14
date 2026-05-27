@@ -10,6 +10,7 @@ using Content.Server.Atmos.EntitySystems;
 using Content.Server.Construction.Components;
 using Content.Server.Gravity;
 using Content.Server.Power.Components;
+using Content.Shared._VG.Movement.Components;
 using Content.Shared.Atmos;
 using Content.Shared.CombatMode;
 using Content.Shared.Construction.Prototypes;
@@ -1627,6 +1628,25 @@ public abstract partial class InteractionTest
         await RunSeconds(seconds);
         await SetMovementKey(dir, BoundKeyState.Up);
         await RunTicks(1);
+        // /vg/ tile-locked movement defers the end-of-slide snap until the next tile-movement
+        // tick after the key release is observed on the server. Without this wait the snap
+        // would land *after* a doAfter started by the very next test action (e.g. climbing the
+        // wall the player just bumped into), and the 0.3-tile snap-back would cancel it.
+        await WaitForTileSlideToEnd();
+    }
+
+    /// <summary>
+    /// Spin up to a few ticks until the player's tile-locked slide (if any) has terminated.
+    /// No-op for mobs without <see cref="TileMovementComponent"/>. Caps at 30 ticks so a stuck
+    /// slide can't hang the test — that's already the territory of the hard-duration guard.
+    /// </summary>
+    private async Task WaitForTileSlideToEnd()
+    {
+        if (!SEntMan.TryGetComponent(SPlayer, out TileMovementComponent? tile))
+            return;
+
+        for (var i = 0; i < 30 && tile.SlideActive; i++)
+            await RunTicks(1);
     }
 
     #endregion

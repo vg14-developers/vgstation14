@@ -183,6 +183,12 @@ public abstract partial class SharedMoverController : VirtualController
             || !PhysicsQuery.TryComp(uid, out var physicsComponent)
             || PullableQuery.TryGetComponent(uid, out var pullable) && pullable.BeingPulled)
         {
+            // /vg/ tile-locked movement: if the mob lost movement control mid-slide (died on a
+            // mousetrap, got buckled, got pulled), end the slide so the velocity set last tick
+            // doesn't keep the now-dead/disabled body drifting toward the slide destination.
+            if (TileMovementQuery.TryGetComponent(uid, out var tileMovement) && tileMovement.SlideActive)
+                EndSlide(uid, tileMovement, mover);
+
             UsedMobMovement[uid] = false;
             return;
         }

@@ -6,9 +6,11 @@ using Content.Server.DoAfter;
 using Content.Server.NPC.Components;
 using Content.Server.NPC.Events;
 using Content.Server.NPC.Pathfinding;
+using Content.Shared._VG.Movement.Components;
 using Content.Shared.CCVar;
 using Content.Shared.Climbing.Systems;
 using Content.Shared.CombatMode;
+using Content.Shared.Gravity;
 using Content.Shared.Interaction;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Events;
@@ -67,12 +69,14 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedCombatModeSystem _combat = default!;
+    [Dependency] private SharedGravitySystem _gravity = default!;
 
     [Dependency] private EntityQuery<FixturesComponent> _fixturesQuery = default!;
     [Dependency] private EntityQuery<MovementSpeedModifierComponent> _modifierQuery = default!;
     [Dependency] private EntityQuery<NpcFactionMemberComponent> _factionQuery = default!;
     [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery = default!;
     [Dependency] private EntityQuery<TransformComponent> _xformQuery = default!;
+    [Dependency] private EntityQuery<TileMovementComponent> _tileMovementQuery = default!;
 
     private ObjectPool<HashSet<EntityUid>> _entSetPool =
         new DefaultObjectPool<HashSet<EntityUid>>(new SetPolicy<EntityUid>());
@@ -405,7 +409,22 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
 
         steering.LastSteerDirection = resultDirection;
         DebugTools.Assert(!float.IsNaN(resultDirection.X));
-        SetDirection(uid, mover, steering, resultDirection, false);
+
+        // /vg/ tile-locked movement: when the mob is grounded with gravity, hand the desired
+        // direction to the tile-movement slide pipeline instead of jamming raw input on the
+        // InputMover (which would fight against tile snapping). TryQueueTileSlide handles the
+        // mover state-clearing internally. Weightless or off-ground mobs (e.g. space carp
+        // drifting between grids) keep using the upstream input path.
+        if (_tileMovementQuery.HasComponent(uid)
+            && !_gravity.IsWeightless(uid)
+            && body.BodyStatus == BodyStatus.OnGround)
+        {
+            _mover.TryQueueTileSlide(uid, resultDirection);
+        }
+        else
+        {
+            SetDirection(uid, mover, steering, resultDirection, false);
+        }
     }
 
     private EntityCoordinates GetCoordinates(PathPoly poly)

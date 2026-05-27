@@ -230,6 +230,22 @@ public abstract partial class SharedMoverController : VirtualController
         // Get current tile def for things like speed/friction mods
         ContentTileDefinition? tileDef = null;
 
+        // /vg/ tile-locked movement: if the mob carries a TileMovementComponent and is grounded
+        // on a real tile, route through the slide-based pipeline instead of free movement.
+        // Weightless / off-ground cases fall through to the upstream branch below so floating mobs
+        // (carp, ghosts moving in space) keep working.
+        if (!weightless && !inAirHelpless && physicsComponent.BodyStatus == BodyStatus.OnGround)
+        {
+            if (MapGridQuery.TryComp(xform.GridUid, out var gridComp)
+                && _mapSystem.TryGetTileRef(xform.GridUid.Value, gridComp, xform.Coordinates, out var tile))
+            {
+                tileDef = (ContentTileDefinition)_tileDefinitionManager[tile.Tile.TypeId];
+            }
+
+            if (HandleTileMovement(uid, mover, xform, physicsComponent, tileDef, relayTarget))
+                return;
+        }
+
         var touching = false;
         // Whether we use tilefriction or not
         if (weightless || inAirHelpless)

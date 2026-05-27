@@ -1,0 +1,124 @@
+#nullable enable
+using System.Numerics;
+using Content.Shared._VG.Movement.Components;
+using Content.Shared.Movement.Systems;
+using Robust.Shared.Maths;
+
+namespace Content.IntegrationTests.Tests.Movement;
+
+/// <summary>
+/// Default-on tile movement for mobs (issue #80). Confirms TileMovementComponent rides on
+/// BaseMob, that holding a direction lands the player on a tile centre, and that walls do
+/// not produce runaway slide state.
+/// </summary>
+public sealed class TileMovementIntegrationTest : MovementTest
+{
+    protected override int Tiles => 5;
+
+    [Test]
+    public async Task PlayerHasTileMovementByDefault()
+    {
+        // Every BaseMob descendant should carry the component without any opt-in plumbing.
+        Assert.That(SEntMan.HasComponent<TileMovementComponent>(SPlayer), Is.True,
+            "MobHuman is missing TileMovementComponent — tile movement is no longer the default for mobs.");
+    }
+
+    [Test]
+    public async Task PlayerSlidesOneTileAndSnapsToCentre()
+    {
+        // Snap to tile center first so the slide has a clean origin regardless of the test
+        // harness's spawn jitter.
+        var pre = Transform.GetWorldPosition(SPlayer);
+        var startCentre = new Vector2(MathF.Floor(pre.X) + 0.5f, MathF.Floor(pre.Y) + 0.5f);
+        await Server.WaitPost(() => Transform.SetWorldPosition(SPlayer, startCentre));
+        await RunTicks(5);
+
+        // Hold east briefly — a single tile at default human sprint speed takes roughly a third
+        // of a second; one second is generous enough to cover the slide plus the snap.
+        await Move(DirectionFlag.East, 1f);
+        // Wait long enough for any in-progress slide to either reach its destination or expire
+        // via the hard-duration guard (~0.7s). RunTicks(5) wasn't enough — slides launched in
+        // the same tick as the key release can persist until they self-terminate.
+        await RunSeconds(1f);
+
+        var post = Transform.GetWorldPosition(SPlayer);
+        var fractX = post.X - MathF.Floor(post.X);
+        var fractY = post.Y - MathF.Floor(post.Y);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(fractX, Is.EqualTo(0.5f).Within(0.05f),
+                "Player did not snap to a tile centre on the X axis after a tile slide.");
+            Assert.That(fractY, Is.EqualTo(0.5f).Within(0.05f),
+                "Player drifted off the original row during tile movement.");
+            Assert.That(post.X - startCentre.X, Is.GreaterThan(0.5f),
+                "Player did not actually advance east during the slide.");
+        });
+
+        var tileMovement = Comp<TileMovementComponent>(Player);
+        Assert.That(tileMovement.SlideActive, Is.False,
+            "Slide should have terminated after the key was released and the tile was reached.");
+    }
+
+    [Test]
+    public async Task SlideAgainstWallDoesNotLeaveSlideStuckOn()
+    {
+        // Snap to a known centre adjacent to the right-side wall so the next eastward slide
+        // is guaranteed to collide. AddWalls = true gives us a wall at x = Tiles.
+        var pre = Transform.GetWorldPosition(SPlayer);
+        var centre = new Vector2(MathF.Floor(pre.X) + 0.5f, MathF.Floor(pre.Y) + 0.5f);
+        var againstWall = centre + new Vector2(Tiles - 1, 0);
+        await Server.WaitPost(() => Transform.SetWorldPosition(SPlayer, againstWall));
+        await RunTicks(5);
+
+        // Push east into the wall for well over the hard-duration limit (~0.7s at sprint speed
+        // * 3x multiplier). The slide must end either by no-progress detection or the hard
+        // duration cap — otherwise tile-stuck mobs would spin forever.
+        await Move(DirectionFlag.East, 2f);
+        // Run a full second after key release so any slide that happened to start in the last
+        // tick before key-up has time to expire via the hard-duration guard (~0.7s budget).
+        await RunSeconds(1f);
+
+        var tileMovement = Comp<TileMovementComponent>(Player);
+        Assert.That(tileMovement.SlideActive, Is.False,
+            "A blocked slide failed to terminate within the hard-duration guard.");
+
+        var post = Transform.GetWorldPosition(SPlayer);
+        var fractX = post.X - MathF.Floor(post.X);
+        Assert.That(fractX, Is.EqualTo(0.5f).Within(0.1f),
+            "Player came to rest off-centre after colliding with a wall.");
+    }
+
+    [Test]
+    public async Task TryQueueTileSlideSeedsAOneTileSlide()
+    {
+        // NPC steering path: TryQueueTileSlide should seed Origin/Destination one tile away
+        // from the entity's current position, mark the slide active, and dirty the component.
+        // Drives the AI-compat half of issue #80, complementing the player-input tests above.
+        var pre = Transform.GetWorldPosition(SPlayer);
+        var startCentre = new Vector2(MathF.Floor(pre.X) + 0.5f, MathF.Floor(pre.Y) + 0.5f);
+        await Server.WaitPost(() => Transform.SetWorldPosition(SPlayer, startCentre));
+        await RunTicks(5);
+
+        var mover = Server.System<SharedMoverController>();
+        var queued = false;
+        await Server.WaitPost(() => queued = mover.TryQueueTileSlide(SPlayer, Vector2.UnitX));
+        Assert.That(queued, Is.True, "TryQueueTileSlide returned false on a stationary grounded mob.");
+
+        var tileMovement = Comp<TileMovementComponent>(Player);
+        Assert.Multiple(() =>
+        {
+            Assert.That(tileMovement.SlideActive, Is.True,
+                "TryQueueTileSlide did not flip SlideActive on.");
+            Assert.That(tileMovement.Destination.X - tileMovement.Origin.Position.X, Is.EqualTo(1f).Within(0.01f),
+                "Queued slide did not target the tile one east of the seed position.");
+        });
+
+        // A second TryQueueTileSlide on an already-sliding mob must be rejected so two
+        // overlapping destinations don't fight for the same body.
+        var requeued = true;
+        await Server.WaitPost(() => requeued = mover.TryQueueTileSlide(SPlayer, Vector2.UnitX));
+        Assert.That(requeued, Is.False,
+            "TryQueueTileSlide accepted a re-queue while a slide was already active.");
+    }
+}

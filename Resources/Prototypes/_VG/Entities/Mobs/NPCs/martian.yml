@@ -1,6 +1,6 @@
 # Friendly martian NPC port. vg13 source:
 # code/modules/mob/living/carbon/complex/martian/martian.dm
-# Placeholder visuals reuse the goliath rsi (tentacled) until proper art lands.
+# Sprite ported from vg13 icons/mob/martian.dmi.
 
 - type: entity
   parent: [ SimpleMobBase, MobCombat ]
@@ -10,18 +10,18 @@
   components:
   - type: Sprite
     drawdepth: Mobs
-    sprite: Mobs/Aliens/Asteroid/goliath.rsi
+    sprite: _VG/Mobs/Aliens/martian.rsi
     layers:
     - map: ["enum.DamageStateVisualLayers.Base"]
-      state: goliath
+      state: martian
   - type: DamageStateVisuals
     states:
       Alive:
-        Base: goliath
+        Base: martian
       Critical:
-        Base: goliath_dead
+        Base: lying
       Dead:
-        Base: goliath_dead
+        Base: dead
   - type: MovementSpeedModifier
     baseWalkSpeed: 2.5
     baseSprintSpeed: 3.5
@@ -41,6 +41,29 @@
       0: Alive
       100: Critical
       150: Dead
+  - type: Hands
+    showInHands: false
+    canBeStripped: false
+    hands:
+      hand1:
+        location: Left
+      hand2:
+        location: Left
+      hand3:
+        location: Left
+      hand4:
+        location: Right
+      hand5:
+        location: Right
+      hand6:
+        location: Right
+    sortedHands:
+    - hand1
+    - hand2
+    - hand3
+    - hand4
+    - hand5
+    - hand6
   - type: Speech
     speechVerb: Default
     speechSounds: Alto

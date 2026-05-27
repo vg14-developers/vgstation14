@@ -11,8 +11,8 @@ namespace Content.IntegrationTests.Tests._VG;
 /// <summary>
 /// Regression guard for issue #21 — the player-choosable species roster
 /// is curated to match the /vg/station13 set. Upstream species kept in the
-/// codebase (Dwarf, Reptilian, Vulpkanin, Arachnid, Moth) must remain
-/// gated out of character creation via RoundStart=false.
+/// codebase (Dwarf, Reptilian, Vulpkanin, Arachnid, Moth, SlimePerson) must
+/// remain gated out of character creation via RoundStart=false.
 /// </summary>
 [TestFixture]
 [TestOf(typeof(SpeciesPrototype))]
@@ -24,7 +24,6 @@ public sealed class PlayableSpeciesRosterTest : GameTest
     {
         "Human",
         "Vox",
-        "SlimePerson",
         "Diona",
     };
 
@@ -45,8 +44,8 @@ public sealed class PlayableSpeciesRosterTest : GameTest
                 "Round-start species roster has drifted from the curated /vg/ set. " +
                 "If you are adding a species, update ExpectedRoundStartSpecies and " +
                 "review docs/vg/divergence-policy.md. If a previously-gated upstream " +
-                "species (Dwarf/Reptilian/Vulpkanin/Arachnid/Moth) is back in the list, " +
-                "an upstream sync likely re-enabled it.");
+                "species (Dwarf/Reptilian/Vulpkanin/Arachnid/Moth/SlimePerson) is back " +
+                "in the list, an upstream sync likely re-enabled it.");
         });
     }
 

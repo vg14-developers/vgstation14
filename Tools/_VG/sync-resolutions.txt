@@ -49,4 +49,5 @@ path Resources/Prototypes/Species/reptilian.yml                     # roster cur
 path Resources/Prototypes/Species/vulpkanin.yml                     # roster curation
 path Resources/Prototypes/Species/arachnid.yml                      # roster curation
 path Resources/Prototypes/Species/moth.yml                          # roster curation
+path Resources/Prototypes/Species/slime.yml                         # roster curation
 path Resources/Prototypes/Species/species_weights.yml               # roster curation

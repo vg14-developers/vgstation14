@@ -1,0 +1,98 @@
+# Friendly martian NPC port. vg13 source:
+# code/modules/mob/living/carbon/complex/martian/martian.dm
+# Sprite ported from vg13 icons/mob/martian.dmi.
+
+- type: entity
+  parent: [ SimpleMobBase, MobCombat ]
+  id: Martian
+  name: martian
+  description: An alien resembling an overgrown octopus.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _VG/Mobs/Aliens/martian.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: martian
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: martian
+      Critical:
+        Base: lying
+      Dead:
+        Base: dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 3.5
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.40
+        density: 80
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      100: Critical
+      150: Dead
+  - type: Hands
+    showInHands: false
+    canBeStripped: false
+    hands:
+      hand1:
+        location: Left
+      hand2:
+        location: Left
+      hand3:
+        location: Left
+      hand4:
+        location: Right
+      hand5:
+        location: Right
+      hand6:
+        location: Right
+    sortedHands:
+    - hand1
+    - hand2
+    - hand3
+    - hand4
+    - hand5
+    - hand6
+  - type: Speech
+    speechVerb: Default
+    speechSounds: Alto
+  - type: ReplacementAccent
+    accent: martian
+  - type: NoSlip
+  - type: NpcFactionMember
+    factions:
+    - Passive
+  - type: HTN
+    rootTask:
+      task: IdleCompound
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMartian
+  - type: Grammar
+    attributes:
+      gender: epicene
+  - type: InteractionPopup
+    successChance: 0.6
+    interactSuccessString: petting-success-generic
+    interactFailureString: petting-failure-generic
+    interactSuccessSound:
+      path: /Audio/Animals/fox_squeak.ogg
+  - type: Butcherable
+    spawned:
+    - id: FoodMeat
+      amount: 3
+  - type: Tag
+    tags:
+    - CannotSuicide
+    - FootstepSound

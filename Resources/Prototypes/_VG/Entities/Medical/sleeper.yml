@@ -1,6 +1,4 @@
 # vg13 parity: code/game/machinery/Sleeper.dm (sleeper machine).
-# Sprite note: this is a stand-in pointing at the upstream cryopod RSI until a
-# dedicated sleeper.rsi (ported from vg13 cryogenics3.dmi) lands as a follow-up.
 - type: entity
   parent: BaseStructure
   id: Sleeper
@@ -8,19 +6,18 @@
   description: A medical pod for injecting controlled doses of pharmaceuticals directly into a patient's bloodstream.
   components:
   - type: Sprite
-    sprite: Structures/Machines/Medical/cryopod.rsi
+    sprite: _VG/Structures/Machines/Medical/sleeper.rsi
     drawdepth: Mobs
     noRot: true
-    offset: 0, 0.5
     layers:
-    - state: pod-open
+    - state: sleeper-open
       map: [ "enum.SleeperVisualLayers.Base" ]
   - type: GenericVisualizer
     visuals:
       enum.SleeperVisuals.ContainsEntity:
         enum.SleeperVisualLayers.Base:
-          True: { state: pod-on }
-          False: { state: pod-open }
+          True: { state: sleeper-on }
+          False: { state: sleeper-open }
   - type: InteractionOutline
   - type: Transform
     noRot: true

@@ -271,6 +271,9 @@
 
 - type: reaction
   id: Tramadol
+  # Outranks CookingVinegar (Ethanol+Oxygen subset, priority 0) so the full
+  # Inaprovaline+Ethanol+Oxygen mix yields Tramadol instead of Vinegar.
+  priority: 1
   reactants:
     Inaprovaline:
       amount: 1

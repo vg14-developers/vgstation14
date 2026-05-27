@@ -1,3 +1,4 @@
+#nullable enable
 using Content.IntegrationTests.Fixtures;
 using Content.Server._VG.Atmos.Portable;
 using Content.Shared._VG.Atmos.Visuals;

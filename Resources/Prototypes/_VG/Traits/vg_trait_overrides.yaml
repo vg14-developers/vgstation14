@@ -1,0 +1,43 @@
+# vgstation14 - Trait override channel for blocking overpowered positive traits.
+#
+# Issue #84: Players must not be able to trade a minor disability for a
+# powerful innate ability (Shadestep, psychic actions, innate tools, or any
+# other pseudo-wizard ability normally restricted to specific antag/wizard
+# roles).
+#
+# Current state (audit at PR time): upstream Space Station 14 ships no
+# overpowered positive traits. The trait list consists of:
+#
+#   - Disabilities (Cost: 0)  - Blindness, PoorVision, Narcolepsy, Unrevivable,
+#                               Monochromacy, Muted, Paracusia, PainNumbness,
+#                               Hemophilia, ImpairedMobility.
+#   - Quirks       (Cost: 0)  - Pacifist, LightweightDrunk, Snoring.
+#   - SpeechTraits (Cost 1-2) - flavor accents, capped at 2 points via
+#                               the SpeechTraits category's maxTraitPoints.
+#
+# No trait has Cost < 0, so there is no point-granting "disability tax"
+# that could be spent on a positive innate ability. The economy is closed.
+#
+# This file is the additive override channel for when upstream eventually
+# adds overpowered positive traits. Two paths are available:
+#
+# 1) Additive (preferred). If upstream's trait prototype supports duplicate-ID
+#    override at load time, redeclare the offending trait here with a
+#    prohibitive Cost relative to its category's maxTraitPoints (effectively
+#    disabling selection without editing upstream YAML).
+#
+# 2) Upstream edit (fallback). If duplicate-ID override is not supported by
+#    the trait loader (current Robust prototype loader rejects duplicate IDs
+#    with PrototypeLoadException unless explicitly overwriting), edit the
+#    upstream trait YAML directly. The divergence advisory job surfaces the
+#    edit and the lockfile at .github/vg-divergence.lock is regenerated on
+#    merge by the divergence refresh workflow - no hand-edited registry.
+#
+# The PositiveTraitsBlockedTest integration test enforces both the
+# point-economy invariants AND a default-deny allowlist over each trait's
+# Components, Specials, and TraitGear payloads. Adding a flavor disability
+# with a new component requires updating the allowlist in that test:
+#   Content.IntegrationTests/Tests/_VG/PositiveTraitsBlockedTest.cs
+#
+# Override entries should follow the existing trait prototype schema and
+# go below this header.

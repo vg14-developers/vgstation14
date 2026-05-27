@@ -1,0 +1,17 @@
+# Deconstruction-only machine board for the portable air pump.
+# Not wired into a lathe recipe yet; a follow-up issue can add it to the
+# engineering board pack when art / research gating is settled.
+- type: entity
+  id: PortableAirPumpMachineCircuitBoard
+  parent: BaseMachineCircuitboard
+  name: portable air pump machine board
+  description: A machine printed circuit board for a portable air pump.
+  components:
+  - type: Sprite
+    state: engineering
+  - type: MachineBoard
+    prototype: PortableAirPump
+    stackRequirements:
+      Manipulator: 3
+      Cable: 5
+      Glass: 2

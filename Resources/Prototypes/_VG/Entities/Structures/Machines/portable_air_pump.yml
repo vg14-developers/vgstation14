@@ -1,0 +1,117 @@
+# Portable air pump — wheeled, powered atmos device that pumps gas between
+# the tile and an internal reservoir. Mirrors vg13
+# /obj/machinery/portable_atmospherics/powered/pump.
+#
+# Sprite reuses the portable scrubber RSI until a dedicated pump sprite lands;
+# the directional accent layer is shown only in pressurize mode so the two
+# devices remain visually distinguishable at a glance.
+- type: entity
+  id: PortableAirPump
+  parent: [BaseMachinePowered, SmallConstructibleMachine, StructureWheeled]
+  name: portable air pump
+  description: A wheeled atmospherics device that pumps gas to or from the surrounding tile. Anchor it over a connector port to vent its reservoir into the pipe network.
+  components:
+  - type: Transform
+    anchored: false
+  - type: Physics
+    bodyType: Dynamic
+  - type: AtmosDevice
+    joinSystem: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.4
+        density: 100
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Sprite
+    sprite: Structures/Piping/Atmospherics/Portable/portable_scrubber.rsi
+    noRot: true
+    layers:
+    - state: icon
+      map: ["enum.PortableAirPumpVisualLayers.IsRunning"]
+    - state: unlit
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+    - state: draining
+      shader: unshaded
+      visible: false
+      map: ["enum.PortableAirPumpVisualLayers.IsDraining"]
+    - state: draining
+      shader: unshaded
+      visible: true
+      color: "#ff7c4a"
+      map: ["enum.PortableAirPumpVisualLayers.IsReleasing"]
+  - type: PortableAirPump
+    gasMixture:
+      volume: 1250
+      # Pre-filled to ~4500 kPa of 21/79 O2/N2 (matches AirCanister composition scaled to
+      # this volume) so the pump can pressurize tiles immediately on first use without a
+      # tech needing to top it up at a canister first.
+      moles:
+        Oxygen: 484.63
+        Nitrogen: 1823.16
+      temperature: 293.15
+  - type: NodeContainer
+    nodes:
+      port:
+        !type:PortablePipeNode
+        nodeGroupID: Pipe
+        rotationsEnabled: false
+        volume: 1
+  - type: ApcPowerReceiver
+    powerLoad: 2000
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: {visible: true}
+          False: {visible: false}
+  - type: PortableAirPumpVisuals
+    idleState: icon
+    runningState: icon-running
+    readyState: unlit
+    fullState: unlit-full
+  - type: AmbientSound
+    enabled: false
+    volume: -5
+    range: 5
+    sound:
+      path: /Audio/Ambience/Objects/portable_scrubber.ogg
+  - type: Machine
+    board: PortableAirPumpMachineCircuitBoard
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 600
+        behaviors:
+          - !type:DoActsBehavior
+            acts: [ "Destruction" ]
+      - trigger:
+          !type:DamageTrigger
+          damage: 300
+        behaviors:
+          - !type:PlaySoundBehavior
+            sound:
+              collection: MetalBreak
+          - !type:SpawnEntitiesBehavior
+            spawn:
+              SheetSteel1:
+                min: 1
+                max: 3
+              SheetGlass1:
+                min: 1
+                max: 2
+          - !type:DoActsBehavior
+            acts: [ "Destruction" ]

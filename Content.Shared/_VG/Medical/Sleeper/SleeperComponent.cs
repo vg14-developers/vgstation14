@@ -37,6 +37,21 @@ public sealed partial class SleeperComponent : Component
     };
 
     /// <summary>
+    /// Per-reagent category bucket used to group the drug list in the UI.
+    /// Values are arbitrary locale keys (sleeper-category-*) — reagents without
+    /// an entry fall into the "other" bucket so unknown additions still render.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public Dictionary<ProtoId<ReagentPrototype>, string> ReagentCategories = new()
+    {
+        ["Inaprovaline"] = "stabilizer",
+        ["Bicaridine"] = "brute",
+        ["Kelotane"] = "burn",
+        ["Dexalin"] = "oxygen",
+        ["ChloralHydrate"] = "sedative",
+    };
+
+    /// <summary>
     /// Per-reagent bloodstream cap for non-emagged operation. Once the patient
     /// has this much of the selected reagent in their bloodstream the sleeper
     /// refuses to inject more, modelling the vg13 overdose lockout.
@@ -80,6 +95,30 @@ public sealed partial class SleeperComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool Emagged;
+
+    /// <summary>
+    /// Length of the wake cycle in seconds. vg13 default is 6 s at the lowest
+    /// parts tier; upgrades shorten it, but parts upgrading isn't ported yet.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public float WakeCycleDuration = 6f;
+
+    /// <summary>
+    /// When the current wake cycle finishes, or null if no cycle is running.
+    /// Server authoritative — the client uses this to render the progress bar.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public TimeSpan? WakeCycleEndsAt;
+
+    /// <summary>
+    /// Reagents removed from the bloodstream when a wake cycle completes —
+    /// keeps the patient from immediately falling back asleep on chloral.
+    /// </summary>
+    [DataField]
+    public List<ProtoId<ReagentPrototype>> WakeClearsReagents = new()
+    {
+        "ChloralHydrate",
+    };
 
     /// <summary>
     /// Container ref. Populated in <see cref="SharedSleeperSystem"/> on init.

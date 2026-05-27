@@ -288,6 +288,153 @@ public sealed class SleeperTest : GameTest
     }
 
     [Test]
+    public async Task WakeRejectedWithNoOccupant()
+    {
+        EntityUid sleeper = default;
+        await Server.WaitPost(() => sleeper = SSpawn(SleeperProto));
+        await RunTicksSync(1);
+
+        await Server.WaitAssertion(() =>
+        {
+            var entity = new Entity<SleeperComponent>(sleeper, SEntMan.GetComponent<SleeperComponent>(sleeper));
+            Assert.That(_sleeper.TryStartWakeCycle(entity), Is.False,
+                "Wake must fail when the pod is empty.");
+            Assert.That(entity.Comp.WakeCycleEndsAt, Is.Null,
+                "No cycle should be armed when wake is rejected.");
+        });
+    }
+
+    [Test]
+    public async Task WakeRejectedWhenPatientAwake()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid sleeper = default;
+        EntityUid patient = default;
+
+        await Server.WaitPost(() =>
+        {
+            sleeper = SSpawnAtPosition(SleeperProto, map.GridCoords);
+            patient = SSpawnAtPosition(PatientProto, map.GridCoords);
+        });
+
+        await RunTicksSync(1);
+
+        await Server.WaitAssertion(() =>
+        {
+            var entity = new Entity<SleeperComponent>(sleeper, SEntMan.GetComponent<SleeperComponent>(sleeper));
+            _sleeper.InsertOccupant(entity, patient);
+
+            // No SleepingComponent on the patient → CanWake must reject.
+            Assert.That(_sleeper.TryStartWakeCycle(entity), Is.False);
+            Assert.That(entity.Comp.WakeCycleEndsAt, Is.Null);
+        });
+    }
+
+    [Test]
+    public async Task WakeCycleTimerClearsOnElapse()
+    {
+        // Drive the timer path without dragging in SleepingComponent (whose
+        // add/remove cascade trips the pool's "double-removed component" check
+        // on teardown). We arm WakeCycleEndsAt directly and tick the system.
+        var map = await Pair.CreateTestMap();
+        EntityUid sleeper = default;
+        EntityUid patient = default;
+
+        await Server.WaitPost(() =>
+        {
+            sleeper = SSpawnAtPosition(SleeperProto, map.GridCoords);
+            patient = SSpawnAtPosition(PatientProto, map.GridCoords);
+        });
+
+        await RunTicksSync(1);
+
+        await Server.WaitPost(() =>
+        {
+            var comp = SEntMan.GetComponent<SleeperComponent>(sleeper);
+            _sleeper.InsertOccupant((sleeper, comp), patient);
+            // Arm a cycle that has already elapsed — Update should finish it.
+            comp.WakeCycleEndsAt = TimeSpan.Zero;
+        });
+
+        await RunTicksSync(2);
+
+        await Server.WaitAssertion(() =>
+        {
+            var comp = SEntMan.GetComponent<SleeperComponent>(sleeper);
+            Assert.That(comp.WakeCycleEndsAt, Is.Null,
+                "FinishWakeCycle should have cleared the timer on the next tick.");
+        });
+    }
+
+    [Test]
+    public async Task WakeCycleClearsSedativesOnCompletion()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid sleeper = default;
+        EntityUid patient = default;
+
+        await Server.WaitPost(() =>
+        {
+            sleeper = SSpawnAtPosition(SleeperProto, map.GridCoords);
+            patient = SSpawnAtPosition(PatientProto, map.GridCoords);
+        });
+
+        await RunTicksSync(1);
+
+        await Server.WaitPost(() =>
+        {
+            var comp = SEntMan.GetComponent<SleeperComponent>(sleeper);
+            var entity = new Entity<SleeperComponent>(sleeper, comp);
+            _sleeper.InsertOccupant(entity, patient);
+
+            // Load up chloral, then arm a cycle that has already elapsed.
+            _sleeper.TryInject(entity, "ChloralHydrate", FixedPoint2.New(15));
+            comp.WakeCycleEndsAt = TimeSpan.Zero;
+        });
+
+        await RunTicksSync(2);
+
+        await Server.WaitAssertion(() =>
+        {
+            var bloodstream = SEntMan.GetComponent<Content.Shared.Body.Components.BloodstreamComponent>(patient);
+            _solutions.ResolveSolution(patient, bloodstream.BloodSolutionName,
+                ref bloodstream.BloodSolution, out var bloodSolution);
+            Assert.That(bloodSolution!.GetTotalPrototypeQuantity("ChloralHydrate"),
+                Is.EqualTo(FixedPoint2.Zero),
+                "Wake cycle completion should have flushed the sedative from the bloodstream.");
+        });
+    }
+
+    [Test]
+    public async Task EjectMidCycleCancelsWake()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid sleeper = default;
+        EntityUid patient = default;
+
+        await Server.WaitPost(() =>
+        {
+            sleeper = SSpawnAtPosition(SleeperProto, map.GridCoords);
+            patient = SSpawnAtPosition(PatientProto, map.GridCoords);
+        });
+
+        await RunTicksSync(1);
+
+        await Server.WaitAssertion(() =>
+        {
+            var comp = SEntMan.GetComponent<SleeperComponent>(sleeper);
+            var entity = new Entity<SleeperComponent>(sleeper, comp);
+            _sleeper.InsertOccupant(entity, patient);
+
+            // Arm a cycle in the far future, then eject — cancellation should fire.
+            comp.WakeCycleEndsAt = TimeSpan.FromMinutes(5);
+            _sleeper.EjectOccupant(entity);
+            Assert.That(comp.WakeCycleEndsAt, Is.Null,
+                "Ejecting the patient must cancel the wake cycle.");
+        });
+    }
+
+    [Test]
     public async Task BloodstreamMessageIncludesNonSleeperReagents()
     {
         // Push a reagent that's NOT in the default drug list directly into the

@@ -28,8 +28,8 @@ public enum SleeperVisualLayers : byte
 /// <summary>
 /// Server → client state for the sleeper UI: who's inside, the available drug
 /// list, every reagent in the occupant's bloodstream (so the medic can see
-/// existing meds before deciding what to inject), and whether the patient is
-/// currently asleep (gating the Wake button).
+/// existing meds before deciding what to inject), wake-cycle progress, and
+/// whether the patient is currently asleep / dead (gating the Wake button).
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class SleeperUserMessage : BoundUserInterfaceMessage
@@ -37,27 +37,39 @@ public sealed class SleeperUserMessage : BoundUserInterfaceMessage
     public readonly HealthAnalyzerUiState Health;
     public readonly bool HasOccupant;
     public readonly bool IsAsleep;
+    public readonly bool IsDead;
     public readonly bool Emagged;
     public readonly FixedPoint2 OverdoseCap;
     public readonly List<ProtoId<ReagentPrototype>> AvailableReagents;
+    public readonly Dictionary<string, string> ReagentCategories;
     public readonly Dictionary<string, FixedPoint2> BloodstreamReagents;
+    public readonly TimeSpan? WakeCycleEndsAt;
+    public readonly float WakeCycleDuration;
 
     public SleeperUserMessage(
         HealthAnalyzerUiState health,
         bool hasOccupant,
         bool isAsleep,
+        bool isDead,
         bool emagged,
         FixedPoint2 overdoseCap,
         List<ProtoId<ReagentPrototype>> availableReagents,
-        Dictionary<string, FixedPoint2> bloodstreamReagents)
+        Dictionary<string, string> reagentCategories,
+        Dictionary<string, FixedPoint2> bloodstreamReagents,
+        TimeSpan? wakeCycleEndsAt,
+        float wakeCycleDuration)
     {
         Health = health;
         HasOccupant = hasOccupant;
         IsAsleep = isAsleep;
+        IsDead = isDead;
         Emagged = emagged;
         OverdoseCap = overdoseCap;
         AvailableReagents = availableReagents;
+        ReagentCategories = reagentCategories;
         BloodstreamReagents = bloodstreamReagents;
+        WakeCycleEndsAt = wakeCycleEndsAt;
+        WakeCycleDuration = wakeCycleDuration;
     }
 }
 

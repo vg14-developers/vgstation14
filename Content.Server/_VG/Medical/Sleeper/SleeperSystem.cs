@@ -12,6 +12,7 @@ using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
 using Content.Shared.FixedPoint;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Power;
 using Content.Shared.UserInterface;
@@ -33,6 +34,7 @@ public sealed partial class SleeperSystem : SharedSleeperSystem
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private HealthAnalyzerSystem _healthAnalyzer = default!;
     [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedBloodstreamSystem _bloodstream = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
@@ -83,6 +85,10 @@ public sealed partial class SleeperSystem : SharedSleeperSystem
             {
                 sleeper.EmagDamageAccumulator = 0f;
             }
+
+            // Wake-cycle tick — fires once when the cycle reaches its scheduled end.
+            if (sleeper.WakeCycleEndsAt is { } endsAt && Timing.CurTime >= endsAt)
+                FinishWakeCycle((uid, sleeper));
         }
     }
 
@@ -175,21 +181,84 @@ public sealed partial class SleeperSystem : SharedSleeperSystem
 
     private void OnWakeMessage(Entity<SleeperComponent> ent, ref SleeperWakeMessage msg)
     {
+        TryStartWakeCycle(ent, msg.Actor);
+    }
+
+    /// <summary>
+    /// Validates the CanWake gating and arms a wake cycle. Popups on every
+    /// rejection path so the medic sees why nothing happened.
+    /// </summary>
+    public bool TryStartWakeCycle(Entity<SleeperComponent> ent, EntityUid? actor = null)
+    {
+        // Already running — ignore; the BUI hides the button anyway.
+        if (ent.Comp.WakeCycleEndsAt != null)
+            return false;
+
         if (ent.Comp.BodyContainer.ContainedEntity is not { } patient)
-            return;
+        {
+            PopupActor(ent.Owner, actor, "sleeper-popup-no-occupant");
+            return false;
+        }
+
+        if (_mobState.IsDead(patient))
+        {
+            PopupActor(ent.Owner, actor, "sleeper-popup-patient-dead");
+            return false;
+        }
 
         if (!HasComp<SleepingComponent>(patient))
         {
-            PopupActor(ent.Owner, msg.Actor, "sleeper-popup-not-asleep");
+            PopupActor(ent.Owner, actor, "sleeper-popup-not-asleep");
+            return false;
+        }
+
+        ent.Comp.WakeCycleEndsAt = Timing.CurTime + TimeSpan.FromSeconds(ent.Comp.WakeCycleDuration);
+        Dirty(ent);
+
+        _adminLogger.Add(LogType.Action, LogImpact.Low,
+            $"{ToPrettyString(actor)} started a sleeper wake cycle on {ToPrettyString(patient)} via {ToPrettyString(ent.Owner)}");
+        SendUiState(ent);
+        return true;
+    }
+
+    /// <summary>
+    /// Cycle elapsed — flush the configured sedatives, force-wake the patient,
+    /// then clear the timer. No-op if the occupant left mid-cycle.
+    /// </summary>
+    private void FinishWakeCycle(Entity<SleeperComponent> ent)
+    {
+        ent.Comp.WakeCycleEndsAt = null;
+        Dirty(ent);
+
+        var patient = ent.Comp.BodyContainer.ContainedEntity;
+        if (patient is not { Valid: true } p)
+        {
+            SendUiState(ent);
             return;
         }
 
-        if (_sleeping.TryWaking(patient, force: true, user: msg.Actor))
+        if (TryComp<BloodstreamComponent>(p, out var bloodstream)
+            && _solutionContainer.ResolveSolution(p, bloodstream.BloodSolutionName,
+                ref bloodstream.BloodSolution, out var bloodSolution))
         {
-            _adminLogger.Add(LogType.Action, LogImpact.Low,
-                $"{ToPrettyString(msg.Actor)} ran the sleeper wake cycle on {ToPrettyString(patient)} via {ToPrettyString(ent.Owner)}");
+            foreach (var reagent in ent.Comp.WakeClearsReagents)
+            {
+                var present = bloodSolution.GetTotalPrototypeQuantity(reagent);
+                if (present > 0)
+                    _solutionContainer.RemoveReagent(bloodstream.BloodSolution!.Value, reagent.Id, present);
+            }
         }
+
+        _sleeping.TryWaking(p, force: true);
         SendUiState(ent);
+    }
+
+    private void CancelWakeCycle(Entity<SleeperComponent> ent)
+    {
+        if (ent.Comp.WakeCycleEndsAt == null)
+            return;
+        ent.Comp.WakeCycleEndsAt = null;
+        Dirty(ent);
     }
 
     private void OnBuiOpened(Entity<SleeperComponent> ent, ref BoundUIOpenedEvent args)
@@ -203,6 +272,8 @@ public sealed partial class SleeperSystem : SharedSleeperSystem
 
     protected override void OnOccupantChanged(Entity<SleeperComponent> ent)
     {
+        // Eject/insert mid-cycle aborts the wake — there's nothing to wake.
+        CancelWakeCycle(ent);
         SendUiState(ent);
     }
 
@@ -249,14 +320,24 @@ public sealed partial class SleeperSystem : SharedSleeperSystem
             }
         }
 
+        // ReagentCategories is keyed by ProtoId<ReagentPrototype>; serialize as
+        // plain string→string so the client doesn't need the prototype index.
+        var categories = new Dictionary<string, string>(ent.Comp.ReagentCategories.Count);
+        foreach (var (id, category) in ent.Comp.ReagentCategories)
+            categories[id.Id] = category;
+
         var msg = new SleeperUserMessage(
             health,
             patient.HasValue,
             patient.HasValue && HasComp<SleepingComponent>(patient.Value),
+            patient.HasValue && _mobState.IsDead(patient.Value),
             ent.Comp.Emagged,
             ent.Comp.OverdoseCap,
             ent.Comp.AvailableReagents,
-            bloodstreamReagents);
+            categories,
+            bloodstreamReagents,
+            ent.Comp.WakeCycleEndsAt,
+            ent.Comp.WakeCycleDuration);
 
         UI.ServerSendUiMessage(ent.Owner, SleeperUiKey.Key, msg);
     }

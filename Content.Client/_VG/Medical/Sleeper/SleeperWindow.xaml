@@ -60,9 +60,14 @@
         </PanelContainer>
 
         <!-- Drug list -->
-        <Label Text="{Loc 'sleeper-window-section-drugs'}"
-               StyleClasses="LabelHeading"
-               Margin="0 4 0 2"/>
+        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+            <Label Text="{Loc 'sleeper-window-section-drugs'}"
+                   StyleClasses="LabelHeading"/>
+            <Control HorizontalExpand="True"/>
+            <LineEdit Name="SearchBox"
+                      PlaceHolder="{Loc 'sleeper-window-search-placeholder'}"
+                      MinWidth="160"/>
+        </BoxContainer>
         <ScrollContainer HorizontalExpand="True"
                          VerticalExpand="True"
                          HScrollEnabled="False">
@@ -83,6 +88,22 @@
                       HorizontalExpand="True"
                       Visible="False"
                       SeparationOverride="2"/>
+
+        <!-- Wake cycle progress (only visible while a cycle is running) -->
+        <BoxContainer Name="WakeProgressContainer"
+                      Orientation="Vertical"
+                      Visible="False"
+                      HorizontalExpand="True">
+            <Label Name="WakeProgressLabel"
+                   Text="{Loc 'sleeper-window-wake-in-progress'}"
+                   Align="Center"
+                   StyleClasses="LabelSubText"/>
+            <ProgressBar Name="WakeProgressBar"
+                         MinValue="0"
+                         MaxValue="1"
+                         SetHeight="14"
+                         Margin="0 2 0 0"/>
+        </BoxContainer>
 
         <!-- Controls -->
         <BoxContainer Orientation="Horizontal" SeparationOverride="6">

@@ -7,6 +7,7 @@ sleeper-popup-no-occupant = No patient in the sleeper.
 sleeper-popup-unknown-reagent = Sleeper is not loaded with that pharmaceutical.
 sleeper-popup-no-bloodstream = Patient has no compatible bloodstream.
 sleeper-popup-not-asleep = Patient isn't sleeping — nothing to wake up.
+sleeper-popup-patient-dead = Patient is deceased — wake cycle aborted.
 sleeper-popup-power-loss = Sleeper just lost power!
 
 sleeper-window-loading = Loading
@@ -25,10 +26,24 @@ sleeper-window-wake = Begin wake-up cycle
 sleeper-window-tooltip-no-occupant = No patient inside.
 sleeper-window-tooltip-overdose-cap = Bloodstream saturated at overdose cap.
 sleeper-window-tooltip-not-asleep = Patient is already awake.
+sleeper-window-tooltip-patient-dead = Patient is deceased.
+sleeper-window-tooltip-wake-busy = Wake cycle already in progress.
 
 sleeper-window-status-idle = Awaiting patient
 sleeper-window-status-ready = Ready
+sleeper-window-status-waking = Wake cycle running
 sleeper-window-status-malfunction = SAFETIES OFFLINE
 
 sleeper-window-error-header = WARNING
 sleeper-window-emag-warning = Dosage safeties disabled. Continued injection will overdose the patient.
+
+sleeper-window-search-placeholder = Filter drugs…
+sleeper-window-no-matches = No drugs match your filter.
+sleeper-window-wake-in-progress = Wake cycle in progress…
+
+sleeper-window-category-stabilizer = Stabilizer
+sleeper-window-category-brute = Brute trauma
+sleeper-window-category-burn = Burn trauma
+sleeper-window-category-oxygen = Oxygen deprivation
+sleeper-window-category-sedative = Sedative
+sleeper-window-category-other = Other

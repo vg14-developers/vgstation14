@@ -21,6 +21,9 @@
       "type": "array",
       "description": "Non-atom subsystems that still need parity status (reagent sim, smoke dispersal, AI behaviors, etc.). Things that aren't a /atom/ subtype.",
       "items": {
+        "allOf": [
+          { "$ref": "#/$defs/wont_port_requires_notes" }
+        ],
         "type": "object",
         "required": ["id", "status"],
         "additionalProperties": false,
@@ -44,6 +47,9 @@
       "type": "array",
       "description": "One row per vgstation13 /atom/ subtype the Parity agent has walked.",
       "items": {
+        "allOf": [
+          { "$ref": "#/$defs/wont_port_requires_notes" }
+        ],
         "type": "object",
         "required": ["vg13_path", "status"],
         "additionalProperties": false,
@@ -94,6 +100,14 @@
       "type": ["integer", "null"],
       "minimum": 1,
       "description": "GitHub issue number tracking this gap. Null when no issue is open yet (or row is complete/wont_port)."
+    },
+    "wont_port_requires_notes": {
+      "description": "A wont_port row must explain the decision in `notes`.",
+      "if": { "properties": { "status": { "const": "wont_port" } }, "required": ["status"] },
+      "then": {
+        "required": ["notes"],
+        "properties": { "notes": { "type": "string", "minLength": 1 } }
+      }
     }
   }
 }

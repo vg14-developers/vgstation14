@@ -1,0 +1,17 @@
+# Martian-tongue accent. Replaces speech with cephalopod-ish blorbles.
+# vg13 martians speak LANGUAGE_MARTIAN with speak_emote = list("blorbles","burbles").
+# SS14 has no per-listener language system, so martian speech currently scrambles
+# for every listener including other martians. True martian-to-martian translation
+# needs a chat-pipeline change beyond this additive port.
+
+- type: accent
+  id: martian
+  fullReplacements:
+  - accent-words-martian-1
+  - accent-words-martian-2
+  - accent-words-martian-3
+  - accent-words-martian-4
+  - accent-words-martian-5
+  - accent-words-martian-6
+  - accent-words-martian-7
+  - accent-words-martian-8

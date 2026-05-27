@@ -789,7 +789,6 @@
     pocket1: Ointment
     pocket2: Brutepack
   inhand:
-  - Bloodpack
   - Gauze
 
 - type: startingGear
@@ -806,7 +805,6 @@
     pocket1: Ointment
     pocket2: Brutepack
   inhand:
-  - Bloodpack
   - Gauze
 
 - type: startingGear

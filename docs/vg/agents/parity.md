@@ -65,8 +65,12 @@ top-level branch (`/obj/`, `/mob/`, `/turf/`, `/area/`).
 A YAML file at `docs/vg/parity/ledger.yml` conforming to
 [`schema.json`](../parity/schema.json). The Parity agent is the only writer
 of new rows; humans curate `notes`, `wont_port` decisions, and the
-`sub_issue:` numbers after issues are minted. The post-merge regen flips
-`missing` → `complete`/`partial` when a prototype lands in `_VG/`.
+`sub_issue:` numbers after issues are minted. As the final step of each
+batch (after the contributor approves the ledger diff), run
+`python Tools/_VG/parity_charts.py` to refresh `docs/vg/parity/COVERAGE.md`
+— including flipping `missing` → `complete`/`partial` when a prototype
+landed in `_VG/` since the last batch — and commit it alongside the
+ledger update. There is no CI fallback that does this.
 
 ### PR-sized issue
 
@@ -93,8 +97,10 @@ There is no per-area epic. All PR-sized issues roll up to the pinned
 
 Every proposed issue body MUST include a `## vg13 Source` heading with at
 least one `path.dm:<line>` citation pulled from the MCP tools (`find_proc`,
-`find_var`, `get_type`). This is hook-enforced — issues without it will be
-blocked at `gh issue create` by `Tools/_VG/hooks/require_vg13_source.py`.
+`find_var`, `get_type`). A `gh issue create` hook
+(`Tools/_VG/hooks/require_vg13_source.py`) blocks issues missing this at
+creation time. Treat the hook as a guardrail, not a hard gate — labels
+added after creation are not intercepted.
 
 Standard format:
 

@@ -1,0 +1,17 @@
+# Biogenerator leather pack — vg13 parity. Attached to the upstream
+# Biogenerator entity (lathe.yml) alongside BioGenIngredientsStatic and
+# BioGenMaterialsStatic.
+
+- type: latheRecipePack
+  id: BioGenLeatherStatic
+  recipes:
+  - BioGenGlovesLeather
+  - BioGenBeltBandolier
+  - BioGenBeltHolster
+  - BioGenBeltUtility
+  - BioGenBeltJanitor
+  - BioGenBeltPlant
+  - BioGenBeltSecurity
+  - BioGenBagPlants
+  - BioGenBagOre
+  - BioGenSatchelLeather

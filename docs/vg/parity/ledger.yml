@@ -5,6 +5,7 @@
 ---
 vg13_sha: "8f05182163946c4133aa829e5e4ea96c1abc3d37"
 last_scan: "2026-05-26"
+# Batches: 1 (#142, 27 atoms, chemistry/medical seed); 2 (15 atoms, reagent_dispensers family).
 
 systems:
   - id: reagent_metabolism
@@ -199,25 +200,27 @@ entities:
         status: complete
 
   - vg13_path: /obj/item/weapon/reagent_containers/blood
-    ss14_prototype: null
-    status: missing
-    sub_issue: null
+    ss14_prototype: BloodPack
+    status: complete
+    sub_issue: 143
     notes: |
-      vg13 blood pack is a 200u reagent container that tracks blood type,
-      can develop holes (process tick), and interfaces with IV drips. SS14
-      has no equivalent entity - blood is only a reagent id, not an item.
-      Blocks blood-type transfusion gameplay.
+      vg13 blood pack is a 200u reagent container that tracks blood type
+      and interfaces with IV drips. Ported as BloodPack with
+      BloodPackComponent / BloodPackHoleSystem covering hole-development
+      tick behaviour.
     behaviors:
       - vg13_proc: /obj/item/weapon/reagent_containers/blood/proc/fits_in_iv_drip
-        ss14_component: null
-        status: missing
+        ss14_component: FitsInIVDrip
+        status: complete
       - vg13_proc: /obj/item/weapon/reagent_containers/blood/proc/process
-        ss14_component: null
-        status: missing
-        notes: Tick - blood pack develops holes, draining reagents.
+        ss14_component: BloodPackHoleSystem
+        status: complete
       - vg13_proc: /obj/item/weapon/reagent_containers/blood/proc/on_reagent_change
-        ss14_component: null
-        status: missing
+        ss14_component: BloodPackComponent (examine name update)
+        status: complete
+      - vg13_proc: /obj/item/weapon/reagent_containers/blood/proc/examine
+        ss14_component: BloodPackSystem (ExaminableSolution + range check)
+        status: complete
 
   - vg13_path: /obj/item/weapon/storage/pill_bottle
     ss14_prototype: PillCanister
@@ -499,6 +502,222 @@ entities:
         ss14_component: null
         status: missing
         notes: Vomit behavior (from overdose / nausea reagents) not in SS14.
+
+  # --- Reagent dispensers (Batch 2: 14 siblings + parent) ---
+  - vg13_path: /obj/structure/reagent_dispensers
+    ss14_prototype: ReagentDispenserBase
+    status: partial
+    sub_issue: 159
+    notes: |
+      Abstract base for fluid storage tanks. vg13 base has destructive
+      chain (ex_act/blob_act/fire_act/bullet_act/apply_beam_damage all call
+      explode(), gated on can_explode()=has FUEL), plus cultify()->spawn
+      bloodkeg, Bumped()->vehicle-crash explosion, attempt_heating()->hot-tool
+      explosion. SS14 ReagentDispenserBase covers the storage/ApcPowerReceiver
+      structure; explosion is per-entity via Explosive component (only
+      WeldingFuelTank has it). Cult-spawn and vehicle-crash chains absent;
+      both depend on systems vg14 lacks (cult, vehicle base).
+    behaviors:
+      - vg13_proc: /obj/structure/reagent_dispensers/proc/explode
+        ss14_component: Explosive
+        status: partial
+        notes: vg14 attaches Explosive per-tank (only fueltank); vg13 generalises via can_explode().
+      - vg13_proc: /obj/structure/reagent_dispensers/proc/can_explode
+        ss14_component: null
+        status: partial
+        notes: vg13 default returns TRUE iff reagents has FUEL; vg14 just uses Explosive component.
+      - vg13_proc: /obj/structure/reagent_dispensers/cultify
+        ss14_component: null
+        status: missing
+        notes: Spawns bloodkeg on cult act. Blocked by absent vg14 cult subsystem.
+      - vg13_proc: /obj/structure/reagent_dispensers/Bumped
+        ss14_component: null
+        status: missing
+        notes: Vehicle-crash -> explode if can_explode(). No vehicle/tank collision parity yet.
+      - vg13_proc: /obj/structure/reagent_dispensers/attempt_heating
+        ss14_component: DamageOnToolInteract
+        status: partial
+        notes: vg14 fueltank takes welder damage->Explosive trigger; "hold lighter to tank" not modeled.
+      - vg13_proc: /obj/structure/reagent_dispensers/suicide_act
+        ss14_component: null
+        status: missing
+        notes: Drink-from-nozzle or weld-while-holding suicide. Niche; flagged but low priority.
+
+  - vg13_path: /obj/structure/reagent_dispensers/beerkeg
+    ss14_prototype: null
+    status: missing
+    sub_issue: 160
+    notes: |
+      1000u BEER reagent dispenser. Wrenchable. Explodes on blob_act
+      (custom power). No vg14 entity - vg14 BoozeDispenser is a different
+      concept (jug-fill machine). Bar/booze gameplay loop needs a tank.
+
+  - vg13_path: /obj/structure/reagent_dispensers/bloodkeg
+    ss14_prototype: null
+    status: missing
+    sub_issue: 160
+    notes: |
+      "Old keg" - 1000u BLOOD dispenser. Wrenchable. cultify() overridden
+      to no-op (already a cult thing). No vg14 entity. Spawned by parent's
+      cultify; even if parent cultify is deferred, the bloodkeg entity is
+      still spawned by mappers/admins.
+
+  - vg13_path: /obj/structure/reagent_dispensers/brewerybeerkeg
+    ss14_prototype: null
+    status: missing
+    sub_issue: 161
+    notes: |
+      vg-unique randomized loot keg. makerandomkeg() picks weighted
+      name/desc/icon, fills with weighted safe/special/dangerous reagents.
+      Hundreds of name fragments and 6 hardcoded ultra-rare variants
+      (ROID RAT meat keg, vomit keg, disco-elysium keg, etc.). Genuinely
+      vg-flavor content; port should preserve the randomness but tone of
+      the special variants can be adjusted to vg14 conventions.
+    behaviors:
+      - vg13_proc: /obj/structure/reagent_dispensers/brewerybeerkeg/proc/makerandomkeg
+        ss14_component: null
+        status: missing
+      - vg13_path: /obj/structure/reagent_dispensers/brewerybeerkeg/contraband
+        ss14_component: null
+        status: missing
+        notes: Variant with dangerchance=10, goodchance=65. Mining-loot rarity.
+
+  - vg13_path: /obj/structure/reagent_dispensers/cauldron
+    ss14_prototype: null
+    status: missing
+    sub_issue: 166
+    notes: |
+      Open-container reagent vessel (witch/halloween theming). Distinct
+      from kegs - dyeing (allows_dyeing), help/non-help intent toggles
+      pour-vs-drain, dump_reagents() on welder-deconstruct. Subtypes:
+      /barrel, /laundromat, /witch (named/icon variants). can_explode()
+      overridden to FALSE.
+    behaviors:
+      - vg13_proc: /obj/structure/reagent_dispensers/cauldron/attackby
+        ss14_component: null
+        status: missing
+        notes: Welder deconstruct + dye_act for cloth recoloring.
+      - vg13_proc: /obj/structure/reagent_dispensers/cauldron/proc/dump_reagents
+        ss14_component: null
+        status: missing
+      - vg13_proc: /obj/structure/reagent_dispensers/cauldron/proc/hide_own_reagents
+        ss14_component: null
+        status: missing
+        notes: Cauldron hides contents from examine (cookpot feel).
+
+  - vg13_path: /obj/structure/reagent_dispensers/corn_oil_tank
+    ss14_prototype: null
+    status: missing
+    sub_issue: 165
+    notes: |
+      "Oil vat" - 1000u CORNOIL, transfer 50u. Trivial entity; kitchen
+      flavor. No SS14 equivalent.
+
+  - vg13_path: /obj/structure/reagent_dispensers/degreaser
+    ss14_prototype: null
+    status: missing
+    sub_issue: 165
+    notes: |
+      "Ethanol tank" - 1000u ETHANOL, transfer 5u. Engineering supply
+      (degreasing engines, drinking-mug refills). Trivial entity.
+
+  - vg13_path: /obj/structure/reagent_dispensers/fueltank
+    ss14_prototype: WeldingFuelTank
+    status: complete
+    notes: |
+      Welding fuel tank. SS14 WeldingFuelTank/Full/HighCapacity covers
+      the entity + Explosive component (totalIntensity=60). vg14 also has
+      WeldingFuelTankHighCapacity (3840u, intensity=120) matching vg13's
+      /fueltank/bulk (1,000,000u). Variant volume differs; behavioral
+      parity intact.
+    behaviors:
+      - vg13_proc: /obj/structure/reagent_dispensers/fueltank/blob_act
+        ss14_component: Explosive
+        status: complete
+      - vg13_proc: /obj/structure/reagent_dispensers/fueltank/ex_act
+        ss14_component: Explosive
+        status: complete
+      - vg13_proc: /obj/structure/reagent_dispensers/fueltank/singularity_act
+        ss14_component: null
+        status: partial
+        notes: vg13 qdels (despawn-not-explode); vg14 singularity behavior likely covers.
+
+  - vg13_path: /obj/structure/reagent_dispensers/karmotrinetank
+    ss14_prototype: null
+    status: missing
+    sub_issue: 165
+    notes: |
+      Abandoned-crate mining loot tank. 1000u KARMOTRINE (alcoholic
+      bluespace flavor reagent). Low priority; gated on porting
+      KARMOTRINE reagent + the abandoned-crate loot table.
+
+  - vg13_path: /obj/structure/reagent_dispensers/peppertank
+    ss14_prototype: null
+    status: missing
+    sub_issue: 162
+    notes: |
+      "Pepper Spray Refiller" - anchored, non-dense station fixture in
+      Security. 1000u CONDENSEDCAPSAICIN, transfer 45u. Refills pepper
+      spray bottles via attackby (parent attackby covers, no override).
+      No vg14 PepperSpray dispenser. Pepper spray as a reagent container
+      may also need verification.
+
+  - vg13_path: /obj/structure/reagent_dispensers/sacid
+    ss14_prototype: null
+    status: missing
+    sub_issue: 163
+    notes: |
+      "Sulphuric Acid Dispenser" - 1000u SACID, transfer 50u. attackby
+      overridden to refill solder tools (S.max_fuel). Depends on solder
+      tool, which is also absent from vg14 (vg13 issolder() helper).
+    behaviors:
+      - vg13_proc: /obj/structure/reagent_dispensers/sacid/attackby
+        ss14_component: null
+        status: missing
+        notes: Solder-refill on touch. Blocked by missing solder tool.
+
+  - vg13_path: /obj/structure/reagent_dispensers/silicate
+    ss14_prototype: null
+    status: missing
+    sub_issue: 164
+    notes: |
+      "Silicate Tank" - 1000u SILICATE, transfer 50u. attackby overridden
+      to refill /obj/item/device/silicate_sprayer (window-repair tool).
+      Blocks the silicate-spray window-repair gameplay loop. Depends on
+      porting the silicate sprayer itself.
+    behaviors:
+      - vg13_proc: /obj/structure/reagent_dispensers/silicate/attackby
+        ss14_component: null
+        status: missing
+        notes: Silicate sprayer refill. Blocked by missing silicate_sprayer.
+
+  - vg13_path: /obj/structure/reagent_dispensers/spooktank
+    ss14_prototype: null
+    status: missing
+    sub_issue: 165
+    notes: |
+      Halloween-only tank dispensing 1000u MONSTERMASH ("spook"). Trivial
+      reskin of watertank for seasonal events. Low priority; depends on
+      MONSTERMASH reagent.
+
+  - vg13_path: /obj/structure/reagent_dispensers/virusfood
+    ss14_prototype: null
+    status: missing
+    sub_issue: 165
+    notes: |
+      "Virus Food Dispenser" - anchored, non-dense. 1000u VIRUSFOOD,
+      transfer 10u. Virology supply for growing virus cultures. No vg14
+      entity; depends on virology subsystem and VIRUSFOOD reagent.
+
+  - vg13_path: /obj/structure/reagent_dispensers/water_cooler
+    ss14_prototype: WaterCooler
+    status: complete
+    notes: |
+      Water cooler covered by WaterCooler in tanks.yml. Paper cup
+      dispensing via Bin component with DrinkWaterCup x10. Wrench-anchor,
+      reagent-fill overlay, weld-to-deconstruct-into-plastic all
+      present. vg14 lacks the "becomes 4 plastic sheets" deconstruct
+      yield but core behavior intact.
 
   - vg13_path: /obj/structure/reagent_dispensers/watertank
     ss14_prototype: WaterTankVG

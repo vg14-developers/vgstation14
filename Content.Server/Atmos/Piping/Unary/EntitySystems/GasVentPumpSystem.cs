@@ -11,7 +11,6 @@ using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.Monitor;
 using Content.Shared.Atmos.Piping.Components;
-using Content.Shared.Atmos.Piping.Unary;
 using Content.Shared.Atmos.Piping.Unary.Components;
 using Content.Shared.Atmos.Visuals;
 using Content.Shared.Audio;
@@ -19,15 +18,10 @@ using Content.Shared.Database;
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.DeviceNetwork;
 using Content.Shared.DeviceNetwork.Components;
-using Content.Shared.DoAfter;
 using Content.Shared.DeviceNetwork.Events;
-using Content.Shared.Examine;
 using Content.Shared.Power;
 using Content.Shared.Tools.Systems;
-using Content.Shared.Verbs;
 using JetBrains.Annotations;
-using Robust.Shared.Timing;
-using Robust.Shared.Utility;
 
 namespace Content.Server.Atmos.Piping.Unary.EntitySystems
 {
@@ -42,8 +36,6 @@ namespace Content.Server.Atmos.Piping.Unary.EntitySystems
         [Dependency] private SharedAmbientSoundSystem _ambientSoundSystem = default!;
         [Dependency] private SharedAppearanceSystem _appearance = default!;
         [Dependency] private WeldableSystem _weldable = default!;
-        [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
-        [Dependency] private IGameTiming _timing = default!;
         [Dependency] private PowerReceiverSystem _powerReceiverSystem = default!;
         public override void Initialize()
         {
@@ -56,12 +48,9 @@ namespace Content.Server.Atmos.Piping.Unary.EntitySystems
             SubscribeLocalEvent<GasVentPumpComponent, PowerChangedEvent>(OnPowerChanged);
             SubscribeLocalEvent<GasVentPumpComponent, DeviceNetworkPacketEvent>(OnPacketRecv);
             SubscribeLocalEvent<GasVentPumpComponent, ComponentInit>(OnInit);
-            SubscribeLocalEvent<GasVentPumpComponent, ExaminedEvent>(OnExamine);
             SubscribeLocalEvent<GasVentPumpComponent, SignalReceivedEvent>(OnSignalReceived);
             SubscribeLocalEvent<GasVentPumpComponent, GasAnalyzerScanEvent>(OnAnalyzed);
             SubscribeLocalEvent<GasVentPumpComponent, WeldableChangedEvent>(OnWeldChanged);
-            SubscribeLocalEvent<GasVentPumpComponent, GetVerbsEvent<Verb>>(OnGetVerbs);
-            SubscribeLocalEvent<GasVentPumpComponent, VentScrewedDoAfterEvent>(OnVentScrewed);
         }
 
         private void OnGasVentPumpUpdated(EntityUid uid, GasVentPumpComponent vent, ref AtmosDeviceUpdateEvent args)
@@ -92,21 +81,9 @@ namespace Content.Server.Atmos.Piping.Unary.EntitySystems
             {
                 return;
             }
-            // If the lockout has expired, disable it.
-            if (vent.IsPressureLockoutManuallyDisabled && _timing.CurTime >= vent.ManualLockoutReenabledAt)
-            {
-                vent.IsPressureLockoutManuallyDisabled = false;
-            }
 
             var timeDelta = args.dt;
             var pressureDelta = timeDelta * vent.TargetPressureChange;
-
-            var lockout = (environment.Pressure < vent.UnderPressureLockoutThreshold) && !vent.IsPressureLockoutManuallyDisabled;
-            if (vent.UnderPressureLockout != lockout) // update visuals only if this changes
-            {
-                vent.UnderPressureLockout = lockout;
-                UpdateState(uid, vent);
-            }
 
             if (vent.PumpDirection == VentPumpDirection.Releasing && pipe.Air.Pressure > 0)
             {
@@ -130,16 +107,6 @@ namespace Content.Server.Atmos.Piping.Unary.EntitySystems
                 // how many moles to transfer to change external pressure by pressureDelta
                 // (ignoring temperature differences because I am lazy)
                 var transferMoles = pressureDelta * environment.Volume / (pipe.Air.Temperature * Atmospherics.R);
-
-                // Only run if the device is under lockout and not being overriden
-                if (vent.UnderPressureLockout & !vent.PressureLockoutOverride & !vent.IsPressureLockoutManuallyDisabled)
-                {
-                    // Leak only a small amount of gas as a proportion of supply pipe pressure.
-                    var pipeDelta = pipe.Air.Pressure - environment.Pressure;
-                    transferMoles = (float)timeDelta * pipeDelta * vent.UnderPressureLockoutLeaking;
-                    if (transferMoles < 0.0)
-                        return;
-                }
 
                 // limit transferMoles so the source doesn't go below its bound.
                 if ((vent.PressureChecks & VentPressureBound.InternalBound) != 0)
@@ -269,12 +236,6 @@ namespace Content.Server.Atmos.Piping.Unary.EntitySystems
                         );
                     }
 
-                    if (previous.PressureLockoutOverride != setData.PressureLockoutOverride)
-                    {
-                        string enabled = setData.PressureLockoutOverride ? "enabled" : "disabled" ;
-                        _adminLogger.Add(LogType.AtmosDeviceSetting, LogImpact.Medium, $"{ToPrettyString(uid)} pressure lockout override {enabled}");
-                    }
-
                     component.FromAirAlarmData(setData);
                     UpdateState(uid, component);
 
@@ -327,27 +288,11 @@ namespace Content.Server.Atmos.Piping.Unary.EntitySystems
             }
             else if (vent.PumpDirection == VentPumpDirection.Releasing)
             {
-                if (vent.UnderPressureLockout & !vent.PressureLockoutOverride & !vent.IsPressureLockoutManuallyDisabled)
-                    _appearance.SetData(uid, VentPumpVisuals.State, VentPumpState.Lockout, appearance);
-                else
-                    _appearance.SetData(uid, VentPumpVisuals.State, VentPumpState.Out, appearance);
+                _appearance.SetData(uid, VentPumpVisuals.State, VentPumpState.Out, appearance);
             }
             else if (vent.PumpDirection == VentPumpDirection.Siphoning)
             {
                 _appearance.SetData(uid, VentPumpVisuals.State, VentPumpState.In, appearance);
-            }
-        }
-
-        private void OnExamine(EntityUid uid, GasVentPumpComponent component, ExaminedEvent args)
-        {
-            if (!TryComp<GasVentPumpComponent>(uid, out var pumpComponent))
-                return;
-            if (args.IsInDetailsRange)
-            {
-                if (pumpComponent.PumpDirection == VentPumpDirection.Releasing & pumpComponent.UnderPressureLockout & !pumpComponent.PressureLockoutOverride & !pumpComponent.IsPressureLockoutManuallyDisabled)
-                {
-                    args.PushMarkup(Loc.GetString("gas-vent-pump-uvlo"));
-                }
             }
         }
 
@@ -378,46 +323,6 @@ namespace Content.Server.Atmos.Piping.Unary.EntitySystems
         private void OnWeldChanged(EntityUid uid, GasVentPumpComponent component, ref WeldableChangedEvent args)
         {
             UpdateState(uid, component);
-        }
-
-        private void OnGetVerbs(Entity<GasVentPumpComponent> ent, ref GetVerbsEvent<Verb> args)
-        {
-            if (ent.Comp.UnderPressureLockout == false || !Transform(ent).Anchored)
-                return;
-
-            var user = args.User;
-
-            var v = new Verb
-            {
-                Priority = 1,
-                Icon = new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/VerbIcons/unlock.svg.192dpi.png")),
-                Text = Loc.GetString("gas-vent-pump-release-lockout"),
-                Impact = LogImpact.Low,
-                DoContactInteraction = true,
-                Act = () =>
-                {
-                    var doAfter = new DoAfterArgs(EntityManager, user, ent.Comp.ManualLockoutDisableDoAfter, new VentScrewedDoAfterEvent(), ent, ent)
-                    {
-                        BreakOnDamage = true,
-                        NeedHand = true,
-                        BreakOnMove = true,
-                        BreakOnWeightlessMove = true,
-                    };
-
-                    _doAfterSystem.TryStartDoAfter(doAfter);
-                },
-            };
-
-            args.Verbs.Add(v);
-        }
-
-        private void OnVentScrewed(EntityUid uid, GasVentPumpComponent component, VentScrewedDoAfterEvent args)
-        {
-            if (args.Cancelled || args.Handled)
-                return;
-
-            component.ManualLockoutReenabledAt = _timing.CurTime + component.ManualLockoutDisabledDuration;
-            component.IsPressureLockoutManuallyDisabled = true;
         }
     }
 }

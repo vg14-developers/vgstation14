@@ -86,9 +86,11 @@ Standard block format:
   - /obj/item/weapon/chempatch (code/modules/.../patch.dm:23)
 ```
 
-Enforced by `Tools/_VG/hooks/require_vg13_source.py` (PreToolUse on
-`gh issue create`). Bypass for genuinely human-curated issues: add
-`--label human-curated`.
+Checked by `Tools/_VG/hooks/require_vg13_source.py` (PreToolUse on
+`gh issue create`). This is a guardrail against accidental hallucinated
+issues, not a hard security boundary — labels added after creation via
+`gh api .../labels` are not intercepted. Bypass for genuinely
+human-curated issues: add `--label human-curated`.
 
 ## Build & test
 
@@ -110,6 +112,12 @@ dotnet run --project Content.Client                  # run a local client
   upstream `space-wizards/space-station-14`. Always pass `--repo
   vg14-developers/vgstation14` to `gh pr create`; without it the GitHub CLI
   defaults to the upstream parent repo.
+- All other `gh` calls have the same trap: from a fork checkout `gh issue
+  list`, `gh pr list`, `gh release ...`, `gh api repos/...`, etc. resolve to
+  the upstream parent unless you pass `--repo vg14-developers/vgstation14`
+  (or embed the fork in the API path). Never run a `gh` command without it.
+- Never `git push upstream` or `git pull upstream`. The `upstream` remote
+  points at space-wizards; read-only `git fetch upstream` is fine.
 - One PR = one issue-sized change.
 - Label the PR `tier:additive` or `tier:upstream-edit`.
 - Edit PRs and issues with the REST API (`gh api`) — `gh pr edit` and
@@ -118,26 +126,30 @@ dotnet run --project Content.Client                  # run a local client
 - CI (`Build & Test Debug`) must pass. `VG: Divergence advisory` is
   informational, not a gate.
 - `PreToolUse` hooks in `.claude/settings.json` enforce the rules above for
-  agents: they block `gh pr create` when it targets the wrong repo, block
-  the broken `gh pr edit` / `gh issue edit` commands, block new uppercase
-  `VG`/`Vg` identifiers in `_VG/` content, block parity/`needs-spec` issues
-  without a vg13 source citation, and gate ledger/coverage writes to
-  `/parity` and `/pm` only.
+  agents: they block any `gh` command (or explicit URL/path) that would
+  touch the upstream `space-wizards/space-station-14` repo and any
+  `git push` / `git pull` against the `upstream` remote
+  (`Tools/_VG/hooks/forbid_upstream_repo.py`); block the broken
+  `gh pr edit` / `gh issue edit` commands; block new uppercase `VG`/`Vg`
+  identifiers in `_VG/` content; and check parity/`needs-spec` issues for
+  a vg13 source citation at `gh issue create` time. Parity-file ownership
+  (above) is convention, not hook-gated.
 
 ## Parity files ownership
 
-The parity ledger and coverage view have strict ownership rules to prevent
-merge conflicts across parallel agent runs:
+The parity ledger and coverage view are owned end-to-end by `/parity` and
+`/pm`. They are not managed by CI, and feature PRs are not expected to
+keep them current — touch them only via those agents.
 
-- `docs/vg/parity/ledger.yml` is writable only by `/parity` (adds new rows)
-  and `/pm` (curates `notes`, `wont_port`, and `sub_issue` fields). All
-  other agents must treat it as read-only.
-- `docs/vg/parity/COVERAGE.md` is auto-regenerated post-merge by
-  `Tools/_VG/parity_charts.py` in CI. Never hand-edit.
+- `docs/vg/parity/ledger.yml` is writable by `/parity` (adds new rows) and
+  `/pm` (curates `notes`, `wont_port`, and `sub_issue` fields). Other
+  agents must treat it as read-only.
+- `docs/vg/parity/COVERAGE.md` is regenerated from the ledger by
+  `Tools/_VG/parity_charts.py`. `/parity` and `/pm` run it as part of
+  their normal workflow.
 
-Enforced by `Tools/_VG/hooks/parity_files_guard.py` via a skill marker file
-at `.claude/state/active-skill` (written by `/parity` and `/pm` on entry,
-deleted on exit; treated as stale after 2 hours).
+These are conventions, not hook-enforced — the slash commands are the
+gate, and any incorrect write is caught at PR review.
 
 ## Agentic development
 

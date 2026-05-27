@@ -15,20 +15,19 @@ contributor for approval before anything is applied.
 
 - All open issues and their labels (`gh issue list`, `gh api`).
 - `docs/vg/parity/ledger.yml`.
-- `docs/vg/parity/COVERAGE.md` (auto-generated; read-only).
+- `docs/vg/parity/COVERAGE.md` (generated from the ledger; PM may
+  regenerate it as part of a run).
 - The pinned **"Parity Roadmap"** issue.
 
 ## Ledger write permissions
 
 The PM agent may curate three fields of `docs/vg/parity/ledger.yml`:
 `notes`, `wont_port`, and `sub_issue`. The PM agent does NOT add or remove
-rows (that is the Parity agent's job) and does NOT touch
-`docs/vg/parity/COVERAGE.md` (regenerated post-merge by CI).
-
-These writes are gated by the `parity_files_guard` hook reading
-`.claude/state/active-skill`; the `/pm` command sets the marker on entry
-and removes it on exit. If you bypass the `/pm` command and try to edit the
-ledger from a generic Claude session, the hook will deny the write.
+rows (that is the Parity agent's job). When the PM run mutates the ledger,
+PM is also responsible for regenerating `docs/vg/parity/COVERAGE.md` via
+`python Tools/_VG/parity_charts.py` and committing it in the same batch.
+No CI job will do this. See AGENTS.md § "Parity files ownership" for the
+full ownership rules.
 
 ## Job 1 - Backlog hygiene
 
@@ -41,12 +40,6 @@ contributor approves.
   (`tier:additive` or `tier:upstream-edit`). If the tier is unclear,
   leave it off and flag the issue for maintainer attention.
 - Flag likely duplicates and issues with no activity for 30+ days.
-
-Note: Project-board hygiene is handled by the `VG: Sync parity Project
-board` CI workflow, which mirrors ledger rows onto the board's custom
-fields (`Atom Class`, `Ledger Status`, `Behaviors Missing`, `Last Scan`,
-`vg13 Path`). The PM agent does NOT push to those fields; it reads them
-in Job 3 to inform recommendations.
 
 ## Job 2 - Ledger ↔ issue reconciliation
 
@@ -73,14 +66,12 @@ Produce two recommendations in the digest:
   priority/value, fan-out (an issue that unblocks others ranks higher),
   atom-class focus (prefer finishing rows from a class with many
   near-complete entries over scattering across classes), and tier (group
-  `tier:upstream-edit` issues together, since they serialize). Use the
-  Project board's `Atom Class` and `Behaviors Missing` fields (synced
-  from the ledger) to identify clusters cheaply without re-reading the
-  ledger.
+  `tier:upstream-edit` issues together, since they serialize). Read
+  atom-class and behavior counts directly from the ledger.
 - **Re-scan reminder.** Read the recency line in
-  `docs/vg/parity/COVERAGE.md` (or the Project board's `Last Scan`
-  field). If the ledger is in the **stale** bucket, recommend running
-  `/parity` to advance the walk.
+  `docs/vg/parity/COVERAGE.md` (regenerate it first if the ledger has
+  moved during this run). If the ledger is in the **stale** bucket,
+  recommend running `/parity` to advance the walk.
 
 ## Job 4 - Roadmap maintenance
 

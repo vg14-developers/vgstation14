@@ -96,7 +96,14 @@ public sealed partial class InjectorSystem : EntitySystem
         if (args.Cancelled || args.Handled || args.Args.Target == null)
             return;
 
-        args.Handled |= TryUseInjector(injector, args.Args.User, args.Args.Target.Value);
+        var target = args.Args.Target.Value;
+        args.Handled |= TryUseInjector(injector, args.Args.User, target);
+
+        if (args.Handled)
+        {
+            var usedEv = new InjectorUsedOnTargetEvent(args.Args.User, injector.Owner, target);
+            RaiseLocalEvent(target, ref usedEv);
+        }
     }
 
     private void OnAttack(Entity<InjectorComponent> injector, ref MeleeHitEvent args)

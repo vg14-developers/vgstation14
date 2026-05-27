@@ -577,6 +577,7 @@
     staticPacks:
     - BioGenIngredientsStatic
     - BioGenMaterialsStatic
+    - BioGenLeatherStatic
   - type: EmagLatheRecipes
     emagStaticPacks:
     - BioGenEmagStatic

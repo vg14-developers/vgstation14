@@ -1,0 +1,74 @@
+# vg13 parity: /obj/item/weapon/reagent_containers/blood
+# issue #143
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: BloodPackBase
+  name: blood pack
+  description: A sterile bag of blood for transfusions.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medical.rsi
+    layers:
+    - state: bloodpack
+      map: ["enum.BloodPackLayers.Base"]
+    - state: bloodpack-empty
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: Item
+    sprite: Objects/Specific/Medical/medical.rsi
+    inhandVisuals:
+      left:
+      - state: bloodpack-inhand-left
+      right:
+      - state: bloodpack-inhand-right
+    size: Small
+  - type: Tag
+    tags:
+    - Bloodpack
+  - type: ExaminableSolution
+    solution: solution
+    exactVolume: false
+  - type: DrawableSolution
+    solution: solution
+  - type: InjectableSolution
+    solution: solution
+  - type: FitsInIVDrip
+  - type: Damageable
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Spillable
+    solution: solution
+  - type: Appearance
+  - type: SolutionContainerVisuals
+    maxFillLevels: 5
+    fillBaseName: bloodpack-liquid-
+    emptySpriteName: bloodpack-empty
+    solutionName: solution
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  parent: BloodPackBase
+  id: BloodPack
+  components:
+  - type: Solution
+    solution:
+      maxVol: 200
+      reagents:
+      - ReagentId: Blood
+        Quantity: 200
+  - type: BloodPack
+    bloodType: "O+"
+
+- type: entity
+  parent: BloodPackBase
+  id: BloodPackEmpty
+  suffix: empty
+  components:
+  - type: Solution
+    solution:
+      maxVol: 200
+  - type: BloodPack
+    bloodType: ""

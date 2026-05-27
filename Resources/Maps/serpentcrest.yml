@@ -19250,7 +19250,7 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 21.5,13.5
       parent: 2
-- proto: Bloodpack
+- proto: BloodPack
   entities:
   - uid: 24404
     components:

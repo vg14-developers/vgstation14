@@ -1,0 +1,14 @@
+# vg13 parity: code/modules/reagents/Chemistry-Reagents/narcotics.dm
+# Reagent prototype only; metabolism effects are deferred to sub-issue 13-S2.
+# issue #34
+
+- type: reagent
+  id: Hyperzine
+  name: reagent-name-hyperzine
+  group: Narcotics
+  desc: reagent-desc-hyperzine
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: bitter
+  color: "#DCDCDC"
+  boilingPoint: 100.0
+  meltingPoint: 0.0

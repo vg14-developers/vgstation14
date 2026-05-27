@@ -320,12 +320,6 @@ public sealed partial class SleeperSystem : SharedSleeperSystem
             }
         }
 
-        // ReagentCategories is keyed by ProtoId<ReagentPrototype>; serialize as
-        // plain string→string so the client doesn't need the prototype index.
-        var categories = new Dictionary<string, string>(ent.Comp.ReagentCategories.Count);
-        foreach (var (id, category) in ent.Comp.ReagentCategories)
-            categories[id.Id] = category;
-
         var msg = new SleeperUserMessage(
             health,
             patient.HasValue,
@@ -334,7 +328,6 @@ public sealed partial class SleeperSystem : SharedSleeperSystem
             ent.Comp.Emagged,
             ent.Comp.OverdoseCap,
             ent.Comp.AvailableReagents,
-            categories,
             bloodstreamReagents,
             ent.Comp.WakeCycleEndsAt,
             ent.Comp.WakeCycleDuration);

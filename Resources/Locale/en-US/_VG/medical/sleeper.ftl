@@ -11,16 +11,10 @@ sleeper-popup-patient-dead = Patient is deceased — wake cycle aborted.
 sleeper-popup-power-loss = Sleeper just lost power!
 
 sleeper-window-loading = Loading
-sleeper-window-product-name = Nanotrasen SLPR-100
-sleeper-window-product-subtitle = Medical Sleeper Pod
-sleeper-window-section-drugs = Available pharmaceuticals
-sleeper-window-section-other-reagents = Other reagents in bloodstream
-sleeper-window-no-occupant = No patient inside. Drag a mob onto the pod to begin treatment.
-sleeper-window-inject-amount = {$amount}u
-sleeper-window-drug-status = {$current}u / {$cap}u
-sleeper-window-drug-status-current = {$current}u
-sleeper-window-drug-uncapped = {$current}u — OVERDOSE RISK
-sleeper-window-eject = Eject patient
+sleeper-window-no-occupant = The sleeper is empty.
+sleeper-window-drug-row-name = {$name}: {$current}u
+sleeper-window-inject-amount = Inject {$amount}u
+sleeper-window-eject = Eject
 sleeper-window-wake = Begin wake-up cycle
 
 sleeper-window-tooltip-no-occupant = No patient inside.
@@ -34,16 +28,7 @@ sleeper-window-status-ready = Ready
 sleeper-window-status-waking = Wake cycle running
 sleeper-window-status-malfunction = SAFETIES OFFLINE
 
-sleeper-window-error-header = WARNING
-sleeper-window-emag-warning = Dosage safeties disabled. Continued injection will overdose the patient.
+sleeper-window-emag-warning = Dosage safeties disabled.
 
-sleeper-window-search-placeholder = Filter drugs…
-sleeper-window-no-matches = No drugs match your filter.
-sleeper-window-wake-in-progress = Wake cycle in progress…
-
-sleeper-window-category-stabilizer = Stabilizer
-sleeper-window-category-brute = Brute trauma
-sleeper-window-category-burn = Burn trauma
-sleeper-window-category-oxygen = Oxygen deprivation
-sleeper-window-category-sedative = Sedative
-sleeper-window-category-other = Other
+sleeper-window-wake-emergence = Performing anaesthetic emergence…
+sleeper-window-wake-purging = Purging sleep-inducing chemicals…

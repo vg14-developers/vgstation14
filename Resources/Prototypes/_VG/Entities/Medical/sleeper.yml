@@ -35,7 +35,7 @@
   - type: ContainerContainer
     containers:
       body: !type:ContainerSlot
-        showEnts: true
+        showEnts: false
   - type: Appearance
   - type: Damageable
     damageModifierSet: StructuralMetallic

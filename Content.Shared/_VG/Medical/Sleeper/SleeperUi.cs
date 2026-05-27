@@ -41,7 +41,6 @@ public sealed class SleeperUserMessage : BoundUserInterfaceMessage
     public readonly bool Emagged;
     public readonly FixedPoint2 OverdoseCap;
     public readonly List<ProtoId<ReagentPrototype>> AvailableReagents;
-    public readonly Dictionary<string, string> ReagentCategories;
     public readonly Dictionary<string, FixedPoint2> BloodstreamReagents;
     public readonly TimeSpan? WakeCycleEndsAt;
     public readonly float WakeCycleDuration;
@@ -54,7 +53,6 @@ public sealed class SleeperUserMessage : BoundUserInterfaceMessage
         bool emagged,
         FixedPoint2 overdoseCap,
         List<ProtoId<ReagentPrototype>> availableReagents,
-        Dictionary<string, string> reagentCategories,
         Dictionary<string, FixedPoint2> bloodstreamReagents,
         TimeSpan? wakeCycleEndsAt,
         float wakeCycleDuration)
@@ -66,7 +64,6 @@ public sealed class SleeperUserMessage : BoundUserInterfaceMessage
         Emagged = emagged;
         OverdoseCap = overdoseCap;
         AvailableReagents = availableReagents;
-        ReagentCategories = reagentCategories;
         BloodstreamReagents = bloodstreamReagents;
         WakeCycleEndsAt = wakeCycleEndsAt;
         WakeCycleDuration = wakeCycleDuration;

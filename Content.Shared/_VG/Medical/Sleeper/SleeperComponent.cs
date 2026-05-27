@@ -37,21 +37,6 @@ public sealed partial class SleeperComponent : Component
     };
 
     /// <summary>
-    /// Per-reagent category bucket used to group the drug list in the UI.
-    /// Values are arbitrary locale keys (sleeper-category-*) — reagents without
-    /// an entry fall into the "other" bucket so unknown additions still render.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public Dictionary<ProtoId<ReagentPrototype>, string> ReagentCategories = new()
-    {
-        ["Inaprovaline"] = "stabilizer",
-        ["Bicaridine"] = "brute",
-        ["Kelotane"] = "burn",
-        ["Dexalin"] = "oxygen",
-        ["ChloralHydrate"] = "sedative",
-    };
-
-    /// <summary>
     /// Per-reagent bloodstream cap for non-emagged operation. Once the patient
     /// has this much of the selected reagent in their bloodstream the sleeper
     /// refuses to inject more, modelling the vg13 overdose lockout.

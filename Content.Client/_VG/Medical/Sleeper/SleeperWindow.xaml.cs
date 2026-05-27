@@ -1,4 +1,3 @@
-using System.Linq;
 using Content.Client.UserInterface.Controls;
 using Content.Shared._VG.Medical.Sleeper;
 using Content.Shared.Chemistry.Reagent;
@@ -17,27 +16,13 @@ public sealed partial class SleeperWindow : FancyWindow
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IGameTiming _timing = default!;
 
-    private static readonly int[] InjectAmounts = { 1, 5, 10, 20 };
-
-    /// <summary>
-    /// Display order for category groups. Categories not in this list render
-    /// alphabetically after the known ones (with "other" pinned to the bottom).
-    /// </summary>
-    private static readonly string[] CategoryOrder =
-    {
-        "stabilizer",
-        "brute",
-        "burn",
-        "oxygen",
-        "sedative",
-    };
+    private static readonly int[] InjectAmounts = { 5, 10, 20 };
 
     public event Action? OnEjectPressed;
     public event Action? OnWakePressed;
     public event Action<ProtoId<ReagentPrototype>, FixedPoint2>? OnInjectPressed;
 
     private SleeperUserMessage? _lastState;
-    private string _searchText = string.Empty;
 
     public SleeperWindow()
     {
@@ -46,12 +31,6 @@ public sealed partial class SleeperWindow : FancyWindow
 
         EjectButton.OnPressed += _ => OnEjectPressed?.Invoke();
         WakeButton.OnPressed += _ => OnWakePressed?.Invoke();
-        SearchBox.OnTextChanged += args =>
-        {
-            _searchText = args.Text.Trim();
-            if (_lastState != null)
-                BuildDrugList(_lastState);
-        };
     }
 
     public void Populate(SleeperUserMessage msg)
@@ -77,7 +56,6 @@ public sealed partial class SleeperWindow : FancyWindow
         UpdateWakeControls(msg);
         UpdateStatus(msg);
         BuildDrugList(msg);
-        BuildOtherReagents(msg);
     }
 
     private void UpdateStatus(SleeperUserMessage msg)
@@ -114,7 +92,6 @@ public sealed partial class SleeperWindow : FancyWindow
         if (cycleRunning)
             RefreshWakeProgress(msg);
 
-        // CanWake gating — patient present, alive, asleep, no cycle running.
         var canWake = msg.HasOccupant && !msg.IsDead && msg.IsAsleep && !cycleRunning;
         WakeButton.Disabled = !canWake;
         WakeButton.ToolTip = !msg.HasOccupant
@@ -145,7 +122,6 @@ public sealed partial class SleeperWindow : FancyWindow
     {
         base.FrameUpdate(args);
 
-        // Tick the progress bar smoothly between server updates.
         if (_lastState is { WakeCycleEndsAt: not null } state && WakeProgressContainer.Visible)
             RefreshWakeProgress(state);
     }
@@ -154,89 +130,28 @@ public sealed partial class SleeperWindow : FancyWindow
     {
         DrugList.RemoveAllChildren();
 
-        // Group reagents by category, preserving the server-side ordering within
-        // each group so admins can reorder by editing the prototype list.
-        var grouped = new Dictionary<string, List<ProtoId<ReagentPrototype>>>();
         foreach (var reagentId in msg.AvailableReagents)
-        {
-            if (!MatchesSearch(reagentId, msg))
-                continue;
-
-            var category = msg.ReagentCategories.GetValueOrDefault(reagentId.Id, "other");
-            if (!grouped.TryGetValue(category, out var list))
-                grouped[category] = list = new List<ProtoId<ReagentPrototype>>();
-            list.Add(reagentId);
-        }
-
-        if (grouped.Count == 0)
-        {
-            DrugList.AddChild(new Label
-            {
-                Text = Loc.GetString("sleeper-window-no-matches"),
-                StyleClasses = { "LabelSubText" },
-                Align = Label.AlignMode.Center,
-                Margin = new Thickness(0, 8, 0, 0),
-            });
-            return;
-        }
-
-        foreach (var category in OrderedCategories(grouped.Keys))
-        {
-            DrugList.AddChild(new Label
-            {
-                Text = Loc.GetString($"sleeper-window-category-{category}"),
-                StyleClasses = { "LabelHeading" },
-                Margin = new Thickness(0, 6, 0, 0),
-            });
-
-            foreach (var reagentId in grouped[category])
-                DrugList.AddChild(BuildReagentRow(reagentId, msg));
-        }
-    }
-
-    private bool MatchesSearch(ProtoId<ReagentPrototype> reagentId, SleeperUserMessage msg)
-    {
-        if (string.IsNullOrEmpty(_searchText))
-            return true;
-
-        var name = reagentId.Id;
-        if (_proto.TryIndex<ReagentPrototype>(reagentId, out var proto))
-            name = proto.LocalizedName;
-
-        return name.Contains(_searchText, StringComparison.OrdinalIgnoreCase);
-    }
-
-    private static IEnumerable<string> OrderedCategories(IEnumerable<string> categories)
-    {
-        var set = new HashSet<string>(categories);
-        foreach (var c in CategoryOrder)
-        {
-            if (set.Remove(c))
-                yield return c;
-        }
-        // "other" goes last; everything else slots in alphabetically before it.
-        var hasOther = set.Remove("other");
-        foreach (var c in set.OrderBy(c => c))
-            yield return c;
-        if (hasOther)
-            yield return "other";
+            DrugList.AddChild(BuildReagentRow(reagentId, msg));
     }
 
     private BoxContainer BuildReagentRow(ProtoId<ReagentPrototype> reagentId, SleeperUserMessage msg)
     {
         var name = reagentId.Id;
-        Color? substanceColor = null;
+        string? description = null;
         if (_proto.TryIndex<ReagentPrototype>(reagentId, out var proto))
         {
             name = proto.LocalizedName;
-            substanceColor = proto.SubstanceColor;
+            description = proto.LocalizedDescription;
         }
 
         var currentInBlood = msg.BloodstreamReagents.GetValueOrDefault(reagentId, FixedPoint2.Zero);
         var capped = !msg.Emagged && currentInBlood >= msg.OverdoseCap;
+        var injectAllowed = msg.HasOccupant && !msg.IsDead && !capped;
         var disabledReason = !msg.HasOccupant
             ? Loc.GetString("sleeper-window-tooltip-no-occupant")
-            : capped ? Loc.GetString("sleeper-window-tooltip-overdose-cap") : null;
+            : msg.IsDead
+                ? Loc.GetString("sleeper-window-tooltip-patient-dead")
+                : capped ? Loc.GetString("sleeper-window-tooltip-overdose-cap") : null;
 
         var row = new BoxContainer
         {
@@ -245,100 +160,33 @@ public sealed partial class SleeperWindow : FancyWindow
             SeparationOverride = 4,
         };
 
-        if (substanceColor.HasValue)
-        {
-            row.AddChild(new PanelContainer
-            {
-                PanelOverride = new Robust.Client.Graphics.StyleBoxFlat(substanceColor.Value),
-                MinWidth = 4,
-            });
-        }
-
         row.AddChild(new Label
         {
-            Text = name,
+            Text = Loc.GetString("sleeper-window-drug-row-name", ("name", name), ("current", currentInBlood)),
             HorizontalExpand = true,
             ClipText = true,
-        });
-
-        var statusText = msg.Emagged
-            ? Loc.GetString("sleeper-window-drug-uncapped", ("current", currentInBlood))
-            : Loc.GetString("sleeper-window-drug-status",
-                ("current", currentInBlood),
-                ("cap", msg.OverdoseCap));
-        row.AddChild(new Label
-        {
-            Text = statusText,
-            MinWidth = 110,
-            Align = Label.AlignMode.Right,
-            StyleClasses = { "LabelSubText" },
             FontColorOverride = GetStatusColor(currentInBlood, msg.OverdoseCap, msg.Emagged),
         });
 
         foreach (var amount in InjectAmounts)
-            row.AddChild(MakeInjectButton(reagentId, amount, msg.HasOccupant && !capped, disabledReason));
+            row.AddChild(MakeInjectButton(reagentId, amount, injectAllowed, disabledReason));
+
+        // vg13 info icon — hover tooltip shows the reagent description.
+        row.AddChild(new Label
+        {
+            Text = "ⓘ",
+            MinWidth = 18,
+            Align = Label.AlignMode.Center,
+            ToolTip = description,
+            StyleClasses = { "LabelSubText" },
+        });
 
         return row;
     }
 
-    private void BuildOtherReagents(SleeperUserMessage msg)
-    {
-        OtherReagents.RemoveAllChildren();
-
-        // Reagents present in the bloodstream that aren't in the sleeper's
-        // drug list — surfaces existing tricord / alcohol / etc. so the medic
-        // doesn't double-dose. Server ships the full bloodstream contents.
-        var available = new HashSet<string>(msg.AvailableReagents.Count);
-        foreach (var r in msg.AvailableReagents)
-            available.Add(r.Id);
-
-        var anyShown = false;
-        foreach (var (id, qty) in msg.BloodstreamReagents)
-        {
-            if (available.Contains(id) || qty <= 0)
-                continue;
-
-            var name = id;
-            Color? color = null;
-            if (_proto.TryIndex<ReagentPrototype>(id, out var proto))
-            {
-                name = proto.LocalizedName;
-                color = proto.SubstanceColor;
-            }
-
-            var row = new BoxContainer
-            {
-                Orientation = BoxContainer.LayoutOrientation.Horizontal,
-                HorizontalExpand = true,
-                SeparationOverride = 4,
-            };
-            if (color.HasValue)
-            {
-                row.AddChild(new PanelContainer
-                {
-                    PanelOverride = new Robust.Client.Graphics.StyleBoxFlat(color.Value),
-                    MinWidth = 4,
-                });
-            }
-            row.AddChild(new Label { Text = name, HorizontalExpand = true, ClipText = true, StyleClasses = { "LabelSubText" } });
-            row.AddChild(new Label
-            {
-                Text = Loc.GetString("sleeper-window-drug-status-current", ("current", qty)),
-                MinWidth = 60,
-                Align = Label.AlignMode.Right,
-                StyleClasses = { "LabelSubText" },
-            });
-            OtherReagents.AddChild(row);
-            anyShown = true;
-        }
-
-        OtherReagentsHeader.Visible = anyShown;
-        OtherReagents.Visible = anyShown;
-    }
-
     private static Color? GetStatusColor(FixedPoint2 current, FixedPoint2 cap, bool emagged)
     {
-        if (emagged)
+        if (emagged && current > cap)
             return Color.FromHex("#ff5050");
         if (cap <= 0)
             return null;

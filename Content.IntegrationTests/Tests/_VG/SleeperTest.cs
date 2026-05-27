@@ -471,4 +471,54 @@ public sealed class SleeperTest : GameTest
                 "Tricordrazine should land in the bloodstream — UI 'other reagents' path reads from here.");
         });
     }
+
+    [Test]
+    public async Task MovementInputEjectsOccupant()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid sleeper = default;
+        EntityUid patient = default;
+
+        await Server.WaitPost(() =>
+        {
+            sleeper = SSpawnAtPosition(SleeperProto, map.GridCoords);
+            patient = SSpawnAtPosition(PatientProto, map.GridCoords);
+        });
+
+        await RunTicksSync(1);
+
+        await Server.WaitAssertion(() =>
+        {
+            var comp = SEntMan.GetComponent<SleeperComponent>(sleeper);
+            var entity = new Entity<SleeperComponent>(sleeper, comp);
+            Assert.That(_sleeper.InsertOccupant(entity, patient), Is.True);
+
+            // Fire the movement relay event the way SharedMoverController does
+            // when a contained mob presses a direction key.
+            var moveEvent = new Content.Shared.Movement.Events.ContainerRelayMovementEntityEvent(patient);
+            SEntMan.EventBus.RaiseLocalEvent(sleeper, ref moveEvent);
+
+            Assert.That(comp.BodyContainer.ContainedEntity, Is.Null,
+                "Movement input from the occupant must eject them from the sleeper.");
+        });
+    }
+
+    [Test]
+    public async Task SleeperHidesOccupantSprite()
+    {
+        // Regression: the body container must hide its contents so the occupant
+        // disappears inside the closed pod instead of rendering layered behind it.
+        EntityUid sleeper = default;
+        await Server.WaitPost(() => sleeper = SSpawn(SleeperProto));
+        await RunTicksSync(1);
+
+        await Server.WaitAssertion(() =>
+        {
+            var containers = SEntMan.GetComponent<Robust.Shared.Containers.ContainerManagerComponent>(sleeper);
+            Assert.That(containers.Containers.TryGetValue(SleeperComponent.BodyContainerName, out var body), Is.True,
+                "Sleeper must expose a 'body' container.");
+            Assert.That(body!.ShowContents, Is.False,
+                "Body container must hide contents so the occupant doesn't render layered behind the closed pod.");
+        });
+    }
 }

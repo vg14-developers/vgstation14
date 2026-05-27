@@ -5,9 +5,9 @@ using Content.Shared.Database;
 using Content.Shared.DoAfter;
 using Content.Shared.DragDrop;
 using Content.Shared.Emag.Systems;
-using Content.Shared.Interaction;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Movement.Events;
 using Content.Shared.Popups;
 using Content.Shared.Power;
 using Content.Shared.Standing;
@@ -41,12 +41,12 @@ public abstract partial class SharedSleeperSystem : EntitySystem
         SubscribeLocalEvent<SleeperComponent, CanDropTargetEvent>(OnCanDropOn);
         SubscribeLocalEvent<SleeperComponent, DragDropTargetEvent>(OnDragDropOn);
         SubscribeLocalEvent<SleeperComponent, SleeperDragFinished>(OnDragFinished);
-        SubscribeLocalEvent<SleeperComponent, InteractHandEvent>(OnInteractHand);
         SubscribeLocalEvent<SleeperComponent, GetVerbsEvent<AlternativeVerb>>(AddEjectVerb);
         SubscribeLocalEvent<SleeperComponent, GotEmaggedEvent>(OnEmagged);
         SubscribeLocalEvent<SleeperComponent, ActivatableUIOpenAttemptEvent>(OnActivateUIAttempt);
         SubscribeLocalEvent<SleeperComponent, EntRemovedFromContainerMessage>(OnEjectedFromContainer);
         SubscribeLocalEvent<SleeperComponent, EntInsertedIntoContainerMessage>(OnInsertedIntoContainer);
+        SubscribeLocalEvent<SleeperComponent, ContainerRelayMovementEntityEvent>(OnRelayMovement);
         SubscribeLocalEvent<SleeperComponent, PowerChangedEvent>(OnPowerChanged);
     }
 
@@ -95,26 +95,15 @@ public abstract partial class SharedSleeperSystem : EntitySystem
     }
 
     /// <summary>
-    /// Click-with-empty-hand on the sleeper while standing on/next to it triggers
-    /// a self-insert. Players normally pre-position themselves and then click.
+    /// Any movement input while inside the sleeper ejects the occupant. Mirrors
+    /// the vg13 behaviour where bumping a direction key climbs you out.
     /// </summary>
-    private void OnInteractHand(Entity<SleeperComponent> ent, ref InteractHandEvent args)
+    private void OnRelayMovement(Entity<SleeperComponent> ent, ref ContainerRelayMovementEntityEvent args)
     {
-        if (args.Handled || ent.Comp.BodyContainer.ContainedEntity != null)
+        if (ent.Comp.BodyContainer.ContainedEntity != args.Entity)
             return;
 
-        if (!HasComp<MobStateComponent>(args.User))
-            return;
-
-        var doAfter = new DoAfterArgs(EntityManager, args.User, ent.Comp.EntryDelay,
-            new SleeperDragFinished(), ent, target: args.User, used: ent)
-        {
-            BreakOnDamage = true,
-            BreakOnMove = true,
-            NeedHand = false,
-        };
-        if (_doAfter.TryStartDoAfter(doAfter))
-            args.Handled = true;
+        TryEjectOccupant(ent, args.Entity);
     }
 
     private void AddEjectVerb(Entity<SleeperComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)

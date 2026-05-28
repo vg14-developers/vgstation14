@@ -259,4 +259,12 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
 
         return _roles;
     }
+
+    public TimeSpan GetAccountAge(ICommonSession session)
+    {
+        if (session != _playerManager.LocalSession)
+            return TimeSpan.Zero;
+
+        return _accountAge;
+    }
 }

@@ -1,0 +1,19 @@
+# Build blueprints for the _VG/ disposal inlet + outlet.
+
+- type: construction
+  id: DisposalInlet
+  graph: DisposalInletAssembly
+  startNode: start
+  targetNode: inlet
+  category: construction-category-utilities
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+
+- type: construction
+  id: DisposalOutlet
+  graph: DisposalOutletAssembly
+  startNode: start
+  targetNode: outlet
+  category: construction-category-utilities
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false

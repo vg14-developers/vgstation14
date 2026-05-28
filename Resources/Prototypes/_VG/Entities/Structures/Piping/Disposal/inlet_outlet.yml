@@ -1,0 +1,76 @@
+# vg13 parity: disposal inlet + outlet (vgstation13 /obj/structure/disposalpipe/trunk wrappers).
+# Both inherit the disposal-pipe network plumbing from DisposalPipeBase and add their
+# own surface-mounted grate sprite + behaviour. Display strings live in
+# Resources/Locale/en-US/_VG/structures/disposal.ftl.
+
+- type: entity
+  parent: DisposalPipeBase
+  id: DisposalInlet
+  components:
+  - type: Sprite
+    drawdepth: FloorObjects
+    visible: true
+    layers:
+    - map: [ "enum.SubfloorLayers.FirstLayer" ]
+      state: intake
+  - type: SubFloorHide
+    visibleLayers:
+    - enum.SubfloorLayers.FirstLayer
+  - type: DisposalTube
+    containerId: DisposalEntry
+  - type: DisposalEntry
+  - type: DisposalInlet
+  - type: StepTrigger
+    requiredTriggeredSpeed: 0
+    intersectRatio: 0.5
+    ignoreWeightless: true
+  - type: ContainerContainer
+    containers:
+      DisposalEntry: !type:Container
+  - type: Physics
+    bodyType: Static
+    canCollide: true
+  # DisposalPipeBase ships with CollideOnAnchor.enable=false, which forces
+  # CanCollide off whenever the pipe is anchored — exactly the opposite of
+  # what we want for an intake grate. Flip it.
+  - type: CollideOnAnchor
+    enable: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        layer:
+        - WallLayer
+        mask:
+        - ItemMask
+        density: 1000
+        hard: false
+  - type: Construction
+    graph: DisposalInletAssembly
+    node: inlet
+
+- type: entity
+  parent: DisposalPipeBase
+  id: DisposalOutlet
+  components:
+  - type: Sprite
+    drawdepth: FloorObjects
+    visible: true
+    layers:
+    - map: [ "enum.SubfloorLayers.FirstLayer" ]
+      state: outlet
+  - type: SubFloorHide
+    visibleLayers:
+    - enum.SubfloorLayers.FirstLayer
+  - type: DisposalTube
+    containerId: DisposalEntry
+  - type: DisposalEntry
+  - type: DisposalOutlet
+  - type: ContainerContainer
+    containers:
+      DisposalEntry: !type:Container
+  - type: Construction
+    graph: DisposalOutletAssembly
+    node: outlet

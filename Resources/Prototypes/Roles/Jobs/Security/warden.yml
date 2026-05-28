@@ -3,6 +3,9 @@
   name: job-name-warden
   description: job-description-warden
   playTimeTracker: JobWarden
+  requirements:
+    - !type:AccountAgeRequirement
+      cvar: game.role_account_age.warden
   weight: 5
   startingGear: WardenGear
   icon: "JobIconWarden"

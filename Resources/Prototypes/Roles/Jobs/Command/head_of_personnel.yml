@@ -4,8 +4,8 @@
   description: job-description-hop
   playTimeTracker: JobHeadOfPersonnel
   requirements:
-    - !type:OverallPlaytimeRequirement
-      time: 2h
+    - !type:AccountAgeRequirement
+      cvar: game.role_account_age.head_of_personnel
   weight: 20
   startingGear: HoPGear
   icon: "JobIconHeadOfPersonnel"

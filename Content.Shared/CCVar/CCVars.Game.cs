@@ -216,6 +216,42 @@ public sealed partial class CCVars
     public static readonly CVarDef<bool> BypassBunkerWhitelist =
         CVarDef.Create("game.panic_bunker.whitelisted_can_bypass", true, CVar.SERVERONLY);
 
+    // _VG: per-role minimum account age (in days, server-first-seen). 0 = no gate. Read by AccountAgeRequirement.
+    // Upstream defaults are 0 to keep upstream behavior; vg13 day values are applied via OverrideDefault in EntryPoint.
+
+    public static readonly CVarDef<int> RoleAccountAgeHeadOfSecurity =
+        CVarDef.Create("game.role_account_age.head_of_security", 0, CVar.SERVER | CVar.REPLICATED);
+
+    public static readonly CVarDef<int> RoleAccountAgeCaptain =
+        CVarDef.Create("game.role_account_age.captain", 0, CVar.SERVER | CVar.REPLICATED);
+
+    public static readonly CVarDef<int> RoleAccountAgeStationAi =
+        CVarDef.Create("game.role_account_age.station_ai", 0, CVar.SERVER | CVar.REPLICATED);
+
+    public static readonly CVarDef<int> RoleAccountAgeChiefEngineer =
+        CVarDef.Create("game.role_account_age.chief_engineer", 0, CVar.SERVER | CVar.REPLICATED);
+
+    public static readonly CVarDef<int> RoleAccountAgeChiefMedicalOfficer =
+        CVarDef.Create("game.role_account_age.chief_medical_officer", 0, CVar.SERVER | CVar.REPLICATED);
+
+    public static readonly CVarDef<int> RoleAccountAgeResearchDirector =
+        CVarDef.Create("game.role_account_age.research_director", 0, CVar.SERVER | CVar.REPLICATED);
+
+    public static readonly CVarDef<int> RoleAccountAgeHeadOfPersonnel =
+        CVarDef.Create("game.role_account_age.head_of_personnel", 0, CVar.SERVER | CVar.REPLICATED);
+
+    public static readonly CVarDef<int> RoleAccountAgeBorg =
+        CVarDef.Create("game.role_account_age.borg", 0, CVar.SERVER | CVar.REPLICATED);
+
+    public static readonly CVarDef<int> RoleAccountAgeWarden =
+        CVarDef.Create("game.role_account_age.warden", 0, CVar.SERVER | CVar.REPLICATED);
+
+    public static readonly CVarDef<int> RoleAccountAgeDetective =
+        CVarDef.Create("game.role_account_age.detective", 0, CVar.SERVER | CVar.REPLICATED);
+
+    public static readonly CVarDef<int> RoleAccountAgeSecurityOfficer =
+        CVarDef.Create("game.role_account_age.security_officer", 0, CVar.SERVER | CVar.REPLICATED);
+
     /// <summary>
     /// Enable IPIntel for blocking VPN connections from new players.
     /// </summary>

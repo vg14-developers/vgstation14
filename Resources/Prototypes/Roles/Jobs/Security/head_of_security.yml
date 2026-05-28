@@ -4,8 +4,8 @@
   description: job-description-hos
   playTimeTracker: JobHeadOfSecurity
   requirements:
-    - !type:OverallPlaytimeRequirement
-      time: 2h
+    - !type:AccountAgeRequirement
+      cvar: game.role_account_age.head_of_security
   weight: 10
   startingGear: HoSGear
   icon: "JobIconHeadOfSecurity"

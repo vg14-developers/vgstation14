@@ -4,8 +4,8 @@
   description: job-description-rd
   playTimeTracker: JobResearchDirector
   requirements:
-  - !type:OverallPlaytimeRequirement
-    time: 2h
+  - !type:AccountAgeRequirement
+    cvar: game.role_account_age.research_director
   weight: 10
   startingGear: ResearchDirectorGear
   icon: "JobIconResearchDirector"

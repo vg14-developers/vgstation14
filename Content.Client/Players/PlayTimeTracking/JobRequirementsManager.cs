@@ -29,6 +29,8 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
     private readonly List<ProtoId<AntagPrototype>> _antagBans = new();
     private readonly List<string> _jobWhitelists = new();
 
+    private TimeSpan _accountAge;
+
     private ISawmill _sawmill = default!;
 
     public event Action? Updated;
@@ -54,6 +56,7 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
             _jobWhitelists.Clear();
             _jobBans.Clear();
             _antagBans.Clear();
+            _accountAge = TimeSpan.Zero;
         }
     }
 
@@ -77,6 +80,8 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
         {
             _roles[tracker] = time;
         }
+
+        _accountAge = message.AccountAge;
 
         /*var sawmill = Logger.GetSawmill("play_time");
         foreach (var (tracker, time) in _roles)
@@ -193,7 +198,7 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
         var reasons = new List<string>();
         foreach (var requirement in requirements)
         {
-            if (requirement.Check(_entManager, _prototypes, profile, _roles, out var jobReason))
+            if (requirement.Check(_entManager, _prototypes, profile, _roles, _accountAge, out var jobReason))
                 continue;
 
             reasons.Add(jobReason.ToMarkup());

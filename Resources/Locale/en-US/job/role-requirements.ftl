@@ -6,6 +6,8 @@ role-timer-role-insufficient = You require [color=yellow]{$time}[/color] more pl
 role-timer-role-too-high = You require[color=yellow] {$time}[/color] less playtime with [color={$departmentColor}]{$job}[/color] to select this. (Are you trying to play a trainee role?)
 role-timer-age-too-old = Your character must be under the age of [color=yellow]{$age}[/color] for you to choose this.
 role-timer-age-too-young = Your character must be over the age of [color=yellow]{$age}[/color] for you to choose this.
+role-timer-account-age-too-young = Your account must be at least [color=yellow]{$days}[/color] days old to play this role.
+role-timer-account-age-too-old = Your account must be no more than [color=yellow]{$days}[/color] days old to play this role.
 role-timer-whitelisted-species = Your character must be one of the following species for you to select this:
 role-timer-blacklisted-species = Your character must not be one of the following species for you to select this:
 role-timer-whitelisted-traits = Your character must have one of the following traits for you to select this:

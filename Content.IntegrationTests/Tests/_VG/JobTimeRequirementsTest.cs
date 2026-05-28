@@ -1,21 +1,30 @@
 using System.Collections.Generic;
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
+using Content.Shared.CCVar;
 using Content.Shared.Roles;
 
 namespace Content.IntegrationTests.Tests._VG;
 
 /// <summary>
-/// Regression guard for issue #110 — non-head, non-silicon jobs must have no
-/// playtime gating, head-of-staff roles must be capped at a single 2h
-/// OverallPlaytimeRequirement, and the silicon roles (Borg, StationAi) keep
-/// their existing gates. If an upstream sync re-introduces playtime
-/// requirements on a curated /vg/ job, this test fails loudly.
+/// Regression guard for issue #110 — /vg/station13 gates roles by server-side
+/// account age (days), not playtime. This test asserts:
+/// (1) jobs with no vg13 gate have no Requirements,
+/// (2) each gated role uses exactly one AccountAgeRequirement pointing at the
+///     correct CCVar,
+/// (3) the CCVar overrides match the vg13 day values, and
+/// (4) no JobPrototype anywhere carries a playtime gate
+///     (OverallPlaytime/Department/Role) — vg13 has none.
+/// If an upstream sync re-introduces a playtime gate or breaks the curated
+/// account-age values, this test fails loudly.
 /// </summary>
 [TestFixture]
 [TestOf(typeof(JobPrototype))]
 public sealed class JobTimeRequirementsTest : GameTest
 {
+    /// <summary>
+    /// Jobs that vg13 leaves fully open — no account-age gate, no playtime gate.
+    /// </summary>
     private static readonly string[] UngatedJobs =
     {
         "Quartermaster", "SalvageSpecialist",
@@ -23,29 +32,30 @@ public sealed class JobTimeRequirementsTest : GameTest
         "AtmosphericTechnician", "StationEngineer", "TechnicalAssistant",
         "Chemist", "MedicalDoctor", "MedicalIntern", "Paramedic",
         "ResearchAssistant", "Scientist",
-        "Detective", "SecurityCadet", "SecurityOfficer", "Warden",
-    };
-
-    private static readonly string[] HeadOfStaffJobs =
-    {
-        "Captain", "HeadOfPersonnel", "ChiefEngineer",
-        "ChiefMedicalOfficer", "ResearchDirector", "HeadOfSecurity",
+        "SecurityCadet",
     };
 
     /// <summary>
-    /// Jobs that intentionally retain a playtime gate (silicon roles).
-    /// All other prototype jobs must either be in <see cref="HeadOfStaffJobs"/>
-    /// (capped at 2h) or be fully ungated.
+    /// Per-role account-age gates from /vg/station13. Each entry maps the job ID
+    /// to the CCVar name carrying its day count and the expected /vg/ default.
     /// </summary>
-    private static readonly HashSet<string> GatedSiliconJobs = new()
+    private static readonly (string JobId, CVarDef<int> Cvar, int Days)[] GatedJobs =
     {
-        "Borg", "StationAi",
+        ("HeadOfSecurity", CCVars.RoleAccountAgeHeadOfSecurity, 30),
+        ("Captain", CCVars.RoleAccountAgeCaptain, 30),
+        ("StationAi", CCVars.RoleAccountAgeStationAi, 30),
+        ("ChiefEngineer", CCVars.RoleAccountAgeChiefEngineer, 20),
+        ("ChiefMedicalOfficer", CCVars.RoleAccountAgeChiefMedicalOfficer, 20),
+        ("ResearchDirector", CCVars.RoleAccountAgeResearchDirector, 20),
+        ("HeadOfPersonnel", CCVars.RoleAccountAgeHeadOfPersonnel, 20),
+        ("Borg", CCVars.RoleAccountAgeBorg, 10),
+        ("Warden", CCVars.RoleAccountAgeWarden, 7),
+        ("Detective", CCVars.RoleAccountAgeDetective, 7),
+        ("SecurityOfficer", CCVars.RoleAccountAgeSecurityOfficer, 7),
     };
 
-    private static readonly TimeSpan HeadOfStaffPlaytime = TimeSpan.FromHours(2);
-
     [Test]
-    public async Task NonHeadNonSiliconJobsHaveNoRequirements()
+    public async Task UngatedJobsHaveNoRequirements()
     {
         await Server.WaitIdleAsync();
 
@@ -58,20 +68,20 @@ public sealed class JobTimeRequirementsTest : GameTest
             {
                 Assert.That(Server.ProtoMan.TryIndex<JobPrototype>(id, out var job), Is.True,
                     $"Curated job ID '{id}' is missing — upstream sync may have renamed or removed it. " +
-                    $"Update the UngatedJobs list in this test to match.");
+                    $"Update UngatedJobs in this test to match.");
                 var reqs = roleSystem.GetRoleRequirements(job!);
                 if (reqs is { Count: > 0 })
                     gated.Add(id);
             }
 
             Assert.That(gated, Is.Empty,
-                $"Non-head non-silicon jobs must have no playtime gate, but these still do: " +
+                $"vg13 leaves these jobs ungated, but these still carry requirements: " +
                 $"{string.Join(", ", gated)}. An upstream sync may have re-added them.");
         });
     }
 
     [Test]
-    public async Task HeadOfStaffJobsHaveSingleTwoHourOverallRequirement()
+    public async Task GatedJobsUseAccountAgeRequirementPointingAtCorrectCvar()
     {
         await Server.WaitIdleAsync();
 
@@ -79,77 +89,75 @@ public sealed class JobTimeRequirementsTest : GameTest
         {
             var roleSystem = Server.EntMan.System<SharedRoleSystem>();
 
-            foreach (var id in HeadOfStaffJobs)
+            foreach (var (jobId, cvar, _) in GatedJobs)
             {
-                Assert.That(Server.ProtoMan.TryIndex<JobPrototype>(id, out var job), Is.True,
-                    $"Curated head-of-staff job ID '{id}' is missing — upstream sync may have " +
-                    $"renamed or removed it. Update HeadOfStaffJobs in this test to match.");
+                Assert.That(Server.ProtoMan.TryIndex<JobPrototype>(jobId, out var job), Is.True,
+                    $"Curated gated job ID '{jobId}' is missing — upstream sync may have " +
+                    $"renamed or removed it. Update GatedJobs in this test to match.");
                 var reqs = roleSystem.GetRoleRequirements(job!);
 
                 Assert.That(reqs, Is.Not.Null.And.Count.EqualTo(1),
-                    $"Head-of-staff job '{id}' must have exactly one requirement.");
+                    $"Gated job '{jobId}' must have exactly one AccountAgeRequirement.");
 
                 var req = reqs!.Single();
-                Assert.That(req, Is.TypeOf<OverallPlaytimeRequirement>(),
-                    $"Head-of-staff job '{id}' must use OverallPlaytimeRequirement, not " +
-                    $"department/role time. Got {req.GetType().Name}.");
+                Assert.That(req, Is.TypeOf<AccountAgeRequirement>(),
+                    $"Gated job '{jobId}' must use AccountAgeRequirement, not playtime. " +
+                    $"Got {req.GetType().Name}.");
 
-                Assert.That(((OverallPlaytimeRequirement)req).Time, Is.EqualTo(HeadOfStaffPlaytime),
-                    $"Head-of-staff job '{id}' must require 2h overall playtime.");
+                Assert.That(((AccountAgeRequirement)req).Cvar, Is.EqualTo(cvar.Name),
+                    $"Gated job '{jobId}' must reference cvar '{cvar.Name}'.");
             }
         });
     }
 
     [Test]
-    public async Task SiliconJobsKeepTheirGate()
+    public async Task AccountAgeCvarsMatchCuratedDefaults()
     {
         await Server.WaitIdleAsync();
 
         await Server.WaitAssertion(() =>
         {
-            var roleSystem = Server.EntMan.System<SharedRoleSystem>();
-
-            foreach (var id in GatedSiliconJobs)
+            foreach (var (jobId, cvar, expectedDays) in GatedJobs)
             {
-                Assert.That(Server.ProtoMan.TryIndex<JobPrototype>(id, out var job), Is.True,
-                    $"Silicon job ID '{id}' is missing — upstream sync may have renamed it.");
-                var reqs = roleSystem.GetRoleRequirements(job!);
-                Assert.That(reqs, Is.Not.Null.And.Count.GreaterThan(0),
-                    $"Silicon job '{id}' playtime gate was removed. The /vg/ curation " +
-                    $"deliberately keeps a gate on silicon roles — see issue #110.");
+                Assert.That(Server.CfgMan.GetCVar(cvar), Is.EqualTo(expectedDays),
+                    $"vg13 default for '{jobId}' must be {expectedDays} days (cvar '{cvar.Name}'). " +
+                    $"Check OverrideDefault in Content.Shared/Entry/EntryPoint.cs.");
             }
         });
     }
 
     [Test]
-    public async Task NoUnexpectedJobCarriesAPlaytimeGate()
+    public async Task NoJobCarriesAPlaytimeGate()
     {
         await Server.WaitIdleAsync();
 
         await Server.WaitAssertion(() =>
         {
             var roleSystem = Server.EntMan.System<SharedRoleSystem>();
-            var allowedGated = new HashSet<string>(HeadOfStaffJobs);
-            allowedGated.UnionWith(GatedSiliconJobs);
+            var offenders = new List<string>();
 
-            var unexpected = new List<string>();
             foreach (var job in Server.ProtoMan.EnumeratePrototypes<JobPrototype>())
             {
-                if (allowedGated.Contains(job.ID))
+                var reqs = roleSystem.GetRoleRequirements(job);
+                if (reqs == null)
                     continue;
 
-                var reqs = roleSystem.GetRoleRequirements(job);
-                if (reqs is { Count: > 0 })
-                    unexpected.Add(job.ID);
+                foreach (var req in reqs)
+                {
+                    if (req is OverallPlaytimeRequirement
+                        || req is DepartmentTimeRequirement
+                        || req is RoleTimeRequirement)
+                    {
+                        offenders.Add($"{job.ID} ({req.GetType().Name})");
+                        break;
+                    }
+                }
             }
 
-            Assert.That(unexpected, Is.Empty,
-                $"The following jobs carry a playtime gate but are not on the curated " +
-                $"allow-list ({string.Join(", ", allowedGated)}): " +
-                $"{string.Join(", ", unexpected)}. If a new job was added that needs a gate, " +
-                $"add it to GatedSiliconJobs or HeadOfStaffJobs in this test and the spec. " +
-                $"Otherwise an upstream sync re-introduced a playtime gate the /vg/ curation " +
-                $"removes — see issue #110.");
+            Assert.That(offenders, Is.Empty,
+                $"vg13 has no playtime gates, but these jobs still carry one: " +
+                $"{string.Join(", ", offenders)}. An upstream sync re-introduced a playtime " +
+                $"gate — replace with AccountAgeRequirement or remove per issue #110.");
         });
     }
 }

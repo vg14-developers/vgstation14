@@ -6,8 +6,8 @@
   description: job-description-cmo
   playTimeTracker: JobChiefMedicalOfficer
   requirements:
-    - !type:OverallPlaytimeRequirement
-      time: 2h
+    - !type:AccountAgeRequirement
+      cvar: game.role_account_age.chief_medical_officer
   weight: 10
   startingGear: CMOGear
   icon: "JobIconChiefMedicalOfficer"

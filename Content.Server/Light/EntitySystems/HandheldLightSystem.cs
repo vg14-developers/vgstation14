@@ -244,7 +244,7 @@ namespace Content.Server.Light.EntitySystems
             }
 
             if (component.Activated && !_battery.TryUseCharge(battery.Value.AsNullable(), component.Wattage * frameTime))
-                TurnOff(uid, false);
+                TurnOff(uid, true);
 
             UpdateLevel(uid);
         }

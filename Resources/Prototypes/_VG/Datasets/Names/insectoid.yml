@@ -1,0 +1,17 @@
+- type: localizedDataset
+  id: NamesInsectoidFirstMale
+  values:
+    prefix: names-insectoid-first-male-dataset-
+    count: 20
+
+- type: localizedDataset
+  id: NamesInsectoidFirstFemale
+  values:
+    prefix: names-insectoid-first-female-dataset-
+    count: 20
+
+- type: localizedDataset
+  id: NamesInsectoidLast
+  values:
+    prefix: names-insectoid-last-dataset-
+    count: 15

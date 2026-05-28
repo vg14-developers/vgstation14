@@ -1,0 +1,11 @@
+- type: species
+  id: Insectoid
+  name: species-name-insectoid
+  roundStart: true
+  prototype: MobInsectoid
+  defaultSkinTone: "#8a6f3a"
+  dollPrototype: AppearanceInsectoid
+  skinColoration: Hues
+  maleFirstNames: NamesInsectoidFirstMale
+  femaleFirstNames: NamesInsectoidFirstFemale
+  lastNames: NamesInsectoidLast

@@ -3,6 +3,7 @@ using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Shared.CCVar;
 using Content.Shared.Roles;
+using Robust.Shared.Configuration;
 
 namespace Content.IntegrationTests.Tests._VG;
 

@@ -2,8 +2,9 @@
 # the tile and an internal reservoir. Mirrors vg13
 # /obj/machinery/portable_atmospherics/powered/pump.
 #
-# Sprite reuses the portable scrubber RSI until a dedicated pump sprite lands;
-# the directional accent layer is shown only in pressurize mode so the two
+# Sprite RSI under _VG/ is currently a placeholder copy of the portable
+# scrubber art (attribution in meta.json) pending vg-original art; the
+# directional accent layer is shown only in pressurize mode so the two
 # devices remain visually distinguishable at a glance.
 - type: entity
   id: PortableAirPump
@@ -29,7 +30,7 @@
         layer:
         - MachineLayer
   - type: Sprite
-    sprite: Structures/Piping/Atmospherics/Portable/portable_scrubber.rsi
+    sprite: _VG/Structures/Piping/Atmospherics/Portable/portable_air_pump.rsi
     noRot: true
     layers:
     - state: icon

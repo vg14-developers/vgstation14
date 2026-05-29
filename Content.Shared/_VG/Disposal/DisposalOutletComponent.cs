@@ -14,7 +14,9 @@ public sealed partial class DisposalOutletComponent : Component
 {
     /// <summary>
     /// Played when a holder finishes traversal at this outlet and ejects its contents.
+    /// Defaults to vgstation13's disposal outlet eject cue (see
+    /// Resources/Audio/_VG/Machines/attributions.yml).
     /// </summary>
     [DataField]
-    public SoundSpecifier? EjectSound = new SoundPathSpecifier("/Audio/Machines/disposalflush.ogg");
+    public SoundSpecifier? EjectSound = new SoundPathSpecifier("/Audio/_VG/Machines/disposal_eject.ogg");
 }

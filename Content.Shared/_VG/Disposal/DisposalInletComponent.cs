@@ -14,10 +14,11 @@ namespace Content.Shared._VG.Disposal;
 public sealed partial class DisposalInletComponent : Component
 {
     /// <summary>
-    /// Played on the inlet when an entity is pulled in.
+    /// Played on the inlet when an entity is pulled in. Defaults to vgstation13's
+    /// disposal intake cue (see Resources/Audio/_VG/Machines/attributions.yml).
     /// </summary>
     [DataField]
-    public SoundSpecifier? IntakeSound = new SoundPathSpecifier("/Audio/Machines/disposalflush.ogg");
+    public SoundSpecifier? IntakeSound = new SoundPathSpecifier("/Audio/_VG/Machines/disposal_intake.ogg");
 
     /// <summary>
     /// Only entities matching this whitelist may be pulled in (null = no filter).

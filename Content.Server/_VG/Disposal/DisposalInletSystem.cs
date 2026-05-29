@@ -28,6 +28,7 @@ public sealed partial class DisposalInletSystem : EntitySystem
     [Dependency] private DisposableSystem _disposable = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedContainerSystem _containers = default!;
     [Dependency] private TransformSystem _transform = default!;
@@ -112,6 +113,10 @@ public sealed partial class DisposalInletSystem : EntitySystem
 
         comp.NextIntake = _timing.CurTime + comp.IntakeCooldown;
         _audio.PlayPvs(comp.IntakeSound, uid);
+
+        // Fire the client-side grate flick (intake-closing). A fresh timestamp is
+        // all the client needs to play the one-shot animation.
+        _appearance.SetData(uid, DisposalInletOutletVisuals.LastActivation, _timing.CurTime);
 
         return _disposable.EnterTube(holder, uid, holderComp);
     }

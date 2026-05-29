@@ -1,0 +1,9 @@
+- files: ["disposal_intake.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13 (sound/machines/disposalflush.ogg)"
+  source: "https://github.com/vgstation-coders/vgstation13/blob/8f05182163946c4133aa829e5e4ea96c1abc3d37/sound/machines/disposalflush.ogg"
+
+- files: ["disposal_eject.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from vgstation13 (sound/machines/hiss.ogg), played by the disposal outlet when ejecting contents"
+  source: "https://github.com/vgstation-coders/vgstation13/blob/8f05182163946c4133aa829e5e4ea96c1abc3d37/sound/machines/hiss.ogg"

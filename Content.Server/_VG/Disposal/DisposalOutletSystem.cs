@@ -2,6 +2,7 @@ using Content.Server.Disposal.Tube;
 using Content.Shared._VG.Disposal;
 using Content.Shared.Disposal.Tube;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Timing;
 
 namespace Content.Server._VG.Disposal;
 
@@ -15,6 +16,8 @@ namespace Content.Server._VG.Disposal;
 /// </summary>
 public sealed partial class DisposalOutletSystem : EntitySystem
 {
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
 
     public override void Initialize()
@@ -33,5 +36,9 @@ public sealed partial class DisposalOutletSystem : EntitySystem
             return;
 
         _audio.PlayPvs(comp.EjectSound, uid);
+
+        // Fire the client-side grate flick (outlet-open). A fresh timestamp is
+        // all the client needs to play the one-shot animation.
+        _appearance.SetData(uid, DisposalInletOutletVisuals.LastActivation, _timing.CurTime);
     }
 }

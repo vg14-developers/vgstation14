@@ -3,6 +3,7 @@ apc-menu-breaker-label = Main Breaker
 apc-menu-power-label = Load
 apc-menu-external-label = External Power
 apc-menu-charge-label = {$percent} Charged
+apc-menu-charge-label-sub-percent = <1 %
 
 # For the power state label
 

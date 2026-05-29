@@ -28,8 +28,8 @@
   - type: GasTank
     releasePressure: 21.3
     air:
-      # 31 minutes
-      volume: 5
+      # 31 minutes at spawn; 125 minutes if topped to full
+      volume: 20
       moles:
         Oxygen: 2.051379050 # oxygen
       temperature: 293.15
@@ -42,10 +42,10 @@
   - type: GasTank
     releasePressure: 21.3
     air:
-      # 4 minutes
-      volume: 0.66
+      # 9.5 minutes
+      volume: 1.5
       moles:
-        Oxygen: 0.270782035 # oxygen
+        Oxygen: 0.615413715 # oxygen
       temperature: 293.15
 
 - type: entity
@@ -56,10 +56,10 @@
   - type: GasTank
     releasePressure: 21.3
     air:
-      # 4 minutes
-      volume: 0.66
+      # 9.5 minutes
+      volume: 1.5
       moles:
-        Nitrogen: 0.270782035 # nitrogen
+        Nitrogen: 0.615413715 # nitrogen
       temperature: 293.15
 
 
@@ -71,10 +71,10 @@
   - type: GasTank
     releasePressure: 21.3
     air:
-      # 9 minutes
-      volume: 1.5
+      # 28 minutes
+      volume: 4.5
       moles:
-        Oxygen: 0.615413715 # oxygen
+        Oxygen: 1.846241167 # oxygen
       temperature: 293.15
 
 - type: entity
@@ -85,10 +85,10 @@
   - type: GasTank
     releasePressure: 21.3
     air:
-      # 9 minutes
-      volume: 1.5
+      # 28 minutes
+      volume: 4.5
       moles:
-        Nitrogen: 0.615413715 # nitrogen
+        Nitrogen: 1.846241167 # nitrogen
       temperature: 293.15
 
 
@@ -100,10 +100,10 @@
   - type: GasTank
     releasePressure: 21.3
     air:
-      # 15 minutes
-      volume: 2.5
+      # 56 minutes
+      volume: 9
       moles:
-        Oxygen: 1.025689525 # oxygen
+        Oxygen: 3.692482334 # oxygen
       temperature: 293.15
 
 - type: entity
@@ -114,10 +114,10 @@
   - type: GasTank
     releasePressure: 21.3
     air:
-      # 15 minutes
-      volume: 2.5
+      # 56 minutes
+      volume: 9
       moles:
-        Nitrogen: 1.025689525 # nitrogen
+        Nitrogen: 3.692482334 # nitrogen
       temperature: 293.15
 
 - type: entity
@@ -128,12 +128,12 @@
   - type: GasTank
     releasePressure: 22.4
     air:
-      # 4 minutes
-      volume: 0.66
+      # 9 minutes
+      volume: 1.5
       moles:
-        Oxygen: 0.270782035 # 95% oxygen
-        NitrousOxide: 0.014251686 # 5% N2O
-        # 0.285033721       total
+        Oxygen: 0.584643029 # 95% oxygen
+        NitrousOxide: 0.030770685 # 5% N2O
+        # 0.615413715       total
       temperature: 293.15
 
 - type: entity
@@ -144,8 +144,8 @@
   - type: GasTank
     releasePressure: 101.3
     air:
-      # 6 minutes due to output pressure
-      volume: 5
+      # 6.5 minutes due to output pressure
+      volume: 20
       moles:
         Oxygen: 0.451303391 # 22% oxygen
         Nitrogen: 1.600075659 # 78% nitrogen
@@ -160,8 +160,8 @@
   components:
   - type: GasTank
     air:
-      # 31 minutes
-      volume: 5
+      # 31 minutes at spawn; 125 minutes if topped to full
+      volume: 20
       moles:
         Nitrogen: 2.051379050 # nitrogen
       temperature: 293.15
@@ -181,7 +181,7 @@
     releasePressure: 30.4
     air:
       # only 22 minutes due to pressure
-      volume: 5
+      volume: 20
       moles:
         Oxygen: 1.435965335 # 70% oxygen
         NitrousOxide: 0.615413715 # 30% N2O
@@ -197,8 +197,8 @@
   - type: GasTank
     releasePressure: 101.3
     air:
-      # 6 minutes of agony
-      volume: 5
+      # 6.5 minutes of agony
+      volume: 20
       moles:
         Plasma: 2.051379050
       temperature: 293.15

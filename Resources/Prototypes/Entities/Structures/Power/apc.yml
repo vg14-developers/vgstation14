@@ -61,7 +61,7 @@
     # This can not be done by changing the charge rate as the power supply ramps up over time.
     # This disables prediction for this battery.
     netsync: false
-    maxCharge: 50000
+    maxCharge: 1800000
     startingCharge: 0
   - type: ExaminableBattery
   - type: NodeContainer
@@ -100,10 +100,10 @@
     graph: APC
     node: apc
   - type: PowerNetworkBattery
-    maxSupply: 10000
-    maxChargeRate: 5000
-    supplyRampTolerance: 1000
-    supplyRampRate: 500
+    maxSupply: 30000
+    maxChargeRate: 60000
+    supplyRampTolerance: 1500
+    supplyRampRate: 1000
   - type: WallMount
   - type: WiresPanel
   - type: Wires
@@ -209,46 +209,46 @@
 - type: entity
   parent: BaseAPC
   id: APCBasic
-  suffix: Basic, 50kJ
+  suffix: Basic, 0.5kWh
   components:
   - type: Battery
-    maxCharge: 50000
-    startingCharge: 50000
+    maxCharge: 1800000
+    startingCharge: 1800000
 
 - type: entity
   parent: BaseAPC
   id: APCHighCapacity
-  suffix: High Capacity, 100kJ
+  suffix: High Capacity, 1.2kWh
   components:
   - type: Battery
-    maxCharge: 100000
-    startingCharge: 100000
+    maxCharge: 4320000
+    startingCharge: 4320000
 
 - type: entity
   parent: BaseAPC
   id: APCSuperCapacity
-  suffix: Super Capacity, 150kJ
+  suffix: Super Capacity, 1.8kWh
   components:
   - type: Battery
-    maxCharge: 150000
-    startingCharge: 150000
+    maxCharge: 6480000
+    startingCharge: 6480000
 
 - type: entity
   parent: BaseAPC
   id: APCHyperCapacity
-  suffix: Hyper Capacity, 200kJ
+  suffix: Hyper Capacity, 2.6kWh
   components:
   - type: Battery
-    maxCharge: 200000
-    startingCharge: 200000
+    maxCharge: 9360000
+    startingCharge: 9360000
 
 - type: entity
   parent: BaseAPC
   id: APCXenoborg
-  suffix: Basic, 50kJ, Xenoborg
+  suffix: Basic, 0.5kWh, Xenoborg
   components:
   - type: Battery
-    maxCharge: 50000
-    startingCharge: 50000
+    maxCharge: 1800000
+    startingCharge: 1800000
   - type: AccessReader
     access: [["Xenoborg"]]

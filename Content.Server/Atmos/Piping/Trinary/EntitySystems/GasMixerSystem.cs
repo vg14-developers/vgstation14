@@ -130,11 +130,12 @@ namespace Content.Server.Atmos.Piping.Trinary.EntitySystems
 
         private void OnMixerLeaveAtmosphere(EntityUid uid, GasMixerComponent mixer, ref AtmosDeviceDisabledEvent args)
         {
-            mixer.Enabled = false;
-
+            // Do not flip mixer.Enabled here: that conflates the user/map-defined toggle
+            // with off-grid state and gets stomped at roundstart when devices initialize
+            // before the grid atmosphere and are later rejoined by AtmosDeviceSystem.
+            _ambientSoundSystem.SetAmbience(uid, false);
             DirtyUI(uid, mixer);
-            UpdateAppearance(uid, mixer);
-            _userInterfaceSystem.CloseUi(uid, GasFilterUiKey.Key);
+            _userInterfaceSystem.CloseUi(uid, GasMixerUiKey.Key);
         }
 
         private void OnMixerActivate(EntityUid uid, GasMixerComponent mixer, ActivateInWorldEvent args)

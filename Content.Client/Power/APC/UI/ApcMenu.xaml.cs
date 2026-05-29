@@ -72,8 +72,13 @@ namespace Content.Client.Power.APC.UI
             {
                 ChargeBar.Value = castState.Charge;
                 UpdateChargeBarColor(castState.Charge);
-                var chargePercentage = (castState.Charge / ChargeBar.MaxValue);
-                ChargePercentage.Text = Loc.GetString("apc-menu-charge-label",("percent",  chargePercentage.ToString("P0")));
+                var chargePercentage = castState.Charge / ChargeBar.MaxValue;
+                // Anything in (0, 0.005) rounds to "0 %" under P0 while the bar still shows a sliver —
+                // surface that as "<1 %" so players don't read a live APC as dead.
+                var percentText = chargePercentage > 0f && chargePercentage < 0.005f
+                    ? Loc.GetString("apc-menu-charge-label-sub-percent")
+                    : chargePercentage.ToString("P0");
+                ChargePercentage.Text = Loc.GetString("apc-menu-charge-label", ("percent", percentText));
             }
         }
 

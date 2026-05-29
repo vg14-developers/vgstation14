@@ -6,8 +6,12 @@ using Robust.Client.GameObjects;
 namespace Content.Client._VG.Medical;
 
 /// <summary>
-/// Swaps the blood-pack base sprite to the "cut" state and hides the fill layer
-/// once <see cref="BloodPackVisuals.Cut"/> is set in appearance data.
+/// Drives the blood-pack base sprite state:
+///   - "cut" when the pack is slashed open (<see cref="BloodPackVisuals.Cut"/>).
+///   - Otherwise the neutral "bloodpack-empty" outline so the tinted fill layer
+///     supplies the contents colour. The default "bloodpack" sprite is avoided
+///     because it has red baked into the interior, which would show through
+///     non-red contents (e.g. Vox blue blood) as a stray red overlay.
 /// Runs after <see cref="SolutionContainerVisualsSystem"/> so the cut state wins over fill-level
 /// visibility on the same appearance change.
 /// </summary>
@@ -16,9 +20,8 @@ public sealed partial class BloodPackVisualizerSystem : EntitySystem
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
 
-    private const string BaseState = "bloodpack";
     private const string CutState = "bloodpack-cut";
-    private const string EmptyState = "bloodpack-empty";
+    private const string OutlineState = "bloodpack-empty";
 
     public override void Initialize()
     {
@@ -38,7 +41,7 @@ public sealed partial class BloodPackVisualizerSystem : EntitySystem
         _appearance.TryGetData<float>(ent.Owner, SolutionContainerVisuals.FillFraction, out var fraction, args.Component);
         var empty = fraction <= 0f;
 
-        var baseState = cut ? CutState : empty ? EmptyState : BaseState;
+        var baseState = cut ? CutState : OutlineState;
 
         if (_sprite.LayerMapTryGet((ent.Owner, args.Sprite), BloodPackLayers.Base, out var baseLayer, false))
             _sprite.LayerSetRsiState((ent.Owner, args.Sprite), baseLayer, baseState);

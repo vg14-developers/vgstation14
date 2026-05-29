@@ -1,0 +1,69 @@
+# IV Drip Machine
+# Port of /obj/machinery/iv_drip from vgstation13.
+# Transfers reagents into or draws blood from an attached patient on a ~2 s tick.
+# No power requirement. Portable — not anchored.
+
+- type: entity
+  id: IVDrip
+  parent: BaseStructureDynamic
+  name: IV drip
+  description: A wheeled stand with a needle, used to slowly transfer liquids in or out of a patient.
+  components:
+  - type: IVDrip
+  - type: Sprite
+    noRot: true
+    sprite: _VG/Objects/Medical/iv_drip.rsi
+    layers:
+    - state: unhooked_inject
+      map: ["baseLayer"]
+    - state: reagent0
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.Content.Shared._VG.Medical.IVDripVisuals.State:
+        baseLayer:
+          UnhookedInject: { state: unhooked_inject }
+          UnhookedDraw:   { state: unhooked_draw }
+          HookedInject:   { state: hooked_inject }
+          HookedDraw:     { state: hooked_draw }
+  - type: Appearance
+  - type: SolutionContainerVisuals
+    maxFillLevels: 6
+    fillBaseName: reagent
+    changeColor: true
+  - type: ContainerContainer
+    containers:
+      iv-drip-container: !type:ContainerSlot {}
+  - type: ContainerFill
+    containers:
+      iv-drip-container:
+      - BloodPackEmpty
+  # Walk-through: mobs pass over the drip like they pass over potted plants.
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.1
+        density: 190
+        mask:
+        - HighImpassable
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Transform
+    noRot: true
+  - type: InteractionOutline

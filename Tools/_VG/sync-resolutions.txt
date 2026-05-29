@@ -41,6 +41,17 @@ path Content.Client/Chemistry/UI/ChemMasterWindow.xaml              # VG packet 
 path Content.Client/Chemistry/UI/ChemMasterWindow.xaml.cs           # VG packet output mode
 path Content.Client/Chemistry/UI/ChemMasterBoundUserInterface.cs    # VG packet output mode
 
+# Curated playable species roster — gates non-vg13 species out of character
+# creation. Upstream's RoundStart=true on these would re-add them; always keep
+# ours. See issue #21.
+path Resources/Prototypes/Species/dwarf.yml                         # roster curation
+path Resources/Prototypes/Species/reptilian.yml                     # roster curation
+path Resources/Prototypes/Species/vulpkanin.yml                     # roster curation
+path Resources/Prototypes/Species/arachnid.yml                      # roster curation
+path Resources/Prototypes/Species/moth.yml                          # roster curation
+path Resources/Prototypes/Species/slime.yml                         # roster curation
+path Resources/Prototypes/Species/species_weights.yml               # roster curation
+
 # VG portable air pump (#41) — board wired into the engineering board pack and the
 # AdvancedAtmospherics research node; keep our additive list entries on sync.
 path Resources/Prototypes/Recipes/Lathes/Packs/engineering.yml      # VG air pump board recipe

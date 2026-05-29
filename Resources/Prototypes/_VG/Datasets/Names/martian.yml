@@ -1,0 +1,7 @@
+# Martian name pool, ported from vg13 martian.dm New() pick(...).
+
+- type: localizedDataset
+  id: NamesMartian
+  values:
+    prefix: names-martian-dataset-
+    count: 13

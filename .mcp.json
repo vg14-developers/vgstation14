@@ -4,7 +4,8 @@
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/vg14-developers/ss13-mcp"
+        "git+https://github.com/vg14-developers/ss13-mcp",
+        "ss13-mcp"
       ]
     }
   }

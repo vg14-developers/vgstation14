@@ -2,8 +2,9 @@
 # issue #143
 
 - type: entity
+  abstract: true
   parent: BaseItem
-  id: BloodPack
+  id: BloodPackBase
   name: blood pack
   description: A sterile bag of blood for transfusions.
   components:
@@ -26,12 +27,6 @@
   - type: Tag
     tags:
     - Bloodpack
-  - type: Solution
-    solution:
-      maxVol: 200
-      reagents:
-      - ReagentId: Blood
-        Quantity: 200
   - type: ExaminableSolution
     solution: solution
     exactVolume: false
@@ -40,8 +35,6 @@
   - type: InjectableSolution
     solution: solution
   - type: FitsInIVDrip
-  - type: BloodPack
-    bloodType: "O+"
   - type: Damageable
   - type: Injurable
     damageContainer: Inorganic
@@ -55,3 +48,27 @@
     solutionName: solution
   - type: StaticPrice
     price: 50
+
+- type: entity
+  parent: BloodPackBase
+  id: BloodPack
+  components:
+  - type: Solution
+    solution:
+      maxVol: 200
+      reagents:
+      - ReagentId: Blood
+        Quantity: 200
+  - type: BloodPack
+    bloodType: "O+"
+
+- type: entity
+  parent: BloodPackBase
+  id: BloodPackEmpty
+  suffix: empty
+  components:
+  - type: Solution
+    solution:
+      maxVol: 200
+  - type: BloodPack
+    bloodType: ""

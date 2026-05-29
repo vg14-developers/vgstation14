@@ -1,0 +1,103 @@
+# Biogenerator leather/storage recipes — parity with vg13's biogenerator
+# leather category (gloves, belts, bags). Each recipe spends Biomass to
+# produce a finished SS14 storage or clothing entity so the hydroponics
+# → biomass → storage loop from vg13 stays intact.
+#
+# Biomass costs follow the curve already established by upstream
+# BioGenMaterialsStatic packs (Cloth at 10, Cardboard at 5) scaled up to
+# the heavier finished items, and rounded to the nearest 50 to match
+# vg13's coarse cost tiers.
+#
+# Recipes whose vg13 counterparts have no SS14 entity (e.g. vg13's
+# `wallet` and `briefcase`) are intentionally omitted rather than
+# producing a placeholder item.
+
+- type: latheRecipe
+  id: BioGenGlovesLeather
+  result: ClothingHandsGlovesLeather
+  categories:
+  - Leather
+  completetime: 3
+  materials:
+    Biomass: 250
+
+- type: latheRecipe
+  id: BioGenBeltBandolier
+  result: ClothingBeltBandolier
+  categories:
+  - Leather
+  completetime: 3
+  materials:
+    Biomass: 300
+
+- type: latheRecipe
+  id: BioGenBeltHolster
+  result: ClothingBeltHolster
+  categories:
+  - Leather
+  completetime: 3
+  materials:
+    Biomass: 350
+
+- type: latheRecipe
+  id: BioGenBeltUtility
+  result: ClothingBeltUtility
+  categories:
+  - Leather
+  completetime: 3
+  materials:
+    Biomass: 300
+
+- type: latheRecipe
+  id: BioGenBeltJanitor
+  result: ClothingBeltJanitor
+  categories:
+  - Leather
+  completetime: 3
+  materials:
+    Biomass: 350
+
+- type: latheRecipe
+  id: BioGenBeltPlant
+  result: ClothingBeltPlant
+  categories:
+  - Leather
+  completetime: 3
+  materials:
+    Biomass: 350
+
+- type: latheRecipe
+  id: BioGenBeltSecurity
+  result: ClothingBeltSecurity
+  categories:
+  - Leather
+  completetime: 3
+  materials:
+    Biomass: 400
+
+- type: latheRecipe
+  id: BioGenBagPlants
+  result: PlantBag
+  categories:
+  - Leather
+  completetime: 3
+  materials:
+    Biomass: 350
+
+- type: latheRecipe
+  id: BioGenBagOre
+  result: OreBag
+  categories:
+  - Leather
+  completetime: 3
+  materials:
+    Biomass: 350
+
+- type: latheRecipe
+  id: BioGenSatchelLeather
+  result: ClothingBackpackSatchelLeather
+  categories:
+  - Leather
+  completetime: 3
+  materials:
+    Biomass: 400

@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 05/17/2026 04:58:27
-  entityCount: 22
+  entityCount: 23
 maps:
 - 1
 grids:
@@ -88,6 +88,16 @@ entities:
       parent: 2
     - type: Fixtures
       fixtures: {}
+- proto: GasFilter
+  entities:
+  - uid: 23
+    components:
+    - type: Transform
+      pos: 1.5,2.5
+      parent: 2
+    - type: GasFilter
+      transferRate: 180
+      enabled: True
 - proto: GasMixer
   entities:
   - uid: 21

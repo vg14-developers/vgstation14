@@ -101,9 +101,10 @@ namespace Content.Server.Atmos.Piping.Binary.EntitySystems
 
         private void OnVolumePumpLeaveAtmosphere(EntityUid uid, GasVolumePumpComponent pump, ref AtmosDeviceDisabledEvent args)
         {
-            pump.Enabled = false;
-            Dirty(uid, pump);
-            UpdateAppearance(uid, pump);
+            // Do not flip pump.Enabled here: that conflates the user/map-defined toggle
+            // with off-grid state and gets stomped at roundstart when devices initialize
+            // before the grid atmosphere and are later rejoined by AtmosDeviceSystem.
+            _ambientSoundSystem.SetAmbience(uid, false);
             _userInterfaceSystem.CloseUi(uid, GasVolumePumpUiKey.Key);
         }
 

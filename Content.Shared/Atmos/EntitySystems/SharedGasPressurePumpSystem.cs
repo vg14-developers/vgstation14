@@ -90,10 +90,9 @@ public abstract partial class SharedGasPressurePumpSystem : EntitySystem
 
     private void OnPumpLeaveAtmosphere(Entity<GasPressurePumpComponent> ent, ref AtmosDeviceDisabledEvent args)
     {
-        ent.Comp.Enabled = false;
-        Dirty(ent);
-        UpdateAppearance(ent);
-
+        // Do not flip ent.Comp.Enabled here: that conflates the user/map-defined toggle
+        // with off-grid state and gets stomped at roundstart when devices initialize
+        // before the grid atmosphere and are later rejoined by AtmosDeviceSystem.
         UserInterfaceSystem.CloseUi(ent.Owner, GasPressurePumpUiKey.Key);
     }
 

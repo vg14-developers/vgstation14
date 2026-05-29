@@ -27,13 +27,13 @@ namespace Content.Server._VG.Players.AccountAge;
 /// single source of truth. Respects <see cref="CCVars.GameRoleTimers"/> so it
 /// toggles together with upstream role timers (the client gate does the same).
 /// </remarks>
-public sealed class AccountAgeSystem : SharedAccountAgeSystem
+public sealed partial class AccountAgeSystem : SharedAccountAgeSystem
 {
-    [Dependency] private readonly IConfigurationManager _config = default!;
-    [Dependency] private readonly IServerDbManager _db = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly SharedRoleSystem _roles = default!;
-    [Dependency] private readonly UserDbDataManager _userDb = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private IServerDbManager _db = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private SharedRoleSystem _roles = default!;
+    [Dependency] private UserDbDataManager _userDb = default!;
 
     private readonly Dictionary<NetUserId, DateTimeOffset> _firstSeen = new();
 

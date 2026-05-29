@@ -9,7 +9,10 @@
     - Flashlight
   - type: HandheldLight
     addPrefix: false
-    blinkingBehaviourId: blinking
+    # /vg/ binary brightness: the dying state reuses the soft radiating fade
+    # instead of a hard pulse, so the light never strobes and switches fully
+    # off when the cell is depleted.
+    blinkingBehaviourId: radiating
     radiatingBehaviourId: radiating
   - type: LightBehaviour
     behaviours:
@@ -20,13 +23,6 @@
         endValue: 2.0
         isLooped: true
         reverseWhenFinished: true
-      - !type:PulseBehaviour
-        id: blinking
-        interpolate: Nearest
-        maxDuration: 1.0
-        startValue: 0.1
-        endValue: 2.0
-        isLooped: true
   - type: ToggleableVisuals
     spriteLayer: light
     inhandVisuals:

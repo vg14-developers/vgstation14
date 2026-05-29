@@ -63,6 +63,9 @@
       machine_board: !type:Container
       machine_parts: !type:Container
       gas_tank: !type:ContainerSlot {}
+  # PortableAirPumpSystem registers the gas-tank slot via AddItemSlot on startup;
+  # declare the component so the entity doesn't gain it on spawn (PrototypeSaveTest).
+  - type: ItemSlots
   - type: ActivatableUI
     key: enum.PortableAirPumpUiKey.Key
   - type: UserInterface

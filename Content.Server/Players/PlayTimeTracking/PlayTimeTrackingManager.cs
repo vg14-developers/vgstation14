@@ -79,8 +79,6 @@ public sealed partial class PlayTimeTrackingManager : ISharedPlaytimeManager, IP
 
     private readonly Dictionary<ICommonSession, PlayTimeData> _playTimeData = new();
 
-    private readonly Dictionary<ICommonSession, DateTimeOffset> _firstSeenTime = new();
-
     public event CalcPlayTimeTrackersCallback? CalcTrackers;
 
     public event Action<ICommonSession>? SessionPlayTimeUpdated;
@@ -217,8 +215,7 @@ public sealed partial class PlayTimeTrackingManager : ISharedPlaytimeManager, IP
 
         var msg = new MsgPlayTime
         {
-            Trackers = roles,
-            AccountAge = GetAccountAge(pSession),
+            Trackers = roles
         };
 
         _net.ServerSendMessage(msg, pSession.Channel);
@@ -324,11 +321,6 @@ public sealed partial class PlayTimeTrackingManager : ISharedPlaytimeManager, IP
             data.TrackerTimes.Add(timer.Tracker, timer.TimeSpent);
         }
 
-        var record = await _db.GetPlayerRecordByUserId(session.UserId, cancel);
-        cancel.ThrowIfCancellationRequested();
-        // No record means we've never seen this user before — treat them as a brand-new account.
-        _firstSeenTime[session] = record?.FirstSeenTime ?? DateTimeOffset.UtcNow;
-
         data.Initialized = true;
 
         QueueRefreshTrackers(session);
@@ -340,14 +332,6 @@ public sealed partial class PlayTimeTrackingManager : ISharedPlaytimeManager, IP
         SaveSession(session);
 
         _playTimeData.Remove(session);
-        _firstSeenTime.Remove(session);
-    }
-
-    public TimeSpan GetAccountAge(ICommonSession session)
-    {
-        return _firstSeenTime.TryGetValue(session, out var firstSeen)
-            ? DateTimeOffset.UtcNow - firstSeen
-            : TimeSpan.Zero;
     }
 
     public void AddTimeToTracker(ICommonSession id, string tracker, TimeSpan time)

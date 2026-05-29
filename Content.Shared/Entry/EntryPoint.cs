@@ -1,7 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
-using Content.Shared.CCVar;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Maps;
 using Robust.Shared;
@@ -21,7 +20,9 @@ namespace Content.Shared.Entry
         [Dependency] private IPrototypeManager _prototypeManager = default!;
         [Dependency] private ITileDefinitionManager _tileDefinitionManager = default!;
         [Dependency] private IResourceManager _resMan = default!;
+#if DEBUG
         [Dependency] private IConfigurationManager _configurationManager = default!;
+#endif
 
         private readonly ResPath _ignoreFileDirectory = new("/IgnoredPrototypes/");
 
@@ -52,19 +53,6 @@ namespace Content.Shared.Entry
             _configurationManager.OverrideDefault(CVars.NetFakeLoss, 0.005f);
             _configurationManager.OverrideDefault(CVars.NetFakeDuplicates, 0.005f);
 #endif
-
-            // _VG: per-role account-age defaults from /vg/station13 (in days). Admins can still override at runtime.
-            _configurationManager.OverrideDefault(CCVars.RoleAccountAgeHeadOfSecurity, 30);
-            _configurationManager.OverrideDefault(CCVars.RoleAccountAgeCaptain, 30);
-            _configurationManager.OverrideDefault(CCVars.RoleAccountAgeStationAi, 30);
-            _configurationManager.OverrideDefault(CCVars.RoleAccountAgeChiefEngineer, 20);
-            _configurationManager.OverrideDefault(CCVars.RoleAccountAgeChiefMedicalOfficer, 20);
-            _configurationManager.OverrideDefault(CCVars.RoleAccountAgeResearchDirector, 20);
-            _configurationManager.OverrideDefault(CCVars.RoleAccountAgeHeadOfPersonnel, 20);
-            _configurationManager.OverrideDefault(CCVars.RoleAccountAgeBorg, 10);
-            _configurationManager.OverrideDefault(CCVars.RoleAccountAgeWarden, 7);
-            _configurationManager.OverrideDefault(CCVars.RoleAccountAgeDetective, 7);
-            _configurationManager.OverrideDefault(CCVars.RoleAccountAgeSecurityOfficer, 7);
         }
 
         private void InitTileDefinitions()

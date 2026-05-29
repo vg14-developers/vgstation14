@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
-using Content.Shared.CCVar;
+using Content.Shared._VG.CCVar;
+using Content.Shared._VG.Roles;
 using Content.Shared.Roles;
 using Robust.Shared.Configuration;
 
@@ -13,7 +14,7 @@ namespace Content.IntegrationTests.Tests._VG;
 /// (1) jobs with no vg13 gate have no Requirements,
 /// (2) each gated role uses exactly one AccountAgeRequirement pointing at the
 ///     correct CCVar,
-/// (3) the CCVar overrides match the vg13 day values, and
+/// (3) the CCVar defaults match the vg13 day values, and
 /// (4) no JobPrototype anywhere carries a playtime gate
 ///     (OverallPlaytime/Department/Role) — vg13 has none.
 /// If an upstream sync re-introduces a playtime gate or breaks the curated
@@ -42,17 +43,17 @@ public sealed class JobTimeRequirementsTest : GameTest
     /// </summary>
     private static readonly (string JobId, CVarDef<int> Cvar, int Days)[] GatedJobs =
     {
-        ("HeadOfSecurity", CCVars.RoleAccountAgeHeadOfSecurity, 30),
-        ("Captain", CCVars.RoleAccountAgeCaptain, 30),
-        ("StationAi", CCVars.RoleAccountAgeStationAi, 30),
-        ("ChiefEngineer", CCVars.RoleAccountAgeChiefEngineer, 20),
-        ("ChiefMedicalOfficer", CCVars.RoleAccountAgeChiefMedicalOfficer, 20),
-        ("ResearchDirector", CCVars.RoleAccountAgeResearchDirector, 20),
-        ("HeadOfPersonnel", CCVars.RoleAccountAgeHeadOfPersonnel, 20),
-        ("Borg", CCVars.RoleAccountAgeBorg, 10),
-        ("Warden", CCVars.RoleAccountAgeWarden, 7),
-        ("Detective", CCVars.RoleAccountAgeDetective, 7),
-        ("SecurityOfficer", CCVars.RoleAccountAgeSecurityOfficer, 7),
+        ("HeadOfSecurity", AccountAgeCCVars.RoleAccountAgeHeadOfSecurity, 30),
+        ("Captain", AccountAgeCCVars.RoleAccountAgeCaptain, 30),
+        ("StationAi", AccountAgeCCVars.RoleAccountAgeStationAi, 30),
+        ("ChiefEngineer", AccountAgeCCVars.RoleAccountAgeChiefEngineer, 20),
+        ("ChiefMedicalOfficer", AccountAgeCCVars.RoleAccountAgeChiefMedicalOfficer, 20),
+        ("ResearchDirector", AccountAgeCCVars.RoleAccountAgeResearchDirector, 20),
+        ("HeadOfPersonnel", AccountAgeCCVars.RoleAccountAgeHeadOfPersonnel, 20),
+        ("Borg", AccountAgeCCVars.RoleAccountAgeBorg, 10),
+        ("Warden", AccountAgeCCVars.RoleAccountAgeWarden, 7),
+        ("Detective", AccountAgeCCVars.RoleAccountAgeDetective, 7),
+        ("SecurityOfficer", AccountAgeCCVars.RoleAccountAgeSecurityOfficer, 7),
     };
 
     [Test]
@@ -122,7 +123,7 @@ public sealed class JobTimeRequirementsTest : GameTest
             {
                 Assert.That(Server.CfgMan.GetCVar(cvar), Is.EqualTo(expectedDays),
                     $"vg13 default for '{jobId}' must be {expectedDays} days (cvar '{cvar.Name}'). " +
-                    $"Check OverrideDefault in Content.Shared/Entry/EntryPoint.cs.");
+                    $"Check the default in Content.Shared/_VG/CCVar/AccountAgeCCVars.cs.");
             }
         });
     }

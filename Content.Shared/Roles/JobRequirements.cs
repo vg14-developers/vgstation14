@@ -13,13 +13,11 @@ public static class JobRequirements
     /// </summary>
     /// <param name="job"> The job to test. </param>
     /// <param name="playTimes"> The playtimes used for the check. </param>
-    /// <param name="accountAge"> How long since the player's account was first seen by the server. </param>
     /// <param name="reason"> If the requirements were not met, details are provided here. </param>
     /// <returns>Returns true if all requirements were met or there were no requirements.</returns>
     public static bool TryRequirementsMet(
         JobPrototype job,
         IReadOnlyDictionary<string, TimeSpan> playTimes,
-        TimeSpan accountAge,
         [NotNullWhen(false)] out FormattedMessage? reason,
         IEntityManager entManager,
         IPrototypeManager protoManager,
@@ -27,7 +25,7 @@ public static class JobRequirements
     {
         var sys = entManager.System<SharedRoleSystem>();
         var requirements = sys.GetRoleRequirements(job);
-        return TryRequirementsMet(requirements, playTimes, accountAge, out reason, entManager, protoManager, profile);
+        return TryRequirementsMet(requirements, playTimes, out reason, entManager, protoManager, profile);
     }
 
     /// <summary>
@@ -35,13 +33,11 @@ public static class JobRequirements
     /// </summary>
     /// <param name="requirements"> The requirements to test. </param>
     /// <param name="playTimes"> The playtimes used for the check. </param>
-    /// <param name="accountAge"> How long since the player's account was first seen by the server. </param>
     /// <param name="reason"> If the requirements were not met, details are provided here. </param>
     /// <returns>Returns true if all requirements were met or there were no requirements.</returns>
     public static bool TryRequirementsMet(
         HashSet<JobRequirement>? requirements,
         IReadOnlyDictionary<string, TimeSpan> playTimes,
-        TimeSpan accountAge,
         [NotNullWhen(false)] out FormattedMessage? reason,
         IEntityManager entManager,
         IPrototypeManager protoManager,
@@ -53,7 +49,7 @@ public static class JobRequirements
 
         foreach (var requirement in requirements)
         {
-            if (!requirement.Check(entManager, protoManager, profile, playTimes, accountAge, out reason))
+            if (!requirement.Check(entManager, protoManager, profile, playTimes, out reason))
                 return false;
         }
 
@@ -76,6 +72,5 @@ public abstract partial class JobRequirement
         IPrototypeManager protoManager,
         HumanoidCharacterProfile? profile,
         IReadOnlyDictionary<string, TimeSpan> playTimes,
-        TimeSpan accountAge,
         [NotNullWhen(false)] out FormattedMessage? reason);
 }

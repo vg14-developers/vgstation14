@@ -1,22 +1,17 @@
-using Lidgren.Network;
+﻿using Lidgren.Network;
 using Robust.Shared.Network;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.Players.PlayTimeTracking;
 
 /// <summary>
-/// Sent server -> client to inform the client of their play times and account age.
+/// Sent server -> client to inform the client of their play times.
 /// </summary>
 public sealed class MsgPlayTime : NetMessage
 {
     public override MsgGroups MsgGroup => MsgGroups.EntityEvent;
 
     public Dictionary<string, TimeSpan> Trackers = new();
-
-    /// <summary>
-    /// How long since the account was first seen by the server. Used by per-role account-age gates.
-    /// </summary>
-    public TimeSpan AccountAge;
 
     public override void ReadFromBuffer(NetIncomingMessage buffer, IRobustSerializer serializer)
     {
@@ -27,8 +22,6 @@ public sealed class MsgPlayTime : NetMessage
         {
             Trackers.Add(buffer.ReadString(), buffer.ReadTimeSpan());
         }
-
-        AccountAge = buffer.ReadTimeSpan();
     }
 
     public override void WriteToBuffer(NetOutgoingMessage buffer, IRobustSerializer serializer)
@@ -40,7 +33,5 @@ public sealed class MsgPlayTime : NetMessage
             buffer.Write(role);
             buffer.Write(time);
         }
-
-        buffer.Write(AccountAge);
     }
 }

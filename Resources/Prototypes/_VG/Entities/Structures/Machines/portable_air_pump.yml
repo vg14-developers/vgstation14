@@ -56,8 +56,12 @@
       whitelist:
         components:
         - GasTank
+  # Re-declares the parent ConstructibleMachine containers (a child ContainerContainer
+  # replaces, not merges) and adds the held gas-tank slot.
   - type: ContainerContainer
     containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
       gas_tank: !type:ContainerSlot {}
   - type: ActivatableUI
     key: enum.PortableAirPumpUiKey.Key

@@ -1,4 +1,5 @@
 using Content.Shared.Atmos;
+using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Guidebook;
 
 namespace Content.Server._VG.Atmos.Portable;
@@ -44,6 +45,22 @@ public sealed partial class PortableAirPumpComponent : Component
     /// <summary>kPa/sec the pump tries to move toward <see cref="TargetPressure"/> each device tick.</summary>
     [DataField, ViewVariables(VVAccess.ReadWrite)]
     public float TargetPressureChange = 200f;
+
+    /// <summary>Lowest target pressure selectable in the UI (kPa). vg13 <c>pressuremin</c>.</summary>
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    public float MinTargetPressure = 0f;
+
+    /// <summary>Highest target pressure selectable in the UI (kPa). vg13 <c>pressuremax</c> = 10 atm.</summary>
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    public float MaxTargetPressure = 10 * Atmospherics.OneAtmosphere;
+
+    /// <summary>Container key for the optional held gas tank the pump exchanges with instead of the tile.</summary>
+    [DataField("container"), ViewVariables(VVAccess.ReadWrite)]
+    public string ContainerName = "gas_tank";
+
+    /// <summary>The held gas-tank slot. When filled, the pump pumps to/from the tank rather than the room (vg13 <c>holding</c>).</summary>
+    [DataField]
+    public ItemSlot GasTankSlot = new();
 
     #region GuidebookData
 

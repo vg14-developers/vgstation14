@@ -1,11 +1,10 @@
 # Portable air pump — wheeled, powered atmos device that pumps gas between
 # the tile and an internal reservoir. Mirrors vg13
-# /obj/machinery/portable_atmospherics/powered/pump.
+# /obj/machinery/portable_atmospherics/pump.
 #
-# Sprite RSI under _VG/ is currently a placeholder copy of the portable
-# scrubber art (attribution in meta.json) pending vg-original art; the
-# directional accent layer is shown only in pressurize mode so the two
-# devices remain visually distinguishable at a glance.
+# Sprite RSI under _VG/ is ported straight from vg13's icons/obj/atmos.dmi
+# psiphon / siphon art (attribution in meta.json): an on/off base animation
+# plus holding-tank and connector-port overlays toggled by appearance state.
 - type: entity
   id: PortableAirPump
   parent: [BaseMachinePowered, SmallConstructibleMachine, StructureWheeled]
@@ -35,19 +34,12 @@
     layers:
     - state: icon
       map: ["enum.PortableAirPumpVisualLayers.IsRunning"]
-    - state: unlit
-      shader: unshaded
-      map: ["enum.PowerDeviceVisualLayers.Powered"]
-      visible: false
-    - state: draining
-      shader: unshaded
+    - state: connector
       visible: false
       map: ["enum.PortableAirPumpVisualLayers.IsDraining"]
-    - state: draining
-      shader: unshaded
-      visible: true
-      color: "#ff7c4a"
-      map: ["enum.PortableAirPumpVisualLayers.IsReleasing"]
+    - state: holding
+      visible: false
+      map: ["enum.PortableAirPumpVisualLayers.IsHolding"]
   - type: PortableAirPump
     gasMixture:
       volume: 1250
@@ -58,6 +50,21 @@
         Oxygen: 484.63
         Nitrogen: 1823.16
       temperature: 293.15
+    gasTankSlot:
+      name: portable-air-pump-slot-tank
+      ejectOnBreak: true
+      whitelist:
+        components:
+        - GasTank
+  - type: ContainerContainer
+    containers:
+      gas_tank: !type:ContainerSlot {}
+  - type: ActivatableUI
+    key: enum.PortableAirPumpUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.PortableAirPumpUiKey.Key:
+        type: PortableAirPumpBoundUserInterface
   - type: NodeContainer
     nodes:
       port:
@@ -68,17 +75,9 @@
   - type: ApcPowerReceiver
     powerLoad: 2000
   - type: Appearance
-  - type: GenericVisualizer
-    visuals:
-      enum.PowerDeviceVisuals.Powered:
-        enum.PowerDeviceVisualLayers.Powered:
-          True: {visible: true}
-          False: {visible: false}
   - type: PortableAirPumpVisuals
     idleState: icon
     runningState: icon-running
-    readyState: unlit
-    fullState: unlit-full
   - type: AmbientSound
     enabled: false
     volume: -5

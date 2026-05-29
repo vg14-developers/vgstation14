@@ -40,3 +40,8 @@ path Content.Server/Chemistry/EntitySystems/ChemMasterSystem.cs     # VG packet 
 path Content.Client/Chemistry/UI/ChemMasterWindow.xaml              # VG packet output mode
 path Content.Client/Chemistry/UI/ChemMasterWindow.xaml.cs           # VG packet output mode
 path Content.Client/Chemistry/UI/ChemMasterBoundUserInterface.cs    # VG packet output mode
+
+# VG portable air pump (#41) — board wired into the engineering board pack and the
+# AdvancedAtmospherics research node; keep our additive list entries on sync.
+path Resources/Prototypes/Recipes/Lathes/Packs/engineering.yml      # VG air pump board recipe
+path Resources/Prototypes/Research/industrial.yml                   # VG air pump research unlock

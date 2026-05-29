@@ -6,16 +6,19 @@ using Content.Server.NodeContainer.EntitySystems;
 using Content.Server.NodeContainer.NodeGroups;
 using Content.Server.NodeContainer.Nodes;
 using Content.Server.Power.EntitySystems;
+using Content.Shared._VG.Atmos.Portable;
 using Content.Shared._VG.Atmos.Visuals;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.Piping.Unary.Components;
+using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Database;
 using Content.Shared.Destructible;
 using Content.Shared.Examine;
 using Content.Shared.Power;
 using Content.Shared.Verbs;
 using Robust.Server.GameObjects;
+using Robust.Shared.Containers;
 using Robust.Shared.Utility;
 
 namespace Content.Server._VG.Atmos.Portable;
@@ -37,6 +40,8 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private AmbientSoundSystem _ambientSound = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private ItemSlotsSystem _slots = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
     public override void Initialize()
     {
@@ -48,6 +53,43 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
         SubscribeLocalEvent<PortableAirPumpComponent, DestructionEventArgs>(OnDestroyed);
         SubscribeLocalEvent<PortableAirPumpComponent, GasAnalyzerScanEvent>(OnAnalyzed);
         SubscribeLocalEvent<PortableAirPumpComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
+
+        // Held gas-tank slot.
+        SubscribeLocalEvent<PortableAirPumpComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<PortableAirPumpComponent, EntInsertedIntoContainerMessage>(OnContainerModified);
+        SubscribeLocalEvent<PortableAirPumpComponent, EntRemovedFromContainerMessage>(OnContainerModified);
+        SubscribeLocalEvent<PortableAirPumpComponent, ItemSlotInsertAttemptEvent>(OnInsertAttempt);
+
+        // Bound UI.
+        SubscribeLocalEvent<PortableAirPumpComponent, BoundUIOpenedEvent>(OnUiOpened);
+        SubscribeLocalEvent<PortableAirPumpComponent, PortableAirPumpToggleEnabledMessage>(OnUiToggleEnabled);
+        SubscribeLocalEvent<PortableAirPumpComponent, PortableAirPumpToggleDirectionMessage>(OnUiToggleDirection);
+        SubscribeLocalEvent<PortableAirPumpComponent, PortableAirPumpChangeTargetPressureMessage>(OnUiChangeTargetPressure);
+        SubscribeLocalEvent<PortableAirPumpComponent, PortableAirPumpEjectTankMessage>(OnUiEjectTank);
+    }
+
+    private void OnStartup(Entity<PortableAirPumpComponent> ent, ref ComponentStartup args)
+    {
+        _slots.AddItemSlot(ent.Owner, ent.Comp.ContainerName, ent.Comp.GasTankSlot);
+    }
+
+    private void OnContainerModified(EntityUid uid, PortableAirPumpComponent comp, ContainerModifiedMessage args)
+    {
+        if (args.Container.ID != comp.ContainerName)
+            return;
+
+        _appearance.SetData(uid, PortableAirPumpVisuals.IsHolding, args is EntInsertedIntoContainerMessage);
+        DirtyUI(uid, comp);
+    }
+
+    private void OnInsertAttempt(EntityUid uid, PortableAirPumpComponent comp, ref ItemSlotInsertAttemptEvent args)
+    {
+        if (args.Slot.ID != comp.ContainerName || args.User == null)
+            return;
+
+        // Same guard as the gas canister: only sealed gas tanks may go in.
+        if (!TryComp<GasTankComponent>(args.Item, out var gasTank) || gasTank.ReleaseValveOpen)
+            args.Cancelled = true;
     }
 
     private void OnDeviceUpdated(EntityUid uid, PortableAirPumpComponent comp, ref AtmosDeviceUpdateEvent args)
@@ -68,14 +110,23 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
                 _canisterSystem.MixContainerWithPipeNet(comp.Air, net.Air);
         }
 
-        if (args.Grid is not { } grid)
+        // With a tank in the holding slot the pump exchanges with the tank instead of the
+        // room (vg13: environment = holding ? holding.air_contents : loc.return_air()).
+        GasMixture? environment;
+        if (comp.GasTankSlot.Item is { } tank && TryComp<GasTankComponent>(tank, out var tankComp))
         {
-            UpdateAppearance(uid, comp, false);
-            return;
+            environment = tankComp.Air;
+        }
+        else if (args.Grid is { } grid)
+        {
+            var position = _transformSystem.GetGridTilePositionOrDefault(uid);
+            environment = _atmosphereSystem.GetTileMixture(grid, args.Map, position, true);
+        }
+        else
+        {
+            environment = null;
         }
 
-        var position = _transformSystem.GetGridTilePositionOrDefault(uid);
-        var environment = _atmosphereSystem.GetTileMixture(grid, args.Map, position, true);
         if (environment == null)
         {
             UpdateAppearance(uid, comp, false);
@@ -90,6 +141,10 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
         };
 
         UpdateAppearance(uid, comp, moved);
+
+        // Keep an open UI's reservoir/tank pressure readouts live while we're pumping.
+        if (moved)
+            DirtyUI(uid, comp);
     }
 
     /// <summary>
@@ -215,6 +270,10 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
     {
         args.GasMixtures ??= new List<(string, GasMixture?)>();
         args.GasMixtures.Add((Name(uid), comp.Air));
+
+        // Show the held tank's contents too, like the gas canister does.
+        if (comp.GasTankSlot.Item is { } tank && TryComp<GasTankComponent>(tank, out var tankComp))
+            args.GasMixtures.Add((Name(tank), tankComp.Air));
     }
 
     private void OnGetVerbs(Entity<PortableAirPumpComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
@@ -240,6 +299,7 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
                 _adminLogger.Add(LogType.AtmosDeviceSetting, LogImpact.Low,
                     $"{ToPrettyString(user):user} {(comp.Enabled ? "enabled" : "disabled")} portable air pump {ToPrettyString(uid):pump}");
                 UpdateAppearance(uid, comp, comp.Enabled && _powerReceiver.IsPowered(uid));
+                DirtyUI(uid, comp);
             },
         });
 
@@ -259,16 +319,96 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
                 _adminLogger.Add(LogType.AtmosDeviceSetting, LogImpact.Low,
                     $"{ToPrettyString(user):user} switched portable air pump {ToPrettyString(uid):pump} to {comp.Direction}");
                 UpdateAppearance(uid, comp, comp.Enabled && _powerReceiver.IsPowered(uid));
+                DirtyUI(uid, comp);
             },
         });
+
+        // Eject the held gas tank (vg13 AltClick).
+        if (comp.GasTankSlot.Item != null)
+        {
+            args.Verbs.Add(new AlternativeVerb
+            {
+                Text = Loc.GetString("portable-air-pump-verb-eject-tank"),
+                Icon = new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/VerbIcons/eject.svg.192dpi.png")),
+                Priority = 3,
+                Act = () => _slots.TryEjectToHands(uid, comp.GasTankSlot, user, excludeUserAudio: true),
+            });
+        }
+    }
+
+    private void OnUiOpened(Entity<PortableAirPumpComponent> ent, ref BoundUIOpenedEvent args)
+    {
+        DirtyUI(ent.Owner, ent.Comp);
+    }
+
+    private void OnUiToggleEnabled(Entity<PortableAirPumpComponent> ent, ref PortableAirPumpToggleEnabledMessage args)
+    {
+        ent.Comp.Enabled = args.Enabled;
+        _adminLogger.Add(LogType.AtmosDeviceSetting, LogImpact.Low,
+            $"{ToPrettyString(args.Actor):user} {(ent.Comp.Enabled ? "enabled" : "disabled")} portable air pump {ToPrettyString(ent):pump}");
+        UpdateAppearance(ent.Owner, ent.Comp, ent.Comp.Enabled && _powerReceiver.IsPowered(ent.Owner));
+        DirtyUI(ent.Owner, ent.Comp);
+    }
+
+    private void OnUiToggleDirection(Entity<PortableAirPumpComponent> ent, ref PortableAirPumpToggleDirectionMessage args)
+    {
+        ent.Comp.Direction = args.Releasing
+            ? PortableAirPumpDirection.Releasing
+            : PortableAirPumpDirection.Siphoning;
+        _adminLogger.Add(LogType.AtmosDeviceSetting, LogImpact.Low,
+            $"{ToPrettyString(args.Actor):user} switched portable air pump {ToPrettyString(ent):pump} to {ent.Comp.Direction}");
+        UpdateAppearance(ent.Owner, ent.Comp, ent.Comp.Enabled && _powerReceiver.IsPowered(ent.Owner));
+        DirtyUI(ent.Owner, ent.Comp);
+    }
+
+    private void OnUiChangeTargetPressure(Entity<PortableAirPumpComponent> ent, ref PortableAirPumpChangeTargetPressureMessage args)
+    {
+        ent.Comp.TargetPressure = Math.Clamp(args.Pressure, ent.Comp.MinTargetPressure, ent.Comp.MaxTargetPressure);
+        _adminLogger.Add(LogType.AtmosDeviceSetting, LogImpact.Low,
+            $"{ToPrettyString(args.Actor):user} set portable air pump {ToPrettyString(ent):pump} target pressure to {ent.Comp.TargetPressure}");
+        DirtyUI(ent.Owner, ent.Comp);
+    }
+
+    private void OnUiEjectTank(Entity<PortableAirPumpComponent> ent, ref PortableAirPumpEjectTankMessage args)
+    {
+        if (ent.Comp.GasTankSlot.Item == null)
+            return;
+
+        _slots.TryEjectToHands(ent.Owner, ent.Comp.GasTankSlot, args.Actor, excludeUserAudio: true);
+        DirtyUI(ent.Owner, ent.Comp);
+    }
+
+    /// <summary>Push the current pump state to any open UI.</summary>
+    private void DirtyUI(EntityUid uid, PortableAirPumpComponent comp)
+    {
+        var portConnected = _nodeContainer.TryGetNode(uid, comp.PortName, out PortablePipeNode? portNode)
+                            && portNode.ConnectionsEnabled
+                            && portNode.NodeGroup is PipeNet { NodeCount: > 1 };
+
+        string? tankLabel = null;
+        var tankPressure = 0f;
+        if (comp.GasTankSlot.Item is { } tank && TryComp<GasTankComponent>(tank, out var tankComp))
+        {
+            tankLabel = Name(tank);
+            tankPressure = tankComp.Air.Pressure;
+        }
+
+        _ui.SetUiState(uid, PortableAirPumpUiKey.Key, new PortableAirPumpBoundUserInterfaceState(
+            comp.Air.Pressure,
+            portConnected,
+            comp.Enabled,
+            comp.Direction == PortableAirPumpDirection.Releasing,
+            comp.TargetPressure,
+            comp.MinTargetPressure,
+            comp.MaxTargetPressure,
+            tankLabel,
+            tankPressure));
     }
 
     private void UpdateAppearance(EntityUid uid, PortableAirPumpComponent comp, bool isRunning)
     {
         _ambientSound.SetAmbience(uid, isRunning);
         _appearance.SetData(uid, PortableAirPumpVisuals.IsRunning, isRunning);
-        _appearance.SetData(uid, PortableAirPumpVisuals.IsFull,
-            comp.Direction == PortableAirPumpDirection.Siphoning && comp.Air.Pressure >= comp.MaxPressure);
         _appearance.SetData(uid, PortableAirPumpVisuals.IsReleasing,
             comp.Direction == PortableAirPumpDirection.Releasing);
     }

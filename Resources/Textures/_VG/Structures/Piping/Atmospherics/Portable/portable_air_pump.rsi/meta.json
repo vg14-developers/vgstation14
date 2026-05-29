@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Placeholder reusing portable_scrubber.rsi (copyright Tgstation - https://github.com/tgstation/tgstation/commit/40d89d11ea4a5cb81d61dc1018b46f4e7d32c62a) pending vg-original art.",
+  "copyright": "Taken from vgstation13 at commit 8f05182163946c4133aa829e5e4ea96c1abc3d37, icons/obj/atmos.dmi (states psiphon:0, psiphon:1, siphon-open, siphon-connector).",
   "size": {
     "x": 32,
     "y": 32
@@ -20,13 +20,10 @@
       ]
     },
     {
-      "name": "unlit"
+      "name": "holding"
     },
     {
-      "name": "unlit-full"
-    },
-    {
-      "name": "draining"
+      "name": "connector"
     }
   ]
 }

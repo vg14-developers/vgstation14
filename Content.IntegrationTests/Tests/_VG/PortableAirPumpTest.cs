@@ -1,12 +1,18 @@
 #nullable enable
+using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Server._VG.Atmos.Portable;
+using Content.Shared._VG.Atmos.Portable;
 using Content.Shared._VG.Atmos.Visuals;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
+using Content.Shared.Containers.ItemSlots;
 using Content.Shared.NodeContainer;
+using Content.Shared.Research.Prototypes;
+using Content.Shared.UserInterface;
 using Content.Shared.Verbs;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._VG;
 
@@ -202,6 +208,79 @@ public sealed class PortableAirPumpTest : GameTest
             var comp = SEntMan.GetComponent<PortableAirPumpComponent>(pump);
             Assert.That(comp.Enabled, Is.False,
                 "Invoking the power verb on an enabled pump should turn it off.");
+        });
+    }
+
+    [Test]
+    public async Task PortableAirPumpHasTankSlotAndActivatableUi()
+    {
+        EntityUid uid = default;
+
+        await Server.WaitPost(() =>
+        {
+            uid = SSpawn("PortableAirPump");
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            var comp = SEntMan.GetComponent<PortableAirPumpComponent>(uid);
+
+            Assert.That(SEntMan.TryGetComponent<ItemSlotsComponent>(uid, out var slots), Is.True,
+                "Pump should gain an ItemSlots component for the held gas tank.");
+            Assert.That(slots!.Slots.ContainsKey(comp.ContainerName), Is.True,
+                "Pump's item slots should include the gas-tank slot under its container key.");
+
+            Assert.That(SEntMan.HasComponent<ActivatableUIComponent>(uid), Is.True,
+                "Pump should expose an activatable control UI.");
+            Assert.That(SEntMan.HasComponent<UserInterfaceComponent>(uid), Is.True,
+                "Pump should carry a UserInterface component bound to the air pump UI key.");
+        });
+    }
+
+    [Test]
+    public async Task PortableAirPumpAcceptsAndHoldsAGasTank()
+    {
+        EntityUid pump = default;
+        EntityUid tank = default;
+
+        await Server.WaitPost(() =>
+        {
+            pump = SSpawn("PortableAirPump");
+            tank = SSpawn("OxygenTank");
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            var comp = SEntMan.GetComponent<PortableAirPumpComponent>(pump);
+            var slots = SEntMan.System<ItemSlotsSystem>();
+
+            Assert.That(slots.TryInsert(pump, comp.ContainerName, tank, null), Is.True,
+                "A sealed gas tank should insert into the pump's holding slot.");
+            Assert.That(comp.GasTankSlot.Item, Is.EqualTo(tank),
+                "The inserted tank should occupy the holding slot.");
+
+            // Inserting a tank must publish the holding overlay flag for the visualizer.
+            var appearance = SEntMan.System<SharedAppearanceSystem>();
+            Assert.That(appearance.TryGetData<bool>(pump, PortableAirPumpVisuals.IsHolding, out var holding), Is.True);
+            Assert.That(holding, Is.True, "Inserting a tank should set the IsHolding appearance flag.");
+        });
+    }
+
+    [Test]
+    public async Task PortableAirPumpBoardIsLatheCraftableAndResearchGated()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            // The board prints from an additive _VG lathe recipe...
+            Assert.That(SProtoMan.TryIndex<LatheRecipePrototype>("PortableAirPumpMachineCircuitBoard", out var recipe), Is.True,
+                "A lathe recipe for the portable air pump board should exist.");
+            Assert.That(recipe!.Result?.Id, Is.EqualTo("PortableAirPumpMachineCircuitBoard"),
+                "The lathe recipe should produce the portable air pump machine board.");
+
+            // ...and is gated behind the same research node as the portable scrubber board.
+            Assert.That(SProtoMan.TryIndex<TechnologyPrototype>("AdvancedAtmospherics", out var tech), Is.True);
+            Assert.That(tech!.RecipeUnlocks.Any(r => r.Id == "PortableAirPumpMachineCircuitBoard"), Is.True,
+                "AdvancedAtmospherics research should unlock the portable air pump board recipe.");
         });
     }
 }

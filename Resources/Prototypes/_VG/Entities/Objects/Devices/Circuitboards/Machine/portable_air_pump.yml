@@ -1,6 +1,7 @@
-# Deconstruction-only machine board for the portable air pump.
-# Not wired into a lathe recipe yet; a follow-up issue can add it to the
-# engineering board pack when art / research gating is settled.
+# Machine board for the portable air pump. Prints at the circuit imprinter via the
+# EngineeringBoards pack and is gated behind the AdvancedAtmospherics research node
+# (same as the portable scrubber board). The lathe recipe lives additively in
+# _VG/Recipes/Lathes/machine_boards.yml.
 - type: entity
   id: PortableAirPumpMachineCircuitBoard
   parent: BaseMachineCircuitboard

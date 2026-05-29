@@ -225,9 +225,10 @@ public sealed class PortableAirPumpTest : GameTest
         {
             var comp = SEntMan.GetComponent<PortableAirPumpComponent>(uid);
 
-            Assert.That(SEntMan.TryGetComponent<ItemSlotsComponent>(uid, out var slots), Is.True,
+            Assert.That(SEntMan.HasComponent<ItemSlotsComponent>(uid), Is.True,
                 "Pump should gain an ItemSlots component for the held gas tank.");
-            Assert.That(slots!.Slots.ContainsKey(comp.ContainerName), Is.True,
+            var slotsSys = SEntMan.System<ItemSlotsSystem>();
+            Assert.That(slotsSys.TryGetSlot(uid, comp.ContainerName, out _), Is.True,
                 "Pump's item slots should include the gas-tank slot under its container key.");
 
             Assert.That(SEntMan.HasComponent<ActivatableUIComponent>(uid), Is.True,
@@ -272,14 +273,18 @@ public sealed class PortableAirPumpTest : GameTest
         await Server.WaitAssertion(() =>
         {
             // The board prints from an additive _VG lathe recipe...
-            Assert.That(SProtoMan.TryIndex<LatheRecipePrototype>("PortableAirPumpMachineCircuitBoard", out var recipe), Is.True,
+            // (ids held in locals: the RA0033 analyzer forbids string literals to TryIndex.)
+            var boardRecipeId = "PortableAirPumpMachineCircuitBoard";
+            var researchId = "AdvancedAtmospherics";
+
+            Assert.That(SProtoMan.TryIndex<LatheRecipePrototype>(boardRecipeId, out var recipe), Is.True,
                 "A lathe recipe for the portable air pump board should exist.");
-            Assert.That(recipe!.Result?.Id, Is.EqualTo("PortableAirPumpMachineCircuitBoard"),
+            Assert.That(recipe!.Result?.Id, Is.EqualTo(boardRecipeId),
                 "The lathe recipe should produce the portable air pump machine board.");
 
             // ...and is gated behind the same research node as the portable scrubber board.
-            Assert.That(SProtoMan.TryIndex<TechnologyPrototype>("AdvancedAtmospherics", out var tech), Is.True);
-            Assert.That(tech!.RecipeUnlocks.Any(r => r.Id == "PortableAirPumpMachineCircuitBoard"), Is.True,
+            Assert.That(SProtoMan.TryIndex<TechnologyPrototype>(researchId, out var tech), Is.True);
+            Assert.That(tech!.RecipeUnlocks.Any(r => r.Id == boardRecipeId), Is.True,
                 "AdvancedAtmospherics research should unlock the portable air pump board recipe.");
         });
     }

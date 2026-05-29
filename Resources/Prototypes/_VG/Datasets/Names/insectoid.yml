@@ -1,17 +1,9 @@
+# vg13 insectoids generate a single, gender-neutral name from a syllable pool
+# (`/datum/species/insectoid/makeName` in code/modules/mob/living/carbon/species.dm)
+# — no separate male/female lists and no surname. The species uses naming: First
+# so only this one unisex dataset is consumed.
 - type: localizedDataset
-  id: NamesInsectoidFirstMale
+  id: NamesInsectoid
   values:
-    prefix: names-insectoid-first-male-dataset-
-    count: 20
-
-- type: localizedDataset
-  id: NamesInsectoidFirstFemale
-  values:
-    prefix: names-insectoid-first-female-dataset-
-    count: 20
-
-- type: localizedDataset
-  id: NamesInsectoidLast
-  values:
-    prefix: names-insectoid-last-dataset-
-    count: 15
+    prefix: names-insectoid-dataset-
+    count: 30

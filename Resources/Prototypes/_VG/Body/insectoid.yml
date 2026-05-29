@@ -48,11 +48,20 @@
   id: MobInsectoid
   name: Urist McChitter
   components:
-  # Insectoid has no dedicated speechVerb yet; the upstream Arachnid set (insect-themed
-  # speech strings) is a deliberate reuse and covers vg13's "chittering" vibe.
+  # vg13 resistances: tox_mod 0.5, rad_mod 0.5, burn_mod 1.1 — see the Insectoid
+  # damageModifierSet in _VG/Damage/insectoid_modifiers.yml.
+  - type: Damageable
+    damageModifierSet: Insectoid
   - type: Speech
-    speechVerb: Arachnid
-    allowedEmotes: ['Chitter', 'Squeak']
+    speechVerb: Insectoid
+    allowedEmotes: ['Chitter', 'Click']
+  # Reuses the upstream Arachnid emote sounds — the closest match to vg13's
+  # insectoid chitter (sound/misc/hiss*.ogg).
+  - type: Vocal
+    sounds:
+      Male: UnisexArachnid
+      Female: UnisexArachnid
+      Unsexed: UnisexArachnid
   - type: InsectoidAccent
   - type: Bloodstream
     bloodReferenceSolution:

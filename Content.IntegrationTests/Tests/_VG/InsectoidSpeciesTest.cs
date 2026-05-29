@@ -3,9 +3,11 @@ using Content.IntegrationTests.Fixtures;
 using Content.Server._VG.Speech.Components;
 using Content.Shared.Body;
 using Content.Shared.Body.Components;
+using Content.Shared.Damage.Components;
 using Content.Shared.Hands.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
+using Content.Shared.Speech;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
 using Robust.Shared.Prototypes;
@@ -39,6 +41,14 @@ public sealed class InsectoidSpeciesTest : GameTest
                 "Insectoid should be round-start selectable at character creation.");
             Assert.That(species.Prototype, Is.EqualTo(MobProto));
             Assert.That(species.DollPrototype, Is.EqualTo(AppearanceProto));
+
+            // vg13 insectoids get a single unisex name with no surname
+            // (`/datum/species/insectoid/makeName`): both first-name slots share
+            // one pool and naming is first-only.
+            Assert.That(species.Naming, Is.EqualTo(SpeciesNaming.First),
+                "Insectoid names should be first-only (no surname), per vg13.");
+            Assert.That(species.MaleFirstNames, Is.EqualTo(species.FemaleFirstNames),
+                "Insectoid first names should be a single unisex pool shared by both slots.");
         });
     }
 
@@ -66,15 +76,11 @@ public sealed class InsectoidSpeciesTest : GameTest
         {
             var loc = Server.ResolveDependency<ILocalizationManager>();
 
-            // Touch the first and last entry of each dataset to catch typos in the prefix/count.
+            // Touch the first and last entry of the unisex dataset to catch typos in the prefix/count.
             foreach (var key in new[]
             {
-                "names-insectoid-first-male-dataset-1",
-                "names-insectoid-first-male-dataset-20",
-                "names-insectoid-first-female-dataset-1",
-                "names-insectoid-first-female-dataset-20",
-                "names-insectoid-last-dataset-1",
-                "names-insectoid-last-dataset-15",
+                "names-insectoid-dataset-1",
+                "names-insectoid-dataset-30",
             })
             {
                 var resolved = loc.GetString(key);
@@ -108,6 +114,18 @@ public sealed class InsectoidSpeciesTest : GameTest
                 "MobInsectoid should have a bloodstream (BaseSpeciesMobOrganic).");
             Assert.That(SEntMan.HasComponent<InsectoidAccentComponent>(uid), Is.True,
                 "MobInsectoid should carry the s->z speech accent (vg13 /datum/speech_filter/insectoid).");
+
+            // vg13 resistances (tox_mod 0.5, rad_mod 0.5, burn_mod 1.1).
+            Assert.That(SEntMan.TryGetComponent<DamageableComponent>(uid, out var damageable), Is.True,
+                "MobInsectoid should have a Damageable component.");
+            Assert.That(damageable!.DamageModifierSetId, Is.EqualTo("Insectoid"),
+                "MobInsectoid should use the Insectoid damage modifier set (tox/rad resist, heat vuln).");
+
+            // Dedicated chitter speech verb (vg13 Insectoid language).
+            Assert.That(SEntMan.TryGetComponent<SpeechComponent>(uid, out var speech), Is.True,
+                "MobInsectoid should have a Speech component.");
+            Assert.That(speech!.SpeechVerb, Is.EqualTo("Insectoid"),
+                "MobInsectoid should use the dedicated Insectoid speech verb.");
         });
     }
 

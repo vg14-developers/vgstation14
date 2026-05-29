@@ -6,6 +6,9 @@
   defaultSkinTone: "#8a6f3a"
   dollPrototype: AppearanceInsectoid
   skinColoration: Hues
-  maleFirstNames: NamesInsectoidFirstMale
-  femaleFirstNames: NamesInsectoidFirstFemale
-  lastNames: NamesInsectoidLast
+  # vg13 insectoids use a single unisex name with no surname
+  # (`/datum/species/insectoid/makeName`), so both first-name slots share one
+  # pool and naming is first-only.
+  naming: First
+  maleFirstNames: NamesInsectoid
+  femaleFirstNames: NamesInsectoid

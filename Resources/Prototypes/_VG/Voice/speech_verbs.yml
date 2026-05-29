@@ -1,0 +1,10 @@
+# Dedicated speech verb for the Insectoid species. Mirrors vg13's Insectoid
+# language verbs (code/modules/mob/language.dm: speech_verb "chitters",
+# ask_verb "clicks"), replacing the borrowed upstream Arachnid set.
+- type: speechVerb
+  id: Insectoid
+  name: chat-speech-verb-name-insectoid
+  speechVerbStrings:
+  - chat-speech-verb-_vg-insectoid-1
+  - chat-speech-verb-_vg-insectoid-2
+  - chat-speech-verb-_vg-insectoid-3

@@ -6,9 +6,8 @@
   description: job-description-station-ai
   playTimeTracker: JobStationAi
   requirements:
-  - !type:RoleTimeRequirement
-    role: JobBorg
-    time: 5h
+  - !type:AccountAgeRequirement
+    cvar: game.role_account_age.station_ai
   weight: 10
   icon: JobIconStationAi
   supervisors: job-supervisors-rd
@@ -22,8 +21,8 @@
   description: job-description-borg
   playTimeTracker: JobBorg
   requirements:
-    - !type:OverallPlaytimeRequirement
-      time: 10h
+    - !type:AccountAgeRequirement
+      cvar: game.role_account_age.borg
   icon: JobIconBorg
   supervisors: job-supervisors-rd
   jobEntity: PlayerBorgBattery

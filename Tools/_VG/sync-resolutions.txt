@@ -56,3 +56,35 @@ path Resources/Prototypes/Species/species_weights.yml               # roster cur
 # AdvancedAtmospherics research node; keep our additive list entries on sync.
 path Resources/Prototypes/Recipes/Lathes/Packs/engineering.yml      # VG air pump board recipe
 path Resources/Prototypes/Research/industrial.yml                   # VG air pump research unlock
+
+# Curated job role gates — /vg/station13 leaves most jobs open and gates a small
+# set by account age (days), not playtime. We strip upstream's playtime gates and,
+# on the gated roles, attach a !type:AccountAgeRequirement. Upstream's playtime
+# requirements would re-add gates we don't want; always keep ours. See issue #110.
+path Resources/Prototypes/Roles/Jobs/Cargo/quartermaster.yml                # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Cargo/salvage_specialist.yml           # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Civilian/bartender.yml                 # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Civilian/chef.yml                      # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Civilian/lawyer.yml                    # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Civilian/mime.yml                      # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Civilian/service_worker.yml            # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Command/captain.yml                    # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Command/head_of_personnel.yml          # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Engineering/atmospheric_technician.yml # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Engineering/chief_engineer.yml         # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Engineering/station_engineer.yml       # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Engineering/technical_assistant.yml    # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Medical/chemist.yml                    # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Medical/chief_medical_officer.yml      # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Medical/medical_doctor.yml             # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Medical/medical_intern.yml             # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Medical/paramedic.yml                  # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Science/borg.yml                       # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Science/research_assistant.yml         # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Science/research_director.yml          # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Science/scientist.yml                  # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Security/detective.yml                 # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Security/head_of_security.yml          # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Security/security_cadet.yml            # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Security/security_officer.yml          # role-gate curation
+path Resources/Prototypes/Roles/Jobs/Security/warden.yml                    # role-gate curation

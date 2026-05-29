@@ -4,12 +4,8 @@
   description: job-description-rd
   playTimeTracker: JobResearchDirector
   requirements:
-  - !type:RoleTimeRequirement
-    role: JobScientist
-    time: 5h
-  - !type:DepartmentTimeRequirement
-    department: Science
-    time: 10h
+  - !type:AccountAgeRequirement
+    cvar: game.role_account_age.research_director
   weight: 10
   startingGear: ResearchDirectorGear
   icon: "JobIconResearchDirector"

@@ -13,12 +13,12 @@ namespace Content.Client._VG.Disposal;
 /// <see cref="DisposalInletOutletVisuals.LastActivation"/>. Mirrors vg13's
 /// <c>flick("intake-closing", src)</c> / <c>flick("outlet-open", src)</c>.
 /// </summary>
-public sealed class DisposalInletOutletVisualizerSystem : EntitySystem
+public sealed partial class DisposalInletOutletVisualizerSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly AnimationPlayerSystem _player = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private AnimationPlayerSystem _player = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
     private const string AnimationKey = "_vg_disposal_grate";
 

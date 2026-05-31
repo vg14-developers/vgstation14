@@ -15,7 +15,7 @@ using Robust.Shared.GameObjects;
 namespace Content.IntegrationTests.Tests._VG;
 
 /// <summary>
-/// Integration tests for the chem-dispenser energy system (issue #148).
+/// Integration tests for the chem-dispenser energy system.
 /// </summary>
 [TestFixture]
 [TestOf(typeof(ChemDispenserEnergyComponent))]

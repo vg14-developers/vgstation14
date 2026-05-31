@@ -9,7 +9,7 @@ using Robust.Shared.Prototypes;
 namespace Content.IntegrationTests.Tests._VG;
 
 /// <summary>
-/// Regression guard for issue #21 — the player-choosable species roster
+/// Regression guard: the player-choosable species roster
 /// is curated to match the /vg/station13 set. Upstream species kept in the
 /// codebase (Dwarf, Reptilian, Vulpkanin, Arachnid, Moth, SlimePerson) must
 /// remain gated out of character creation via RoundStart=false.

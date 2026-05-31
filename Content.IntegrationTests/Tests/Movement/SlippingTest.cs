@@ -23,7 +23,7 @@ public sealed class SlippingTest : MovementTest
         Assert.That(Delta(), Is.GreaterThan(0.5f));
 
         // Moving over the banana triggers a slip. Under the /vg/-baseline
-        // movement defaults (issue #105) both walk (4.0) and sprint (7.0)
+        // movement defaults both walk (4.0) and sprint (7.0)
         // exceed the 3.5 default slip threshold, so this fires whether or
         // not the Walk key is held.
         await AssertFiresEvent<SlipEvent>(async () => await Move(DirectionFlag.East, 1f));

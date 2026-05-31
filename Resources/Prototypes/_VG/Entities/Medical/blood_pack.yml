@@ -1,5 +1,4 @@
 # vg13 parity: /obj/item/weapon/reagent_containers/blood
-# issue #143
 
 - type: entity
   abstract: true

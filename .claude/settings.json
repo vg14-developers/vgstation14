@@ -30,6 +30,16 @@
             "statusMessage": "Checking for new uppercase VG identifiers"
           }
         ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "in=$(cat); py=$(command -v python3 || command -v python) && printf '%s' \"$in\" | \"$py\" \"${CLAUDE_PROJECT_DIR:-.}/Tools/_VG/hooks/no_dev_meta_comments.py\"",
+            "statusMessage": "Checking for dev-process meta-comments in code"
+          }
+        ]
       }
     ]
   }

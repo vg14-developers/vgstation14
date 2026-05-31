@@ -43,7 +43,7 @@ path Content.Client/Chemistry/UI/ChemMasterBoundUserInterface.cs    # VG packet 
 
 # Curated playable species roster — gates non-vg13 species out of character
 # creation. Upstream's RoundStart=true on these would re-add them; always keep
-# ours. See issue #21.
+# ours.
 path Resources/Prototypes/Species/dwarf.yml                         # roster curation
 path Resources/Prototypes/Species/reptilian.yml                     # roster curation
 path Resources/Prototypes/Species/vulpkanin.yml                     # roster curation
@@ -55,7 +55,7 @@ path Resources/Prototypes/Species/species_weights.yml               # roster cur
 # Curated job role gates — /vg/station13 leaves most jobs open and gates a small
 # set by account age (days), not playtime. We strip upstream's playtime gates and,
 # on the gated roles, attach a !type:AccountAgeRequirement. Upstream's playtime
-# requirements would re-add gates we don't want; always keep ours. See issue #110.
+# requirements would re-add gates we don't want; always keep ours.
 path Resources/Prototypes/Roles/Jobs/Cargo/quartermaster.yml                # role-gate curation
 path Resources/Prototypes/Roles/Jobs/Cargo/salvage_specialist.yml           # role-gate curation
 path Resources/Prototypes/Roles/Jobs/Civilian/bartender.yml                 # role-gate curation

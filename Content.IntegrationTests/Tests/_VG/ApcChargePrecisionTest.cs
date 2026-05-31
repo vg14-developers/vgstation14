@@ -10,7 +10,7 @@ using Robust.Shared.GameObjects;
 namespace Content.IntegrationTests.Tests._VG;
 
 /// <summary>
-/// Issue #102 — the APC UI must display the real charge fraction with at
+/// The APC UI must display the real charge fraction with at
 /// least 1% precision, not the legacy upstream 5%-quantized value. This
 /// fixture pushes a non-5%-multiple charge through the server and asserts
 /// the UI state carries it through unchanged.

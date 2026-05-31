@@ -313,7 +313,19 @@ public abstract partial class SharedMoverController
         var initialDown = tileMovement.MovementKeyInitialDownTime ?? Timing.CurTime;
         var elapsed = Timing.CurTime - initialDown;
         var minDurationPassed = elapsed >= TimeSpan.FromSeconds(minPressedTime);
-        var noProgress = tileMovement.LastTickLocalCoordinates != null &&
+
+        // A slide's first tick has not been integrated by physics yet, so the body legitimately
+        // still sits at its origin — comparing "this tick" against "last tick" then reports a
+        // false no-progress and wrongly latches BlockedThisSlide on a mob that is moving freely.
+        // (The same fires for NPC slides seeded via TryQueueTileSlide, which queue without
+        // applying velocity.) A spurious latch defeats the per-tile minimum-press commit: a key
+        // release before the tile is reached ends the slide early, and the snap-to-nearest-centre
+        // then jumps the body *backward* to the origin tile — the visible rubberband. Only trust
+        // the detector once the slide has had a full tick to move at least one physics step; a mob
+        // genuinely wedged against a wall still latches a tick later, well inside the hard cap.
+        var slideHasHadTimeToMove = elapsed > Timing.TickPeriod;
+        var noProgress = slideHasHadTimeToMove &&
+                         tileMovement.LastTickLocalCoordinates != null &&
                          xform.LocalPosition.EqualsApprox(tileMovement.LastTickLocalCoordinates.Value, tileMovement.DestinationTolerance / TileSlideNoProgressDivisor);
         if (noProgress)
             tileMovement.BlockedThisSlide = true;

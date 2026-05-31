@@ -101,7 +101,7 @@ public sealed class AtmosMapLoadSettingsTest : AtmosTest
     }
 
     /// <summary>
-    /// Regression test for vg14 issue #40: gas mixers, gas filters, volume pumps, and
+    /// Regression test: gas mixers, gas filters, volume pumps, and
     /// pressure pumps must keep their <c>Enabled</c> state across an atmos rejoin cycle.
     /// That cycle is the path the bug travels through at roundstart — devices initialise
     /// before the grid's <c>GridAtmosphereComponent</c> is ready, land in the off-grid

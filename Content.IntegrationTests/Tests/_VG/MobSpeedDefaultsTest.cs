@@ -5,7 +5,7 @@ using Robust.Shared.GameObjects;
 namespace Content.IntegrationTests.Tests._VG;
 
 /// <summary>
-/// Regression guard for issue #105 — the default mob walk/sprint speeds are
+/// Regression guard: the default mob walk/sprint speeds are
 /// retuned to the /vg/station13 baseline (4.0 / 7.0). Locks both the C# const
 /// fallbacks and the inherited values on a spawned MobHuman, since both paths
 /// affect player movement.

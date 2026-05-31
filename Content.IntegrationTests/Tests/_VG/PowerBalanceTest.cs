@@ -10,7 +10,7 @@ using Robust.Shared.GameObjects;
 namespace Content.IntegrationTests.Tests._VG;
 
 /// <summary>
-/// Verifies the /vg/ power-and-battery balance pass (issue #43): APCs,
+/// Verifies the /vg/ power-and-battery balance pass: APCs,
 /// substations and SMES units carry enough charge to sustain the station for
 /// a vg-appropriate duration; emergency oxygen tanks spawn full with the
 /// new volumes; flashlight cells drain slowly enough to last a round.

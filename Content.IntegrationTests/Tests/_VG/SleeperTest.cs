@@ -11,7 +11,7 @@ using Robust.Shared.GameObjects;
 namespace Content.IntegrationTests.Tests._VG;
 
 /// <summary>
-/// Integration tests for the Sleeper medical machine (issue #145).
+/// Integration tests for the Sleeper medical machine.
 /// </summary>
 [TestFixture]
 [TestOf(typeof(SleeperComponent))]

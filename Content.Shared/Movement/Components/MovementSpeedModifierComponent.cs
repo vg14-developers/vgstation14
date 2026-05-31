@@ -25,7 +25,6 @@ namespace Content.Shared.Movement.Components
         public const float DefaultMinimumFrictionSpeed = 0.005f;
 
         // movement — retuned from upstream (2.5 / 4.5) to /vg/station13 baseline.
-        // See issue #105 and WizDen vgstation14 PR #3.
         public const float DefaultBaseWalkSpeed = 4.0f;
         public const float DefaultBaseSprintSpeed = 7.0f;
 

@@ -11,7 +11,7 @@ using Robust.Shared.Map;
 namespace Content.IntegrationTests.Tests._VG;
 
 /// <summary>
-/// Integration tests for the BloodPack item (issue #143).
+/// Integration tests for the BloodPack item.
 /// Verifies that a BloodPack entity spawns, holds 200u, and exposes blood-type metadata.
 /// </summary>
 [TestFixture]

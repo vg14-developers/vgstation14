@@ -9,7 +9,7 @@ using Robust.Shared.Configuration;
 namespace Content.IntegrationTests.Tests._VG;
 
 /// <summary>
-/// Regression guard for issue #110 — /vg/station13 gates roles by server-side
+/// Regression guard: /vg/station13 gates roles by server-side
 /// account age (days), not playtime. This test asserts:
 /// (1) jobs with no vg13 gate have no Requirements,
 /// (2) each gated role uses exactly one AccountAgeRequirement pointing at the

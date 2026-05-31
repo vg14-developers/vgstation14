@@ -56,8 +56,17 @@ Row: `<vg13_path or system id>` (status: `<status>`)
 `tier:additive` - touches only `_VG/` zones.
 
 ### vg13 reference
-<wiki page / source path>  (snapshot vg13_sha: <sha>)
+- snapshot vg13_sha: `<sha>`
+- `code/.../foo.dm:<line>` — what it defines (proc / value / behaviour)
+- `<wiki page>` — for visual/behavioural reference, if used
 ```
+
+Every concrete value or behaviour the acceptance criteria depend on
+(thresholds, timings, role lists, message strings, descriptions) must cite the
+`path.dm:<line>` it came from, pulled from the ss13 MCP — a wiki page alone is
+not enough for concrete values. The implementer copies these values straight
+from the citation, so an uncited or wrong number becomes a wrong
+implementation.
 
 If the issue is not backed by a ledger row, omit the **Parity ledger**
 section and note that fact in the spec body so the contributor can decide

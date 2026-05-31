@@ -165,7 +165,11 @@ public sealed partial class NPCCombatSystem
             var goalRotation = (targetSpot - worldPos).ToWorldAngle();
             var rotationSpeed = comp.RotationSpeed;
 
-            if (!_rotate.TryRotateTo(uid, goalRotation, frameTime, comp.AccuracyThreshold, rotationSpeed?.Theta ?? double.MaxValue, xform))
+            // Tile movement can park the attacker on the exact tile centre as its target,
+            // producing a zero delta and a NaN goal angle. Skip the rotate-to call so the engine
+            // doesn't propagate the NaN and tear down the server.
+            if (double.IsNaN(goalRotation.Theta) ||
+                !_rotate.TryRotateTo(uid, goalRotation, frameTime, comp.AccuracyThreshold, rotationSpeed?.Theta ?? double.MaxValue, xform))
             {
                 continue;
             }

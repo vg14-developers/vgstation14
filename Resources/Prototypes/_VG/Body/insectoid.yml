@@ -55,18 +55,21 @@
   - type: Speech
     speechVerb: Insectoid
     allowedEmotes: ['Chitter', 'Click']
-  # Reuses the upstream Arachnid emote sounds — the closest match to vg13's
-  # insectoid chitter (sound/misc/hiss*.ogg).
+  # vg13 insectoids "scream" by chittering (audible_scream -> emote("chitters"))
+  # and chitter via insectoid_chitter_sound (hiss1-3.ogg). Both are ported into
+  # UnisexInsectoid; see _VG/Voice/insectoid_sounds.yml.
   - type: Vocal
     sounds:
-      Male: UnisexArachnid
-      Female: UnisexArachnid
-      Unsexed: UnisexArachnid
+      Male: UnisexInsectoid
+      Female: UnisexInsectoid
+      Unsexed: UnisexInsectoid
   - type: InsectoidAccent
+  # vg13 insectoids bleed white (INSECT_BLOOD #EBECE6); InsectoidBlood is a
+  # dedicated white reagent so moths/bug NPCs keep upstream olive InsectBlood.
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
-      - ReagentId: InsectBlood
+      - ReagentId: InsectoidBlood
         Quantity: 600
   - type: Flammable
     damage:

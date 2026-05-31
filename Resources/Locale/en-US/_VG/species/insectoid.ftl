@@ -1,1 +1,1 @@
-species-name-insectoid = Insectoid Person
+species-name-insectoid = Insectoid

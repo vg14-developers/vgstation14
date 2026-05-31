@@ -1,0 +1,36 @@
+# Insectoid vocalizations ported from vg13. In vg13 an insectoid's scream is
+# `audible_scream -> emote("chitters")` (code/datums/emotes.dm), and both the
+# scream and the chitter emote play insectoid_chitter_sound = sound/misc/hiss{1,2,3}.ogg
+# (code/game/sound.dm). Those three files are ported under Audio/_VG/Voice/Insectoid/
+# and used here for both Scream and Chitter. Other emotes fall back to Arachnid
+# sounds since vg13 has no distinct insectoid laugh/click.
+- type: soundCollection
+  id: InsectoidChitter
+  files:
+  - /Audio/_VG/Voice/Insectoid/insectoid_chitter1.ogg
+  - /Audio/_VG/Voice/Insectoid/insectoid_chitter2.ogg
+  - /Audio/_VG/Voice/Insectoid/insectoid_chitter3.ogg
+
+- type: emoteSounds
+  id: UnisexInsectoid
+  params:
+    variation: 0.125
+  sounds:
+    Scream:
+      collection: InsectoidChitter
+    Chitter:
+      collection: InsectoidChitter
+    Click:
+      path: /Audio/Voice/Arachnid/arachnid_click.ogg
+    Laugh:
+      path: /Audio/Voice/Arachnid/arachnid_laugh.ogg
+    Weh:
+      collection: Weh
+    Hew:
+      collection: Hew
+    Honk:
+      collection: BikeHorn
+    Gasp:
+      collection: MaleGasp
+    DefaultDeathgasp:
+      collection: DeathGasp

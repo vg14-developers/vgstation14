@@ -149,7 +149,7 @@ public sealed class InsectoidSpeciesTest : GameTest
     }
 
     [Test]
-    public async Task InsectoidBleedsInsectBlood()
+    public async Task InsectoidBleedsInsectoidBlood()
     {
         EntityUid uid = default;
 
@@ -163,9 +163,10 @@ public sealed class InsectoidSpeciesTest : GameTest
             Assert.That(SEntMan.TryGetComponent<BloodstreamComponent>(uid, out var blood), Is.True);
 
             // Defined inline in MobInsectoid; this guards against accidentally regressing to red blood.
-            Assert.That(blood!.BloodReferenceSolution.Contents.Any(r => r.Reagent.Prototype == "InsectBlood"),
+            // InsectoidBlood is the dedicated white (#EBECE6) reagent, per vg13's INSECT_BLOOD.
+            Assert.That(blood!.BloodReferenceSolution.Contents.Any(r => r.Reagent.Prototype == "InsectoidBlood"),
                 Is.True,
-                "MobInsectoid bloodstream should be seeded with InsectBlood.");
+                "MobInsectoid bloodstream should be seeded with InsectoidBlood (white).");
         });
     }
 }

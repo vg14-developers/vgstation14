@@ -1,0 +1,13 @@
+# vg13's INSECT_BLOOD is near-white (#EBECE6). The shared upstream `InsectBlood`
+# reagent is olive (#808A51) and is also used by moths and bug NPCs, so insectoids
+# get their own reagent to keep the white color from leaking onto those mobs.
+- type: reagent
+  parent: Blood
+  id: InsectoidBlood
+  name: reagent-name-insect-blood
+  group: Biological
+  desc: reagent-desc-insect-blood
+  flavor: horrible
+  color: "#EBECE6"
+  recognizable: true
+  physicalDesc: reagent-physical-desc-slimy

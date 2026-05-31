@@ -1,0 +1,4 @@
+- files: ["insectoid_chitter1.ogg", "insectoid_chitter2.ogg", "insectoid_chitter3.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Ported from vgstation13 (sound/misc/hiss1.ogg, hiss2.ogg, hiss3.ogg) under CC-BY-SA-3.0"
+  source: "https://github.com/vgstation-coders/vgstation13"

@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._VG.CCVar;
 using Content.Shared._VG.Movement.Components;
 using Content.Shared.Maps;
 using Content.Shared.Movement.Components;
@@ -45,6 +46,20 @@ public abstract partial class SharedMoverController
     }
 
     /// <summary>
+    /// Collapses a movement direction to a single cardinal axis, dropping the vertical component
+    /// when both axes are non-zero (horizontal priority — the same rule
+    /// <see cref="DirVecForButtons"/> uses when diagonal movement is globally disabled). Cardinal
+    /// and zero inputs are returned unchanged. Used to forbid diagonal tile slides for players
+    /// when the <c>game.tile_movement_diagonal</c> CVar is off.
+    /// </summary>
+    public static Vector2 CollapseToCardinal(Vector2 direction)
+    {
+        if (direction.X != 0f && direction.Y != 0f)
+            return new Vector2(MathF.Sign(direction.X), 0f);
+        return direction;
+    }
+
+    /// <summary>
     /// Runs one tick of tile-locked movement. Returns true if the entity is tile-movement-controlled
     /// and the upstream free-movement branch should be skipped for this tick.
     /// </summary>
@@ -58,6 +73,16 @@ public abstract partial class SharedMoverController
     {
         if (!TileMovementQuery.TryGetComponent(uid, out var tileMovement))
             return false;
+
+        // _VG: master switch. When tile movement is disabled server-side, end any in-progress
+        // slide cleanly (snap to centre + zero velocity) and fall through to upstream free
+        // movement for every mob, players and NPCs alike.
+        if (!_configManager.GetCVar(TileMovementCCVars.TileMovement))
+        {
+            if (tileMovement.SlideActive)
+                EndSlide(uid, tileMovement, mover);
+            return false;
+        }
 
         // Tile slides need a grid parent — a non-grid parent (locker, map root) has no tile
         // coordinate system. Fall through to the upstream branch in that case.
@@ -79,6 +104,13 @@ public abstract partial class SharedMoverController
         // Especially relevant on the tick we transition from buckled-and-can't-move back to
         // mobile, when an East key-release accumulator was queued while CanMove was still false.
         var immediateDir = DirVecForButtons(mover.HeldMoveButtons);
+
+        // _VG: forbid diagonal tile slides for players when disabled server-side. NPC slides are
+        // seeded through TryQueueTileSlide (HeldMoveButtons == None there, so immediateDir is
+        // zero), so collapsing here only ever shapes player input — NPCs keep their diagonals.
+        if (!_configManager.GetCVar(TileMovementCCVars.TileMovementDiagonal))
+            immediateDir = CollapseToCardinal(immediateDir);
+
         var moveSpeedComponent = ModifierQuery.CompOrNull(uid);
         var walkSpeed = moveSpeedComponent?.CurrentWalkSpeed ?? MovementSpeedModifierComponent.DefaultBaseWalkSpeed;
         var sprintSpeed = moveSpeedComponent?.CurrentSprintSpeed ?? MovementSpeedModifierComponent.DefaultBaseSprintSpeed;
@@ -201,6 +233,9 @@ public abstract partial class SharedMoverController
     public bool TryQueueTileSlide(EntityUid uid, Vector2 localDirection)
     {
         if (!TileMovementQuery.TryGetComponent(uid, out var tileMovement))
+            return false;
+        // _VG: master switch — NPC steering falls back to upstream free movement when disabled.
+        if (!_configManager.GetCVar(TileMovementCCVars.TileMovement))
             return false;
         if (tileMovement.SlideActive || localDirection == Vector2.Zero)
             return false;

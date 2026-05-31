@@ -1,5 +1,6 @@
 #nullable enable
 using System.Numerics;
+using Content.Shared._VG.CCVar;
 using Content.Shared._VG.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Robust.Shared.Input;
@@ -178,5 +179,86 @@ public sealed class TileMovementIntegrationTest : MovementTest
         await Server.WaitPost(() => requeued = mover.TryQueueTileSlide(SPlayer, Vector2.UnitX));
         Assert.That(requeued, Is.False,
             "TryQueueTileSlide accepted a re-queue while a slide was already active.");
+    }
+
+    [Test]
+    public async Task TileMovementDisabledRevertsToFreeMovement()
+    {
+        // Master switch off: no mob should produce a tile slide, by player input or NPC seeding.
+        // The pair auto-reverts modified server cvars on recycle, so no manual cleanup is needed.
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(TileMovementCCVars.TileMovement, false));
+
+        var pre = Transform.GetWorldPosition(SPlayer);
+        var startCentre = new Vector2(MathF.Floor(pre.X) + 0.5f, MathF.Floor(pre.Y) + 0.5f);
+        await Server.WaitPost(() => Transform.SetWorldPosition(SPlayer, startCentre));
+        await RunTicks(5);
+
+        // NPC seeding path must refuse to queue a slide while the feature is disabled, so steering
+        // falls back to upstream free movement.
+        var mover = Server.System<SharedMoverController>();
+        var queued = true;
+        await Server.WaitPost(() => queued = mover.TryQueueTileSlide(SPlayer, Vector2.UnitX));
+        Assert.That(queued, Is.False,
+            "TryQueueTileSlide queued a slide while tile movement was disabled.");
+
+        // Holding a direction must drive free movement, never a tile slide.
+        await Move(DirectionFlag.East, 0.5f);
+        var tileMovement = Comp<TileMovementComponent>(Player);
+        Assert.That(tileMovement.SlideActive, Is.False,
+            "A tile slide activated while tile movement was disabled.");
+    }
+
+    [Test]
+    public async Task DiagonalDisabledCollapsesPlayerSlideToCardinal()
+    {
+        // With diagonals disabled, a player's diagonal input collapses to the horizontal cardinal,
+        // so the mob advances east and never leaves its starting row.
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(TileMovementCCVars.TileMovementDiagonal, false));
+
+        var pre = Transform.GetWorldPosition(SPlayer);
+        var startCentre = new Vector2(MathF.Floor(pre.X) + 0.5f, MathF.Floor(pre.Y) + 0.5f);
+        await Server.WaitPost(() => Transform.SetWorldPosition(SPlayer, startCentre));
+        await RunTicks(5);
+
+        await Move(DirectionFlag.NorthEast, 1f);
+        await RunSeconds(1f);
+
+        var post = Transform.GetWorldPosition(SPlayer);
+        Assert.Multiple(() =>
+        {
+            Assert.That(post.X - startCentre.X, Is.GreaterThan(0.5f),
+                "Player did not advance east on the collapsed cardinal slide.");
+            Assert.That(post.Y, Is.EqualTo(startCentre.Y).Within(0.05f),
+                "Player moved off the starting row — diagonal input was not collapsed to cardinal.");
+        });
+    }
+
+    [Test]
+    public async Task DiagonalDisabledStillAllowsNpcDiagonalSlide()
+    {
+        // The diagonal toggle is player-only: NPC slides seeded through TryQueueTileSlide keep
+        // their diagonal destination even with the player diagonal CVar off.
+        await Server.WaitPost(() => Server.CfgMan.SetCVar(TileMovementCCVars.TileMovementDiagonal, false));
+
+        var pre = Transform.GetWorldPosition(SPlayer);
+        var startCentre = new Vector2(MathF.Floor(pre.X) + 0.5f, MathF.Floor(pre.Y) + 0.5f);
+        await Server.WaitPost(() => Transform.SetWorldPosition(SPlayer, startCentre));
+        await RunTicks(5);
+
+        var mover = Server.System<SharedMoverController>();
+        var queued = false;
+        await Server.WaitPost(() => queued = mover.TryQueueTileSlide(SPlayer, new Vector2(1, 1)));
+        Assert.That(queued, Is.True,
+            "TryQueueTileSlide refused a diagonal NPC slide while the player diagonal toggle was off.");
+
+        // Assert the seeded destination directly (no ticks) — the player toggle must not collapse it.
+        var tileMovement = Comp<TileMovementComponent>(Player);
+        Assert.Multiple(() =>
+        {
+            Assert.That(tileMovement.Destination.X - tileMovement.Origin.Position.X, Is.EqualTo(1f).Within(0.01f),
+                "NPC diagonal slide lost its X step.");
+            Assert.That(tileMovement.Destination.Y - tileMovement.Origin.Position.Y, Is.EqualTo(1f).Within(0.01f),
+                "NPC diagonal slide was wrongly collapsed to cardinal — the player toggle leaked onto NPCs.");
+        });
     }
 }

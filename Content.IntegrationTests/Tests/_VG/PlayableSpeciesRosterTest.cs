@@ -25,6 +25,7 @@ public sealed class PlayableSpeciesRosterTest : GameTest
         "Human",
         "Vox",
         "Diona",
+        "Insectoid",
     };
 
     [Test]

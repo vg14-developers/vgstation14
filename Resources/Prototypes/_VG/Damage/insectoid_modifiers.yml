@@ -1,0 +1,10 @@
+# Mirrors vg13 /datum/species/insectoid resistances
+# (code/modules/mob/living/carbon/species.dm): tox_mod 0.5, rad_mod 0.5,
+# burn_mod 1.1. Insectoids shrug off toxins and radiation but are more
+# vulnerable to heat and flame — the species' defining trait.
+- type: damageModifierSet
+  id: Insectoid
+  coefficients:
+    Poison: 0.5
+    Radiation: 0.5
+    Heat: 1.1

@@ -1,0 +1,190 @@
+- type: markingsGroup
+  parent: Undergarments
+  id: Insectoid
+  onlyGroupWhitelisted: true
+  limits:
+    enum.HumanoidVisualLayers.Hair:
+      limit: 0
+      required: false
+    enum.HumanoidVisualLayers.FacialHair:
+      limit: 0
+      required: false
+
+- type: entity
+  parent: BaseSpeciesAppearance
+  id: AppearanceInsectoid
+  categories: [ HideSpawnMenu ]
+  name: insectoid appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganInsectoidTorso
+      Head: OrganInsectoidHead
+      ArmLeft: OrganInsectoidArmLeft
+      ArmRight: OrganInsectoidArmRight
+      HandRight: OrganInsectoidHandRight
+      HandLeft: OrganInsectoidHandLeft
+      LegLeft: OrganInsectoidLegLeft
+      LegRight: OrganInsectoidLegRight
+      FootLeft: OrganInsectoidFootLeft
+      FootRight: OrganInsectoidFootRight
+      Brain: OrganInsectoidBrain
+      Eyes: OrganInsectoidEyes
+      Tongue: OrganInsectoidTongue
+      Appendix: OrganInsectoidAppendix
+      Ears: OrganInsectoidEars
+      Lungs: OrganInsectoidLungs
+      Heart: OrganInsectoidHeart
+      Stomach: OrganInsectoidStomach
+      Liver: OrganInsectoidLiver
+      Kidneys: OrganInsectoidKidneys
+  - type: HumanoidProfile
+    species: Insectoid
+
+- type: entity
+  parent:
+  - AppearanceInsectoid
+  - BaseSpeciesMobOrganic
+  id: MobInsectoid
+  name: Urist McChitter
+  components:
+  # vg13 resistances: tox_mod 0.5, rad_mod 0.5, burn_mod 1.1 — see the Insectoid
+  # damageModifierSet in _VG/Damage/insectoid_modifiers.yml.
+  - type: Damageable
+    damageModifierSet: Insectoid
+  - type: Speech
+    speechVerb: Insectoid
+    allowedEmotes: ['Chitter', 'Click']
+  # vg13 insectoids "scream" by chittering (audible_scream -> emote("chitters"))
+  # and chitter via insectoid_chitter_sound (hiss1-3.ogg). Both are ported into
+  # UnisexInsectoid; see _VG/Voice/insectoid_sounds.yml.
+  - type: Vocal
+    sounds:
+      Male: UnisexInsectoid
+      Female: UnisexInsectoid
+      Unsexed: UnisexInsectoid
+  - type: InsectoidAccent
+  # vg13 insectoids bleed white (INSECT_BLOOD #EBECE6); InsectoidBlood is a
+  # dedicated white reagent so moths/bug NPCs keep upstream olive InsectBlood.
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: InsectoidBlood
+        Quantity: 600
+  - type: Flammable
+    damage:
+      types:
+        Heat: 2 # Chitin burns more easily than skin.
+
+- type: entity
+  parent: OrganBase
+  id: OrganInsectoid
+  abstract: true
+  suffix: Insectoid
+
+- type: entity
+  parent: OrganInsectoid
+  id: OrganInsectoidInternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Human/organs.rsi
+
+- type: entity
+  id: OrganInsectoidVisual
+  abstract: true
+  components:
+  - type: VisualOrgan
+    data:
+      sprite: _VG/Mobs/Species/Insectoid/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Insectoid
+
+- type: entity
+  parent: [ OrganInsectoid, OrganInsectoidVisual ]
+  id: OrganInsectoidExternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _VG/Mobs/Species/Insectoid/parts.rsi
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganInsectoidExternal ]
+  id: OrganInsectoidTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganInsectoidExternal ]
+  id: OrganInsectoidHead
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganInsectoidExternal ]
+  id: OrganInsectoidArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganInsectoidExternal ]
+  id: OrganInsectoidArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganInsectoidExternal ]
+  id: OrganInsectoidHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganInsectoidExternal ]
+  id: OrganInsectoidHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganInsectoidExternal ]
+  id: OrganInsectoidLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganInsectoidExternal ]
+  id: OrganInsectoidLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganInsectoidExternal ]
+  id: OrganInsectoidFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganInsectoidExternal ]
+  id: OrganInsectoidFootRight
+
+- type: entity
+  parent: [ OrganBaseBrain, OrganSpriteHumanInternal, OrganInsectoidInternal ]
+  id: OrganInsectoidBrain
+
+- type: entity
+  parent: [ OrganInsectoidVisual, OrganBaseEyes, OrganInsectoidInternal ]
+  id: OrganInsectoidEyes
+
+- type: entity
+  parent: [ OrganBaseTongue, OrganInsectoidInternal ]
+  id: OrganInsectoidTongue
+
+- type: entity
+  parent: [ OrganBaseAppendix, OrganSpriteHumanInternal, OrganInsectoidInternal ]
+  id: OrganInsectoidAppendix
+
+- type: entity
+  parent: [ OrganBaseEars, OrganSpriteHumanInternal, OrganInsectoidInternal ]
+  id: OrganInsectoidEars
+
+- type: entity
+  parent: [ OrganBaseLungs, OrganInsectoidInternal, OrganAnimalMetabolizer ]
+  id: OrganInsectoidLungs
+
+- type: entity
+  parent: [ OrganBaseHeart, OrganInsectoidInternal, OrganAnimalMetabolizer ]
+  id: OrganInsectoidHeart
+
+- type: entity
+  parent: [ OrganBaseStomach, OrganInsectoidInternal, OrganAnimalMetabolizer ]
+  id: OrganInsectoidStomach
+
+- type: entity
+  parent: [ OrganBaseLiver, OrganSpriteHumanInternal, OrganInsectoidInternal, OrganAnimalMetabolizer ]
+  id: OrganInsectoidLiver
+
+- type: entity
+  parent: [ OrganBaseKidneys, OrganSpriteHumanInternal, OrganInsectoidInternal, OrganAnimalMetabolizer ]
+  id: OrganInsectoidKidneys

@@ -92,6 +92,13 @@ issues, not a hard security boundary — labels added after creation via
 `gh api .../labels` are not intercepted. Bypass for genuinely
 human-curated issues: add `--label human-curated`.
 
+The hook only guards issue *creation*. The same grounding applies all the way
+down: any concrete vg13-derived value a Spec or PR depends on (thresholds,
+timings, role lists, message strings) must carry the `path.dm:line` it came
+from, pulled live from the ss13 MCP — never recalled from memory or inferred.
+Invented constants (e.g. role account-age thresholds) are exactly the class of
+bug this prevents.
+
 ## No dev-process meta-comments in code
 
 Comments must describe the code, not the workflow that produced it. A comment
@@ -148,6 +155,16 @@ dotnet run --project Content.Server                  # run a local server
 dotnet run --project Content.Client                  # run a local client
 ```
 
+Iterating on a failing test is the main time sink — keep the loop cheap:
+
+- Build once, then re-run only the affected test without rebuilding:
+  `dotnet test <project>.csproj --no-build --filter FullyQualifiedName~<Test>`.
+  Run the full suite once, right before you finalize.
+- Integration tests boot the whole game and are slow; never loop the entire
+  suite to check a one-line change.
+- On a long or hard change, commit WIP to your branch after each green step so
+  a session that runs out of context can resume from where it left off.
+
 ## Pull requests
 
 - Branch from `master`; never open a PR from your `master` branch.
@@ -166,6 +183,12 @@ dotnet run --project Content.Client                  # run a local client
 - Edit PRs and issues with the REST API (`gh api`) — `gh pr edit` and
   `gh issue edit` fail against this repo because `gh` calls the deprecated
   Projects-classic GraphQL API.
+- Read PRs and issues with `--json` too: bare `gh issue view` / `gh pr view`
+  hit the same deprecated `projectCards` field and print a `GraphQL: Projects
+  (classic) is being deprecated` error. Pass explicit fields instead, e.g.
+  `gh issue view <n> --repo vg14-developers/vgstation14 --json
+  number,title,body,labels,state`. (`gh pr checks` is unaffected.) This is a
+  GitHub-side sunset artifact, not a repo setting you can switch off.
 - CI (`Build & Test Debug`) must pass. `VG: Divergence advisory` is
   informational, not a gate.
 - `PreToolUse` hooks in `.claude/settings.json` enforce the rules above for

@@ -1,11 +1,13 @@
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
-using Content.Shared.Kitchen.Components;
 using Content.Shared.Popups;
+using Content.Shared.Tools;
+using Content.Shared.Tools.Systems;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared._vg.Medical;
 
@@ -21,6 +23,13 @@ public abstract partial class SharedBloodPackSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedToolSystem _tool = default!;
+
+    /// <summary>
+    /// Tool quality that counts as "sharp" for poking/ripping a blood pack — the Slicing
+    /// quality carried by knives, scalpels, and similar cutting tools.
+    /// </summary>
+    private static readonly ProtoId<ToolQualityPrototype> SharpToolQuality = "Slicing";
 
     public override void Initialize()
     {
@@ -92,7 +101,7 @@ public abstract partial class SharedBloodPackSystem : EntitySystem
         if (args.Handled || ent.Comp.Cut)
             return;
 
-        if (!HasComp<SharpComponent>(args.Used))
+        if (!_tool.HasQuality(args.Used, SharpToolQuality))
             return;
 
         args.Handled = true;
@@ -113,7 +122,7 @@ public abstract partial class SharedBloodPackSystem : EntitySystem
         if (ent.Comp.Cut)
             return;
 
-        if (!HasComp<SharpComponent>(args.Used))
+        if (!_tool.HasQuality(args.Used, SharpToolQuality))
             return;
 
         RipBloodPack(ent, args.User);

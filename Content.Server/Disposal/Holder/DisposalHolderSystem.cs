@@ -1,4 +1,5 @@
 using Content.Server.Atmos.EntitySystems;
+using Content.Server.Disposal.Unit;
 using Content.Shared.Disposal.Components;
 using Content.Shared.Disposal.Holder;
 using Content.Shared.Disposal.Tube;
@@ -84,6 +85,10 @@ public sealed partial class DisposalHolderSystem : SharedDisposalHolderSystem
 
         Entity<DisposalUnitComponent>? unit = null;
 
+        // _vg: set once a co-located receiver (e.g. a disposal outlet) claims the holder's
+        // contents and ejects them itself, so the messy floor-prying exit below is skipped.
+        var claimed = false;
+
         if (TryComp<MapGridComponent>(gridUid, out var grid))
         {
             foreach (var contentUid in _maps.GetLocal(gridUid.Value, grid, xform.Coordinates))
@@ -95,8 +100,25 @@ public sealed partial class DisposalHolderSystem : SharedDisposalHolderSystem
                 }
             }
 
-            // If no disposal unit was found, this exit will be a little messy
-            if (unit == null && _net.IsServer)
+            // _vg: failing a disposal unit, let a co-located receiver (e.g. a _vg disposal
+            // outlet) claim the contents and eject them itself; a full claim moves them out
+            // of the holder's container so the children loop below finds nothing left to throw.
+            if (unit == null)
+            {
+                foreach (var contentUid in _maps.GetLocal(gridUid.Value, grid, xform.Coordinates))
+                {
+                    var claimEv = new DisposalHolderEjectClaimEvent(ent.Owner, ent.Comp);
+                    RaiseLocalEvent(contentUid, ref claimEv);
+                    if (claimEv.Claimed)
+                    {
+                        claimed = true;
+                        break;
+                    }
+                }
+            }
+
+            // If no disposal unit was found (and no receiver claimed), this exit will be a little messy
+            if (unit == null && !claimed && _net.IsServer)
             {
                 // Pry up the tile that the pipe was under
                 var tileRef = _maps.GetTileRef((gridUid.Value, grid), xform.Coordinates);

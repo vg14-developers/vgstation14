@@ -14,8 +14,9 @@ namespace Content.Server._vg.Disposal;
 /// <summary>
 /// A disposal outlet: a surface machine that sits on a disposal trunk (vg13
 /// /obj/structure/disposaloutlet over a disposalpipe/trunk) and ejects entities arriving
-/// through the pipe network. When a holder reaches the trunk and the vanilla entry routing
-/// hands it to <see cref="DisposableSystem.ExitDisposals"/>, this system claims the contents
+/// through the pipe network. When a holder reaches the trunk and the shared holder system
+/// ejects it (<see cref="Content.Server.Disposal.Holder.DisposalHolderSystem.Exit"/>), this
+/// system claims the contents
 /// (via <see cref="DisposalHolderEjectClaimEvent"/>) into a holding buffer, plays the
 /// grate-open animation, and a short moment later throws them out in the outlet's own facing
 /// direction — mirroring vg13's <c>flick("outlet-open")</c> → <c>sleep(20)</c> →
@@ -49,14 +50,15 @@ public sealed partial class DisposalOutletSystem : EntitySystem
     /// </summary>
     private void OnEjectClaim(Entity<DisposalOutletComponent> ent, ref DisposalHolderEjectClaimEvent args)
     {
-        if (args.Claimed)
+        var holderContainer = args.HolderComp.Container;
+        if (args.Claimed || holderContainer == null)
             return;
 
         var (uid, comp) = ent;
         var held = _containers.EnsureContainer<Container>(uid, HeldContainerId);
 
         var caught = false;
-        foreach (var entity in args.HolderComp.Container.ContainedEntities.ToArray())
+        foreach (var entity in holderContainer.ContainedEntities.ToArray())
         {
             if (_containers.Insert(entity, held))
                 caught = true;
@@ -107,7 +109,7 @@ public sealed partial class DisposalOutletSystem : EntitySystem
         var xform = Transform(uid);
 
         // Eject along the outlet's own facing (vg13 throws toward the outlet's dir), accounting
-        // for any grid rotation — same convention DisposableSystem.ExitDisposals throws with.
+        // for any grid rotation — same convention DisposalHolderSystem.Exit throws with.
         var angle = xform.LocalRotation.GetCardinalDir().ToAngle();
         if (TryComp<TransformComponent>(xform.GridUid, out var gridXform))
             angle += _transform.GetWorldRotation(gridXform);

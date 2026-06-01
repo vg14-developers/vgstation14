@@ -1,6 +1,7 @@
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared._vg.Disposal;
 
@@ -14,6 +15,15 @@ namespace Content.Shared._vg.Disposal;
 [NetworkedComponent]
 public sealed partial class DisposalInletComponent : Component
 {
+    /// <summary>
+    /// The disposal holder prototype spawned to carry a flushed batch into the pipe network.
+    /// Mirrors <c>DisposalUnitComponent.HolderPrototypeId</c> — the inlet is its own machine,
+    /// not a disposal unit, so it carries its own (the trunk's <c>DisposalEntryComponent</c> no
+    /// longer holds it after upstream's disposals refactor).
+    /// </summary>
+    [DataField]
+    public EntProtoId HolderPrototypeId = "DisposalHolder";
+
     /// <summary>
     /// Played on the inlet when a held batch is flushed into the pipes. Defaults to
     /// vgstation13's disposal intake cue (see Resources/Audio/_vg/Machines/attributions.yml).
@@ -57,7 +67,7 @@ public sealed partial class DisposalInletComponent : Component
     public int MaxHeld = 50;
 
     /// <summary>
-    /// Routing tags stamped onto every <see cref="Content.Server.Disposal.Unit.DisposalHolderComponent"/>
+    /// Routing tags stamped onto every <see cref="Content.Shared.Disposal.Unit.DisposalHolderComponent"/>
     /// the inlet feeds into the network. Lets mappers tie an inlet to a specific
     /// downstream destination via a tag-matching <c>DisposalRouter</c> without
     /// needing a <c>DisposalTagger</c> downstream.

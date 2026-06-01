@@ -88,3 +88,14 @@ path Resources/Prototypes/Roles/Jobs/Security/head_of_security.yml          # ro
 path Resources/Prototypes/Roles/Jobs/Security/security_cadet.yml            # role-gate curation
 path Resources/Prototypes/Roles/Jobs/Security/security_officer.yml          # role-gate curation
 path Resources/Prototypes/Roles/Jobs/Security/warden.yml                    # role-gate curation
+
+# Fork-curated maps — the fork maintains its own station maps (roundstart-puddle and
+# litter-spawner curation, layout tweaks) and does not take upstream's map edits. Keep ours
+# whenever a map conflicts; upstream map updates are ignored on sync. Maps the fork never
+# touched are unaffected — no conflict arises, so a brand-new upstream map still flows in.
+# NB: the resolver matches with Python fnmatch, where '*' spans '/', so this one glob covers
+# every map under Resources/Maps/ recursively (Shuttles/, Ruins/, Salvage/, ...), not just the
+# top level. Do not "tighten" it to a single directory level. This is map GEOMETRY only; the
+# GameMap prototype defs (station pool, job slots) live under Resources/Prototypes/Maps/ and
+# still follow upstream — the fork does not diverge there.
+glob Resources/Maps/*.yml                                                   # fork curates its own maps (recursive)

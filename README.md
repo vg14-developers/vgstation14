@@ -11,7 +11,7 @@ successor to [vgstation13](https://github.com/vgstation-coders/vgstation13) — 
 BYOND-based SS13 codebase — and ports content forward from it.
 
 During the soft-fork era the project tracks upstream Space Station 14 closely;
-all divergence is deliberate and recorded. See [`docs/vg/`](docs/vg/) for the
+all divergence is deliberate and isolated. See [`docs/vg/`](docs/vg/) for the
 design pillars and divergence policy.
 
 ## Prior SS14 attempts

@@ -28,23 +28,19 @@ creation UI filter, GitHub-required workflows in fixed paths. When you have
 to edit an upstream file:
 
 1. Make the change as small and localized as possible.
-2. Open the PR. The `vg: Divergence advisory` job will print which upstream
-   files your PR touches; this is informational, not a gate.
-3. When the PR merges, `.github/vg-divergence.lock` is regenerated
-   automatically by the `vg: Refresh divergence lockfile` workflow. You do
-   not edit the lockfile by hand.
+2. Label the PR `tier:upstream-edit` (see Conflict tiers).
 
-The lockfile is the authoritative list of every upstream file the fork has
-modified or deleted. It is the conflict surface the weekly upstream sync
-will hit.
+Every upstream file the fork modifies or deletes is part of the conflict
+surface the weekly upstream sync will hit, so keep that set as small as
+possible.
 
 ## Conflict tiers
 
 Every issue and PR is one of:
 
 - **`tier:additive`** — touches only additive zones. Parallelizes safely.
-- **`tier:upstream-edit`** — touches a file already in the lockfile, or adds
-  a new one. Serialized, maintainer-reviewed.
+- **`tier:upstream-edit`** — modifies or deletes an upstream file.
+  Serialized, maintainer-reviewed.
 
 ## Upstream sync
 
@@ -66,6 +62,6 @@ time upstream touches it — which is the right default for substantive code.
 
 vgstation14 will eventually stop tracking upstream and take full creative
 control. **The trigger is not yet defined** and will be decided by a vote of
-active collaborators. When that happens, the divergence lockfile, the
-advisory check, and the upstream-sync workflow are all retired — there is
-no upstream to diverge from.
+active collaborators. When that happens, the upstream-sync workflow and
+`Tools/_vg/sync-resolutions.txt` are retired — there is no upstream to
+diverge from.

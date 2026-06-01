@@ -48,10 +48,8 @@ and the PR text.
 ## Divergence policy
 
 Implement additively in `_vg/` by default. If the Spec comment specifies an
-upstream edit, make the edit as small as possible. `.github/vg-divergence.lock`
-is regenerated automatically post-merge — never edit it by hand. The
-`vg: Divergence advisory` CI job is informational only; it will not fail the
-PR. Set `tier:additive` or `tier:upstream-edit` on the PR to match.
+upstream edit, make the edit as small as possible. Set `tier:additive` or
+`tier:upstream-edit` on the PR to match.
 
 If the Spec calls out that the upstream edit should always win against
 upstream on conflict (e.g. fork branding), add the path to

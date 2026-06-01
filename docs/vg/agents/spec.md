@@ -108,6 +108,5 @@ explicit approval of both.
 ## Divergence policy
 
 Every spec defaults to additive (`_vg/` zones only). An upstream-edit spec
-must spell out which file is being edited and what change is required; the
-implementer does not need to update any registry by hand
-(`.github/vg-divergence.lock` is regenerated automatically post-merge).
+must spell out which file is being edited and what change is required, and
+the PR carries the `tier:upstream-edit` label.

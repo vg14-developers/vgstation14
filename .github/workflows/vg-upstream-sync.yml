@@ -74,13 +74,17 @@ jobs:
             echo "conflicts=true" >> "$GITHUB_OUTPUT"
           fi
 
-          git push origin "$BRANCH"
+          # --force: the dated branch may already exist from an earlier run that
+          # failed after pushing but before opening the PR; keep re-runs idempotent.
+          git push --force origin "$BRANCH"
 
       - name: Open pull request
         if: steps.needed.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ secrets.VG_SYNC_TOKEN }}
         run: |
+          BRANCH="${{ steps.merge.outputs.branch }}"
+
           TITLE="Merge upstream/master ($(date +'%Y-%m-%d'))"
           if [ "${{ steps.merge.outputs.conflicts }}" = "true" ]; then
             TITLE="[CONFLICTS] $TITLE"
@@ -101,8 +105,20 @@ jobs:
             fi
           } > "$BODY_FILE"
 
-          gh pr create \
-            --base master \
-            --head "${{ steps.merge.outputs.branch }}" \
-            --title "$TITLE" \
-            --body-file "$BODY_FILE"
+          # Skip if a PR for this branch already exists (idempotent re-runs).
+          EXISTING="$(gh api "repos/${{ github.repository }}/pulls?head=${{ github.repository_owner }}:$BRANCH&state=open" --jq 'length')"
+          if [ "$EXISTING" != "0" ]; then
+            echo "PR already open for $BRANCH; nothing to do."
+            exit 0
+          fi
+
+          # Use the REST endpoint, not `gh pr create`: gh pr create goes through
+          # the GraphQL createPullRequest mutation, which fine-grained PATs are
+          # refused on ("Resource not accessible by personal access token")
+          # even when they hold pull_requests:write. REST works with the same
+          # token. See run 26774934573.
+          gh api --method POST "repos/${{ github.repository }}/pulls" \
+            -f title="$TITLE" \
+            -f head="$BRANCH" \
+            -f base="master" \
+            -F body=@"$BODY_FILE"

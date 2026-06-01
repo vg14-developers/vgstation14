@@ -22,7 +22,7 @@ and why is a scoping decision recorded alongside the work; it is not open-ended.
 ## 3. Additive porting
 
 Features brought over from /vg/station13 are *re-implemented* as new content in
-isolated `_VG/` modules — never by editing upstream files. A feature that cannot
+isolated `_vg/` modules — never by editing upstream files. A feature that cannot
 be built additively is not a soft-fork feature.
 
 ## 4. Low drama

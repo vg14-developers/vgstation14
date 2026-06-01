@@ -1,9 +1,0 @@
-# Lathe recipe for the portable air pump's machine board. Additive (_VG) — the
-# recipe prototype lives here; it is wired into the upstream EngineeringBoards
-# pack and the AdvancedAtmospherics research node (both pinned in
-# Tools/_VG/sync-resolutions.txt) so it prints at the circuit imprinter the same
-# way the portable scrubber board does.
-- type: latheRecipe
-  parent: [ BaseCircuitboardRecipe, BaseEngineeringMachineRecipeCategory ]
-  id: PortableAirPumpMachineCircuitBoard
-  result: PortableAirPumpMachineCircuitBoard

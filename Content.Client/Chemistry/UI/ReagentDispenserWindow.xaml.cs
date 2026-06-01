@@ -1,6 +1,6 @@
 using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Controls;
-using Content.Shared._VG.Chemistry;
+using Content.Shared._vg.Chemistry;
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Storage;
@@ -24,7 +24,7 @@ namespace Content.Client.Chemistry.UI
         public event Action<ItemStorageLocation>? OnDispenseReagentButtonPressed;
         public event Action<ItemStorageLocation>? OnEjectJugButtonPressed;
 
-        // _VG: owning dispenser entity, used to read live components for the energy bar.
+        // _vg: owning dispenser entity, used to read live components for the energy bar.
         private EntityUid? _owner;
 
         /// <summary>
@@ -38,7 +38,7 @@ namespace Content.Client.Chemistry.UI
         }
 
         /// <summary>
-        /// _VG: Store the owning entity so FrameUpdate can poll live components
+        /// _vg: Store the owning entity so FrameUpdate can poll live components
         /// (e.g. <see cref="ChemDispenserEnergyComponent"/> for the energy bar).
         /// </summary>
         public void SetOwner(EntityUid owner)
@@ -59,7 +59,7 @@ namespace Content.Client.Chemistry.UI
             //Sort inventory by reagentLabel
             inventory.Sort((x, y) => x.ReagentLabel.CompareTo(y.ReagentLabel));
 
-            // _VG: when the dispenser has an energy pool, per-jug reserves are
+            // _vg: when the dispenser has an energy pool, per-jug reserves are
             // infinite and ejecting them is disabled — hide the corresponding
             // card affordances.
             var hideEjectAndQuantity = _owner is { } owner
@@ -143,7 +143,7 @@ namespace Content.Client.Chemistry.UI
         }
 
         /// <summary>
-        /// _VG: Refresh the energy bar each frame from the owning entity's
+        /// _vg: Refresh the energy bar each frame from the owning entity's
         /// <see cref="ChemDispenserEnergyComponent"/>. Hides the bar when the
         /// component is absent (i.e. for non-chem reagent dispensers).
         /// </summary>

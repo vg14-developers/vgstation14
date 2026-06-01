@@ -1,6 +1,6 @@
 # Parity coverage
 
-_Last regenerated **2026-05-26** by `Tools/_VG/parity_charts.py` (run by `/parity` and `/pm`). Do not edit by hand; the next agent run will overwrite it._
+_Last regenerated **2026-05-26** by `Tools/_vg/parity_charts.py` (run by `/parity` and `/pm`). Do not edit by hand; the next agent run will overwrite it._
 
 ## Overall
 

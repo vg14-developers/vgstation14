@@ -7,16 +7,16 @@ Read this before making any change. The full rules are in `docs/vg/`.
 
 ## Golden rule
 
-**Additive work goes in `_VG/`. Never edit upstream files unless there is no
+**Additive work goes in `_vg/`. Never edit upstream files unless there is no
 additive alternative.**
 
-- New features → new files under `_VG/` folders (`Content.Shared/_VG/`,
-  `Resources/Prototypes/_VG/`, etc.). C# namespaces: `Content.Shared._VG.*`.
+- New features → new files under `_vg/` folders (`Content.Shared/_vg/`,
+  `Resources/Prototypes/_vg/`, etc.). C# namespaces: `Content.Shared._vg.*`.
 - Editing or deleting an existing upstream file is allowed but discouraged.
   Label such a PR `tier:upstream-edit` so the conflict surface stays visible.
 - If your edit to an upstream file should always win against upstream on
   conflict (fork branding, deleted workflows), add the path to
-  `Tools/_VG/sync-resolutions.txt` in the same PR.
+  `Tools/_vg/sync-resolutions.txt` in the same PR.
 - See `docs/vg/divergence-policy.md` for the full contract and
   `docs/vg/design-pillars.md` for why.
 
@@ -34,16 +34,30 @@ proposed new entity; the Reviewer agent flags duplication patterns.
 ### Naming: no `VG`/`Vg` in identifiers
 
 Entity IDs, component/system class names, prefab IDs, and YAML ids SHOULD
-NOT carry a vg-style prefix or suffix at all — the `_VG/` folder and
-`Content.*._VG.*` namespace are the sole markers of vg-divergent content. If
+NOT carry a vg-style prefix or suffix at all — the `_vg/` folder and
+`Content.*._vg.*` namespace are the sole markers of vg-divergent content. If
 a disambiguating prefix is genuinely unavoidable (e.g., to distinguish from
 an upstream sibling type with the same conceptual name), use lowercase `vg`.
 Uppercase `VG` or `Vg` in any identifier is forbidden under all
 circumstances.
 
-Enforced by `Tools/_VG/hooks/no_vg_identifiers.py` (PreToolUse on
-Write/Edit under `_VG/` subtrees for `.cs`/`.yml`/`.yaml`). Bypass with a
-same-line `# allow-vg: <reason>` or `// allow-vg: <reason>` comment.
+**The fork marker is always lowercase `vg`, never capitalized.** This holds
+everywhere fork-authored content uses it: the folder is `_vg/` (never `_VG/`),
+the namespace is `Content.*._vg.*` (never `._VG.`), divergence comment markers
+are `// vg:` / `# vg:` (never `// VG:`), and CI job names read `vg: …`. There
+is no exception for the marker itself — `_VG`, `VG`, and `Vg` must not appear
+in any file we author.
+
+This applies only to *our* markers. Pre-existing upstream tokens that happen
+to contain the letters `VG` — e.g. `VGRoid` (procedural asteroid), the `'VG'`
+station-name map prefix, or `/VG/`-community sprite attributions — are not
+fork markers; leave them exactly as upstream has them.
+
+Enforced by `Tools/_vg/hooks/no_vg_identifiers.py` (PreToolUse on
+Write/Edit under `_vg/` subtrees for `.cs`/`.yml`/`.yaml`): it rejects any new
+identifier containing `VG`/`Vg`, including a reintroduced uppercase `_VG`
+marker. Bypass with a same-line `# allow-vg: <reason>` or
+`// allow-vg: <reason>` comment.
 
 ## Porting from vgstation13
 
@@ -55,7 +69,7 @@ feature:
   style and content guide — it documents how features look, behave, and are
   balanced.
 - vgstation13 is BYOND/DM; SS14 is C#/ECS. Port the *concept and design* and
-  re-implement it as new files in a `_VG/` zone — never translate code
+  re-implement it as new files in a `_vg/` zone — never translate code
   line-for-line.
 - Cite the relevant wiki page (or repo source) in the issue's "vg13 reference"
   field.
@@ -84,7 +98,7 @@ Standard block format:
   - /obj/item/weapon/chempatch (code/modules/.../patch.dm:23)
 ```
 
-Checked by `Tools/_VG/hooks/require_vg13_source.py` (PreToolUse on
+Checked by `Tools/_vg/hooks/require_vg13_source.py` (PreToolUse on
 `gh issue create`). This is a guardrail against accidental hallucinated
 issues, not a hard security boundary — labels added after creation via
 `gh api .../labels` are not intercepted. Bypass for genuinely
@@ -129,14 +143,14 @@ design source (see "Porting from vgstation13" above), not the workflow:
 // OK — vg13 provenance / divergence markers, keep these
 /// Mirrors vg13 <c>/obj/item/weapon/reagent_containers/blood/proc/process</c>.
 /// vg13 parity: code/game/machinery/Sleeper.dm.
-// VG: per-packet capacity cap (vg13 chem_master caps at 5u/packet).
+// vg: per-packet capacity cap (vg13 chem_master caps at 5u/packet).
 ```
 
 Plain engineering TODOs (`// TODO: cache total moles`) are fine; only a TODO
 that *also* carries a dev-process reference is blocked. Issue/PR links belong in
 the PR description (`Closes #143`) and the commit message — never the source.
 
-Enforced by `Tools/_VG/hooks/no_dev_meta_comments.py` (PreToolUse on
+Enforced by `Tools/_vg/hooks/no_dev_meta_comments.py` (PreToolUse on
 Write/Edit/MultiEdit for `.cs`/`.yml`/`.yaml`/`.xaml`). Bypass with a same-line
 `// allow-meta: <reason>` or `# allow-meta: <reason>` comment.
 
@@ -192,9 +206,9 @@ Iterating on a failing test is the main time sink — keep the loop cheap:
   agents: they block any `gh` command (or explicit URL/path) that would
   touch the upstream `space-wizards/space-station-14` repo and any
   `git push` / `git pull` against the `upstream` remote
-  (`Tools/_VG/hooks/forbid_upstream_repo.py`); block the broken
+  (`Tools/_vg/hooks/forbid_upstream_repo.py`); block the broken
   `gh pr edit` / `gh issue edit` commands; block new uppercase `VG`/`Vg`
-  identifiers in `_VG/` content; block dev-process meta-comments in
+  identifiers in `_vg/` content; block dev-process meta-comments in
   `.cs`/`.yml`/`.yaml`/`.xaml` source (`no_dev_meta_comments.py`, see
   "No dev-process meta-comments in code" above); and check parity/`needs-spec`
   issues for a vg13 source citation at `gh issue create` time. Parity-file
@@ -210,7 +224,7 @@ keep them current — touch them only via those agents.
   `/pm` (curates `notes`, `wont_port`, and `sub_issue` fields). Other
   agents must treat it as read-only.
 - `docs/vg/parity/COVERAGE.md` is regenerated from the ledger by
-  `Tools/_VG/parity_charts.py`. `/parity` and `/pm` run it as part of
+  `Tools/_vg/parity_charts.py`. `/parity` and `/pm` run it as part of
   their normal workflow.
 
 These are conventions, not hook-enforced — the slash commands are the

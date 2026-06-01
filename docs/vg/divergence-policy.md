@@ -5,17 +5,17 @@ contributor and every agent follows it.
 
 ## The golden rule
 
-> **Additive work goes in `_VG/`. Upstream files are not edited unless there
+> **Additive work goes in `_vg/`. Upstream files are not edited unless there
 > is no additive alternative.**
 
 ## Additive zones
 
-New content — every /vg/station13 feature port — lives in `_VG/`-prefixed
+New content — every /vg/station13 feature port — lives in `_vg/`-prefixed
 folders, touching zero upstream files:
 
-- `Content.Shared/_VG/`, `Content.Server/_VG/`, `Content.Client/_VG/`
-- `Resources/Prototypes/_VG/`, `Resources/Textures/_VG/`, `Resources/Audio/_VG/`
-- C# namespaces: `Content.Shared._VG.*`, `Content.Server._VG.*`, etc.
+- `Content.Shared/_vg/`, `Content.Server/_vg/`, `Content.Client/_vg/`
+- `Resources/Prototypes/_vg/`, `Resources/Textures/_vg/`, `Resources/Audio/_vg/`
+- C# namespaces: `Content.Shared._vg.*`, `Content.Server._vg.*`, etc.
 
 Process docs under `docs/vg/` and `docs/superpowers/` are also additive zones,
 as are the fork-only files `AGENTS.md`, `CLAUDE.md`, `.claude/`, and any
@@ -44,17 +44,17 @@ Every issue and PR is one of:
 
 ## Upstream sync
 
-`upstream` = `space-wizards/space-station-14`. The `VG: Upstream sync`
+`upstream` = `space-wizards/space-station-14`. The `vg: Upstream sync`
 workflow opens a merge PR weekly. On conflict it:
 
-- Auto-takes 'ours' for paths listed in `Tools/_VG/sync-resolutions.txt`
+- Auto-takes 'ours' for paths listed in `Tools/_vg/sync-resolutions.txt`
   (fork branding, deleted-on-purpose workflows).
 - For other conflicts: snapshots upstream's version under `.sync-conflicts/`
   and keeps 'ours' so the sync branch builds. The PR body lists each
   snapshotted file so a reviewer can integrate it manually.
 
 If your edit to an upstream file should always win against upstream's
-version on conflict, add the path to `Tools/_VG/sync-resolutions.txt` in the
+version on conflict, add the path to `Tools/_vg/sync-resolutions.txt` in the
 same PR. Otherwise the sync will pause for human review on that file every
 time upstream touches it — which is the right default for substantive code.
 
@@ -63,5 +63,5 @@ time upstream touches it — which is the right default for substantive code.
 vgstation14 will eventually stop tracking upstream and take full creative
 control. **The trigger is not yet defined** and will be decided by a vote of
 active collaborators. When that happens, the upstream-sync workflow and
-`Tools/_VG/sync-resolutions.txt` are retired — there is no upstream to
+`Tools/_vg/sync-resolutions.txt` are retired — there is no upstream to
 diverge from.

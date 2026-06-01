@@ -3,7 +3,7 @@ namespace Content.Server.Disposal.Unit;
 /// <summary>
 /// Raised on each entity anchored on the tile where a disposal holder is about to exit the
 /// pipe network (see <see cref="DisposableSystem.ExitDisposals"/>), giving a co-located
-/// receiver — e.g. a _VG disposal outlet — the chance to claim the holder's contents and
+/// receiver — e.g. a _vg disposal outlet — the chance to claim the holder's contents and
 /// eject them itself (with its own animation and direction) instead of the default behaviour
 /// of throwing everything along the holder's travel direction.
 ///

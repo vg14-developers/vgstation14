@@ -22,7 +22,7 @@ body:
       label: Conflict tier
       description: See docs/vg/divergence-policy.md.
       options:
-        - "additive (touches only _VG/ zones)"
+        - "additive (touches only _vg/ zones)"
         - "upstream-edit (touches a registered upstream file)"
     validations:
       required: true

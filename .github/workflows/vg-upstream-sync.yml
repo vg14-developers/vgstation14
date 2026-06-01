@@ -32,7 +32,12 @@ jobs:
       - name: Fetch upstream
         run: |
           git remote add upstream https://github.com/space-wizards/space-station-14.git
-          git fetch --no-tags upstream master
+          # --no-recurse-submodules: the superproject merge only needs upstream's
+          # gitlink SHA (written into the tree without the object present locally).
+          # Without this flag, git's default on-demand recursion tries to fetch
+          # upstream's RobustToolbox commit by exact SHA and the submodule remote
+          # rejects it ("not our ref"), failing the whole sync. See run 26752127497.
+          git fetch --no-tags --no-recurse-submodules upstream master
 
       - name: Check whether sync is needed
         id: needed

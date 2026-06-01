@@ -130,7 +130,7 @@
                         <Button MinSize="80 0" Name="CreateBottleButton" Access="Public" Text="{Loc 'chem-master-window-create-button'}" />
                     </BoxContainer>
 
-                    <!-- VG: Packets row (CondiMaster variant only; hidden on regular ChemMaster) -->
+                    <!-- vg: Packets row (CondiMaster variant only; hidden on regular ChemMaster) -->
                     <BoxContainer Name="CondiPacketRow" Orientation="Horizontal" Visible="False">
                         <Label Text="{Loc 'chem-master-window-packets-label'}" />
                         <Control HorizontalExpand="True" MinSize="50 0" />

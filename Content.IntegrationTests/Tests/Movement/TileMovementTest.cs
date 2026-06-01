@@ -1,7 +1,7 @@
 #nullable enable
 using System.Numerics;
-using Content.Shared._VG.CCVar;
-using Content.Shared._VG.Movement.Components;
+using Content.Shared._vg.CCVar;
+using Content.Shared._vg.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Robust.Shared.Input;
 using Robust.Shared.Maths;

@@ -8,7 +8,7 @@
                       SetSize="800 500">
     <BoxContainer Orientation="Horizontal">
         <BoxContainer Orientation="Vertical" MinWidth="170">
-            <!-- _VG: Energy bar (only visible when entity has ChemDispenserEnergyComponent) -->
+            <!-- _vg: Energy bar (only visible when entity has ChemDispenserEnergyComponent) -->
             <BoxContainer Name="EnergyContainer"
                           Access="Public"
                           Orientation="Vertical"

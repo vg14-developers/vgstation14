@@ -10,7 +10,7 @@ using Content.Server.Atmos.EntitySystems;
 using Content.Server.Construction.Components;
 using Content.Server.Gravity;
 using Content.Server.Power.Components;
-using Content.Shared._VG.Movement.Components;
+using Content.Shared._vg.Movement.Components;
 using Content.Shared.Atmos;
 using Content.Shared.CombatMode;
 using Content.Shared.Construction.Prototypes;

@@ -27,7 +27,7 @@ public sealed partial class ReagentCardControl : Control
         if (item.Quantity == 0.0)
             MainButton.Disabled = true;
 
-        // _VG: chem-dispenser-style hosts have infinite per-jug reserves gated by
+        // _vg: chem-dispenser-style hosts have infinite per-jug reserves gated by
         // an energy pool, so the per-jug eject button and quantity readout are
         // hidden — the energy bar carries the equivalent feedback instead.
         if (hideEjectAndQuantity)

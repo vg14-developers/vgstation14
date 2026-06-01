@@ -1,7 +1,7 @@
 using Content.Server.Chemistry.Components;
 using Content.Server.Popups;
 using Content.Server.Storage.EntitySystems;
-using Content.Shared._VG.Chemistry.Components;
+using Content.Shared._vg.Chemistry.Components;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
@@ -42,12 +42,12 @@ namespace Content.Server.Chemistry.EntitySystems
         [Dependency] private ISharedAdminLogManager _adminLogger = default!;
 
         private static readonly EntProtoId PillPrototypeId = "Pill";
-        // VG: blank condiment packet spawned by the CondiMaster's packet output mode.
+        // vg: blank condiment packet spawned by the CondiMaster's packet output mode.
         private static readonly EntProtoId PacketPrototypeId = "FoodCondimentPacketCustom";
 
-        // VG: per-packet capacity cap (vg13 chem_master createpacket caps at 5u/packet).
+        // vg: per-packet capacity cap (vg13 chem_master createpacket caps at 5u/packet).
         private const int PacketDosageLimit = 5;
-        // VG: per-batch packet cap (vg13 createpacket_multiple caps at 10 packets).
+        // vg: per-batch packet cap (vg13 createpacket_multiple caps at 10 packets).
         private const int PacketNumberLimit = 10;
 
         public override void Initialize()
@@ -70,7 +70,7 @@ namespace Content.Server.Chemistry.EntitySystems
             SubscribeLocalEvent<ChemMasterComponent, ChemMasterCreatePillsMessage>(OnCreatePillsMessage);
             SubscribeLocalEvent<ChemMasterComponent, ChemMasterOutputToBottleMessage>(OnOutputToBottleMessage);
             SubscribeLocalEvent<ChemMasterComponent, ChemMasterOutputDrawSourceMessage>(OnSetDrawSourceMessage);
-            // VG: condiment-packet output (CondiMaster variant only).
+            // vg: condiment-packet output (CondiMaster variant only).
             SubscribeLocalEvent<ChemMasterComponent, ChemMasterCreatePacketsMessage>(OnCreatePacketsMessage);
         }
 
@@ -295,7 +295,7 @@ namespace Content.Server.Chemistry.EntitySystems
             ClickSound(chemMaster);
         }
 
-        // VG: CondiMaster condiment-packet output (parity with vg13 chem_master createpacket).
+        // vg: CondiMaster condiment-packet output (parity with vg13 chem_master createpacket).
         // Spawns up to PacketNumberLimit blank condiment packets, each holding up to
         // PacketDosageLimit units of the withdrawn solution. Gated on CondiMasterMode.
         private void OnCreatePacketsMessage(Entity<ChemMasterComponent> chemMaster, ref ChemMasterCreatePacketsMessage message)

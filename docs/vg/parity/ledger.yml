@@ -10,7 +10,7 @@ last_scan: "2026-05-26"
 systems:
   - id: reagent_metabolism
     status: partial
-    ss14_anchor: Content.Server._VG.Chemistry.ReagentMetabolismSystem
+    ss14_anchor: Content.Server._vg.Chemistry.ReagentMetabolismSystem
     sub_issue: null
     notes: |
       Tick-driven metabolism exists upstream; vg13's per-reagent
@@ -20,7 +20,7 @@ systems:
   - id: solution_container_mixing
     status: complete
     ss14_anchor: Content.Shared.Chemistry.EntitySystems.SolutionContainerSystem
-    notes: Upstream coverage is adequate; no _VG/ work required.
+    notes: Upstream coverage is adequate; no _vg/ work required.
 
   - id: smoke_and_foam_dispersal
     status: missing
@@ -720,5 +720,5 @@ entities:
       yield but core behavior intact.
 
   - vg13_path: /obj/structure/reagent_dispensers/watertank
-    ss14_prototype: WaterTankVG
+    ss14_prototype: WaterTankvg
     status: complete

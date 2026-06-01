@@ -87,7 +87,7 @@ namespace Content.Client.Chemistry.UI
             PillDosage.InitDefaultButtons();
             PillNumber.InitDefaultButtons();
             BottleDosage.InitDefaultButtons();
-            // VG: packet number/dosage spin-boxes (CondiMaster variant).
+            // vg: packet number/dosage spin-boxes (CondiMaster variant).
             PacketNumber.InitDefaultButtons();
             PacketDosage.InitDefaultButtons();
 
@@ -169,7 +169,7 @@ namespace Content.Client.Chemistry.UI
             OutputEjectButton.Disabled = castState.OutputContainerInfo is null;
             CreateBottleButton.Disabled = castState.OutputContainerInfo?.Reagents == null;
             CreatePillButton.Disabled = castState.OutputContainerInfo?.Entities == null;
-            // VG: Packets row only on the CondiMaster variant.
+            // vg: Packets row only on the CondiMaster variant.
             CondiPacketRow.Visible = castState.IsCondiMode;
 
             UpdateDosageFields(castState);
@@ -215,7 +215,7 @@ namespace Content.Client.Chemistry.UI
 
             BottleDosage.Value = Math.Min(bottleAmountMax, outputVolume);
 
-            // VG: packet number+dose (CondiMaster variant). vg13 caps a packet at 5u and a batch at 10.
+            // vg: packet number+dose (CondiMaster variant). vg13 caps a packet at 5u and a batch at 10.
             const int packetDoseCap = 5;
             const int packetNumberCap = 10;
             PacketDosage.IsValid = x => x > 0 && x <= packetDoseCap;

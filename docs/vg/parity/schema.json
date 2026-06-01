@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/vg14-developers/vgstation14/docs/vg/parity/schema.json",
   "title": "vgstation14 parity ledger",
-  "description": "Single committed ledger of vgstation13 atoms and subsystems that vgstation14 should reach parity with. The Parity agent (`/parity`) walks vg13 atoms A→Z via the ss13 MCP server and writes the rows; `Tools/_VG/parity_charts.py` derives `COVERAGE.md` from this file. Humans add the `notes` and the `wont_port` decisions.",
+  "description": "Single committed ledger of vgstation13 atoms and subsystems that vgstation14 should reach parity with. The Parity agent (`/parity`) walks vg13 atoms A→Z via the ss13 MCP server and writes the rows; `Tools/_vg/parity_charts.py` derives `COVERAGE.md` from this file. Humans add the `notes` and the `wont_port` decisions.",
   "type": "object",
   "required": ["vg13_sha", "last_scan"],
   "additionalProperties": false,
@@ -37,7 +37,7 @@
           "sub_issue": { "$ref": "#/$defs/sub_issue" },
           "ss14_anchor": {
             "type": ["string", "null"],
-            "description": "Free-form pointer to the SS14 system that owns this (e.g. `Content.Server._VG.Chemistry.ReagentMetabolismSystem`). Null if missing."
+            "description": "Free-form pointer to the SS14 system that owns this (e.g. `Content.Server._vg.Chemistry.ReagentMetabolismSystem`). Null if missing."
           },
           "notes": { "type": "string" }
         }

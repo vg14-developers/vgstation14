@@ -1,4 +1,4 @@
-name: "VG: Divergence advisory"
+name: "vg: Divergence advisory"
 
 on:
   pull_request:
@@ -21,4 +21,4 @@ jobs:
           cat changed_files.txt
 
       - name: Divergence advisory
-        run: python3 Tools/_VG/check_divergence.py changed_files.txt
+        run: python3 Tools/_vg/check_divergence.py changed_files.txt

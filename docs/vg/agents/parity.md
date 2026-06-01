@@ -25,7 +25,7 @@ extends the ledger:
    atom:
    - `get_type` / `list_subtypes` / `find_proc` / `find_var` via the ss13
      MCP server to enumerate the game-meaningful procs and vars.
-   - Compare against `_VG/` content in vgstation14 to set `status:`,
+   - Compare against `_vg/` content in vgstation14 to set `status:`,
      `ss14_prototype:`, and per-behavior `ss14_component:` mappings.
    - If the row exists, refresh `behaviors[]` without clobbering human
      additions (`notes`, `wont_port` decisions, `sub_issue` numbers).
@@ -52,7 +52,7 @@ top-level branch (`/obj/`, `/mob/`, `/turf/`, `/area/`).
   - Wiki: `wiki_search`, `wiki_read`.
   - Snapshot: call `snapshot_info` once per session and cite the returned
     `vg13_sha` in every ledger update and proposed issue.
-- vgstation14's current `_VG/` content (filesystem reads on this repo) —
+- vgstation14's current `_vg/` content (filesystem reads on this repo) —
   used to determine which atoms already have a prototype and which
   behaviors are already covered.
 - The existing `docs/vg/parity/ledger.yml` — to know where the last batch
@@ -67,9 +67,9 @@ A YAML file at `docs/vg/parity/ledger.yml` conforming to
 of new rows; humans curate `notes`, `wont_port` decisions, and the
 `sub_issue:` numbers after issues are minted. As the final step of each
 batch (after the contributor approves the ledger diff), run
-`python Tools/_VG/parity_charts.py` to refresh `docs/vg/parity/COVERAGE.md`
+`python Tools/_vg/parity_charts.py` to refresh `docs/vg/parity/COVERAGE.md`
 — including flipping `missing` → `complete`/`partial` when a prototype
-landed in `_VG/` since the last batch — and commit it alongside the
+landed in `_vg/` since the last batch — and commit it alongside the
 ledger update. There is no CI fallback that does this.
 
 ### PR-sized issue
@@ -98,7 +98,7 @@ There is no per-area epic. All PR-sized issues roll up to the pinned
 Every proposed issue body MUST include a `## vg13 Source` heading with at
 least one `path.dm:<line>` citation pulled from the MCP tools (`find_proc`,
 `find_var`, `get_type`). A `gh issue create` hook
-(`Tools/_VG/hooks/require_vg13_source.py`) blocks issues missing this at
+(`Tools/_vg/hooks/require_vg13_source.py`) blocks issues missing this at
 creation time. Treat the hook as a guardrail, not a hard gate — labels
 added after creation are not intercepted.
 

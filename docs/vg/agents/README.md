@@ -16,6 +16,15 @@ is gated on the contributor running the agent.
 | [Work-item](work-item.md) | `/implement` | Implements an `agent-ready` issue into a draft pull request. |
 | [Reviewer](reviewer.md)   | `/prereview` | Pre-reviews a pull request against policy before human review. |
 
+## Maintenance commands
+
+Beyond the issue-lifecycle roles, repo maintenance has its own committed
+command, bound by the same human-approval rule:
+
+| Command | What it does |
+|---------|--------------|
+| [Sync integrator](sync-integrator.md) — `/sync-integrate <pr#>` | Walks the "needs manual integration" items in a weekly upstream-sync PR (from `.github/workflows/vg-upstream-sync.yml`), reconciles each file against upstream, removes the `.sync-conflicts/` scaffolding, and stops before commit/push for approval. |
+
 ## The human-approval rule
 
 Every action that creates, comments on, edits, or relabels a GitHub item

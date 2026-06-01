@@ -18,6 +18,11 @@
             "type": "command",
             "command": "in=$(cat); py=$(command -v python3 || command -v python) && printf '%s' \"$in\" | \"$py\" \"${CLAUDE_PROJECT_DIR:-.}/Tools/_vg/hooks/require_vg13_source.py\"",
             "statusMessage": "Requiring vg13 source citation on parity/needs-spec issues"
+          },
+          {
+            "type": "command",
+            "command": "in=$(cat); py=$(command -v python3 || command -v python) && printf '%s' \"$in\" | \"$py\" \"${CLAUDE_PROJECT_DIR:-.}/Tools/_vg/hooks/require_parity_checklist.py\"",
+            "statusMessage": "Requiring a vg13 Parity Checklist on feature PRs"
           }
         ]
       },

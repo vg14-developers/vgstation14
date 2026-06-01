@@ -4,9 +4,10 @@ using System.Linq;
 using System.Numerics;
 using Content.IntegrationTests.Fixtures;
 using Content.Server._vg.Disposal;
-using Content.Server.Disposal.Unit;
+using Content.Server.Disposal.Holder;
 using Content.Shared._vg.Disposal;
 using Content.Shared.Disposal.Tube;
+using Content.Shared.Disposal.Unit;
 using Content.Shared.Physics;
 using Content.Shared.Rotatable;
 using Robust.Shared.Containers;
@@ -122,7 +123,7 @@ public sealed class DisposalInletOutletTest : GameTest
                         $"{proto} must only rotate while UNANCHORED — the Rotate verb is hidden once it is bolted down");
                     Assert.That(em.HasComponent<DisposalEntryComponent>(ent), Is.False,
                         $"{proto} must NOT be a pipe entry itself — it sits on a separate trunk");
-                    Assert.That(em.HasComponent<Content.Server.Disposal.Tube.DisposalTubeComponent>(ent), Is.False,
+                    Assert.That(em.HasComponent<Content.Shared.Disposal.Tube.DisposalTubeComponent>(ent), Is.False,
                         $"{proto} must NOT be a disposal tube itself — the trunk beneath does the plumbing");
                 });
             }
@@ -169,13 +170,12 @@ public sealed class DisposalInletOutletTest : GameTest
             inletSys.TryHold((inlet, comp), item, bypassDirection: true);
             Assert.That(inletSys.CompleteFlush((inlet, comp)), Is.True);
 
-            // The holder is created inside the TRUNK (the real entry), not the inlet.
-            var trunkTube = em.GetComponent<Content.Server.Disposal.Tube.DisposalTubeComponent>(trunk);
-            Assert.That(trunkTube.Contents.ContainedEntities, Has.Count.EqualTo(1),
-                "flushed holder must be handed to the co-located trunk");
+            // The flushed item now rides a holder that entered the network at the co-located
+            // TRUNK (the real pipe entry), not the inlet — find it via the item's holder link.
+            Assert.That(em.TryGetComponent<BeingDisposedComponent>(item, out var beingDisposed), Is.True,
+                "flushed item must be attached to a disposal holder");
 
-            var holderUid = trunkTube.Contents.ContainedEntities[0];
-            var holder = em.GetComponent<DisposalHolderComponent>(holderUid);
+            var holder = em.GetComponent<DisposalHolderComponent>(beingDisposed.Holder);
             Assert.Multiple(() =>
             {
                 Assert.That(holder.Container.ContainedEntities, Contains.Item(item),
@@ -270,9 +270,9 @@ public sealed class DisposalInletOutletTest : GameTest
             Assert.That(inletSys.CompleteFlush((inlet, comp)), Is.True);
 
             // Freshly flushed holder heads East into the pipe (the trunk's direction).
-            var trunkTube = em.GetComponent<Content.Server.Disposal.Tube.DisposalTubeComponent>(inletTrunk);
-            Assert.That(trunkTube.Contents.ContainedEntities, Has.Count.EqualTo(1));
-            var holder = em.GetComponent<DisposalHolderComponent>(trunkTube.Contents.ContainedEntities[0]);
+            Assert.That(em.TryGetComponent<BeingDisposedComponent>(item, out var beingDisposed), Is.True,
+                "flushed item must be attached to a disposal holder");
+            var holder = em.GetComponent<DisposalHolderComponent>(beingDisposed.Holder);
             Assert.That(holder.CurrentDirection, Is.EqualTo(Direction.East));
         });
 
@@ -328,7 +328,7 @@ public sealed class DisposalInletOutletTest : GameTest
         var testMap = await pair.CreateTestMap();
         var em = server.ResolveDependency<IEntityManager>();
         var outletSys = em.System<DisposalOutletSystem>();
-        var disposableSys = em.System<DisposableSystem>();
+        var disposalHolderSys = em.System<DisposalHolderSystem>();
         var containerSys = em.System<SharedContainerSystem>();
         var xs = em.System<SharedTransformSystem>();
 
@@ -344,7 +344,7 @@ public sealed class DisposalInletOutletTest : GameTest
 
             // Load the holder and simulate it exiting the network on the outlet's tile.
             Assert.That(containerSys.Insert(item, holder.Container), Is.True);
-            disposableSys.ExitDisposals(holderUid);
+            disposalHolderSys.Exit((holderUid, holder));
 
             // The outlet caught the contents (the holder is consumed) and is animating, with the
             // eject pending — the item is buffered and stationary, not thrown.
@@ -436,10 +436,14 @@ public sealed class DisposalInletOutletTest : GameTest
 
             Assert.That(inletSys.CompleteFlush((inlet, inletComp)), Is.True);
 
-            var trunkTube = em.GetComponent<Content.Server.Disposal.Tube.DisposalTubeComponent>(trunk);
-            Assert.That(trunkTube.Contents.ContainedEntities, Has.Count.EqualTo(1), "both items should ride one holder");
+            // Both items should ride a single shared holder — verify each links to the same one.
+            Assert.That(em.TryGetComponent<BeingDisposedComponent>(first, out var firstDisposed), Is.True,
+                "first flushed item must be attached to a disposal holder");
+            Assert.That(em.TryGetComponent<BeingDisposedComponent>(second, out var secondDisposed), Is.True,
+                "second flushed item must be attached to a disposal holder");
+            Assert.That(firstDisposed.Holder, Is.EqualTo(secondDisposed.Holder), "both items should ride one holder");
 
-            var holderComp = em.GetComponent<DisposalHolderComponent>(trunkTube.Contents.ContainedEntities[0]);
+            var holderComp = em.GetComponent<DisposalHolderComponent>(firstDisposed.Holder);
             Assert.That(holderComp.Container.ContainedEntities, Does.Contain(first).And.Contain(second));
         });
     }
@@ -694,9 +698,9 @@ public sealed class DisposalInletOutletTest : GameTest
             inletSys.TryHold((inlet, comp), item, bypassDirection: true);
             Assert.That(inletSys.CompleteFlush((inlet, comp)), Is.True);
 
-            var trunkTube = em.GetComponent<Content.Server.Disposal.Tube.DisposalTubeComponent>(inletTrunk);
-            Assert.That(trunkTube.Contents.ContainedEntities, Has.Count.EqualTo(1));
-            var holder = em.GetComponent<DisposalHolderComponent>(trunkTube.Contents.ContainedEntities[0]);
+            Assert.That(em.TryGetComponent<BeingDisposedComponent>(item, out var beingDisposed), Is.True,
+                "flushed item must be attached to a disposal holder");
+            var holder = em.GetComponent<DisposalHolderComponent>(beingDisposed.Holder);
             Assert.That(holder.CurrentDirection, Is.EqualTo(Direction.North), "fresh holder should head north into the pipe");
         });
 
@@ -744,7 +748,7 @@ public sealed class DisposalInletOutletTest : GameTest
         var testMap = await pair.CreateTestMap();
         var em = server.ResolveDependency<IEntityManager>();
         var outletSys = em.System<DisposalOutletSystem>();
-        var disposableSys = em.System<DisposableSystem>();
+        var disposalHolderSys = em.System<DisposalHolderSystem>();
         var containerSys = em.System<SharedContainerSystem>();
         var xs = em.System<SharedTransformSystem>();
 
@@ -768,7 +772,7 @@ public sealed class DisposalInletOutletTest : GameTest
             var holder = em.GetComponent<DisposalHolderComponent>(holderUid);
 
             Assert.That(containerSys.Insert(item, holder.Container), Is.True);
-            disposableSys.ExitDisposals(holderUid);
+            disposalHolderSys.Exit((holderUid, holder));
 
             var comp = em.GetComponent<DisposalOutletComponent>(outlet);
             outletSys.Expel((outlet, comp));

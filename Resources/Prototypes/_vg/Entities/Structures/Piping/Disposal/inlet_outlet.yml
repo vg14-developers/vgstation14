@@ -7,8 +7,77 @@
 # trunk's pipe direction. Display strings live in
 # Resources/Locale/en-US/_vg/structures/disposal.ftl.
 
+# vg: the inlet/outlet sit ON a DisposalTrunk and are NOT disposal tubes themselves, so they
+# cannot inherit DisposalPipeBase — upstream moved `- type: DisposalTube` onto that base, and
+# RobustToolbox has no way to drop an inherited component. This base mirrors DisposalPipeBase's
+# structural set (a subfloor disposal grate: snap placement, sprite sheet, anchoring, structural
+# destructible) but deliberately omits DisposalTube so these stay surface machines on a trunk,
+# like the vanilla DisposalUnit. Keep it in step with DisposalPipeBase in
+# Resources/Prototypes/Entities/Structures/Piping/Disposal/pipes.yml (minus DisposalTube) if
+# upstream changes that base.
 - type: entity
-  parent: DisposalPipeBase
+  abstract: true
+  id: DisposalSurfaceMachineBase
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Disposal
+  components:
+  - type: Sprite
+    drawdepth: ThickPipe
+    sprite: Structures/Piping/disposal.rsi
+    visible: false
+  - type: Appearance
+  - type: Visibility
+    layer: 1
+  - type: SubFloorHide
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.5,0.25,0.5"
+        mask:
+        - SubfloorMask
+  - type: Transform
+    anchored: true
+  - type: Anchorable
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100 #excess damage (nuke?). avoid computational cost of spawning entities.
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: ["Breakage"]
+      - !type:ChangeConstructionNodeBehavior
+        node: broken
+  - type: Rotatable
+  - type: Pullable
+  - type: CollideOnAnchor
+  - type: StaticPrice
+    price: 30
+
+- type: entity
+  parent: DisposalSurfaceMachineBase
   id: DisposalInlet
   components:
   - type: Sprite
@@ -23,15 +92,15 @@
   - type: DisposalInlet
   # vg13's chute dir is rotatable independently of the trunk. The intake mouth is aimed with
   # the right-click Rotate verb, but only while UNANCHORED — unbolt it to re-aim, then bolt it
-  # back down, so a fixed chute can't be spun. Inherits DisposalPipeBase's Rotatable
+  # back down, so a fixed chute can't be spun. Inherits DisposalSurfaceMachineBase's Rotatable
   # (RotateWhileAnchored defaults false, which hides the verb on an anchored Static body);
   # re-declared here only for clarity.
   - type: Rotatable
   - type: Physics
     bodyType: Static
     canCollide: true
-  # DisposalPipeBase ships with CollideOnAnchor.enable=false, which forces
-  # CanCollide off whenever the pipe is anchored — exactly the opposite of
+  # DisposalSurfaceMachineBase ships with CollideOnAnchor.enable=false, which forces
+  # CanCollide off whenever the grate is anchored — exactly the opposite of
   # what we want for a dense intake grate. Flip it.
   - type: CollideOnAnchor
     enable: true
@@ -66,7 +135,7 @@
     node: inlet
 
 - type: entity
-  parent: DisposalPipeBase
+  parent: DisposalSurfaceMachineBase
   id: DisposalOutlet
   components:
   - type: Sprite
@@ -81,13 +150,13 @@
   - type: DisposalOutlet
   # The outlet's facing is the throw/eject direction (vg13 disposaloutlet dir), aimed with the
   # right-click Rotate verb but only while UNANCHORED — unbolt to re-aim, then bolt back down.
-  # Inherits DisposalPipeBase's Rotatable (RotateWhileAnchored defaults false, hiding the verb
-  # on an anchored Static body); re-declared here only for clarity.
+  # Inherits DisposalSurfaceMachineBase's Rotatable (RotateWhileAnchored defaults false, hiding
+  # the verb on an anchored Static body); re-declared here only for clarity.
   - type: Rotatable
   - type: Physics
     bodyType: Static
     canCollide: true
-  # As with the inlet, DisposalPipeBase forces CanCollide off when anchored;
+  # As with the inlet, DisposalSurfaceMachineBase forces CanCollide off when anchored;
   # the outlet is a solid surface fixture (vg13 disposaloutlet density=1) so it
   # must collide while bolted down. Mobs/items can't walk over it.
   - type: CollideOnAnchor

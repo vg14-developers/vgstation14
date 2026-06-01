@@ -1,11 +1,11 @@
 using System.Linq;
 using Content.Server.Atmos.EntitySystems;
-using Content.Server.Disposal.Tube;
-using Content.Server.Disposal.Unit;
 using Content.Shared._vg.Disposal;
 using Content.Shared.Atmos;
 using Content.Shared.Conveyor;
+using Content.Shared.Disposal.Holder;
 using Content.Shared.Disposal.Tube;
+using Content.Shared.Disposal.Unit;
 using Content.Shared.Item;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Throwing;
@@ -36,7 +36,7 @@ namespace Content.Server._vg.Disposal;
 public sealed partial class DisposalInletSystem : EntitySystem
 {
     [Dependency] private AtmosphereSystem _atmos = default!;
-    [Dependency] private DisposableSystem _disposable = default!;
+    [Dependency] private SharedDisposalHolderSystem _disposalHolder = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
@@ -201,32 +201,41 @@ public sealed partial class DisposalInletSystem : EntitySystem
         // The inlet sits on a trunk (vg13: deliveryChute over a disposalpipe/trunk; SS14: the
         // same tile as a DisposalTrunk). The trunk is the real pipe entry — without one there
         // is nowhere to send the batch, so hand the entities back rather than eating them.
-        if (!TryGetTrunk(uid, xform, out var trunkUid, out var entry))
+        if (!TryGetTrunk(uid, xform, out var trunkUid, out var trunkTube))
         {
             _containers.EmptyContainer(held);
             return false;
         }
 
         var trunkXform = Transform(trunkUid);
-        var holder = Spawn(entry.HolderPrototypeId, _transform.GetMapCoordinates(trunkUid, xform: trunkXform));
-        if (!TryComp<DisposalHolderComponent>(holder, out var holderComp))
+        var holderUid = Spawn(comp.HolderPrototypeId, _transform.GetMapCoordinates(trunkUid, xform: trunkXform));
+        if (!TryComp<DisposalHolderComponent>(holderUid, out var holderComp) || holderComp.Container == null)
         {
-            Log.Error($"DisposalInlet {ToPrettyString(uid)} spawned holder prototype '{entry.HolderPrototypeId}' but it has no DisposalHolderComponent.");
-            Del(holder);
+            Log.Error($"DisposalInlet {ToPrettyString(uid)} spawned holder prototype '{comp.HolderPrototypeId}' but it has no usable DisposalHolderComponent.");
+            Del(holderUid);
             _containers.EmptyContainer(held);
             return false;
         }
 
+        var holder = new Entity<DisposalHolderComponent>(holderUid, holderComp);
+
         foreach (var entity in held.ContainedEntities.ToArray())
         {
             _containers.Insert(entity, holderComp.Container);
+            // Link the entity to the holder (BeingDisposedComponent) the same way the vanilla
+            // disposal unit does on flush, so the new shared holder model tracks it correctly.
+            _disposalHolder.AttachEntity(holder, entity);
         }
 
         // Stamp routing tags so downstream DisposalRouter / DisposalSignalRouter
         // entities can see them — without this, every inlet feeds the
         // default (unmatched) path of every router.
         if (comp.Tags.Count > 0)
-            holderComp.Tags.UnionWith(comp.Tags);
+        {
+            foreach (var tag in comp.Tags)
+                _disposalHolder.AddTag(holder, tag);
+            Dirty(holder);
+        }
 
         // Pull a sample of the surrounding air into the holder so it isn't
         // a vacuum capsule riding through the network (mirrors DisposalUnitSystem.HandleAir).
@@ -239,18 +248,20 @@ public sealed partial class DisposalInletSystem : EntitySystem
                 _atmos.Merge(holderComp.Air, environment.Remove(transferMoles));
         }
 
-        return _disposable.EnterTube(holder, trunkUid, holderComp);
+        return _disposalHolder.TryEnterTube(holder, (trunkUid, trunkTube));
     }
 
     /// <summary>
-    /// Finds the disposal trunk (a <see cref="DisposalEntryComponent"/>) anchored on the same
-    /// tile as the inlet, mirroring vg13's <c>trunk = locate() in src.loc</c>. Returns false
-    /// if there is no trunk under the inlet.
+    /// Finds the disposal trunk (a <see cref="DisposalEntryComponent"/> that is also a
+    /// <see cref="DisposalTubeComponent"/>) anchored on the same tile as the inlet, mirroring
+    /// vg13's <c>trunk = locate() in src.loc</c> and the vanilla disposal unit's entry search.
+    /// Returns false if there is no trunk under the inlet. Outputs the trunk's tube component,
+    /// which the shared holder system needs to route a holder into the pipes.
     /// </summary>
-    private bool TryGetTrunk(EntityUid uid, TransformComponent xform, out EntityUid trunk, out DisposalEntryComponent entry)
+    private bool TryGetTrunk(EntityUid uid, TransformComponent xform, out EntityUid trunk, out DisposalTubeComponent tube)
     {
         trunk = default;
-        entry = default!;
+        tube = default!;
 
         if (xform.GridUid is not { } gridUid || !TryComp<MapGridComponent>(gridUid, out var grid))
             return false;
@@ -260,10 +271,10 @@ public sealed partial class DisposalInletSystem : EntitySystem
             if (ent == uid)
                 continue;
 
-            if (TryComp(ent, out DisposalEntryComponent? e))
+            if (HasComp<DisposalEntryComponent>(ent) && TryComp(ent, out DisposalTubeComponent? tubeComp))
             {
                 trunk = ent;
-                entry = e;
+                tube = tubeComp;
                 return true;
             }
         }

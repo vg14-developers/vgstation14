@@ -5,7 +5,6 @@ using Content.Server.Audio;
 using Content.Server.NodeContainer.EntitySystems;
 using Content.Server.NodeContainer.NodeGroups;
 using Content.Server.NodeContainer.Nodes;
-using Content.Server.Power.EntitySystems;
 using Content.Shared._VG.Atmos.Portable;
 using Content.Shared._VG.Atmos.Visuals;
 using Content.Shared.Atmos;
@@ -15,7 +14,8 @@ using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Database;
 using Content.Shared.Destructible;
 using Content.Shared.Examine;
-using Content.Shared.Power;
+using Content.Shared.Power.EntitySystems;
+using Content.Shared.PowerCell;
 using Content.Shared.Verbs;
 using Robust.Server.GameObjects;
 using Robust.Shared.Containers;
@@ -35,7 +35,8 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
     [Dependency] private GasCanisterSystem _canisterSystem = default!;
     [Dependency] private GasPortableSystem _gasPortableSystem = default!;
     [Dependency] private NodeContainerSystem _nodeContainer = default!;
-    [Dependency] private PowerReceiverSystem _powerReceiver = default!;
+    [Dependency] private PowerCellSystem _powerCell = default!;
+    [Dependency] private SharedBatterySystem _battery = default!;
     [Dependency] private TransformSystem _transformSystem = default!;
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private AmbientSoundSystem _ambientSound = default!;
@@ -48,7 +49,7 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<PortableAirPumpComponent, AtmosDeviceUpdateEvent>(OnDeviceUpdated);
         SubscribeLocalEvent<PortableAirPumpComponent, AnchorStateChangedEvent>(OnAnchorChanged);
-        SubscribeLocalEvent<PortableAirPumpComponent, PowerChangedEvent>(OnPowerChanged);
+        SubscribeLocalEvent<PortableAirPumpComponent, PowerCellChangedEvent>(OnPowerCellChanged);
         SubscribeLocalEvent<PortableAirPumpComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<PortableAirPumpComponent, DestructionEventArgs>(OnDestroyed);
         SubscribeLocalEvent<PortableAirPumpComponent, GasAnalyzerScanEvent>(OnAnalyzed);
@@ -94,7 +95,15 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
 
     private void OnDeviceUpdated(EntityUid uid, PortableAirPumpComponent comp, ref AtmosDeviceUpdateEvent args)
     {
-        if (!comp.Enabled || !_powerReceiver.IsPowered(uid))
+        if (!comp.Enabled)
+        {
+            UpdateAppearance(uid, comp, false);
+            return;
+        }
+
+        // Portable: the pump runs off its installed power cell, anchored or not. Spend this
+        // tick's charge up front; a missing or flat cell idles the pump just like the switch being off.
+        if (!_powerCell.TryUseCharge(uid, comp.PowerDrawWatts * args.dt))
         {
             UpdateAppearance(uid, comp, false);
             return;
@@ -133,13 +142,27 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
             return;
         }
 
-        var moved = comp.Direction switch
+        var result = comp.Direction switch
         {
             PortableAirPumpDirection.Releasing => PumpRelease(comp, environment, args.dt),
             PortableAirPumpDirection.Siphoning => PumpSiphon(comp, environment, args.dt),
-            _ => false,
+            _ => PumpTickResult.Idle,
         };
 
+        if (result == PumpTickResult.Done)
+        {
+            // The pump met its goal: the tile/tank reached the target pressure, or siphoning
+            // topped off the reservoir. Latch the switch off so it stops draining the cell, and
+            // push the new state so an open UI flips its power readout to "off" as well.
+            comp.Enabled = false;
+            _adminLogger.Add(LogType.AtmosDeviceSetting, LogImpact.Low,
+                $"Portable air pump {ToPrettyString(uid):pump} switched itself off after reaching its target.");
+            UpdateAppearance(uid, comp, false);
+            DirtyUI(uid, comp);
+            return;
+        }
+
+        var moved = result == PumpTickResult.Moved;
         UpdateAppearance(uid, comp, moved);
 
         // Keep an open UI's reservoir/tank pressure readouts live while we're pumping.
@@ -148,22 +171,40 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
     }
 
     /// <summary>
+    /// Outcome of a single pump tick, used to decide whether the pump keeps running.
+    /// </summary>
+    private enum PumpTickResult : byte
+    {
+        /// <summary>Gas moved this tick; keep running.</summary>
+        Moved,
+
+        /// <summary>Nothing moved, but the goal isn't met (empty reservoir, vacuum source, …); keep running.</summary>
+        Idle,
+
+        /// <summary>Target pressure reached, or the reservoir filled up: switch the pump off.</summary>
+        Done,
+    }
+
+    /// <summary>
     /// Pump gas from the internal reservoir into the environment until the environment
     /// reaches <see cref="PortableAirPumpComponent.TargetPressure"/>.
     /// </summary>
-    /// <returns>True if any gas was moved this tick.</returns>
-    private bool PumpRelease(PortableAirPumpComponent comp, GasMixture environment, float dt)
+    /// <returns>The tick outcome — see <see cref="PumpTickResult"/>.</returns>
+    private PumpTickResult PumpRelease(PortableAirPumpComponent comp, GasMixture environment, float dt)
     {
-        if (dt <= 0f || comp.Air.Pressure <= 0f || comp.Air.Temperature <= 0f)
-            return false;
+        if (dt <= 0f)
+            return PumpTickResult.Idle;
 
         var room = comp.TargetPressure - environment.Pressure;
         if (room <= 0f)
-            return false;
+            return PumpTickResult.Done; // environment already at/above target: pressurize goal met
+
+        // No gas (or no temperature) left to push: nothing to do this tick, but the goal isn't met,
+        // so keep the pump running rather than latching it off — a refilled reservoir resumes work.
+        if (comp.Air.Pressure <= 0f || comp.Air.Temperature <= 0f)
+            return PumpTickResult.Idle;
 
         var pressureDelta = MathF.Min(dt * comp.TargetPressureChange, room);
-        if (pressureDelta <= 0f)
-            return false;
 
         // Moles needed to raise the environment by pressureDelta, at the source's temperature.
         // Mirrors GasVentPumpSystem.OnGasVentPumpUpdated (Releasing branch).
@@ -172,34 +213,40 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
         // Cap by how many moles are actually in the reservoir, so we never push it negative.
         transferMoles = MathF.Min(transferMoles, comp.Air.TotalMoles);
         if (transferMoles <= 0f)
-            return false;
+            return PumpTickResult.Idle;
 
         _atmosphereSystem.Merge(environment, comp.Air.Remove(transferMoles));
-        return true;
+        return PumpTickResult.Moved;
     }
 
     /// <summary>
     /// Pull gas from the environment into the internal reservoir until the environment
     /// drops to <see cref="PortableAirPumpComponent.TargetPressure"/>, refusing past the hard cap.
     /// </summary>
-    /// <returns>True if any gas was moved this tick.</returns>
-    private bool PumpSiphon(PortableAirPumpComponent comp, GasMixture environment, float dt)
+    /// <returns>The tick outcome — see <see cref="PumpTickResult"/>.</returns>
+    private PumpTickResult PumpSiphon(PortableAirPumpComponent comp, GasMixture environment, float dt)
     {
-        if (dt <= 0f || environment.Pressure <= 0f || environment.Temperature <= 0f)
-            return false;
+        if (dt <= 0f)
+            return PumpTickResult.Idle;
 
+        // Reservoir is at its cap: it can't take any more, so the siphon job is finished.
         if (comp.Air.Pressure >= comp.MaxPressure)
-            return false;
+            return PumpTickResult.Done;
 
         var room = environment.Pressure - comp.TargetPressure;
         if (room <= 0f)
-            return false;
+            return PumpTickResult.Done; // environment already at/below target: depressurize goal met
+
+        // Past the checks above the environment is above target, so it holds gas; only a zero/absolute-
+        // zero source temperature can stop us now, and that's transient (don't latch the pump off).
+        if (environment.Temperature <= 0f)
+            return PumpTickResult.Idle;
 
         var pressureDelta = MathF.Min(dt * comp.TargetPressureChange, room);
         // Also clamp by remaining headroom in the reservoir.
         pressureDelta = MathF.Min(pressureDelta, comp.MaxPressure - comp.Air.Pressure);
         if (pressureDelta <= 0f)
-            return false;
+            return PumpTickResult.Done; // no reservoir headroom left: treat as filled
 
         // Mirrors GasVentPumpSystem.OnGasVentPumpUpdated (Siphoning branch): moles needed
         // to raise the *reservoir* pressure by pressureDelta, evaluated at the source temp.
@@ -207,10 +254,10 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
 
         transferMoles = MathF.Min(transferMoles, environment.TotalMoles);
         if (transferMoles <= 0f)
-            return false;
+            return PumpTickResult.Idle;
 
         _atmosphereSystem.Merge(comp.Air, environment.Remove(transferMoles));
-        return true;
+        return PumpTickResult.Moved;
     }
 
     private void OnAnchorChanged(EntityUid uid, PortableAirPumpComponent comp, ref AnchorStateChangedEvent args)
@@ -226,9 +273,11 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
         _appearance.SetData(uid, PortableAirPumpVisuals.IsDraining, connected);
     }
 
-    private void OnPowerChanged(EntityUid uid, PortableAirPumpComponent comp, ref PowerChangedEvent args)
+    private void OnPowerCellChanged(EntityUid uid, PortableAirPumpComponent comp, ref PowerCellChangedEvent args)
     {
-        UpdateAppearance(uid, comp, args.Powered && comp.Enabled);
+        // A cell was inserted, removed, or swapped: refresh the running visual and the open UI's charge readout.
+        UpdateAppearance(uid, comp, comp.Enabled && HasUsableCharge(uid));
+        DirtyUI(uid, comp);
     }
 
     /// <summary>
@@ -298,7 +347,7 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
                 comp.Enabled = !comp.Enabled;
                 _adminLogger.Add(LogType.AtmosDeviceSetting, LogImpact.Low,
                     $"{ToPrettyString(user):user} {(comp.Enabled ? "enabled" : "disabled")} portable air pump {ToPrettyString(uid):pump}");
-                UpdateAppearance(uid, comp, comp.Enabled && _powerReceiver.IsPowered(uid));
+                UpdateAppearance(uid, comp, comp.Enabled && HasUsableCharge(uid));
                 DirtyUI(uid, comp);
             },
         });
@@ -318,7 +367,7 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
                     : PortableAirPumpDirection.Releasing;
                 _adminLogger.Add(LogType.AtmosDeviceSetting, LogImpact.Low,
                     $"{ToPrettyString(user):user} switched portable air pump {ToPrettyString(uid):pump} to {comp.Direction}");
-                UpdateAppearance(uid, comp, comp.Enabled && _powerReceiver.IsPowered(uid));
+                UpdateAppearance(uid, comp, comp.Enabled && HasUsableCharge(uid));
                 DirtyUI(uid, comp);
             },
         });
@@ -346,7 +395,7 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
         ent.Comp.Enabled = args.Enabled;
         _adminLogger.Add(LogType.AtmosDeviceSetting, LogImpact.Low,
             $"{ToPrettyString(args.Actor):user} {(ent.Comp.Enabled ? "enabled" : "disabled")} portable air pump {ToPrettyString(ent):pump}");
-        UpdateAppearance(ent.Owner, ent.Comp, ent.Comp.Enabled && _powerReceiver.IsPowered(ent.Owner));
+        UpdateAppearance(ent.Owner, ent.Comp, ent.Comp.Enabled && HasUsableCharge(ent.Owner));
         DirtyUI(ent.Owner, ent.Comp);
     }
 
@@ -357,7 +406,7 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
             : PortableAirPumpDirection.Siphoning;
         _adminLogger.Add(LogType.AtmosDeviceSetting, LogImpact.Low,
             $"{ToPrettyString(args.Actor):user} switched portable air pump {ToPrettyString(ent):pump} to {ent.Comp.Direction}");
-        UpdateAppearance(ent.Owner, ent.Comp, ent.Comp.Enabled && _powerReceiver.IsPowered(ent.Owner));
+        UpdateAppearance(ent.Owner, ent.Comp, ent.Comp.Enabled && HasUsableCharge(ent.Owner));
         DirtyUI(ent.Owner, ent.Comp);
     }
 
@@ -393,6 +442,14 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
             tankPressure = tankComp.Air.Pressure;
         }
 
+        var hasCell = false;
+        var chargePercent = 0f;
+        if (_powerCell.TryGetBatteryFromSlot(uid, out var cell))
+        {
+            hasCell = true;
+            chargePercent = _battery.GetChargeLevel(cell.Value.AsNullable()) * 100f;
+        }
+
         _ui.SetUiState(uid, PortableAirPumpUiKey.Key, new PortableAirPumpBoundUserInterfaceState(
             comp.Air.Pressure,
             portConnected,
@@ -402,8 +459,15 @@ public sealed partial class PortableAirPumpSystem : EntitySystem
             comp.MinTargetPressure,
             comp.MaxTargetPressure,
             tankLabel,
-            tankPressure));
+            tankPressure,
+            hasCell,
+            chargePercent));
     }
+
+    /// <summary>True when a power cell with charge to spare is installed — drives the running visual and UI state outside the tick.</summary>
+    private bool HasUsableCharge(EntityUid uid)
+        => _powerCell.TryGetBatteryFromSlot(uid, out var battery)
+           && _battery.GetCharge(battery.Value.AsNullable()) > 0f;
 
     private void UpdateAppearance(EntityUid uid, PortableAirPumpComponent comp, bool isRunning)
     {

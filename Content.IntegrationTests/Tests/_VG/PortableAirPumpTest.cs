@@ -1,5 +1,7 @@
 #nullable enable
 using System.Linq;
+using Content.Client.Clickable;
+using Content.Client.Interactable.Components;
 using Content.IntegrationTests.Fixtures;
 using Content.Server._VG.Atmos.Portable;
 using Content.Shared._VG.Atmos.Portable;
@@ -8,6 +10,8 @@ using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.NodeContainer;
+using Content.Shared.PowerCell;
+using Content.Shared.PowerCell.Components;
 using Content.Shared.Research.Prototypes;
 using Content.Shared.UserInterface;
 using Content.Shared.Verbs;
@@ -70,8 +74,8 @@ public sealed class PortableAirPumpTest : GameTest
                 "Newly spawned pumps should start in pressurize mode (vg13 default).");
             Assert.That(pump.TargetPressure, Is.EqualTo(Atmospherics.OneAtmosphere).Within(0.001f),
                 "Default target pressure should be one atmosphere.");
-            Assert.That(pump.Enabled, Is.True,
-                "Default Enabled should be true so the pump runs as soon as it has power.");
+            Assert.That(pump.Enabled, Is.False,
+                "Default Enabled should be false so a freshly built pump stays switched off until a tech turns it on.");
             Assert.That(pump.Air.Volume, Is.GreaterThan(0f),
                 "Internal reservoir must declare a non-zero volume in its prototype.");
             Assert.That(pump.Air.TotalMoles, Is.GreaterThan(0f),
@@ -206,8 +210,8 @@ public sealed class PortableAirPumpTest : GameTest
             powerVerb!.Act?.Invoke();
 
             var comp = SEntMan.GetComponent<PortableAirPumpComponent>(pump);
-            Assert.That(comp.Enabled, Is.False,
-                "Invoking the power verb on an enabled pump should turn it off.");
+            Assert.That(comp.Enabled, Is.True,
+                "Invoking the power verb on a freshly spawned (switched-off) pump should turn it on.");
         });
     }
 
@@ -286,6 +290,203 @@ public sealed class PortableAirPumpTest : GameTest
             Assert.That(SProtoMan.TryIndex<TechnologyPrototype>(researchId, out var tech), Is.True);
             Assert.That(tech!.RecipeUnlocks.Any(r => r.Id == boardRecipeId), Is.True,
                 "AdvancedAtmospherics research should unlock the portable air pump board recipe.");
+        });
+    }
+
+    [Test]
+    public async Task PortableAirPumpIsClickableWithHoverOutline()
+    {
+        // Clickable + InteractionOutline are client-side components, so spawn on the client
+        // and assert against the client entity manager. Regression guard for issue #41: these
+        // arrive only through the BaseMachine -> BaseStructure parent chain. Dropping
+        // BaseMachinePowered from the parent list without keeping BaseMachine severs that chain
+        // (SmallConstructibleMachine and StructureWheeled are both root abstracts), leaving the
+        // pump unclickable with no mouse-over highlight.
+        EntityUid uid = default;
+
+        await Client.WaitPost(() =>
+        {
+            uid = CSpawn("PortableAirPump");
+        });
+
+        await Client.WaitAssertion(() =>
+        {
+            Assert.That(CEntMan.HasComponent<ClickableComponent>(uid), Is.True,
+                "Pump must carry ClickableComponent (from BaseStructure) or players cannot click it.");
+            Assert.That(CEntMan.HasComponent<InteractionOutlineComponent>(uid), Is.True,
+                "Pump must carry InteractionOutlineComponent (from BaseMachine) so it highlights on mouse-over.");
+        });
+    }
+
+    [Test]
+    public async Task PortableAirPumpIsPortableAndCellPowered()
+    {
+        EntityUid uid = default;
+
+        await Server.WaitPost(() =>
+        {
+            uid = SSpawn("PortableAirPump");
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            // Atmos ticks must not require anchoring, so the pump can run as a portable unit.
+            var atmosDevice = SEntMan.GetComponent<AtmosDeviceComponent>(uid);
+            Assert.That(atmosDevice.RequireAnchored, Is.False,
+                "Pump must tick while unanchored to work as a portable device.");
+
+            // It runs off an internal power cell rather than station/APC power.
+            Assert.That(SEntMan.HasComponent<PowerCellSlotComponent>(uid), Is.True,
+                "Pump should carry a PowerCellSlot for its internal power cell.");
+
+            var powerCell = SEntMan.System<PowerCellSystem>();
+            Assert.That(powerCell.HasBattery(uid), Is.True,
+                "Pump should spawn with a power cell installed.");
+            Assert.That(powerCell.HasCharge(uid, 1f), Is.True,
+                "The installed cell should start charged so the pump runs out of the box.");
+        });
+    }
+
+    [Test]
+    public async Task PortableAirPumpAutoDisablesWhenReleaseReachesTargetPressure()
+    {
+        EntityUid pump = default;
+        EntityUid tank = default;
+
+        await Server.WaitPost(() =>
+        {
+            pump = SSpawn("PortableAirPump");
+            tank = SSpawn("OxygenTank");
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            var comp = SEntMan.GetComponent<PortableAirPumpComponent>(pump);
+            var slots = SEntMan.System<ItemSlotsSystem>();
+
+            // A held tank is the pump's environment, so the tick needs no grid/atmosphere.
+            Assert.That(slots.TryInsert(pump, comp.ContainerName, tank, null), Is.True);
+
+            // A bare OxygenTank spawns empty, so fill it explicitly: pressurize it well past the
+            // target so the pressurize goal is already met before the tick runs.
+            var tankComp = SEntMan.GetComponent<GasTankComponent>(tank);
+            tankComp.Air.AdjustMoles(Gas.Oxygen, 50f); // ≈6094 kPa in a 20 L tank, far above the target
+
+            comp.Enabled = true;
+            comp.Direction = PortableAirPumpDirection.Releasing;
+            comp.TargetPressure = Atmospherics.OneAtmosphere;
+
+            var ev = new AtmosDeviceUpdateEvent(1f, null, null);
+            SEntMan.EventBus.RaiseLocalEvent(pump, ref ev);
+
+            Assert.That(comp.Enabled, Is.False,
+                "Reaching the target pressure while pressurizing should switch the pump off.");
+        });
+    }
+
+    [Test]
+    public async Task PortableAirPumpAutoDisablesWhenSiphonReachesTargetPressure()
+    {
+        EntityUid pump = default;
+        EntityUid tank = default;
+
+        await Server.WaitPost(() =>
+        {
+            pump = SSpawn("PortableAirPump");
+            tank = SSpawn("OxygenTank");
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            var comp = SEntMan.GetComponent<PortableAirPumpComponent>(pump);
+            var slots = SEntMan.System<ItemSlotsSystem>();
+
+            Assert.That(slots.TryInsert(pump, comp.ContainerName, tank, null), Is.True);
+
+            // Fill the held tank to ~609 kPa, then set the depressurize target above it so the tank
+            // already sits below target and the goal is met before the tick runs.
+            var tankComp = SEntMan.GetComponent<GasTankComponent>(tank);
+            tankComp.Air.AdjustMoles(Gas.Oxygen, 5f); // ≈609 kPa in a 20 L tank at room temperature
+
+            comp.Enabled = true;
+            comp.Direction = PortableAirPumpDirection.Siphoning;
+            // Keep the reservoir cap out of the way so this isolates the depressurize target.
+            comp.MaxPressure = 1_000_000f;
+            comp.TargetPressure = 700f; // above the tank's ~609 kPa: already depressurized enough
+
+            var ev = new AtmosDeviceUpdateEvent(1f, null, null);
+            SEntMan.EventBus.RaiseLocalEvent(pump, ref ev);
+
+            Assert.That(comp.Enabled, Is.False,
+                "Reaching the target pressure while depressurizing should switch the pump off.");
+        });
+    }
+
+    [Test]
+    public async Task PortableAirPumpAutoDisablesWhenSiphonFillsReservoir()
+    {
+        EntityUid pump = default;
+        EntityUid tank = default;
+
+        await Server.WaitPost(() =>
+        {
+            pump = SSpawn("PortableAirPump");
+            tank = SSpawn("OxygenTank");
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            var comp = SEntMan.GetComponent<PortableAirPumpComponent>(pump);
+            var slots = SEntMan.System<ItemSlotsSystem>();
+
+            Assert.That(slots.TryInsert(pump, comp.ContainerName, tank, null), Is.True);
+
+            comp.Enabled = true;
+            comp.Direction = PortableAirPumpDirection.Siphoning;
+            // Drop the reservoir cap below the pre-filled reservoir pressure so the pump is "full".
+            comp.MaxPressure = 1f;
+
+            var ev = new AtmosDeviceUpdateEvent(1f, null, null);
+            SEntMan.EventBus.RaiseLocalEvent(pump, ref ev);
+
+            Assert.That(comp.Enabled, Is.False,
+                "Filling the reservoir to its cap while depressurizing should switch the pump off.");
+        });
+    }
+
+    [Test]
+    public async Task PortableAirPumpStaysEnabledWhileActivelyMovingGas()
+    {
+        EntityUid pump = default;
+        EntityUid tank = default;
+
+        await Server.WaitPost(() =>
+        {
+            pump = SSpawn("PortableAirPump");
+            tank = SSpawn("OxygenTank");
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            var comp = SEntMan.GetComponent<PortableAirPumpComponent>(pump);
+            var slots = SEntMan.System<ItemSlotsSystem>();
+
+            Assert.That(slots.TryInsert(pump, comp.ContainerName, tank, null), Is.True);
+
+            comp.Enabled = true;
+            comp.Direction = PortableAirPumpDirection.Releasing;
+            // Target far above the tank, so the pump keeps pushing gas and is nowhere near done.
+            comp.TargetPressure = 1_000_000f;
+
+            var reservoirBefore = comp.Air.Pressure;
+
+            var ev = new AtmosDeviceUpdateEvent(1f, null, null);
+            SEntMan.EventBus.RaiseLocalEvent(pump, ref ev);
+
+            Assert.That(comp.Air.Pressure, Is.LessThan(reservoirBefore),
+                "Sanity check: the pump should actually have moved gas out of its reservoir this tick.");
+            Assert.That(comp.Enabled, Is.True,
+                "A pump that is still making progress toward its target must stay switched on.");
         });
     }
 }

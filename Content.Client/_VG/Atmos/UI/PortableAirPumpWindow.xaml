@@ -13,6 +13,10 @@
                 <Label Name="PortStatusLabel" Align="Center" HorizontalExpand="True"/>
             </BoxContainer>
             <BoxContainer Orientation="Horizontal">
+                <Label Text="{Loc portable-air-pump-ui-charge}"/>
+                <Label Name="ChargeLabel" Align="Center" HorizontalExpand="True"/>
+            </BoxContainer>
+            <BoxContainer Orientation="Horizontal">
                 <Label Text="{Loc portable-air-pump-ui-power}"/>
                 <Control HorizontalExpand="True"/>
                 <Button Name="PowerOnButton" Text="{Loc portable-air-pump-ui-power-on}" ToggleMode="True"/>

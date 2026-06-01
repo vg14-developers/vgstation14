@@ -73,6 +73,19 @@ public sealed partial class PortableAirPumpWindow : DefaultWindow
         PortStatusLabel.Text = Loc.GetString(state.PortConnected
             ? "portable-air-pump-ui-port-connected"
             : "portable-air-pump-ui-port-disconnected");
+        // Label.Text renders bbcode literally, so colour the value here instead of in the locale string.
+        PortStatusLabel.FontColorOverride = state.PortConnected ? Color.Green : Color.Gray;
+
+        if (!state.HasCell)
+        {
+            ChargeLabel.Text = Loc.GetString("portable-air-pump-ui-charge-no-cell");
+            ChargeLabel.FontColorOverride = Color.Gray;
+        }
+        else
+        {
+            ChargeLabel.Text = Loc.GetString("portable-air-pump-ui-charge-value", ("percent", Math.Round(state.ChargePercent)));
+            ChargeLabel.FontColorOverride = state.ChargePercent <= 20f ? Color.Orange : Color.Green;
+        }
 
         if (state.Enabled)
             PowerOnButton.Pressed = true;

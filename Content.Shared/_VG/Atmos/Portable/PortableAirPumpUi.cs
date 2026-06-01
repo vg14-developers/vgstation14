@@ -43,6 +43,12 @@ public sealed class PortableAirPumpBoundUserInterfaceState : BoundUserInterfaceS
     /// <summary>Pressure of the held gas tank (kPa); 0 when no tank is held.</summary>
     public float TankPressure;
 
+    /// <summary>Whether a power cell is installed in the pump's cell slot.</summary>
+    public bool HasCell;
+
+    /// <summary>Installed cell's remaining charge as a percentage (0–100); 0 when no cell is installed.</summary>
+    public float ChargePercent;
+
     public PortableAirPumpBoundUserInterfaceState(
         float reservoirPressure,
         bool portConnected,
@@ -52,7 +58,9 @@ public sealed class PortableAirPumpBoundUserInterfaceState : BoundUserInterfaceS
         float minPressure,
         float maxPressure,
         string? tankLabel,
-        float tankPressure)
+        float tankPressure,
+        bool hasCell,
+        float chargePercent)
     {
         ReservoirPressure = reservoirPressure;
         PortConnected = portConnected;
@@ -63,6 +71,8 @@ public sealed class PortableAirPumpBoundUserInterfaceState : BoundUserInterfaceS
         MaxPressure = maxPressure;
         TankLabel = tankLabel;
         TankPressure = tankPressure;
+        HasCell = hasCell;
+        ChargePercent = chargePercent;
     }
 }
 

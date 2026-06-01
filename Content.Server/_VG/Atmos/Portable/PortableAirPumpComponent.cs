@@ -20,9 +20,16 @@ public sealed partial class PortableAirPumpComponent : Component
     [DataField("port"), ViewVariables(VVAccess.ReadWrite)]
     public string PortName { get; set; } = "port";
 
-    /// <summary>Whether the pump is currently moving gas.</summary>
+    /// <summary>Whether the pump's power switch is on. Defaults off so a freshly built pump stays idle until a tech switches it on.</summary>
     [DataField, ViewVariables(VVAccess.ReadWrite)]
-    public bool Enabled = true;
+    public bool Enabled = false;
+
+    /// <summary>
+    /// Watts drawn from the installed power cell each device tick while the pump is switched on.
+    /// Tuned so a full medium cell (720 charge) lasts ~9.5 minutes of continuous running.
+    /// </summary>
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    public float PowerDrawWatts = 1.25f;
 
     /// <summary>Pump direction. Releasing pushes internal → environment; Siphoning pulls environment → internal.</summary>
     [DataField, ViewVariables(VVAccess.ReadWrite)]

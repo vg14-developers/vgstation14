@@ -1,0 +1,318 @@
+# vg13 parity: code/modules/reagents/Chemistry-Reagents/medicine.dm
+# Reagent prototypes only; metabolism effects are deferred to sub-issue 13-S2.
+# issue #34
+
+- type: reagent
+  id: Albuterol
+  name: reagent-name-albuterol
+  group: Medicine
+  desc: reagent-desc-albuterol
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: reagent
+  id: Alkycosine
+  name: reagent-name-alkycosine
+  group: Medicine
+  desc: reagent-desc-alkycosine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: reagent
+  id: Alkysine
+  name: reagent-name-alkysine
+  group: Medicine
+  desc: reagent-desc-alkysine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: reagent
+  id: Biofoam
+  name: reagent-name-biofoam
+  group: Medicine
+  desc: reagent-desc-biofoam
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: medicine
+  color: "#D9C0E7"
+
+- type: reagent
+  id: Citalopram
+  name: reagent-name-citalopram
+  group: Medicine
+  desc: reagent-desc-citalopram
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: reagent
+  id: Clonexadone
+  name: reagent-name-clonexadone
+  group: Medicine
+  desc: reagent-desc-clonexadone
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: reagent
+  id: ClottingAgent
+  name: reagent-name-clotting-agent
+  group: Medicine
+  desc: reagent-desc-clotting-agent
+  physicalDesc: reagent-physical-desc-grainy
+  flavor: medicine
+  color: "#A00000"
+
+- type: reagent
+  id: CombatNanobots
+  name: reagent-name-combat-nanobots
+  group: Medicine
+  desc: reagent-desc-combat-nanobots
+  physicalDesc: reagent-physical-desc-shiny
+  flavor: medicine
+  color: "#343F42"
+
+- type: reagent
+  id: DegenerateCalcium
+  name: reagent-name-degenerate-calcium
+  group: Medicine
+  desc: reagent-desc-degenerate-calcium
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: medicine
+  color: "#CCFFB3"
+
+- type: reagent
+  id: Dietine
+  name: reagent-name-dietine
+  group: Medicine
+  desc: reagent-desc-dietine
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: medicine
+  color: "#BBEDA4"
+
+- type: reagent
+  id: Imidazoline
+  name: reagent-name-imidazoline
+  group: Medicine
+  desc: reagent-desc-imidazoline
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: reagent
+  id: Inacusiate
+  name: reagent-name-inacusiate
+  group: Medicine
+  desc: reagent-desc-inacusiate
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: medicine
+  color: "#6600FF"
+
+- type: reagent
+  id: Lithotorcrazine
+  name: reagent-name-lithotorcrazine
+  group: Medicine
+  desc: reagent-desc-lithotorcrazine
+  physicalDesc: reagent-physical-desc-thick-and-grainy
+  flavor: medicine
+  color: "#C0C0C0"
+
+- type: reagent
+  id: MedicalNanobots
+  name: reagent-name-medical-nanobots
+  group: Medicine
+  desc: reagent-desc-medical-nanobots
+  physicalDesc: reagent-physical-desc-shiny
+  flavor: medicine
+  color: "#593948"
+
+- type: reagent
+  id: Methylin
+  name: reagent-name-methylin
+  group: Medicine
+  desc: reagent-desc-methylin
+  physicalDesc: reagent-physical-desc-oily
+  flavor: medicine
+  color: "#CC1122"
+
+- type: reagent
+  id: Nanobots
+  name: reagent-name-nanobots
+  group: Medicine
+  desc: reagent-desc-nanobots
+  physicalDesc: reagent-physical-desc-shiny
+  flavor: medicine
+  color: "#3E3959"
+
+- type: reagent
+  id: Nanofloxacin
+  name: reagent-name-nanofloxacin
+  group: Medicine
+  desc: reagent-desc-nanofloxacin
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: medicine
+  color: "#969696"
+
+- type: reagent
+  id: Oxycodone
+  name: reagent-name-oxycodone
+  group: Medicine
+  desc: reagent-desc-oxycodone
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C805DC"
+
+- type: reagent
+  id: Paracetamol
+  name: reagent-name-paracetamol
+  group: Medicine
+  desc: reagent-desc-paracetamol
+  physicalDesc: reagent-physical-desc-chalky
+  flavor: medicine
+  color: "#C855DC"
+
+- type: reagent
+  id: Paroxetine
+  name: reagent-name-paroxetine
+  group: Medicine
+  desc: reagent-desc-paroxetine
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: reagent
+  id: Peptobismol
+  name: reagent-name-peptobismol
+  group: Medicine
+  desc: reagent-desc-peptobismol
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: reagent
+  id: Peridaxon
+  name: reagent-name-peridaxon
+  group: Medicine
+  desc: reagent-desc-peridaxon
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: reagent
+  id: Piccolyn
+  name: reagent-name-piccolyn
+  group: Medicine
+  desc: reagent-desc-piccolyn
+  physicalDesc: reagent-physical-desc-soothing
+  flavor: medicine
+  color: "#00FF00"
+
+- type: reagent
+  id: Preslomite
+  name: reagent-name-preslomite
+  group: Medicine
+  desc: reagent-desc-preslomite
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: medicine
+  color: "#FFFFFF"
+
+- type: reagent
+  id: Priaxate
+  name: reagent-name-priaxate
+  group: Medicine
+  desc: reagent-desc-priaxate
+  physicalDesc: reagent-physical-desc-pungent
+  flavor: medicine
+  color: "#CD8471"
+
+- type: reagent
+  id: Rezadone
+  name: reagent-name-rezadone
+  group: Medicine
+  desc: reagent-desc-rezadone
+  physicalDesc: reagent-physical-desc-inky
+  flavor: medicine
+  color: "#669900"
+
+- type: reagent
+  id: Ryetalyn
+  name: reagent-name-ryetalyn
+  group: Medicine
+  desc: reagent-desc-ryetalyn
+  physicalDesc: reagent-physical-desc-odorless
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: reagent
+  id: Simpolinol
+  name: reagent-name-simpolinol
+  group: Medicine
+  desc: reagent-desc-simpolinol
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: medicine
+  color: "#A5A5FF"
+
+- type: reagent
+  id: SoporificRejuvenant
+  name: reagent-name-soporific-rejuvenant
+  group: Medicine
+  desc: reagent-desc-soporific-rejuvenant
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: reagent
+  id: Spaceacillin
+  name: reagent-name-spaceacillin
+  group: Medicine
+  desc: reagent-desc-spaceacillin
+  physicalDesc: reagent-physical-desc-grainy
+  flavor: medicine
+  color: "#C81040"
+
+- type: reagent
+  id: Stabilizine
+  name: reagent-name-stabilizine
+  group: Medicine
+  desc: reagent-desc-stabilizine
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: medicine
+  color: "#833484"
+
+- type: reagent
+  id: Sterilizine
+  name: reagent-name-sterilizine
+  group: Medicine
+  desc: reagent-desc-sterilizine
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: reagent
+  id: Synthocarisol
+  name: reagent-name-synthocarisol
+  group: Medicine
+  desc: reagent-desc-synthocarisol
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#580082"
+
+- type: reagent
+  id: Tramadol
+  name: reagent-name-tramadol
+  group: Medicine
+  desc: reagent-desc-tramadol
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#C8A5DC"
+
+- type: reagent
+  id: Trinitrine
+  name: reagent-name-trinitrine
+  group: Medicine
+  desc: reagent-desc-trinitrine
+  physicalDesc: reagent-physical-desc-oily
+  flavor: medicine
+  color: "#CED7D5"

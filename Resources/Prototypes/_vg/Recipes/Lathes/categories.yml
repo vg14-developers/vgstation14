@@ -1,0 +1,6 @@
+# Lathe categories introduced by _vg/ content. Currently only the
+# biogenerator's vg13-parity leather/storage section.
+
+- type: latheCategory
+  id: Leather
+  name: lathe-category-leather

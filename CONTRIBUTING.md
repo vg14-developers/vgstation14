@@ -10,5 +10,5 @@ still apply.
 **On top of those, vgstation14 has one rule upstream does not:** all divergence
 is isolated. Before opening a PR, read [AGENTS.md](AGENTS.md) and
 [docs/vg/divergence-policy.md](docs/vg/divergence-policy.md) — additive work
-goes in `_VG/` folders, and any edit to an upstream file is recorded
+goes in `_vg/` folders, and any edit to an upstream file is recorded
 automatically in `.github/vg-divergence.lock` after merge.

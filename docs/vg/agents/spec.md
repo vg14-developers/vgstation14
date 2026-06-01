@@ -41,9 +41,9 @@ For each issue:
 <2-4 sentences on how to implement this>
 
 ### Files and zones
-- Create: `Content.Shared/_VG/<...>`
-- Create: `Resources/Prototypes/_VG/<...>`
-<exact _VG/ paths to be created>
+- Create: `Content.Shared/_vg/<...>`
+- Create: `Resources/Prototypes/_vg/<...>`
+<exact _vg/ paths to be created>
 
 ### Refined acceptance criteria
 - [ ] <concrete, checkable condition>
@@ -53,7 +53,7 @@ For each issue:
 Row: `<vg13_path or system id>` (status: `<status>`)
 
 ### Conflict tier
-`tier:additive` - touches only `_VG/` zones.
+`tier:additive` - touches only `_vg/` zones.
 
 ### vg13 reference
 - snapshot vg13_sha: `<sha>`
@@ -76,7 +76,7 @@ If the feature genuinely requires an upstream edit, the **Files and zones**
 section must name the upstream file and describe the exact change, and the
 tier must be `tier:upstream-edit`. If the change should always win against
 upstream on conflict (fork branding, deleted workflows), the spec must also
-say to add the path to `Tools/_VG/sync-resolutions.txt`.
+say to add the path to `Tools/_vg/sync-resolutions.txt`.
 
 ## Upstream-first check
 
@@ -89,8 +89,8 @@ prototype with a component attachment is the preferred path. See
 AGENTS.md § "Don't duplicate, attach."
 
 Additionally, any entity ids, component class names, or system class names
-introduced by the spec MUST NOT contain uppercase `VG`/`Vg`. The `_VG/`
-folder + `Content.*._VG.*` namespace are the sole markers; identifier
+introduced by the spec MUST NOT contain uppercase `VG`/`Vg`. The `_vg/`
+folder + `Content.*._vg.*` namespace are the sole markers; identifier
 prefixing is forbidden. See AGENTS.md § "Naming: no `VG`/`Vg` in
 identifiers."
 
@@ -107,7 +107,7 @@ explicit approval of both.
 
 ## Divergence policy
 
-Every spec defaults to additive (`_VG/` zones only). An upstream-edit spec
+Every spec defaults to additive (`_vg/` zones only). An upstream-edit spec
 must spell out which file is being edited and what change is required; the
 implementer does not need to update any registry by hand
 (`.github/vg-divergence.lock` is regenerated automatically post-merge).

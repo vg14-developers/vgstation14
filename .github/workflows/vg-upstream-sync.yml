@@ -1,7 +1,7 @@
-name: "VG: Upstream sync"
+name: "vg: Upstream sync"
 
 # Merges upstream/master into the fork weekly. On conflict, the resolver:
-#   - Auto-takes 'ours' for paths listed in Tools/_VG/sync-resolutions.txt
+#   - Auto-takes 'ours' for paths listed in Tools/_vg/sync-resolutions.txt
 #     (fork branding, deleted-on-purpose workflows, etc.).
 #   - For everything else: snapshots upstream's version under .sync-conflicts/
 #     and keeps 'ours' so the sync branch BUILDS — CI on the PR is meaningful
@@ -61,8 +61,8 @@ jobs:
             git commit --no-edit
             echo "conflicts=false" >> "$GITHUB_OUTPUT"
           else
-            python3 Tools/_VG/resolve_sync_conflicts.py \
-              --resolutions Tools/_VG/sync-resolutions.txt \
+            python3 Tools/_vg/resolve_sync_conflicts.py \
+              --resolutions Tools/_vg/sync-resolutions.txt \
               --snapshot-dir .sync-conflicts \
               --report sync-conflict-report.md
             git commit --no-edit

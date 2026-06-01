@@ -1,0 +1,69 @@
+# vg13 parity: code/game/machinery/Sleeper.dm (sleeper machine).
+- type: entity
+  parent: BaseStructure
+  id: Sleeper
+  name: sleeper
+  description: A medical pod for injecting controlled doses of pharmaceuticals directly into a patient's bloodstream.
+  components:
+  - type: Sprite
+    sprite: _vg/Structures/Machines/Medical/sleeper.rsi
+    drawdepth: Mobs
+    noRot: true
+    layers:
+    - state: sleeper-open
+      map: [ "enum.SleeperVisualLayers.Base" ]
+  - type: GenericVisualizer
+    visuals:
+      enum.SleeperVisuals.ContainsEntity:
+        enum.SleeperVisualLayers.Base:
+          True: { state: sleeper-on }
+          False: { state: sleeper-open }
+  - type: InteractionOutline
+  - type: Transform
+    noRot: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: ContainerContainer
+    containers:
+      body: !type:ContainerSlot
+        showEnts: false
+  - type: Appearance
+  - type: Damageable
+    damageModifierSet: StructuralMetallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: ApcPowerReceiver
+    powerLoad: 2000
+  - type: ExtensionCableReceiver
+  - type: UserInterface
+    interfaces:
+      enum.SleeperUiKey.Key:
+        type: SleeperBoundUserInterface
+  - type: ActivatableUI
+    key: enum.SleeperUiKey.Key
+    requiresComplex: true
+  - type: ActivatableUIRequiresPower
+  - type: Climbable # so ejected bodies don't get stuck on the tile
+    vaultable: false
+  - type: Sleeper

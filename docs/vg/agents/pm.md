@@ -25,7 +25,7 @@ The PM agent may curate three fields of `docs/vg/parity/ledger.yml`:
 `notes`, `wont_port`, and `sub_issue`. The PM agent does NOT add or remove
 rows (that is the Parity agent's job). When the PM run mutates the ledger,
 PM is also responsible for regenerating `docs/vg/parity/COVERAGE.md` via
-`python Tools/_VG/parity_charts.py` and committing it in the same batch.
+`python Tools/_vg/parity_charts.py` and committing it in the same batch.
 No CI job will do this. See AGENTS.md § "Parity files ownership" for the
 full ownership rules.
 

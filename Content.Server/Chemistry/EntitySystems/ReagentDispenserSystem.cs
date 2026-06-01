@@ -15,7 +15,7 @@ using Robust.Shared.Prototypes;
 using Content.Shared.Labels.Components;
 using Content.Shared.Storage;
 using Content.Server.Hands.Systems;
-using Content.Shared._VG.Chemistry;
+using Content.Shared._vg.Chemistry;
 
 namespace Content.Server.Chemistry.EntitySystems
 {
@@ -149,7 +149,7 @@ namespace Content.Server.Chemistry.EntitySystems
 
                 var amount = (float)(int)reagentDispenser.Comp.DispenseAmount;
 
-                // _VG: cap the dispense amount by the available energy pool
+                // _vg: cap the dispense amount by the available energy pool
                 // (1 energy = UnitsPerEnergy reagent units). The energy itself is
                 // deducted post-transfer in ChemDispenserEnergySystem based on the
                 // actual amount transferred, so partial dispenses bill correctly
@@ -172,7 +172,7 @@ namespace Content.Server.Chemistry.EntitySystems
 
         private void OnEjectReagentMessage(Entity<ReagentDispenserComponent> reagentDispenser, ref ReagentDispenserEjectContainerMessage message)
         {
-            // _VG: dispensers with an energy/infinite-jug system don't expose
+            // _vg: dispensers with an energy/infinite-jug system don't expose
             // per-jug ejection — chemicals are infinite, gated by energy, so
             // removing the reservoir would just empty the dispenser.
             if (HasComp<ChemDispenserEnergyComponent>(reagentDispenser.Owner))

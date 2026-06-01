@@ -96,7 +96,7 @@ namespace Content.Server.Disposal.Unit
                     }
                 }
 
-                // Failing a disposal unit, let a co-located receiver (e.g. a _VG disposal
+                // Failing a disposal unit, let a co-located receiver (e.g. a _vg disposal
                 // outlet) claim the contents and eject them itself; a full claim moves them
                 // out of the holder so the default throw below finds nothing left to throw.
                 if (disposalId == null)

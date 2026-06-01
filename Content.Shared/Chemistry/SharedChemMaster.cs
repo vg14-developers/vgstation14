@@ -15,7 +15,7 @@ namespace Content.Shared.Chemistry
         public const string OutputSlotName = "outputSlot";
         public const string PillSolutionName = "food";
         public const string BottleSolutionName = "drink";
-        // VG: condiment-packet output (CondiMaster variant). Packets reuse the
+        // vg: condiment-packet output (CondiMaster variant). Packets reuse the
         // base condiment-packet "food" solution.
         public const string PacketSolutionName = "food";
         public const uint LabelMaxLength = 50;
@@ -86,7 +86,7 @@ namespace Content.Shared.Chemistry
         }
     }
 
-    // VG: condiment-packet creation message (CondiMaster variant).
+    // vg: condiment-packet creation message (CondiMaster variant).
     [Serializable, NetSerializable]
     public sealed class ChemMasterCreatePacketsMessage : BoundUserInterfaceMessage
     {
@@ -217,7 +217,7 @@ namespace Content.Shared.Chemistry
 
         public readonly ChemMasterDrawSource DrawSource;
 
-        // VG: true if this ChemMaster is the CondiMaster variant, which exposes
+        // vg: true if this ChemMaster is the CondiMaster variant, which exposes
         // the condiment-packet output row in the UI.
         public readonly bool IsCondiMode;
 

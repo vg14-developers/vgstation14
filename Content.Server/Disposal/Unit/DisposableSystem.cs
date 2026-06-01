@@ -95,6 +95,20 @@ namespace Content.Server.Disposal.Unit
                         break;
                     }
                 }
+
+                // Failing a disposal unit, let a co-located receiver (e.g. a _VG disposal
+                // outlet) claim the contents and eject them itself; a full claim moves them
+                // out of the holder so the default throw below finds nothing left to throw.
+                if (disposalId == null)
+                {
+                    foreach (var contentUid in _maps.GetLocal(gridUid.Value, grid, holderTransform.Coordinates))
+                    {
+                        var claimEv = new DisposalHolderEjectClaimEvent(uid, holder);
+                        RaiseLocalEvent(contentUid, ref claimEv);
+                        if (claimEv.Claimed)
+                            break;
+                    }
+                }
             }
 
             // We're purposely iterating over all the holder's children

@@ -1,0 +1,51 @@
+# Standalone construction graphs for the _VG/ disposal inlet and outlet.
+# Kept in _VG/ rather than appended to the vanilla DisposalPipe graph so the
+# additive-tier guarantee (no base-game graph edits) holds.
+
+- type: constructionGraph
+  id: DisposalInletAssembly
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: inlet
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 1
+  - node: inlet
+    entity: DisposalInlet
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:DestroyEntity
+      steps:
+      - tool: Welding
+        doAfter: 1
+
+- type: constructionGraph
+  id: DisposalOutletAssembly
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: outlet
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 1
+  - node: outlet
+    entity: DisposalOutlet
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:DestroyEntity
+      steps:
+      - tool: Welding
+        doAfter: 1

@@ -1,0 +1,117 @@
+# vg13 parity: disposal inlet + outlet (vgstation13 /obj/machinery/disposal/deliveryChute
+# and /obj/structure/disposaloutlet). Like vg13 — and like the vanilla DisposalUnit — these
+# are surface machines that sit ON a separate DisposalTrunk (the pipe entry); they do NOT
+# carry the pipe-network plumbing themselves. The trunk beneath routes into the pipes; the
+# inlet/outlet just take entities in / spit them out, and their own facing (rotatable in-game
+# via the right-click Rotate verb) is the intake-mouth / eject direction, independent of the
+# trunk's pipe direction. Display strings live in
+# Resources/Locale/en-US/_VG/structures/disposal.ftl.
+
+- type: entity
+  parent: DisposalPipeBase
+  id: DisposalInlet
+  components:
+  - type: Sprite
+    drawdepth: FloorObjects
+    visible: true
+    layers:
+    - map: [ "enum.SubfloorLayers.FirstLayer" ]
+      state: intake
+  - type: SubFloorHide
+    visibleLayers:
+    - enum.SubfloorLayers.FirstLayer
+  - type: DisposalInlet
+  # vg13's chute dir is rotatable independently of the trunk. The intake mouth is aimed with
+  # the right-click Rotate verb, but only while UNANCHORED — unbolt it to re-aim, then bolt it
+  # back down, so a fixed chute can't be spun. Inherits DisposalPipeBase's Rotatable
+  # (RotateWhileAnchored defaults false, which hides the verb on an anchored Static body);
+  # re-declared here only for clarity.
+  - type: Rotatable
+  - type: Physics
+    bodyType: Static
+    canCollide: true
+  # DisposalPipeBase ships with CollideOnAnchor.enable=false, which forces
+  # CanCollide off whenever the pipe is anchored — exactly the opposite of
+  # what we want for a dense intake grate. Flip it.
+  - type: CollideOnAnchor
+    enable: true
+  # Solid like a vanilla DisposalUnit (mirrors vg13 deliveryChute density=1):
+  # mobs/items can't walk over it, and the hard fixture is what lets walked-into,
+  # conveyed, and thrown entities register the StartCollide that DisposalInletSystem reads.
+  # The layer spans every *-Impassable group an item/mob/thrown fixture masks against
+  # (Impassable+HighImpassable for items & thrown items, Mid/LowImpassable for mobs),
+  # which the bundled MachineLayer does NOT (it omits Impassable/HighImpassable, so
+  # items would phase straight through). Opaque is deliberately left off — it's a floor
+  # grate, not a wall, and must not block light or vision.
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 55
+        mask:
+        - Impassable
+        - HighImpassable
+        - MidImpassable
+        - LowImpassable
+        layer:
+        - Impassable
+        - HighImpassable
+        - MidImpassable
+        - LowImpassable
+        - BulletImpassable
+  - type: Construction
+    graph: DisposalInletAssembly
+    node: inlet
+
+- type: entity
+  parent: DisposalPipeBase
+  id: DisposalOutlet
+  components:
+  - type: Sprite
+    drawdepth: FloorObjects
+    visible: true
+    layers:
+    - map: [ "enum.SubfloorLayers.FirstLayer" ]
+      state: outlet
+  - type: SubFloorHide
+    visibleLayers:
+    - enum.SubfloorLayers.FirstLayer
+  - type: DisposalOutlet
+  # The outlet's facing is the throw/eject direction (vg13 disposaloutlet dir), aimed with the
+  # right-click Rotate verb but only while UNANCHORED — unbolt to re-aim, then bolt back down.
+  # Inherits DisposalPipeBase's Rotatable (RotateWhileAnchored defaults false, hiding the verb
+  # on an anchored Static body); re-declared here only for clarity.
+  - type: Rotatable
+  - type: Physics
+    bodyType: Static
+    canCollide: true
+  # As with the inlet, DisposalPipeBase forces CanCollide off when anchored;
+  # the outlet is a solid surface fixture (vg13 disposaloutlet density=1) so it
+  # must collide while bolted down. Mobs/items can't walk over it.
+  - type: CollideOnAnchor
+    enable: true
+  # Same dense layer/mask as the inlet so the outlet blocks the same things
+  # (minus the intake behaviour); Opaque omitted so the grate doesn't block light.
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 55
+        mask:
+        - Impassable
+        - HighImpassable
+        - MidImpassable
+        - LowImpassable
+        layer:
+        - Impassable
+        - HighImpassable
+        - MidImpassable
+        - LowImpassable
+        - BulletImpassable
+  - type: Construction
+    graph: DisposalOutletAssembly
+    node: outlet

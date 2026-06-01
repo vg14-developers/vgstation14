@@ -148,6 +148,7 @@
   recipeUnlocks:
   - HellfireFreezerMachineCircuitBoard
   - PortableScrubberMachineCircuitBoard
+  - PortableAirPumpMachineCircuitBoard # _VG: portable air pump (#41)
   - HolofanProjector
   technologyPrerequisites:
   - AtmosphericTech

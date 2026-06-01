@@ -1,0 +1,18 @@
+# Machine board for the portable air pump. Prints at the circuit imprinter via the
+# EngineeringBoards pack and is gated behind the AdvancedAtmospherics research node
+# (same as the portable scrubber board). The lathe recipe lives additively in
+# _VG/Recipes/Lathes/machine_boards.yml.
+- type: entity
+  id: PortableAirPumpMachineCircuitBoard
+  parent: BaseMachineCircuitboard
+  name: portable air pump machine board
+  description: A machine printed circuit board for a portable air pump.
+  components:
+  - type: Sprite
+    state: engineering
+  - type: MachineBoard
+    prototype: PortableAirPump
+    stackRequirements:
+      Manipulator: 3
+      Cable: 5
+      Glass: 2

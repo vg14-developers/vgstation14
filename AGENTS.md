@@ -13,9 +13,7 @@ additive alternative.**
 - New features → new files under `_VG/` folders (`Content.Shared/_VG/`,
   `Resources/Prototypes/_VG/`, etc.). C# namespaces: `Content.Shared._VG.*`.
 - Editing or deleting an existing upstream file is allowed but discouraged.
-  The `VG: Divergence advisory` CI job prints which upstream files your PR
-  touches; it does not gate the PR. `.github/vg-divergence.lock` is
-  regenerated automatically post-merge — you never edit it by hand.
+  Label such a PR `tier:upstream-edit` so the conflict surface stays visible.
 - If your edit to an upstream file should always win against upstream on
   conflict (fork branding, deleted workflows), add the path to
   `Tools/_VG/sync-resolutions.txt` in the same PR.
@@ -189,8 +187,7 @@ Iterating on a failing test is the main time sink — keep the loop cheap:
   `gh issue view <n> --repo vg14-developers/vgstation14 --json
   number,title,body,labels,state`. (`gh pr checks` is unaffected.) This is a
   GitHub-side sunset artifact, not a repo setting you can switch off.
-- CI (`Build & Test Debug`) must pass. `VG: Divergence advisory` is
-  informational, not a gate.
+- CI (`Build & Test Debug`) must pass.
 - `PreToolUse` hooks in `.claude/settings.json` enforce the rules above for
   agents: they block any `gh` command (or explicit URL/path) that would
   touch the upstream `space-wizards/space-station-14` repo and any

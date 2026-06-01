@@ -56,5 +56,4 @@ as a PR review with `gh pr review`.
 ## Note
 
 The Reviewer agent is a human-readable companion to the `Build & Test` CI job
-(which gates the PR) and `VG: Divergence advisory` (which informs but does not
-gate). It is not a substitute for either CI or human review.
+(which gates the PR). It is not a substitute for CI or human review.

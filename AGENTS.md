@@ -110,17 +110,12 @@ The rules that hold the line:
   this).
 - **Reachability over admin-spawn.** A port a player cannot obtain in a normal
   round (no recipe/lathe/map spawn where vg13 had one) is a descope, not done.
-- **The vg13 Parity Checklist** — one row per ledger behaviour, each
-  `ported` / `deferred (#issue)` / `wont-port (reason)` — is a required PR-body
-  artifact. The `require_parity_checklist` hook enforces its presence on
-  `gh pr create`, and `Tools/_vg/check_reaction_temps.py` checks
-  reaction-temperature conversions in CI.
 - **Confirm scope; file issues for the rest.** What a PR will and won't port is
   confirmed with the maintainer before the PR opens, not assumed. Every
-  out-of-scope item — a `deferred` ledger behaviour, an adjacent bug the work
-  surfaced — gets its own tracking issue, cited in the checklist as
-  `deferred (#123)`. A deferral with no issue is a silent gap; the hook rejects
-  a checklist whose `deferred` row cites no issue.
+  out-of-scope item — a deferred ledger behaviour, an adjacent bug the work
+  surfaced — gets its own tracking issue, cited in the PR body as
+  `deferred (#123)`. A deferral with no issue is a silent gap, not a scope
+  decision.
 
 The full mechanics live in `docs/vg/agents/work-item.md` (§ Porting fidelity,
 § Required PR-body artifacts), `docs/vg/agents/spec.md` (§ Source precedence),
@@ -257,17 +252,10 @@ Iterating on a failing test is the main time sink — keep the loop cheap:
   `gh pr edit` / `gh issue edit` commands; block new uppercase `VG`/`Vg`
   identifiers in `_vg/` content; block dev-process meta-comments in
   `.cs`/`.yml`/`.yaml`/`.xaml` source (`no_dev_meta_comments.py`, see
-  "No dev-process meta-comments in code" above); check parity/`needs-spec`
+  "No dev-process meta-comments in code" above); and check parity/`needs-spec`
   issues for a vg13 source citation at `gh issue create` time
-  (`require_vg13_source.py`); and require a `## vg13 Parity Checklist` in a
-  feature PR body at `gh pr create` time (`require_parity_checklist.py`; bypass
-  a non-feature PR with `--label documentation` — the live repo label — or one
-  of `chore` / `docs` / `infra` / `ci` / `meta` / `human-curated` /
-  `no-parity-checklist`). A `vg: Reaction temps` CI job runs
-  `Tools/_vg/check_reaction_temps.py` to verify that every `minTemp`/`maxTemp`
-  in `_vg/` reaction prototypes carries a `# <C> C` annotation whose Kelvin
-  value equals `round(C + 273.15)`. Parity-file ownership (above) is
-  convention, not hook-gated.
+  (`require_vg13_source.py`). Parity-file ownership (above) is convention, not
+  hook-gated.
 
 ## Parity files ownership
 

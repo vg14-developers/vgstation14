@@ -33,11 +33,12 @@ request, so creation is gated on the contributor's approval.
      § Porting fidelity → Unit and tick conversion). Echo the citation in the PR
      body. If the Spec relies on a value it does not cite, stop and get the
      Spec fixed rather than guessing.
-   - **Port the whole behaviour; invent nothing.** Implement every behaviour on
-     the vg13 Parity Checklist (§ Required PR-body artifacts). Add no UI,
-     mechanic, value, or flavour that vg13 does not have. Anything you cannot
-     trace to a `path.dm:line` is either dropped or shipped as an
-     explicitly-labelled divergence — never narrated as parity.
+   - **Port the whole behaviour; invent nothing.** Implement every
+     game-meaningful behaviour the atom's ledger `behaviors[]` enumerates
+     (§ Porting fidelity → Account for every behaviour). Add no UI, mechanic,
+     value, or flavour that vg13 does not have. Anything you cannot trace to a
+     `path.dm:line` is either dropped or shipped as an explicitly-labelled
+     divergence — never narrated as parity.
 4. Build and test — keep the iteration loop cheap (it is the main time sink):
    - `dotnet build` once.
    - While iterating, re-run only the affected test without rebuilding:
@@ -55,16 +56,14 @@ request, so creation is gated on the contributor's approval.
      step so a session that runs out of context can resume from where it left
      off.
 5. Prepare a draft pull request: a title, a body linking the issue
-   (`Closes #<issue#>`), and the correct tier label. The body MUST contain the
-   artifacts in **§ Required PR-body artifacts**: the vg13 Parity Checklist
-   (always), the unit-conversion ledger (if any numeric constant was ported),
-   and the upstream-edit pre-flight (if any file outside `_vg/` was touched).
-   The `require_parity_checklist` hook blocks `gh pr create` for a feature PR
-   whose body has no Parity Checklist.
+   (`Closes #<issue#>`), and the correct tier label. The body should contain the
+   artifacts in **§ Required PR-body artifacts**: the unit-conversion ledger (if
+   any numeric constant was ported) and the upstream-edit pre-flight (if any file
+   outside `_vg/` was touched).
 6. Present the branch, the diff summary, the draft PR text, **and the in-scope /
    out-of-scope split** (§ Confirm scope and file issues) to the contributor.
    Only after they confirm the scope split — and every out-of-scope item has a
-   filed issue cited in the checklist — run `gh pr create --draft`.
+   filed issue cited in the PR body — run `gh pr create --draft`.
 
 ## Porting fidelity
 
@@ -108,6 +107,16 @@ divergence. Never attribute behaviour to a vg13 proc you have not opened and
 confirmed — fabricated citations (a non-existent `/powered/pump`, an
 `afterattack` that does the opposite of what you claim) are a review blocker.
 
+### Account for every behaviour
+
+Work from the atom's ledger `behaviors[]` (plus any game-meaningful behaviour
+you find in source that the ledger missed — tell `/parity` so the row gets
+backfilled). Every behaviour is shipped, `deferred (#issue)` to a filed issue,
+or intentionally `wont-port` with a reason. A behaviour that is neither shipped
+nor accounted for is a silent gap, and the reviewer treats it as a blocker. The
+ledger row is the finite list this is checked against — there is no open-ended
+re-enumeration of the inheritance chain.
+
 ### Reachability and substitution
 
 - **Reachability.** State how a player obtains or encounters the feature in a
@@ -125,32 +134,6 @@ confirmed — fabricated citations (a non-existent `/powered/pump`, an
 
 ## Required PR-body artifacts
 
-### vg13 Parity Checklist
-
-Required in every feature PR body — one row per behaviour in the atom's ledger
-`behaviors[]` (plus any further game-meaningful behaviour you find in source
-that the ledger missed; tell `/parity` so the row gets backfilled). Anchoring
-to the ledger keeps this a finite, reviewable list, not an open-ended
-re-enumeration of an inheritance chain.
-
-```
-## vg13 Parity Checklist
-ledger row: docs/vg/parity/ledger.yml#<vg13_path>  (vg13_sha <sha>)
-
-| vg13 behaviour (path.dm:line)                       | status          | note                       |
-| --------------------------------------------------- | --------------- | -------------------------- |
-| inject_chemical overdose cap 20u (Sleeper.dm:657)   | ported          | SleeperComponent.MaxReagent|
-| RefreshParts tier chem unlock (Sleeper.dm:175-189)  | deferred (#NNN) | needs component-parts      |
-| emag_act removes overdose cap (Sleeper.dm:199)      | wont-port       | <reason>                   |
-```
-
-Every row is `ported`, `deferred (#issue)`, or `wont-port (reason)`. A
-behaviour that is neither shipped nor on the checklist is a gap, not a
-decision, and the reviewer treats it as a blocker. A `deferred` row **must**
-cite an open tracking issue (`deferred (#123)`); the `require_parity_checklist`
-hook blocks a `gh pr create` whose checklist has a `deferred` row carrying no
-`#<issue>` (see § Confirm scope and file issues).
-
 ### Unit-conversion ledger
 
 If the PR ports any numeric constant, include a table proving each conversion:
@@ -163,9 +146,9 @@ If the PR ports any numeric constant, include a table proving each conversion:
 | blood transfer rate      | 12u/tick (iv_drip.dm:119)               | 6u/s       | ÷2 (2 s tick)       |
 ```
 
-For every ported temperature, the YAML must carry a `# <C> C` annotation and
-show both the Celsius source and the Kelvin result; CI checks
-`K == round(C + 273.15)`.
+For every ported temperature, annotate the YAML with its Celsius source
+(`# <C> C`) and show both the Celsius source and the Kelvin result
+(`K = round(C + 273.15)`) in this table.
 
 ### Confirm scope and file issues
 
@@ -173,19 +156,17 @@ A port often surfaces adjacent work the PR will not do: a ledger behaviour left
 for later, a sibling bug noticed in the same file, a missing prerequisite. None
 of it may be dropped silently. Before running `gh pr create`:
 
-1. List every item the PR does **not** address — each `deferred` checklist row,
-   plus any adjacent bug or behaviour the work uncovered.
+1. List every item the PR does **not** address — each behaviour you are
+   deferring, plus any adjacent bug or behaviour the work uncovered.
 2. Present that out-of-scope list to the contributor and get explicit
    confirmation of the in-scope / out-of-scope split. Do not assume scope; ask.
    (This is part of the draft-PR approval — see Process step 6.)
 3. File a tracking issue for every confirmed out-of-scope item (one per item,
-   carrying its `path.dm:line` citation) and cite the issue number in the
-   relevant checklist row as `deferred (#123)`. An out-of-scope item with no
-   issue is a silent gap, not a decision.
+   carrying its `path.dm:line` citation) and cite the issue number in the PR
+   body as `deferred (#123)`. An out-of-scope item with no issue is a silent
+   gap, not a decision.
 
-The reviewer verifies each `deferred` row links a real, open issue, and the
-`require_parity_checklist` hook blocks a checklist with a `deferred` row that
-cites no issue number.
+The reviewer verifies each `deferred` item links a real, open issue.
 
 ### Upstream-edit pre-flight
 

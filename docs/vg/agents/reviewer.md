@@ -14,10 +14,10 @@ posting is gated on the contributor's approval.
 ## Review checklist
 
 For the given PR, check each of these and record a result (pass / concern /
-blocker). Keep the checks **mechanical** — verify the author's required
-artifacts and spot-check a few claims against source. Do not re-derive the
-whole vg13 atom yourself; the PR's Parity Checklist exists precisely so review
-stays judgement-and-spot-check, not full re-enumeration.
+blocker). Keep the checks **mechanical** — verify the author's claims and
+spot-check a few against source. Do not re-derive the whole vg13 atom yourself;
+the atom's ledger `behaviors[]` is the finite list to check coverage against, so
+review stays judgement-and-spot-check, not full re-enumeration.
 
 0. **Spec gate** — is the linked issue labelled `agent-ready` with a Spec
    comment grounded in vg13 `.dm` citations? A PR closing an issue still
@@ -45,12 +45,11 @@ stays judgement-and-spot-check, not full re-enumeration.
    upstream on conflict, is the path added to `Tools/_vg/sync-resolutions.txt`?
 5. **Tier label** — does the PR's `tier:` label match what it actually touches?
 6. **Parity & fidelity** — the heart of the review:
-   - **Parity Checklist present and honest.** The PR body must carry a vg13
-     Parity Checklist. Cross-check it against the atom's ledger `behaviors[]`:
-     every behaviour appears, marked `ported`, `deferred (#issue)`, or
-     `wont-port (reason)`. A ledger behaviour missing from the checklist, or a
-     checklist row you can't see in the diff, is a blocker. Spot-check 2-3
-     `ported` rows by opening the cited `path.dm:line`.
+   - **Behaviour coverage.** Cross-check the diff and PR body against the atom's
+     ledger `behaviors[]`: every behaviour is shipped, called out as
+     `deferred (#issue)`, or `wont-port (reason)`. A ledger behaviour neither
+     shipped nor accounted for is a blocker. Spot-check 2-3 shipped behaviours
+     by opening the cited `path.dm:line`.
    - **No uncited invention.** Scan diff and body for behaviour, UI, values, or
      examine strings presented as parity with no `path.dm:line` — each is a
      suspected invention that must gain a citation or be relabelled an
@@ -62,14 +61,14 @@ stays judgement-and-spot-check, not full re-enumeration.
      after conversion, and that every threshold gate (reaction `required_temp`,
      role requirement) sits on the **same** named reaction/proc/product as vg13
      — a correctly-converted value on the wrong target is still a parity bug
-     (the Alkysine/Alkycosine class). The `check_reaction_temps` CI check covers
-     the C→K arithmetic; you cover gate placement.
+     (the Alkysine/Alkycosine class). Spot-check the C→K arithmetic
+     (`K = round(C + 273.15)`) and the gate placement.
    - **Reachability.** Confirm the feature is obtainable in a normal round
      (recipe / lathe / map / vendor / role), not silently admin-spawn-only
      where vg13 made it obtainable, and that any reuse of upstream content is a
      blocked-prerequisite, not a convenience swap.
-   - **Scope and deferrals.** Every checklist row marked `deferred` must link a
-     real, open tracking issue (`deferred (#123)`); spot-open one to confirm it
+   - **Scope and deferrals.** Every behaviour the PR marks `deferred` must link
+     a real, open tracking issue (`deferred (#123)`); spot-open one to confirm it
      exists and matches. Any out-of-scope item the PR text mentions but does not
      fix must likewise have a filed issue — an unissued deferral is a blocker.
 7. **Tests** — two required checks:

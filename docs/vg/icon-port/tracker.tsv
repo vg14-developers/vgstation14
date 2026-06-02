@@ -525,127 +525,127 @@ icons/mob/zone_sel.dmi	unreviewed	13
 icons/mouse/buildfill.dmi	unreviewed	1					
 icons/mouse/mecha_mouse.dmi	unreviewed	5					
 icons/mouse/mind_ui.dmi	unreviewed	1					
-icons/obj/Cryogenic2.dmi	unreviewed	100					
-icons/obj/DeusSpritus.dmi	unreviewed	20					
-icons/obj/Htool_cyan.dmi	unreviewed	19					
-icons/obj/Htool_green.dmi	unreviewed	20					
-icons/obj/Htool_greyscale.dmi	unreviewed	19					
-icons/obj/Htool_orange.dmi	unreviewed	20					
-icons/obj/Htool_pink.dmi	unreviewed	20					
-icons/obj/RCD.dmi	unreviewed	10					
-icons/obj/acidcloset.dmi	unreviewed	10					
-icons/obj/aibots.dmi	unreviewed	149					
-icons/obj/airlock_machines.dmi	unreviewed	17					
-icons/obj/ammo.dmi	unreviewed	363					
-icons/obj/apc_repair.dmi	unreviewed	3					
-icons/obj/apiary_bees_etc.dmi	unreviewed	119					
-icons/obj/april_fools.dmi	unreviewed	5					
-icons/obj/artifacts.dmi	unreviewed	1					
-icons/obj/assemblies.dmi	unreviewed	72					
-icons/obj/assemblies/new_assemblies.dmi	unreviewed	68					
-icons/obj/atmos.dmi	unreviewed	89					
-icons/obj/atmospherics/blue_pipe_tank.dmi	unreviewed	3					
-icons/obj/atmospherics/cold_sink.dmi	unreviewed	11					
-icons/obj/atmospherics/digital_valve.dmi	unreviewed	22					
-icons/obj/atmospherics/dp_vent_pump.dmi	unreviewed	6					
-icons/obj/atmospherics/filter.dmi	unreviewed	17					
-icons/obj/atmospherics/heat_exchanger.dmi	unreviewed	3					
-icons/obj/atmospherics/heat_pump.dmi	unreviewed	2					
-icons/obj/atmospherics/insulated.dmi	unreviewed	11					
-icons/obj/atmospherics/mainspipe.dmi	unreviewed	35					
-icons/obj/atmospherics/miner.dmi	unreviewed	6					
-icons/obj/atmospherics/mixer.dmi	unreviewed	12					
-icons/obj/atmospherics/msgs.dmi	unreviewed	10					
-icons/obj/atmospherics/n2o_pipe_tank.dmi	unreviewed	3					
-icons/obj/atmospherics/orange_pipe_tank.dmi	unreviewed	3					
-icons/obj/atmospherics/outlet_injector.dmi	unreviewed	9					
-icons/obj/atmospherics/oxygen_generator.dmi	unreviewed	4					
-icons/obj/atmospherics/passive_gate.dmi	unreviewed	2					
-icons/obj/atmospherics/pipe_adapter.dmi	unreviewed	7					
-icons/obj/atmospherics/pipe_manifold.dmi	unreviewed	15					
-icons/obj/atmospherics/pipe_tank.dmi	unreviewed	7					
-icons/obj/atmospherics/pipe_vent.dmi	unreviewed	3					
-icons/obj/atmospherics/portables_connector.dmi	unreviewed	7					
-icons/obj/atmospherics/pressure_valve.dmi	unreviewed	16					
-icons/obj/atmospherics/pump.dmi	unreviewed	3					
-icons/obj/atmospherics/red_orange_pipe_tank.dmi	unreviewed	3					
-icons/obj/atmospherics/red_pipe_tank.dmi	unreviewed	3					
-icons/obj/atmospherics/relief_valve.dmi	unreviewed	6					
-icons/obj/atmospherics/valve.dmi	unreviewed	17					
-icons/obj/atmospherics/vent_pump.dmi	unreviewed	5					
-icons/obj/atmospherics/vent_scrubber.dmi	unreviewed	9					
-icons/obj/atmospherics/volume_pump.dmi	unreviewed	4					
-icons/obj/autopsy_scanner.dmi	unreviewed	1					
-icons/obj/ball_ornaments.dmi	unreviewed	20					
+icons/obj/Cryogenic2.dmi	in_progress	100	0	0	97	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 93 skip, 2 deferred(anim/multidir #228), 2 mismatch
+icons/obj/DeusSpritus.dmi	reviewed	20	0	0	20	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 20 skip
+icons/obj/Htool_cyan.dmi	reviewed	19	0	0	19	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 19 skip
+icons/obj/Htool_green.dmi	reviewed	20	0	0	20	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 20 skip
+icons/obj/Htool_greyscale.dmi	reviewed	19	0	0	19	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 19 skip
+icons/obj/Htool_orange.dmi	reviewed	20	0	0	20	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 20 skip
+icons/obj/Htool_pink.dmi	reviewed	20	0	0	20	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 20 skip
+icons/obj/RCD.dmi	reviewed	10	1	0	9	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 1 ported, 0 no-op, 9 skip
+icons/obj/acidcloset.dmi	reviewed	10	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 10 skip
+icons/obj/aibots.dmi	in_progress	149	1	0	148	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 1 ported, 0 no-op, 147 skip, 1 mismatch
+icons/obj/airlock_machines.dmi	reviewed	17	0	0	17	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 17 skip
+icons/obj/ammo.dmi	in_progress	363	8	0	354	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 8 ported, 0 no-op, 352 skip, 2 mismatch
+icons/obj/apc_repair.dmi	in_progress	3	0	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 2 skip, 1 mismatch
+icons/obj/apiary_bees_etc.dmi	reviewed	119	0	0	119	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 119 skip
+icons/obj/april_fools.dmi	reviewed	5	0	0	5	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 5 skip
+icons/obj/artifacts.dmi	reviewed	1	0	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 1 skip
+icons/obj/assemblies.dmi	reviewed	72	4	3	65	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 4 ported, 3 no-op, 65 skip
+icons/obj/assemblies/new_assemblies.dmi	reviewed	68	0	7	61	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 7 no-op, 61 skip
+icons/obj/atmos.dmi	in_progress	89	5	25	59	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 5 ported, 25 no-op, 58 skip, 1 deferred(anim/multidir #228)
+icons/obj/atmospherics/blue_pipe_tank.dmi	reviewed	3	0	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 3 skip
+icons/obj/atmospherics/cold_sink.dmi	reviewed	11	0	0	11	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 11 skip
+icons/obj/atmospherics/digital_valve.dmi	reviewed	22	0	0	22	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 22 skip
+icons/obj/atmospherics/dp_vent_pump.dmi	reviewed	6	0	0	6	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 6 skip
+icons/obj/atmospherics/filter.dmi	in_progress	17	2	0	15	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 2 ported, 0 no-op, 13 skip, 2 deferred(anim/multidir #228)
+icons/obj/atmospherics/heat_exchanger.dmi	reviewed	3	0	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 3 skip
+icons/obj/atmospherics/heat_pump.dmi	reviewed	2	0	0	2	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 2 skip
+icons/obj/atmospherics/insulated.dmi	reviewed	11	0	0	11	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 11 skip
+icons/obj/atmospherics/mainspipe.dmi	reviewed	35	0	0	35	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 35 skip
+icons/obj/atmospherics/miner.dmi	reviewed	6	0	3	2	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 3 no-op, 2 skip
+icons/obj/atmospherics/mixer.dmi	in_progress	12	2	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 2 ported, 0 no-op, 8 skip, 2 deferred(anim/multidir #228)
+icons/obj/atmospherics/msgs.dmi	reviewed	10	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 10 skip
+icons/obj/atmospherics/n2o_pipe_tank.dmi	reviewed	3	0	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 3 skip
+icons/obj/atmospherics/orange_pipe_tank.dmi	reviewed	3	0	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 3 skip
+icons/obj/atmospherics/outlet_injector.dmi	reviewed	9	0	0	9	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 9 skip
+icons/obj/atmospherics/oxygen_generator.dmi	reviewed	4	0	0	4	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 4 skip
+icons/obj/atmospherics/passive_gate.dmi	reviewed	2	0	0	2	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 2 skip
+icons/obj/atmospherics/pipe_adapter.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 7 skip
+icons/obj/atmospherics/pipe_manifold.dmi	reviewed	15	0	0	15	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 15 skip
+icons/obj/atmospherics/pipe_tank.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 7 skip
+icons/obj/atmospherics/pipe_vent.dmi	reviewed	3	0	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 3 skip
+icons/obj/atmospherics/portables_connector.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 7 skip
+icons/obj/atmospherics/pressure_valve.dmi	reviewed	16	0	0	16	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 16 skip
+icons/obj/atmospherics/pump.dmi	reviewed	3	0	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 3 skip
+icons/obj/atmospherics/red_orange_pipe_tank.dmi	reviewed	3	0	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 3 skip
+icons/obj/atmospherics/red_pipe_tank.dmi	reviewed	3	0	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 3 skip
+icons/obj/atmospherics/relief_valve.dmi	reviewed	6	0	0	6	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 6 skip
+icons/obj/atmospherics/valve.dmi	reviewed	17	0	0	16	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 16 skip
+icons/obj/atmospherics/vent_pump.dmi	in_progress	5	2	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 2 ported, 0 no-op, 1 skip, 2 deferred(anim/multidir #228)
+icons/obj/atmospherics/vent_scrubber.dmi	in_progress	9	2	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 2 ported, 0 no-op, 5 skip, 1 deferred(anim/multidir #228), 1 mismatch
+icons/obj/atmospherics/volume_pump.dmi	in_progress	4	1	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 1 ported, 0 no-op, 1 skip, 1 deferred(anim/multidir #228), 1 mismatch
+icons/obj/autopsy_scanner.dmi	reviewed	1	0	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 1 skip
+icons/obj/ball_ornaments.dmi	reviewed	20	0	0	20	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 20 skip
 icons/obj/barber.dmi	reviewed	4	1	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	barber_scissors -> Objects/Tools/scissors.rsi/icon (PORTED; replaces red-cross trauma-shear art); pocket_mirror/broke/comb no counterpart
 icons/obj/barricade.dmi	reviewed	4	1	1	2	8f05182163946c4133aa829e5e4ea96c1abc3d37	barricade(4-dir) PORTED -> barricades.rsi/barricade_directional (West frame updated from vg13; S/N/E identical); agent's barricade->barricade was a dir-count error, corrected to barricade_directional; barricade_full no-op; block/kit no counterpart
-icons/obj/barsigns.dmi	unreviewed	86					
-icons/obj/basketball.dmi	unreviewed	2					
-icons/obj/beretta.dmi	unreviewed	5					
-icons/obj/biggun.dmi	unreviewed	36					
-icons/obj/biogenerator.dmi	unreviewed	6					
-icons/obj/biomass.dmi	unreviewed	11					
-icons/obj/blacksmithing.dmi	unreviewed	3					
-icons/obj/blacksmithing/gladius.dmi	unreviewed	55					
-icons/obj/blacksmithing/hammer.dmi	unreviewed	55					
-icons/obj/blacksmithing/sabre.dmi	unreviewed	55					
-icons/obj/blacksmithing/scimitar.dmi	unreviewed	55					
-icons/obj/blacksmithing/shortsword.dmi	unreviewed	55					
+icons/obj/barsigns.dmi	in_progress	86	0	0	85	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 66 skip, 2 deferred(anim/multidir #228), 17 mismatch
+icons/obj/basketball.dmi	reviewed	2	1	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 1 ported, 0 no-op, 1 skip
+icons/obj/beretta.dmi	reviewed	5	0	0	5	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 5 skip
+icons/obj/biggun.dmi	reviewed	36	0	0	36	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 36 skip
+icons/obj/biogenerator.dmi	reviewed	6	0	0	6	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 6 skip
+icons/obj/biomass.dmi	reviewed	11	0	0	11	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 11 skip
+icons/obj/blacksmithing.dmi	reviewed	3	0	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 3 skip
+icons/obj/blacksmithing/gladius.dmi	reviewed	55	0	0	55	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 55 skip
+icons/obj/blacksmithing/hammer.dmi	reviewed	55	0	0	55	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 55 skip
+icons/obj/blacksmithing/sabre.dmi	reviewed	55	0	0	55	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 55 skip
+icons/obj/blacksmithing/scimitar.dmi	reviewed	55	0	0	55	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 55 skip
+icons/obj/blacksmithing/shortsword.dmi	reviewed	55	0	0	55	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 55 skip
 icons/obj/bloodpack.dmi	reviewed	6	1	1	4		bloodpack swapped tg->vg13; cut already vg13 (no-op); 4 dead legacy states; sha 8f05182
-icons/obj/bluespace_beacon.dmi	unreviewed	6					
-icons/obj/bodybag.dmi	unreviewed	10					
-icons/obj/bomberman.dmi	unreviewed	24					
-icons/obj/boomerang.dmi	unreviewed	14					
-icons/obj/borg_items.dmi	unreviewed	1					
-icons/obj/bottleflip.dmi	unreviewed	40					
+icons/obj/bluespace_beacon.dmi	reviewed	6	0	0	6	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 6 skip
+icons/obj/bodybag.dmi	reviewed	10	2	0	8	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 2 ported, 0 no-op, 8 skip
+icons/obj/bomberman.dmi	reviewed	24	0	0	24	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 24 skip
+icons/obj/boomerang.dmi	reviewed	14	0	0	14	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 14 skip
+icons/obj/borg_items.dmi	reviewed	1	0	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 1 skip
+icons/obj/bottleflip.dmi	reviewed	40	0	0	40	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 40 skip
 icons/obj/breathalyzer.dmi	reviewed	3	0	0	3		no breathalyzer device in vg14; sha 8f05182
 icons/obj/bricksock.dmi	unreviewed	0					
-icons/obj/bureaucracy.dmi	unreviewed	110					
-icons/obj/bus.dmi	unreviewed	10					
-icons/obj/butchering_products.dmi	unreviewed	23					
-icons/obj/butterfly.dmi	unreviewed	14					
-icons/obj/cafe.dmi	unreviewed	44					
+icons/obj/bureaucracy.dmi	in_progress	110	23	48	39	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 23 ported, 48 no-op, 35 skip, 4 mismatch
+icons/obj/bus.dmi	reviewed	10	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 10 skip
+icons/obj/butchering_products.dmi	reviewed	23	2	5	16	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 2 ported, 5 no-op, 16 skip
+icons/obj/butterfly.dmi	reviewed	14	0	0	14	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 14 skip
+icons/obj/cafe.dmi	reviewed	44	1	1	42	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 1 ported, 1 no-op, 42 skip
 icons/obj/cage.dmi	reviewed	4	0	0	4	8f05182163946c4133aa829e5e4ea96c1abc3d37	no mob cage in vg14
-icons/obj/camera_buttons.dmi	unreviewed	7					
-icons/obj/candle.dmi	unreviewed	42					
-icons/obj/candybucket.dmi	unreviewed	3					
-icons/obj/candymachine.dmi	unreviewed	21					
-icons/obj/card.dmi	unreviewed	43					
-icons/obj/centcomm_stuff.dmi	unreviewed	21					
-icons/obj/chain.dmi	unreviewed	3					
-icons/obj/chemHandC.dmi	unreviewed	21					
-icons/obj/chemical.dmi	unreviewed	169					
+icons/obj/camera_buttons.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 7 skip
+icons/obj/candle.dmi	reviewed	42	0	0	42	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 42 skip
+icons/obj/candybucket.dmi	reviewed	3	2	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 2 ported, 0 no-op, 1 skip
+icons/obj/candymachine.dmi	reviewed	21	0	0	21	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 21 skip
+icons/obj/card.dmi	reviewed	43	5	0	38	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 5 ported, 0 no-op, 38 skip
+icons/obj/centcomm_stuff.dmi	reviewed	21	0	0	21	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 21 skip
+icons/obj/chain.dmi	reviewed	3	0	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 3 skip
+icons/obj/chemHandC.dmi	reviewed	21	0	0	21	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 21 skip
+icons/obj/chemical.dmi	in_progress	169	48	17	104	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 48 ported, 17 no-op, 99 skip, 2 deferred(anim/multidir #228), 3 mismatch
 icons/obj/chemopack.dmi	reviewed	3	0	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	dead legacy (commented-out) chemo pack, no counterpart
-icons/obj/chempackfillings.dmi	unreviewed	28					
-icons/obj/chempuff.dmi	unreviewed	1					
-icons/obj/christmas.dmi	unreviewed	14					
-icons/obj/cigarettes.dmi	unreviewed	90					
+icons/obj/chempackfillings.dmi	reviewed	28	0	0	28	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 28 skip
+icons/obj/chempuff.dmi	reviewed	1	0	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 1 skip
+icons/obj/christmas.dmi	reviewed	14	0	0	14	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 14 skip
+icons/obj/cigarettes.dmi	in_progress	90	4	0	86	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 4 ported, 0 no-op, 85 skip, 1 mismatch
 icons/obj/cloning.dmi	reviewed	4	0	4	0	8f05182163946c4133aa829e5e4ea96c1abc3d37	pod_0 + pod_1/pod_g/pod_e all frame-by-frame NO-OP (vg14 tg-port already matches vg13; PNG layouts differ 64x64 vs 128x32 but frames identical) - frame-aware compare validated
-icons/obj/closet.dmi	unreviewed	274					
-icons/obj/clothes_making.dmi	unreviewed	18					
-icons/obj/clothing/accessories.dmi	unreviewed	74					
-icons/obj/clothing/accessory_overlays.dmi	unreviewed	85					
-icons/obj/clothing/assistant.dmi	unreviewed	13					
-icons/obj/clothing/belts.dmi	unreviewed	27					
-icons/obj/clothing/capes.dmi	unreviewed	1					
-icons/obj/clothing/explosive_collar.dmi	unreviewed	2					
-icons/obj/clothing/glasses.dmi	unreviewed	48					
-icons/obj/clothing/gloves.dmi	unreviewed	56					
-icons/obj/clothing/hats.dmi	unreviewed	589					
-icons/obj/clothing/martian.dmi	unreviewed	2					
-icons/obj/clothing/masks.dmi	unreviewed	144					
-icons/obj/clothing/shoes.dmi	unreviewed	88					
-icons/obj/clothing/suits.dmi	unreviewed	457					
+icons/obj/closet.dmi	reviewed	274	27	4	242	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 27 ported, 4 no-op, 242 skip
+icons/obj/clothes_making.dmi	reviewed	18	0	0	18	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 18 skip
+icons/obj/clothing/accessories.dmi	reviewed	74	2	2	69	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 2 ported, 2 no-op, 69 skip
+icons/obj/clothing/accessory_overlays.dmi	reviewed	85	0	0	85	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 85 skip
+icons/obj/clothing/assistant.dmi	reviewed	13	0	0	13	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 13 skip
+icons/obj/clothing/belts.dmi	reviewed	27	6	1	20	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 6 ported, 1 no-op, 20 skip
+icons/obj/clothing/capes.dmi	reviewed	1	0	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 1 skip
+icons/obj/clothing/explosive_collar.dmi	reviewed	2	0	0	2	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 2 skip
+icons/obj/clothing/glasses.dmi	reviewed	48	4	9	35	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 4 ported, 9 no-op, 35 skip
+icons/obj/clothing/gloves.dmi	reviewed	56	4	7	45	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 4 ported, 7 no-op, 45 skip
+icons/obj/clothing/hats.dmi	in_progress	589	66	50	473	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 66 ported, 50 no-op, 472 skip, 1 mismatch
+icons/obj/clothing/martian.dmi	reviewed	2	0	0	2	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 2 skip
+icons/obj/clothing/masks.dmi	in_progress	144	5	22	117	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 5 ported, 22 no-op, 114 skip, 3 mismatch
+icons/obj/clothing/shoes.dmi	reviewed	88	8	13	67	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 8 ported, 13 no-op, 67 skip
+icons/obj/clothing/suits.dmi	in_progress	457	86	10	360	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 86 ported, 10 no-op, 359 skip, 1 mismatch
 icons/obj/clothing/uniforms.dmi	unreviewed	304					
-icons/obj/coatrack.dmi	unreviewed	52					
+icons/obj/coatrack.dmi	reviewed	52	0	0	52	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 52 skip
 icons/obj/coins.dmi	reviewed	16	0	5	11		5 already vg13 (no-op); 11 no vg14 home incl. rejected chocolate coin; sha 8f05182
 icons/obj/computer.dmi	unreviewed	243					
-icons/obj/condiment_overlays.dmi	unreviewed	26					
-icons/obj/cooking_machines.dmi	unreviewed	20					
-icons/obj/crayons.dmi	unreviewed	17					
+icons/obj/condiment_overlays.dmi	reviewed	26	0	0	26	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 26 skip
+icons/obj/cooking_machines.dmi	reviewed	20	0	0	20	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 20 skip
+icons/obj/crayons.dmi	reviewed	17	3	7	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 3 ported, 7 no-op, 7 skip
 icons/obj/cryobag.dmi	reviewed	5	0	0	5	8f05182163946c4133aa829e5e4ea96c1abc3d37	stasis bag absent in vg14 (distinct from the regular body bag)
-icons/obj/cryogenics.dmi	unreviewed	23					
-icons/obj/cryogenics3.dmi	unreviewed	14					
+icons/obj/cryogenics.dmi	reviewed	23	0	0	23	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 23 skip
+icons/obj/cryogenics3.dmi	in_progress	14	0	2	12	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 2 no-op, 11 skip, 1 deferred(anim/multidir #228)
 icons/obj/cuffs.dmi	unreviewed	68					
 icons/obj/cuffs_monkey.dmi	unreviewed	72					
 icons/obj/cult.dmi	unreviewed	91					

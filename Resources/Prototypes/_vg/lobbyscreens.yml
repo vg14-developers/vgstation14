@@ -1,0 +1,201 @@
+# /vg/ lobby screens ported from vg13 icons/splashworks/.
+# Random pool shown on the lobby; mirrors vg13's /turf/unsimulated/wall/splashscreen.
+# Event/seasonal screens (snowstation, viva) are pulled but intentionally NOT wired.
+
+- type: lobbyBackground
+  id: VgTitle1
+  background: /Textures/_vg/LobbyScreens/title1.webp
+  title: lobby-state-background-vgtitle1-title
+  artist: lobby-state-background-vgtitle1-artist
+
+- type: lobbyBackground
+  id: VgTitle2
+  background: /Textures/_vg/LobbyScreens/title2.webp
+  title: lobby-state-background-vgtitle2-title
+  artist: lobby-state-background-vgtitle2-artist
+
+- type: lobbyBackground
+  id: VgTitle3
+  background: /Textures/_vg/LobbyScreens/title3.webp
+  title: lobby-state-background-vgtitle3-title
+  artist: lobby-state-background-vgtitle3-artist
+
+- type: lobbyBackground
+  id: VgTitle4
+  background: /Textures/_vg/LobbyScreens/title4.webp
+  title: lobby-state-background-vgtitle4-title
+  artist: lobby-state-background-vgtitle4-artist
+
+- type: lobbyBackground
+  id: VgTitle5
+  background: /Textures/_vg/LobbyScreens/title5.webp
+  title: lobby-state-background-vgtitle5-title
+  artist: lobby-state-background-vgtitle5-artist
+
+- type: lobbyBackground
+  id: VgTitle6
+  background: /Textures/_vg/LobbyScreens/title6.webp
+  title: lobby-state-background-vgtitle6-title
+  artist: lobby-state-background-vgtitle6-artist
+
+- type: lobbyBackground
+  id: VgTitle7
+  background: /Textures/_vg/LobbyScreens/title7.webp
+  title: lobby-state-background-vgtitle7-title
+  artist: lobby-state-background-vgtitle7-artist
+
+- type: lobbyBackground
+  id: VgTitle8
+  background: /Textures/_vg/LobbyScreens/title8.webp
+  title: lobby-state-background-vgtitle8-title
+  artist: lobby-state-background-vgtitle8-artist
+
+- type: lobbyBackground
+  id: VgTitle9
+  background: /Textures/_vg/LobbyScreens/title9.webp
+  title: lobby-state-background-vgtitle9-title
+  artist: lobby-state-background-vgtitle9-artist
+
+- type: lobbyBackground
+  id: VgTitle10
+  background: /Textures/_vg/LobbyScreens/title10.webp
+  title: lobby-state-background-vgtitle10-title
+  artist: lobby-state-background-vgtitle10-artist
+
+- type: lobbyBackground
+  id: VgTitle11
+  background: /Textures/_vg/LobbyScreens/title11.webp
+  title: lobby-state-background-vgtitle11-title
+  artist: lobby-state-background-vgtitle11-artist
+
+- type: lobbyBackground
+  id: VgTitle12
+  background: /Textures/_vg/LobbyScreens/title12.webp
+  title: lobby-state-background-vgtitle12-title
+  artist: lobby-state-background-vgtitle12-artist
+
+- type: lobbyBackground
+  id: VgTitle13
+  background: /Textures/_vg/LobbyScreens/title13.webp
+  title: lobby-state-background-vgtitle13-title
+  artist: lobby-state-background-vgtitle13-artist
+
+- type: lobbyBackground
+  id: VgTitle14
+  background: /Textures/_vg/LobbyScreens/title14.webp
+  title: lobby-state-background-vgtitle14-title
+  artist: lobby-state-background-vgtitle14-artist
+
+- type: lobbyBackground
+  id: VgTitle15
+  background: /Textures/_vg/LobbyScreens/title15.webp
+  title: lobby-state-background-vgtitle15-title
+  artist: lobby-state-background-vgtitle15-artist
+
+- type: lobbyBackground
+  id: VgTitle16
+  background: /Textures/_vg/LobbyScreens/title16.webp
+  title: lobby-state-background-vgtitle16-title
+  artist: lobby-state-background-vgtitle16-artist
+
+- type: lobbyBackground
+  id: VgTitle17
+  background: /Textures/_vg/LobbyScreens/title17.webp
+  title: lobby-state-background-vgtitle17-title
+  artist: lobby-state-background-vgtitle17-artist
+
+- type: lobbyBackground
+  id: VgTitle18
+  background: /Textures/_vg/LobbyScreens/title18.webp
+  title: lobby-state-background-vgtitle18-title
+  artist: lobby-state-background-vgtitle18-artist
+
+- type: lobbyBackground
+  id: VgTitle19
+  background: /Textures/_vg/LobbyScreens/title19.webp
+  title: lobby-state-background-vgtitle19-title
+  artist: lobby-state-background-vgtitle19-artist
+
+- type: lobbyBackground
+  id: VgTitle20
+  background: /Textures/_vg/LobbyScreens/title20.webp
+  title: lobby-state-background-vgtitle20-title
+  artist: lobby-state-background-vgtitle20-artist
+
+- type: lobbyBackground
+  id: VgTitle21
+  background: /Textures/_vg/LobbyScreens/title21.webp
+  title: lobby-state-background-vgtitle21-title
+  artist: lobby-state-background-vgtitle21-artist
+
+- type: lobbyBackground
+  id: VgTitle22
+  background: /Textures/_vg/LobbyScreens/title22.webp
+  title: lobby-state-background-vgtitle22-title
+  artist: lobby-state-background-vgtitle22-artist
+
+- type: lobbyBackground
+  id: VgTitle23
+  background: /Textures/_vg/LobbyScreens/title23.webp
+  title: lobby-state-background-vgtitle23-title
+  artist: lobby-state-background-vgtitle23-artist
+
+- type: lobbyBackground
+  id: VgTitleContest1
+  background: /Textures/_vg/LobbyScreens/title-contest1.webp
+  title: lobby-state-background-vgtitlecontest1-title
+  artist: lobby-state-background-vgtitlecontest1-artist
+
+- type: lobbyBackground
+  id: VgTitleContest2
+  background: /Textures/_vg/LobbyScreens/title-contest2.webp
+  title: lobby-state-background-vgtitlecontest2-title
+  artist: lobby-state-background-vgtitlecontest2-artist
+
+- type: lobbyBackground
+  id: VgTitleContest3
+  background: /Textures/_vg/LobbyScreens/title-contest3.webp
+  title: lobby-state-background-vgtitlecontest3-title
+  artist: lobby-state-background-vgtitlecontest3-artist
+
+- type: lobbyBackground
+  id: VgTitleContest4
+  background: /Textures/_vg/LobbyScreens/title-contest4.webp
+  title: lobby-state-background-vgtitlecontest4-title
+  artist: lobby-state-background-vgtitlecontest4-artist
+
+- type: lobbyBackground
+  id: VgTitleContest5
+  background: /Textures/_vg/LobbyScreens/title-contest5.webp
+  title: lobby-state-background-vgtitlecontest5-title
+  artist: lobby-state-background-vgtitlecontest5-artist
+
+- type: lobbyBackground
+  id: VgTitleContest6
+  background: /Textures/_vg/LobbyScreens/title-contest6.webp
+  title: lobby-state-background-vgtitlecontest6-title
+  artist: lobby-state-background-vgtitlecontest6-artist
+
+- type: lobbyBackground
+  id: VgTitleContest7
+  background: /Textures/_vg/LobbyScreens/title-contest7.webp
+  title: lobby-state-background-vgtitlecontest7-title
+  artist: lobby-state-background-vgtitlecontest7-artist
+
+- type: lobbyBackground
+  id: VgTitleContest8
+  background: /Textures/_vg/LobbyScreens/title-contest8.webp
+  title: lobby-state-background-vgtitlecontest8-title
+  artist: lobby-state-background-vgtitlecontest8-artist
+
+- type: lobbyBackground
+  id: VgTitleContest9
+  background: /Textures/_vg/LobbyScreens/title-contest9.webp
+  title: lobby-state-background-vgtitlecontest9-title
+  artist: lobby-state-background-vgtitlecontest9-artist
+
+- type: lobbyBackground
+  id: VgTitleContest10
+  background: /Textures/_vg/LobbyScreens/title-contest10.webp
+  title: lobby-state-background-vgtitlecontest10-title
+  artist: lobby-state-background-vgtitlecontest10-artist

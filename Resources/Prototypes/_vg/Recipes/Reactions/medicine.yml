@@ -11,7 +11,6 @@
 #
 # Reaction temperatures (minTemp) are Kelvin in SS14, but the vg13 source
 # specifies them in Celsius, so each value is converted: K = round(C + 273.15).
-# issue #34
 
 - type: reaction
   id: Albuterol
@@ -34,7 +33,6 @@
       amount: 1
   products:
     Alkysine: 2
-  minTemp: 313 # 40 C
 
 - type: reaction
   id: Alkycosine
@@ -47,6 +45,7 @@
       amount: 1
   products:
     Alkycosine: 4
+  minTemp: 313 # 40 C
 
 - type: reaction
   id: Citalopram
@@ -124,6 +123,18 @@
     Imidazoline: 2
 
 - type: reaction
+  id: Inacusiate
+  reactants:
+    Water:
+      amount: 1
+    Carbon:
+      amount: 1
+    Dylovene:
+      amount: 1
+  products:
+    Inacusiate: 3
+
+- type: reaction
   id: Lithotorcrazine
   reactants:
     Lithium:
@@ -164,7 +175,7 @@
     Spaceacillin:
       amount: 5
     Fluorine:
-      amount: 1
+      amount: 5
   products:
     Nanofloxacin: 2.5
 

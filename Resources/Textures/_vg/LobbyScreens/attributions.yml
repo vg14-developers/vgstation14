@@ -1,0 +1,14 @@
+# vgstation13 assets are licensed CC-BY-SA-3.0 ("Assets, including icons and
+# sounds, are licensed under CC BY-SA 3.0 unless specified otherwise." -- vg13 README).
+# Ported from vgstation13 icons/splashworks (and splashworks_alt for the event screens).
+
+- files: ["title1.webp", "title2.webp", "title3.webp", "title4.webp", "title5.webp", "title6.webp", "title7.webp", "title8.webp", "title9.webp", "title10.webp", "title11.webp", "title12.webp", "title13.webp", "title14.webp", "title15.webp", "title16.webp", "title17.webp", "title18.webp", "title19.webp", "title20.webp", "title21.webp", "title22.webp", "title23.webp", "title-contest1.webp", "title-contest2.webp", "title-contest3.webp", "title-contest4.webp", "title-contest5.webp", "title-contest6.webp", "title-contest7.webp", "title-contest8.webp", "title-contest9.webp", "title-contest10.webp"]
+  license: "CC-BY-SA-3.0"
+  copyright: "vgstation13 contributors"
+  source: "https://github.com/vgstation-coders/vgstation13"
+
+- files: ["snowstation.webp", "viva.webp"]
+  license: "CC-BY-SA-3.0"
+  copyright: "vgstation13 contributors"
+  source: "https://github.com/vgstation-coders/vgstation13"
+  # event/seasonal screens -- pulled but not in the lobby rotation

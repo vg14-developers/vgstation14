@@ -438,3 +438,17 @@ path Resources/Textures/Structures/Storage/closet.rsi/sec_open.png              
 path Resources/Textures/Structures/Storage/closet.rsi/warden.png                                # vg13 icon port (wave 1)
 path Resources/Textures/Structures/Storage/closet.rsi/warden_open.png                           # vg13 icon port (wave 1)
 path Resources/Textures/Structures/Storage/closet.rsi/welded.png                                # vg13 icon port (wave 1)
+
+# /vg/ lobby branding — the fork ships only /vg/ lobby screens (vg13 icons/splashworks)
+# and title music (vg13 sound/music/login). Upstream's lobby screens, tracks, and their
+# wiring stay out; the _vg/ assets are the only lobby art and the playlist is title2/title3.
+# The globs also drop any *future* upstream lobby screen/track on sync — intended fork policy.
+glob Resources/Textures/LobbyScreens/*.webp                                  # only /vg/ lobby screens
+glob Resources/Textures/LobbyScreens/*.webp.yml                              # only /vg/ lobby screens
+path Resources/Textures/LobbyScreens/attributions.yml                        # deleted: upstream screen credits
+path Resources/Prototypes/lobbyscreens.yml                                   # deleted: upstream screen protos
+path Resources/Locale/en-US/lobby/lobby-state-background.ftl                 # deleted: upstream screen loc
+path Resources/Prototypes/SoundCollections/lobby.yml                         # /vg/ lobby music playlist
+glob Resources/Audio/Lobby/*.ogg                                             # only /vg/ title tracks
+path Resources/Audio/Lobby/attributions.yml                                  # /vg/ lobby music credits
+path Resources/Audio/Lobby/flip-flap.txt                                     # deleted: removed-track license note

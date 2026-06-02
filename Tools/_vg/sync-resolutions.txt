@@ -99,3 +99,13 @@ path Resources/Prototypes/Roles/Jobs/Security/warden.yml                    # ro
 # GameMap prototype defs (station pool, job slots) live under Resources/Prototypes/Maps/ and
 # still follow upstream — the fork does not diverge there.
 glob Resources/Maps/*.yml                                                   # fork curates its own maps (recursive)
+
+# vg13 -> vg14 icon port — the fork replaces specific RSI *sprites* with their vgstation13
+# counterparts (CC-BY-SA-3.0, attributed in each RSI's meta.json). Always keep our PNG on
+# sync; a redrawn upstream sprite must not clobber the deliberate vg13 art. The companion
+# meta.json files are intentionally NOT listed: they get the default snapshot+ours+flag
+# treatment so a human reconciles any upstream meta change with our attribution line instead
+# of silently dropping either side. Process + full ledger: docs/vg/icon-port/.
+path Resources/Textures/Objects/Specific/Medical/medical.rsi/bloodpack.png   # vg13 bloodpack
+path Resources/Textures/Objects/Tools/scissors.rsi/icon.png                  # vg13 barber scissors
+path Resources/Textures/Structures/barricades.rsi/barricade_directional.png  # vg13 west-facing barricade

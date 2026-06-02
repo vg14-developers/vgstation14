@@ -48,7 +48,8 @@
       "description": "One row per vgstation13 /atom/ subtype the Parity agent has walked.",
       "items": {
         "allOf": [
-          { "$ref": "#/$defs/wont_port_requires_notes" }
+          { "$ref": "#/$defs/wont_port_requires_notes" },
+          { "$ref": "#/$defs/complete_requires_behaviors_resolved" }
         ],
         "type": "object",
         "required": ["vg13_path", "status"],
@@ -83,6 +84,30 @@
                   "description": "Component or system that implements the behavior. Null if missing."
                 },
                 "status": { "$ref": "#/$defs/status" },
+                "values": {
+                  "type": "array",
+                  "description": "Concrete constants that define this behavior — the exact magnitudes an acceptance criterion must assert (overdose caps, transfer rates, thresholds, volumes, temperatures, delays). Recording them here is what stops a port defaulting to a plausible-but-wrong magic number. Capture the value AS WRITTEN in vg13, with its unit, so the implementer converts it deliberately (see the BYOND→SS14 unit table in work-item.md).",
+                  "items": {
+                    "type": "object",
+                    "required": ["name", "vg13_value", "vg13_ref"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "What the constant controls, e.g. overdose_cap, transfer_rate, required_temp."
+                      },
+                      "vg13_value": {
+                        "type": "string",
+                        "description": "Value AND unit exactly as vg13 defines it, e.g. '20u', '12u/tick', '40 C (T0C+40)', '2 s'."
+                      },
+                      "vg13_ref": {
+                        "type": "string",
+                        "description": "path.dm:line the value is read from."
+                      },
+                      "notes": { "type": "string" }
+                    }
+                  }
+                },
                 "notes": { "type": "string" }
               }
             }
@@ -107,6 +132,17 @@
       "then": {
         "required": ["notes"],
         "properties": { "notes": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "complete_requires_behaviors_resolved": {
+      "description": "An entity row may be status:complete only if every enumerated behavior is itself complete or wont_port — no behavior left missing or partial. This stops `complete` from overstating parity when the row has known-unported behaviors. Reachability (the entity is obtainable/triggerable in a normal round) is the second half of the `complete` bar and is a /parity judgement call, not schema-expressible — see docs/vg/agents/parity.md.",
+      "if": { "properties": { "status": { "const": "complete" } }, "required": ["status"] },
+      "then": {
+        "properties": {
+          "behaviors": {
+            "items": { "properties": { "status": { "enum": ["complete", "wont_port"] } } }
+          }
+        }
       }
     }
   }

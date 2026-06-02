@@ -18,11 +18,12 @@ For each issue:
 
 1. Research the feature using the ss13 MCP server (`mcp__ss13__*` tools) —
    `read_file`/`search_files` for vg13 source, `get_type`/`find_proc` for DM
-   structure, `wiki_search`/`wiki_read` for ss13.moe pages, and
-   `list_dmi_states`/`convert_dmi` if the spec needs sprite references. Call
-   `snapshot_info` once and cite `vg13_sha` in the spec comment. Generic
-   WebFetch/WebSearch is not available — everything the agent needs is on
-   the MCP server.
+   structure, and `list_dmi_states`/`convert_dmi` if the spec needs sprite
+   references. Call `snapshot_info` once and cite `vg13_sha` in the spec
+   comment. The vg13 `.dm` source on the MCP server is the sole authority for
+   behaviour (§ Source precedence); the ss13.moe wiki is prior-art / visual
+   reference only and is not MCP-served. Generic WebFetch/WebSearch is not
+   available — the behaviour the agent specs is on the MCP server.
 2. If the issue corresponds to a row in `docs/vg/parity/ledger.yml`, read
    that row for context (it usually contains `vg13_path`, `ss14_prototype`,
    and the `behaviors` list that defines what "done" means for the spec's
@@ -67,6 +68,22 @@ Every concrete value or behaviour the acceptance criteria depend on
 not enough for concrete values. The implementer copies these values straight
 from the citation, so an uncited or wrong number becomes a wrong
 implementation.
+
+## Source precedence — vg13 `.dm` is the only authority for behaviour
+
+The ss13.moe wiki and the dormant /vg/ SS14 forks (WizDen, 13.5) are reference
+material for **visual style and prior-art approach only**. They are NOT
+authoritative for the value or behaviour of any gate, rate, mechanic, message,
+or role list. When the wiki or a sibling-fork PR disagrees with the vg13 `.dm`,
+the `.dm` wins. If a behaviour or value cannot be found in vg13 `.dm` source,
+it is not specced — do not lift it from the wiki or a fork to fill the gap.
+
+This is not a stylistic preference: faithful-but-wrong ports trace directly to
+specs grounded off-source. The account-age gate was built on playtime hours
+because the spec mirrored a WizDen PR instead of vg13's day-based system; a
+"stations start clean" rationale was a bare wiki link that the actual map
+source contradicts. Ground every behaviour and value in `.dm`, and the
+implementer (who is required to refuse a wiki/fork-grounded issue) can proceed.
 
 If the issue is not backed by a ledger row, omit the **Parity ledger**
 section and note that fact in the spec body so the contributor can decide

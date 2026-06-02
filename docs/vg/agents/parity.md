@@ -24,11 +24,16 @@ extends the ledger:
 3. From that point, walk up to **`--limit N`** atoms (default 50). For each
    atom:
    - `get_type` / `list_subtypes` / `find_proc` / `find_var` via the ss13
-     MCP server to enumerate the game-meaningful procs and vars.
+     MCP server to enumerate the game-meaningful procs and vars, to the
+     **walk-depth standard** below — not just the headline interaction proc.
+   - Record the **concrete values** that define each behavior in the
+     behavior's `values[]` (see below). A behavior with magic numbers and no
+     `values[]` gives the Spec nothing to assert.
    - Compare against `_vg/` content in vgstation14 to set `status:`,
      `ss14_prototype:`, and per-behavior `ss14_component:` mappings.
-   - If the row exists, refresh `behaviors[]` without clobbering human
-     additions (`notes`, `wont_port` decisions, `sub_issue` numbers).
+   - If the row exists, refresh `behaviors[]` and `values[]` without
+     clobbering human additions (`notes`, `wont_port` decisions,
+     `sub_issue` numbers).
 4. Bump `vg13_sha` and `last_scan` on the ledger when the batch finishes.
 5. For each row that the batch left as `status: missing` or `partial` with
    no `sub_issue:`, draft a PR-sized GitHub issue (template below).
@@ -41,15 +46,67 @@ choose which content domain to cover next; the ledger advances A→Z, and
 the bucketing in `COVERAGE.md` falls out naturally from each atom's
 top-level branch (`/obj/`, `/mob/`, `/turf/`, `/area/`).
 
+## Walk depth — enumerate the whole atom, not the headline proc
+
+The ledger's `behaviors[]` is the definition of "done" that flows into every
+Spec and acceptance criterion. A thin row caps the port at partial before any
+code is written, so under-enumeration is the single biggest upstream cause of
+incomplete ports. For each atom, the walk must reach past the primary
+interaction proc and include, where present:
+
+- behaviors inherited from **parent types** (walk the `parent_type` chain;
+  game-meaningful procs/vars often live on the parent, not the leaf);
+- the **upgrade / `RefreshParts` / component-parts** path and any
+  tier-gated capability it unlocks;
+- **`emag_act`**, **`emp_act`**, and other sabotage/failure paths;
+- **destruction / `ex_act` / expel / spill** behavior;
+- typed **subtypes** that are distinct content (e.g. the 11 blood-pack
+  variants), not just the base type;
+- every **`attackby` / interaction branch** (syringe, wrench, cable, etc.).
+
+Engine plumbing (`Bump`, `Crossed`, empty stubs) is not game-meaningful — do
+not pad the list with it. The bar is "does this change what a player observes
+or can do?"
+
+## Concrete values
+
+Every behavior whose correctness depends on a number must record that number
+in its `values[]`: the vg13 value **with its unit**, the `path.dm:line`, and a
+short name. These are the magnitudes the Spec's acceptance criteria assert and
+the implementer copies (after unit conversion). Examples: a sleeper's `20u`
+overdose cap, an IV drip's `12u/tick` transfer rate, a reaction's `T0C+40`
+required temperature. The schema cannot mark a row done correctly if the
+numbers that define it are not captured.
+
+## Definition of `complete`
+
+A row may be `status: complete` **only if both**:
+
+1. **Behavior coverage** — every enumerated behavior is itself `complete` or
+   `wont_port` (with a reason in `notes`). Any behavior left `missing` or
+   `partial` caps the entity row at `partial`. (Schema-enforced; see
+   `complete_requires_behaviors_resolved` in `schema.json`.)
+2. **Reachability** — the content is obtainable or triggerable in a normal
+   round (constructible, lathe-printable, map-spawned, vendor-stocked, or a
+   playable role — as vg13 makes it). Content that exists in prototypes but
+   no player can obtain or trigger (admin-spawn-only where vg13 was not,
+   a reaction with an unobtainable reactant) is **`partial`**, not
+   `complete`, with the reachability gap named in `notes`. Reachability is a
+   judgement call and is not schema-expressible.
+
+When a previously-shipped row was written before this standard (e.g. Sleeper,
+BloodPack, ChemMaster), re-walk it to backfill missing behaviors and
+`values[]` and re-evaluate its status against this definition.
+
 ## Inputs
 
-- The ss13 MCP server (`mcp__ss13__*` tools). All vg13 source, asset,
-  wiki, and DM-index access goes through this server. The agent must NOT
-  use generic WebFetch/WebSearch.
+- The ss13 MCP server (`mcp__ss13__*` tools). All vg13 source, asset, and
+  DM-index access goes through this server. The agent must NOT use generic
+  WebFetch/WebSearch. The ss13.moe wiki is not MCP-served — the `.dm` source
+  is the authority for behaviour.
   - Source: `read_file`, `list_dir`, `search_files`.
   - DM index: `get_type`, `list_subtypes`, `find_proc`, `find_var`,
     `path_lookup`.
-  - Wiki: `wiki_search`, `wiki_read`.
   - Snapshot: call `snapshot_info` once per session and cite the returned
     `vg13_sha` in every ledger update and proposed issue.
 - vgstation14's current `_vg/` content (filesystem reads on this repo) —

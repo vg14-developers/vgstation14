@@ -18,8 +18,8 @@ folders, touching zero upstream files:
 - C# namespaces: `Content.Shared._vg.*`, `Content.Server._vg.*`, etc.
 
 Process docs under `docs/vg/` and `docs/superpowers/` are also additive zones,
-as are the fork-only files `AGENTS.md`, `CLAUDE.md`, `.claude/`, and any
-`.github/workflows/vg-*.yml`.
+as are the fork-only files `AGENTS.md`, `CLAUDE.md`, `.claude/`, `Tools/_vg/`,
+and any `.github/workflows/vg-*.yml`.
 
 ## Editing an upstream file
 

@@ -80,6 +80,48 @@ feature:
   (Einstein Engines-based). When their issues or PRs cover the same feature,
   cite them in a "prior art" body section.
 
+### Port the whole feature, invent nothing
+
+Faithful parity is the project's purpose, and it fails in two opposite
+directions — both of which the merged PRs hit repeatedly:
+
+- **Under-porting** — reproducing the headline behaviour and silently dropping
+  the rest of the atom (a sleeper's whole upgrade-tier system, an IV drip's
+  species gate and dismantle, most of a maintenance pill's reagent table).
+- **Over-porting** — adding UI, mechanics, values, or flavour vg13 never had,
+  sometimes narrated as parity with a fabricated citation (a non-existent
+  `/powered/pump` subtype, a hole-punch attributed to an `afterattack` that
+  does the opposite).
+
+The rules that hold the line:
+
+- **Source precedence.** vg13 `.dm` is the sole authority for behaviour and
+  values. The ss13.moe wiki and the dormant /vg/ SS14 forks (WizDen, 13.5)
+  inform visual style and prior-art approach only; when they disagree with the
+  `.dm`, the `.dm` wins. A behaviour you cannot find in `.dm` is not parity.
+- **Cite every parity claim.** Every behaviour, value, and UI element a PR
+  presents as parity carries the `path.dm:line` it came from; uncited behaviour
+  is treated as invention and must be dropped or relabelled an intentional
+  divergence.
+- **Convert units.** vg13 numbers are in BYOND units (Celsius temperatures, a
+  2-second machine tick, decisecond delays); copying a raw number without
+  converting silently changes behaviour, and a gate must land on the *same*
+  reaction/proc vg13 gates (the live Alkysine/Alkycosine inversion is exactly
+  this).
+- **Reachability over admin-spawn.** A port a player cannot obtain in a normal
+  round (no recipe/lathe/map spawn where vg13 had one) is a descope, not done.
+- **Confirm scope; file issues for the rest.** What a PR will and won't port is
+  confirmed with the maintainer before the PR opens, not assumed. Every
+  out-of-scope item — a deferred ledger behaviour, an adjacent bug the work
+  surfaced — gets its own tracking issue, cited in the PR body as
+  `deferred (#123)`. A deferral with no issue is a silent gap, not a scope
+  decision.
+
+The full mechanics live in `docs/vg/agents/work-item.md` (§ Porting fidelity,
+§ Required PR-body artifacts), `docs/vg/agents/spec.md` (§ Source precedence),
+`docs/vg/agents/parity.md` (walk depth + the `complete` bar), and
+`docs/vg/agents/reviewer.md` (review checklist).
+
 ### Parity issues require vg13 source citations
 
 Every issue filed under the `parity` or `needs-spec` label must include a
@@ -211,8 +253,9 @@ Iterating on a failing test is the main time sink — keep the loop cheap:
   identifiers in `_vg/` content; block dev-process meta-comments in
   `.cs`/`.yml`/`.yaml`/`.xaml` source (`no_dev_meta_comments.py`, see
   "No dev-process meta-comments in code" above); and check parity/`needs-spec`
-  issues for a vg13 source citation at `gh issue create` time. Parity-file
-  ownership (above) is convention, not hook-gated.
+  issues for a vg13 source citation at `gh issue create` time
+  (`require_vg13_source.py`). Parity-file ownership (above) is convention, not
+  hook-gated.
 
 ## Parity files ownership
 

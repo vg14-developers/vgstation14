@@ -35,7 +35,7 @@ entities:
   - vg13_path: /area
     ss14_prototype: null
     status: partial
-    sub_issue: null
+    sub_issue: 116
     notes: |
       The /area base type has power-management procs (powered, power_change,
       use_power, addStaticPower), fire-alert procs (firealert, CloseFirelocks),
@@ -76,7 +76,7 @@ entities:
   - vg13_path: /obj/item/weapon/reagent_containers/glass/beaker
     ss14_prototype: Beaker
     status: partial
-    sub_issue: null
+    sub_issue: 147
     notes: |
       Core beaker exists. vg13 throw_impact splashes reagents on target mob -
       SS14 DamageOnLand/SpillBehavior spills on tile but does not apply
@@ -233,11 +233,14 @@ entities:
   - vg13_path: /obj/machinery/chem_master
     ss14_prototype: ChemMaster
     status: partial
-    sub_issue: null
+    sub_issue: 149
     notes: |
       ChemMaster exists. Pill creation (single + bottle) covered.
       vg13 create_patch (patch-printing sub-mode) has no SS14 equivalent.
       Slurpmode (large container draining) not verified.
+      PM 2026-06-01: linked sub_issue (CondiMaster condiment-packet variant)
+      closed COMPLETED 2026-05-26; the condi-output variant shipped, but
+      create_patch remains missing. Entity stays partial; pending /parity re-verify.
     behaviors:
       - vg13_proc: /obj/machinery/chem_master/proc/transfer_to_buffer
         ss14_component: ChemMasterComponent
@@ -257,12 +260,15 @@ entities:
   - vg13_path: /obj/machinery/chem_dispenser
     ss14_prototype: ChemDispenser
     status: partial
-    sub_issue: null
+    sub_issue: 148
     notes: |
       ChemDispenser/ChemDispenserEmpty exist. vg13 has energy-based dispense
       rationing (energy/max_energy/rechargerate) and slime_act (slime extract
       unlock of custom reagents) - neither present in SS14 version.
       SS14 uses jug-based storage instead of energy-limited dispensing.
+      PM 2026-06-01: linked sub_issue (energy system + emag unlock) closed
+      COMPLETED 2026-05-26; recharge/emag now covered, slime_act still missing.
+      Per-behavior status pending /parity re-verify; entity stays partial.
     behaviors:
       - vg13_proc: /obj/machinery/chem_dispenser/proc/dispense_reagent
         ss14_component: ReagentDispenserComponent
@@ -310,12 +316,14 @@ entities:
   - vg13_path: /obj/machinery/iv_drip
     ss14_prototype: null
     status: missing
-    sub_issue: null
+    sub_issue: 144
     notes: |
       IV drip in vg13 is a portable machine that attaches to a mob and
       slowly transfers reagents from a connected container. No SS14 equivalent.
       Blocks bedside IV administration gameplay. Depends on blood pack
       (reagent container) also being ported.
+      PM 2026-06-01: linked sub_issue closed COMPLETED 2026-05-27; entity shipped.
+      Status pending /parity re-verify (expect missing -> complete).
     behaviors:
       - vg13_proc: /obj/machinery/iv_drip/proc/process
         ss14_component: null
@@ -332,11 +340,14 @@ entities:
   - vg13_path: /obj/machinery/biogenerator
     ss14_prototype: null
     status: missing
-    sub_issue: null
+    sub_issue: 146
     notes: |
       Biogenerator converts biomass (food/plants inserted) into points that
       can be redeemed for leather, cloth, and other organic products. No SS14
       equivalent. Important for hydroponics/self-sufficiency gameplay loop.
+      PM 2026-06-01: linked sub_issue closed COMPLETED 2026-05-27; entity
+      shipped (leather/storage recipe pack), leather-recipe follow-ups remain.
+      Status pending /parity re-verify (expect missing -> complete/partial).
     behaviors:
       - vg13_proc: /obj/machinery/biogenerator/proc/activate
         ss14_component: null
@@ -378,12 +389,14 @@ entities:
   - vg13_path: /obj/machinery/sleeper
     ss14_prototype: null
     status: missing
-    sub_issue: null
+    sub_issue: 145
     notes: |
       vg13 sleeper is a powered pod that injects a selected pharmaceutical
       (inaprovaline, bicaridine, etc.) to its occupant via UI. It also has
       plugin slots for upgrades. SS14 StasisBed covers stasis but does NOT
       inject drugs. No SS14 Sleeper equivalent exists.
+      PM 2026-06-01: linked sub_issue closed COMPLETED 2026-05-28; entity shipped.
+      Status pending /parity re-verify (expect missing -> complete).
     behaviors:
       - vg13_proc: /obj/machinery/sleeper/proc/inject_chemical
         ss14_component: null
@@ -429,14 +442,16 @@ entities:
 
   - vg13_path: /obj/machinery/cryopod
     ss14_prototype: CryoPod
-    status: partial
+    status: wont_port
     sub_issue: null
     notes: |
       vg13 cryopod is an ancient pod that thaws an NPC with a randomized
       role. SS14 CryoPod is a full cryo-sleep pod for players to exit the
       round. Semantically very different. The vg13 NPC-spawner use case is
-      not needed for parity; the player cryo-exit use case is covered.
-      Marking partial as the role-assignment mechanic is vg13-unique.
+      not needed for parity; the player cryo-exit use case is already covered
+      upstream. wont_port reason: the NPC-spawner / random role-assignment
+      mechanic is vg13-unique and out of scope; excluded from the coverage
+      denominator. (PM 2026-06-01)
 
   # --- Living mobs ---
   - vg13_path: /mob/living
@@ -577,7 +592,7 @@ entities:
       - vg13_proc: /obj/structure/reagent_dispensers/brewerybeerkeg/proc/makerandomkeg
         ss14_component: null
         status: missing
-      - vg13_path: /obj/structure/reagent_dispensers/brewerybeerkeg/contraband
+      - vg13_proc: /obj/structure/reagent_dispensers/brewerybeerkeg/contraband
         ss14_component: null
         status: missing
         notes: Variant with dangerchance=10, goodchance=65. Mining-loot rarity.

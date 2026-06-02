@@ -35,7 +35,7 @@ systems  ████████████░░░░░░░░░░░�
 
 ## Recency
 
-Last `/parity` batch: **2026-05-26** (6 day(s) ago, 🟢 fresh). Areas are fresh ≤30d, aging ≤90d, stale beyond. A stale ledger is the signal to run `/parity` again.
+Last `/parity` batch: **2026-06-01** (0 day(s) ago, 🟢 fresh). Areas are fresh ≤30d, aging ≤90d, stale beyond. A stale ledger is the signal to run `/parity` again.
 
 
 ## Top gaps
@@ -45,10 +45,13 @@ Entities with the most missing or partial behaviors — useful as PR-sized start
 | Class | vg13 path | Missing behaviors |
 |-------|-----------|------------------:|
 | obj | `/obj/structure/reagent_dispensers` | 6 |
+| mob | `/mob/living/carbon` | 5 |
 | obj | `/obj/machinery/sleeper` | 4 |
 | mob | `/mob/living` | 4 |
 | mob | `/mob/living/carbon/human` | 4 |
 | obj | `/obj/machinery/chem_dispenser` | 3 |
 | obj | `/obj/machinery/iv_drip` | 3 |
 | obj | `/obj/machinery/biogenerator` | 3 |
+| mob | `/mob/living/carbon/alien` | 3 |
 | area | `/area` | 2 |
+| mob | `/mob/dead/observer` | 2 |

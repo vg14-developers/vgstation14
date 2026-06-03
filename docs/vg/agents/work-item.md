@@ -18,7 +18,11 @@ This agent opens a **ready** PR autonomously — no human approval of the diff o
 PR text, and never a draft (draft blocks CI in this repo). The human gate is
 **merge**: you **never** run `gh pr merge` (or merge via the API). You leave the
 PR open, green, and review-ready for a human to merge. Everything up to that
-point is yours to do without asking.
+point is yours to do without asking — **except scope decisions.** Deciding to
+defer a behaviour, mark it `wont-port`, call it out of scope, or file a ticket
+is *not* yours to make: you surface every un-shipped behaviour as an undecided
+candidate and the human (through the orchestrator) rules on each one. See
+**§ Surface scope candidates; the human decides**.
 
 ## Process
 
@@ -75,8 +79,8 @@ point is yours to do without asking.
    (`Closes #<issue#>`), and the correct tier label. The body must contain the
    artifacts in **§ Required PR-body artifacts**: the unit-conversion ledger (if
    any numeric constant was ported), the upstream-edit pre-flight (if any file
-   outside `_vg/` was touched), and the deferred / out-of-scope list
-   (§ Record scope; defer the rest). Create the PR with:
+   outside `_vg/` was touched), and the undecided scope-candidate list
+   (§ Surface scope candidates; the human decides). Create the PR with:
    ```
    gh pr create --repo vg14-developers/vgstation14   # no --draft
    ```
@@ -133,20 +137,21 @@ confirmed — fabricated citations (a non-existent `/powered/pump`, an
 
 Work from the behaviour set defined in the cited vg13 type — open it live via
 the ss13 MCP and enumerate the game-meaningful procs/vars on it (and its
-relevant parents). Every behaviour is shipped, `deferred (#issue)` to a filed
-issue, or intentionally `wont-port` with a reason. A behaviour that is neither
-shipped nor accounted for is a silent gap, and a reviewer treats it as a
-blocker. The cited type's behaviour set is the finite list this is checked
-against — scope it to what the issue cites, not an open-ended re-enumeration of
-the entire inheritance chain.
+relevant parents). Every behaviour is either **shipped**, or **surfaced as an
+undecided scope candidate** for the human to rule on (§ Surface scope
+candidates) — you never self-classify one as `deferred` or `wont-port`. A
+behaviour that is neither shipped nor surfaced is a silent gap, and a reviewer
+treats it as a blocker. The cited type's behaviour set is the finite list this
+is checked against — scope it to what the issue cites, not an open-ended
+re-enumeration of the entire inheritance chain.
 
 ### Reachability and substitution
 
 - **Reachability.** State how a player obtains or encounters the feature in a
   normal round (construction recipe, lathe, map spawn, vendor, role). If vg13
   made it obtainable and your port is admin-spawn-only or has no recipe, that
-  is a descope — flag it and record it in the deferred list; do not present it
-  as done.
+  is a descope — do not present it as done; surface it as a scope candidate for
+  the human to rule on.
 - **Substitution.** Reusing an upstream entity/table, or swapping a
   reactant/ingredient, in place of porting the vg13 content is allowed **only**
   when the vg13 content depends on something not yet ported (a blocked
@@ -154,7 +159,7 @@ the entire inheritance chain.
   comment. A convenience swap that changes what the feature *is* (the
   StrangePill-for-maintenance-pill swap, a Silicate→Silicon reactant change, a
   playable race shipped as an idle critter) is not acceptable: port the vg13
-  content or record the dependency as a blocker in the deferred list.
+  content or surface the blocked dependency as a scope candidate for the human.
 
 ## Required PR-body artifacts
 
@@ -174,25 +179,34 @@ For every ported temperature, annotate the YAML with its Celsius source
 (`# <C> C`) and show both the Celsius source and the Kelvin result
 (`K = round(C + 273.15)`) in this table.
 
-### Record scope; defer the rest
+### Surface scope candidates; the human decides
 
-A port often surfaces adjacent work the PR will not do: a behaviour left for
-later, a sibling bug noticed in the same file, a missing prerequisite. None of
-it may be dropped silently. Because this flow is autonomous, you cannot confirm
-the scope split with a human mid-run — so record it instead of gating on it:
+A port often surfaces adjacent work the PR will not do on its own: a behaviour
+left for later, a sibling bug noticed in the same file, a missing prerequisite,
+a reachability descope, a forced substitution. **You do not get to decide what
+happens to any of it.** Deferring, marking `wont-port`, declaring something out
+of scope, or filing a ticket are all *scope decisions*, and every scope decision
+belongs to the human — routed through the orchestrator. Your job is to make the
+list complete, not to resolve it:
 
-1. List every item the PR does **not** address — each behaviour you are
-   deferring, plus any adjacent bug or behaviour the work uncovered — under a
-   **Deferred / out of scope** heading in the PR body, each carrying its
-   `path.dm:line` citation.
-2. The orchestrator surfaces this list in its final report so the human
-   reviewer sees the full scope split at merge time and can file follow-up
-   issues.
+1. List every item the PR does **not** fully implement — each behaviour from the
+   cited type you did not ship, plus any adjacent bug or behaviour the work
+   uncovered — under a **Scope candidates (undecided)** heading in the PR body,
+   each carrying its `path.dm:line` citation. Do **not** pre-label any of them
+   `deferred`, `wont-port`, or `out of scope`; they stay undecided until the
+   human rules.
+2. Hand this list to the orchestrator when you report the PR. The orchestrator
+   puts **every** item to the human, who chooses one of: **file a tracking
+   ticket**, **leave it unscoped** (recorded, no ticket), or **wrap it into this
+   PR** (you implement it now, on the same branch). The orchestrator tells you
+   which items to wrap; you implement those and re-run the build/test loop, and
+   it records the rest (ticket numbers, or "unscoped") in the PR body.
 
-Filing tracking issues is left to the human reviewer: the
-`require_vg13_source.py` hook gates `gh issue create`, so autonomous issue
-filing is impractical and noisy. The rule that survives is **no silent gaps** —
-everything out of scope is written down in the PR body.
+The rule that survives is **no silent gaps and no silent scope calls**: every
+behaviour you don't ship is surfaced as an undecided candidate, and the human —
+not you — decides its fate. When the human asks for a ticket, the orchestrator
+files it; each candidate already carries the `path.dm:line` the
+`require_vg13_source.py` hook needs.
 
 ### Upstream-edit pre-flight
 

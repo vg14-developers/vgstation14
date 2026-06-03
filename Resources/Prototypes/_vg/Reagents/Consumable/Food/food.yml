@@ -18,3 +18,78 @@
   physicalDesc: reagent-physical-desc-gloopy
   flavor: bitter
   color: "#6F884F"
+  metabolisms:
+    Bloodstream:
+      effects:
+      # vg13 switch(volume) band 1 to 20: prob(5) nausea message.
+      - !type:PopupMessage
+        type: Local
+        visualType: SmallCaution
+        messages: [ "reagent-effect-discount-dan-mild" ]
+        probability: 0.05
+        conditions:
+        - !type:ReagentCondition
+          reagent: DiscountDansSpecialSauce
+          min: 1
+          max: 20
+      # vg13 band 21 to 35: prob(10) stronger nausea message.
+      - !type:PopupMessage
+        type: Local
+        visualType: SmallCaution
+        messages: [ "reagent-effect-discount-dan-moderate" ]
+        probability: 0.1
+        conditions:
+        - !type:ReagentCondition
+          reagent: DiscountDansSpecialSauce
+          min: 21
+          max: 35
+      # vg13 band 21 to 35: prob(5) groan emote + adjustToxLoss(0.1)/tick.
+      - !type:PopupMessage
+        type: Pvs
+        visualType: SmallCaution
+        messages: [ "reagent-effect-discount-dan-groan" ]
+        probability: 0.05
+        conditions:
+        - !type:ReagentCondition
+          reagent: DiscountDansSpecialSauce
+          min: 21
+          max: 35
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 0.05 # vg13 adjustToxLoss(0.1)/2s-tick -> 0.05/s
+        probability: 0.05
+        conditions:
+        - !type:ReagentCondition
+          reagent: DiscountDansSpecialSauce
+          min: 21
+          max: 35
+      # vg13 band 36 to INFINITY: prob(10) grumble message.
+      - !type:PopupMessage
+        type: Local
+        visualType: SmallCaution
+        messages: [ "reagent-effect-discount-dan-severe" ]
+        probability: 0.1
+        conditions:
+        - !type:ReagentCondition
+          reagent: DiscountDansSpecialSauce
+          min: 36
+      # vg13 band 36 to INFINITY: prob(5) "wrong" message + adjustToxLoss(0.13)/tick.
+      - !type:PopupMessage
+        type: Local
+        visualType: SmallCaution
+        messages: [ "reagent-effect-discount-dan-wrong" ]
+        probability: 0.05
+        conditions:
+        - !type:ReagentCondition
+          reagent: DiscountDansSpecialSauce
+          min: 36
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 0.065 # vg13 adjustToxLoss(0.13)/2s-tick -> 0.065/s
+        probability: 0.05
+        conditions:
+        - !type:ReagentCondition
+          reagent: DiscountDansSpecialSauce
+          min: 36

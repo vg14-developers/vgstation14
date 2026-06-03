@@ -9,6 +9,19 @@
   physicalDesc: reagent-physical-desc-gloopy
   flavor: savory
   color: "#E7A568"
+  metabolisms:
+    Bloodstream:
+      effects:
+      # vg13: adjustToxLoss(-4 * REM) for Vox only (REM = 0.5 -> -2 tox/2s life
+      # tick -> -1 tox/s). Gated to the Vox metabolizer like the Oxygen Vox
+      # toxin effect in Reagents/gases.yml. // vg: chicken and gravy just go together.
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: -1 # vg13 adjustToxLoss(-4 * REM)=-2/2s-tick -> -1/s
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Vox ]
 
 - type: reagent
   id: DiscountDansSpecialSauce

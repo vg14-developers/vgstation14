@@ -220,7 +220,9 @@ public sealed partial class ApcSystem : EntitySystem
         if (_emag.CheckFlag(uid, EmagType.Interaction))
             return ApcChargeState.Emag;
 
-        if (battery.CurrentStorage / battery.Capacity > ApcComponent.HighPowerThreshold)
+        // Guard against zero capacity (e.g. admin VV / runtime mutation) producing NaN.
+        var charge = battery.Capacity > 0 ? battery.CurrentStorage / battery.Capacity : 0f;
+        if (charge > ApcComponent.HighPowerThreshold)
         {
             return ApcChargeState.Full;
         }
@@ -231,7 +233,9 @@ public sealed partial class ApcSystem : EntitySystem
 
     private ApcExternalPowerState CalcExtPowerState(EntityUid uid, PowerState.Battery battery)
     {
-        if (battery.CurrentReceiving == 0 && !MathHelper.CloseTo(battery.CurrentStorage / battery.Capacity, 1))
+        // Guard against zero capacity (e.g. admin VV / runtime mutation) producing NaN.
+        var charge = battery.Capacity > 0 ? battery.CurrentStorage / battery.Capacity : 0f;
+        if (battery.CurrentReceiving == 0 && !MathHelper.CloseTo(charge, 1))
         {
             return ApcExternalPowerState.None;
         }

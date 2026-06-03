@@ -11,15 +11,17 @@ request, so creation is gated on the contributor's approval.
 
 ## Process
 
-1. Read the issue and its Spec comment. Do **not** start implementing unless
-   both hold: the issue is labelled `agent-ready`, **and** its Spec comment
-   grounds the behaviour and values in vg13 `.dm` citations (a `## vg13 Source`
-   / `### vg13 reference` block with real `path.dm:line`s). If it is still
-   `needs-spec`, has no Spec comment, or the Spec grounds the design only in
-   the ss13.moe wiki or a sibling-fork (WizDen / 13.5) PR, stop and route it
-   back to `/spec`. A wiki- or fork-grounded spec produces a faithful-but-wrong
-   port (this is how the account-age and movement-speed PRs shipped the wrong
-   model). The sole exception is an issue explicitly labelled `human-curated`.
+1. Read the issue in full. Do **not** start implementing unless both hold: the
+   issue is labelled `agent-ready`, **and** its body grounds the behaviour and
+   values in vg13 `.dm` citations (a `## vg13 Source` / `### vg13 reference`
+   block with real `path.dm:line`s — the `require_vg13_source.py` hook enforces
+   this at issue-creation time). If it is still `needs-spec`, lacks a vg13
+   source block, or grounds the design only in the ss13.moe wiki or a
+   sibling-fork (WizDen / 13.5) PR, stop and ask the maintainer to add the
+   missing citations before you implement. A wiki- or fork-grounded design
+   produces a faithful-but-wrong port (this is how the account-age and
+   movement-speed PRs shipped the wrong model). The sole exception is an issue
+   explicitly labelled `human-curated`.
 2. Create a branch off `master`. Never commit to or open a PR from `master`
    (see `AGENTS.md`). Name the branch after the issue, e.g. `issue-123-<slug>`.
 3. Implement the feature following the Spec comment. New content goes in `_vg/`
@@ -28,13 +30,13 @@ request, so creation is gated on the contributor's approval.
    look-alike, and the audited PRs failed here most often:
    - **Copy values from source, and convert their units.** Pull every concrete
      value (numbers, timings, role lists, message strings, descriptions) from
-     the `path.dm:line` the Spec/ledger cites, re-checking it live with the
+     the `path.dm:line` the issue cites, re-checking it live with the
      ss13 MCP — never from memory — and convert its unit and tick basis (see
      § Porting fidelity → Unit and tick conversion). Echo the citation in the PR
-     body. If the Spec relies on a value it does not cite, stop and get the
-     Spec fixed rather than guessing.
+     body. If the issue relies on a value it does not cite, find it in source
+     before using it rather than guessing.
    - **Port the whole behaviour; invent nothing.** Implement every
-     game-meaningful behaviour the atom's ledger `behaviors[]` enumerates
+     game-meaningful behaviour the cited vg13 source defines
      (§ Porting fidelity → Account for every behaviour). Add no UI, mechanic,
      value, or flavour that vg13 does not have. Anything you cannot trace to a
      `path.dm:line` is either dropped or shipped as an explicitly-labelled
@@ -109,13 +111,14 @@ confirmed — fabricated citations (a non-existent `/powered/pump`, an
 
 ### Account for every behaviour
 
-Work from the atom's ledger `behaviors[]` (plus any game-meaningful behaviour
-you find in source that the ledger missed — tell `/parity` so the row gets
-backfilled). Every behaviour is shipped, `deferred (#issue)` to a filed issue,
-or intentionally `wont-port` with a reason. A behaviour that is neither shipped
-nor accounted for is a silent gap, and the reviewer treats it as a blocker. The
-ledger row is the finite list this is checked against — there is no open-ended
-re-enumeration of the inheritance chain.
+Work from the behaviour set defined in the cited vg13 type — open it live via
+the ss13 MCP and enumerate the game-meaningful procs/vars on it (and its
+relevant parents). Every behaviour is shipped, `deferred (#issue)` to a filed
+issue, or intentionally `wont-port` with a reason. A behaviour that is neither
+shipped nor accounted for is a silent gap, and a reviewer treats it as a
+blocker. The cited type's behaviour set is the finite list this is checked
+against — scope it to what the issue cites, not an open-ended re-enumeration of
+the entire inheritance chain.
 
 ### Reachability and substitution
 
@@ -152,7 +155,7 @@ For every ported temperature, annotate the YAML with its Celsius source
 
 ### Confirm scope and file issues
 
-A port often surfaces adjacent work the PR will not do: a ledger behaviour left
+A port often surfaces adjacent work the PR will not do: a behaviour left
 for later, a sibling bug noticed in the same file, a missing prerequisite. None
 of it may be dropped silently. Before running `gh pr create`:
 
@@ -166,7 +169,7 @@ of it may be dropped silently. Before running `gh pr create`:
    body as `deferred (#123)`. An out-of-scope item with no issue is a silent
    gap, not a decision.
 
-The reviewer verifies each `deferred` item links a real, open issue.
+A reviewer verifies each `deferred` item links a real, open issue.
 
 ### Upstream-edit pre-flight
 
@@ -181,8 +184,6 @@ For **every** file outside them:
 2. If the fork edit must win on upstream conflict, add the path to
    `Tools/_vg/sync-resolutions.txt` in this PR (otherwise the next upstream
    sync silently reverts the change).
-3. Confirm the ledger marks no behaviour this PR implements as `missing`, and
-   regenerate `COVERAGE.md` if the ledger moved.
 
 Paste the touched-upstream-files list (and their sync-resolutions status) into
 the PR body; an additive-only PR states "no files outside `_vg/`".
@@ -194,10 +195,10 @@ and the PR text.
 
 ## Divergence policy
 
-Implement additively in `_vg/` by default. If the Spec comment specifies an
+Implement additively in `_vg/` by default. If the issue specifies an
 upstream edit, make the edit as small as possible. Set `tier:additive` or
 `tier:upstream-edit` on the PR to match.
 
-If the Spec calls out that the upstream edit should always win against
+If the issue calls out that the upstream edit should always win against
 upstream on conflict (e.g. fork branding), add the path to
 `Tools/_vg/sync-resolutions.txt` in the same PR.

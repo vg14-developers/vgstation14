@@ -9,8 +9,10 @@
 # vg13's coarse cost tiers.
 #
 # Recipes whose vg13 counterparts have no SS14 entity (e.g. vg13's
-# `wallet` and `briefcase`) are intentionally omitted rather than
-# producing a placeholder item.
+# `wallet`) are intentionally omitted rather than producing a
+# placeholder item. The leather briefcase reuses the upstream
+# BriefcaseBrown entity (the vg13 biogen briefcase differs from a plain
+# briefcase only by flavour text — code/game/objects/items/weapons/storage/briefcase.dm:22).
 
 - type: latheRecipe
   id: BioGenGlovesLeather
@@ -92,6 +94,15 @@
   completetime: 3
   materials:
     Biomass: 350
+
+- type: latheRecipe
+  id: BioGenBriefcase
+  result: BriefcaseBrown
+  categories:
+  - Leather
+  completetime: 3
+  materials:
+    Biomass: 400
 
 - type: latheRecipe
   id: BioGenSatchelLeather

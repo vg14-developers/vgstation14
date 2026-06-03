@@ -28,8 +28,8 @@ upstream prototype directly. Do not create a parent-pointing variant
 rebase conflicts on a modified prototype are acceptable; entity duplication
 that drifts from upstream is not.
 
-This is a judgment call, not hook-enforced. The Spec agent must justify any
-proposed new entity; the Reviewer agent flags duplication patterns.
+This is a judgment call, not hook-enforced: justify any proposed new entity in
+the PR body, and watch for the duplication pattern in review.
 
 ### Naming: no `VG`/`Vg` in identifiers
 
@@ -112,15 +112,13 @@ The rules that hold the line:
   round (no recipe/lathe/map spawn where vg13 had one) is a descope, not done.
 - **Confirm scope; file issues for the rest.** What a PR will and won't port is
   confirmed with the maintainer before the PR opens, not assumed. Every
-  out-of-scope item — a deferred ledger behaviour, an adjacent bug the work
+  out-of-scope item — a deferred behaviour, an adjacent bug the work
   surfaced — gets its own tracking issue, cited in the PR body as
   `deferred (#123)`. A deferral with no issue is a silent gap, not a scope
   decision.
 
 The full mechanics live in `docs/vg/agents/work-item.md` (§ Porting fidelity,
-§ Required PR-body artifacts), `docs/vg/agents/spec.md` (§ Source precedence),
-`docs/vg/agents/parity.md` (walk depth + the `complete` bar), and
-`docs/vg/agents/reviewer.md` (review checklist).
+§ Required PR-body artifacts).
 
 ### Parity issues require vg13 source citations
 
@@ -147,7 +145,7 @@ issues, not a hard security boundary — labels added after creation via
 human-curated issues: add `--label human-curated`.
 
 The hook only guards issue *creation*. The same grounding applies all the way
-down: any concrete vg13-derived value a Spec or PR depends on (thresholds,
+down: any concrete vg13-derived value an issue or PR depends on (thresholds,
 timings, role lists, message strings) must carry the `path.dm:line` it came
 from, pulled live from the ss13 MCP — never recalled from memory or inferred.
 Invented constants (e.g. role account-age thresholds) are exactly the class of
@@ -254,24 +252,7 @@ Iterating on a failing test is the main time sink — keep the loop cheap:
   `.cs`/`.yml`/`.yaml`/`.xaml` source (`no_dev_meta_comments.py`, see
   "No dev-process meta-comments in code" above); and check parity/`needs-spec`
   issues for a vg13 source citation at `gh issue create` time
-  (`require_vg13_source.py`). Parity-file ownership (above) is convention, not
-  hook-gated.
-
-## Parity files ownership
-
-The parity ledger and coverage view are owned end-to-end by `/parity` and
-`/pm`. They are not managed by CI, and feature PRs are not expected to
-keep them current — touch them only via those agents.
-
-- `docs/vg/parity/ledger.yml` is writable by `/parity` (adds new rows) and
-  `/pm` (curates `notes`, `wont_port`, and `sub_issue` fields). Other
-  agents must treat it as read-only.
-- `docs/vg/parity/COVERAGE.md` is regenerated from the ledger by
-  `Tools/_vg/parity_charts.py`. `/parity` and `/pm` run it as part of
-  their normal workflow.
-
-These are conventions, not hook-enforced — the slash commands are the
-gate, and any incorrect write is caught at PR review.
+  (`require_vg13_source.py`).
 
 ## Agentic development
 

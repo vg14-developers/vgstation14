@@ -1,446 +1,314 @@
+# Holiday calendar aligned with /vg/station13.
+# Source: vgstation13 code/game/gamemodes/events/holidays/Holidays.dm (Get_Holiday)
+# and __DEFINES/dates.dm (display names). Each entry cites the Holidays.dm line
+# its date comes from. Holidays with no /vg/station13 equivalent are commented
+# out (# removed: not in vg13), except those still referenced by upstream
+# gameplay content, which are retained and noted.
+
+# --- /vg/station13 holidays ---
+
 - type: holiday
   id: NewYear
   name: holiday-name-new-year
-  beginDay: 30
-  beginMonth: December
-  endDay: 2
-  endMonth: January
-
-- type: holiday
-  id: MisterLizard
-  name: holiday-name-mister-lizard
-  beginDay: 15
-  beginMonth: January
-
-- type: holiday
-  id: ChineseNewYear
-  name: holiday-name-chinese-new-year
-  shouldCelebrate:
-    !type:ChineseNewYear {}
+  beginDay: 1
+  beginMonth: January # Holidays.dm:26 NEW_YEARS_DAY
 
 - type: holiday
   id: GroundhogDay
   name: holiday-name-groundhog-day
   beginDay: 2
-  beginMonth: February
+  beginMonth: February # Holidays.dm:31 GROUNDHOG_DAY
 
 - type: holiday
   id: ValentinesDay
   name: holiday-name-valentines-day
-  beginDay: 13
-  endDay: 15
-  beginMonth: February
-
-- type: holiday
-  id: Birthday13
-  name: holiday-name-birthday13
-  beginDay: 16
-  beginMonth: February
+  beginDay: 14
+  beginMonth: February # Holidays.dm:33 VALENTINES_DAY
 
 - type: holiday
   id: RandomKindness
   name: holiday-name-random-kindness
   beginDay: 17
-  beginMonth: February
-
-- type: holiday
-  id: LeapDay
-  name: holiday-name-leap-day
-  beginDay: 29
-  beginMonth: February
-
-- type: holiday
-  id: MikuDay
-  name: holiday-name-miku-day
-  beginDay: 9
-  beginMonth: March
+  beginMonth: February # Holidays.dm:35 RANDOM_ACTS_OF_KINDNESS_DAY
 
 - type: holiday
   id: PiDay
   name: holiday-name-pi-day
   beginDay: 14
-  beginMonth: March
+  beginMonth: March # Holidays.dm:40 PI_DAY
 
 - type: holiday
   id: StPatricksDay
   name: holiday-name-st-patricks-day
   beginDay: 17
-  beginMonth: March
+  beginMonth: March # Holidays.dm:42 ST_PATRICKS_DAY
 
 - type: holiday
   id: Easter
   name: holiday-name-easter
-  shouldCelebrate:
+  shouldCelebrate: # Holidays.dm:147 EASTER (Computus)
     !type:Computus { }
 
 - type: holiday
   id: AprilFoolDay
   name: holiday-name-april-fool-day
   beginDay: 1
-  beginMonth: April
+  beginMonth: April # Holidays.dm:47 APRIL_FOOLS_DAY
 
 - type: holiday
   id: AutismAwarenessDay
   name: holiday-name-autism-awareness-day
   beginDay: 2
-  beginMonth: April
-
-- type: holiday
-  id: CosmonauticsDay
-  name: holiday-name-cosmonautics-day
-  beginDay: 12
-  beginMonth: April
-  greet:
-    !type:Custom
-    text: holiday-custom-cosmonautics-day
+  beginMonth: April # Holidays.dm:49 AUTISM_AWARENESS_DAY
 
 - type: holiday
   id: FourTwenty
   name: holiday-name-four-twenty
   beginDay: 20
-  beginMonth: April
-
-- type: holiday
-  id: TeaDay
-  name: holiday-name-tea-day
-  beginDay: 21
-  beginMonth: April
+  beginMonth: April # Holidays.dm:51 FOUR_TWENTY
 
 - type: holiday
   id: EarthDay
   name: holiday-name-earth-day
   beginDay: 22
-  beginMonth: April
-
-- type: holiday
-  id: AnzacDay
-  name: holiday-name-anzac-day
-  beginDay: 25
-  beginMonth: April
-
-- type: holiday
-  id: Birthday14
-  name: holiday-name-birthday14
-  beginDay: 26
-  beginMonth: April
+  beginMonth: April # Holidays.dm:53 EARTH_DAY
 
 - type: holiday
   id: LaborDay
   name: holiday-name-labor-day
   beginDay: 1
-  beginMonth: May
+  beginMonth: May # Holidays.dm:58 LABOR_DAY
 
 - type: holiday
   id: FirefighterDay
   name: holiday-name-firefighter-day
   beginDay: 4
-  beginMonth: May
+  beginMonth: May # Holidays.dm:60 FIREFIGHTERS_DAY
 
 - type: holiday
-  id: MothersDay
-  name: holiday-name-mothers-day
-  beginMonth: May
-  shouldCelebrate:
-    !type:WeekdayInMonth
-    weekday: Sunday
-    occurrence: 2
-  greet:
-    !type:Custom
-    text: holiday-custom-mothers-day
+  id: VgBirthday
+  name: holiday-name-vg-birthday
+  beginDay: 9
+  beginMonth: May # Holidays.dm:62 VG_BIRTHDAY
 
 - type: holiday
   id: OwlAndPussycatDay
   name: holiday-name-owl-and-pussycat-day
   beginDay: 12
-  beginMonth: May
+  beginMonth: May # Holidays.dm:64 OWL_AND_PUSSYCAT_DAY
 
 - type: holiday
-  id: TowelDay
-  name: holiday-name-towel-day
-  beginDay: 25
-  beginMonth: May
+  id: WorldBeeDay
+  name: holiday-name-world-bee-day
+  beginDay: 20
+  beginMonth: May # Holidays.dm:66 WORLD_BEE_DAY
 
 - type: holiday
-  id: MoMMIDay
-  name: holiday-name-mommi-day
-  beginDay: 30
-  beginMonth: May
-
-- type: holiday
-  id: GarbageDay
-  name: holiday-name-garbage-day
-  beginDay: 17
-  beginMonth: June
+  id: InternationalClownDay
+  name: holiday-name-international-clown-day
+  beginDay: 24
+  beginMonth: May # Holidays.dm:68 INTERNATIONAL_CLOWN_DAY
 
 - type: holiday
   id: InternationalPicnicDay
   name: holiday-name-international-picnic-day
   beginDay: 18
-  beginMonth: June
-
-- type: holiday
-  id: FathersDay
-  name: holiday-name-fathers-day
-  beginMonth: August
-  shouldCelebrate:
-    !type:WeekdayInMonth
-    weekday: Sunday
-    occurrence: 3
+  beginMonth: June # Holidays.dm:73 INTERNATIONAL_PICNIC_DAY
 
 - type: holiday
   id: SummerSolstice
   name: holiday-name-summer-solstice
   beginDay: 21
-  beginMonth: June
-
-- type: holiday
-  id: StonewallRiotsAnniversary
-  name: holiday-name-stonewall-riots-anniversary
-  beginDay: 28
-  beginMonth: June
+  beginMonth: June # Holidays.dm:75 SUMMER_SOLSTICE
 
 - type: holiday
   id: DoctorDay
   name: holiday-name-doctor-day
   beginDay: 1
-  beginMonth: July
+  beginMonth: July # Holidays.dm:80 DOCTORS_DAY
 
 - type: holiday
   id: UFODay
   name: holiday-name-ufo-day
   beginDay: 2
-  beginMonth: July
-
-- type: holiday
-  id: USIndependenceDay
-  name: holiday-name-us-independence-day
-  beginDay: 4
-  beginMonth: July
+  beginMonth: July # Holidays.dm:82 UFO_DAY
 
 - type: holiday
   id: WritersDay
   name: holiday-name-writers-day
   beginDay: 8
-  beginMonth: July
-
-- type: holiday
-  id: BastilleDay
-  name: holiday-name-bastille-day
-  beginDay: 14
-  beginMonth: July
-  greet:
-    !type:Custom
-    text: holiday-custom-bastille-day
+  beginMonth: July # Holidays.dm:84 WRITERS_DAY
 
 - type: holiday
   id: FriendshipDay
   name: holiday-name-friendship-day
   beginDay: 30
-  beginMonth: July
-  greet:
-    !type:Custom
-    text: holiday-custom-friendship-day
+  beginMonth: July # Holidays.dm:86 FRIENDSHIP_DAY
 
 - type: holiday
   id: BeerDay
   name: holiday-name-beer-day
-  shouldCelebrate:
-    !type:WeekdayInMonth
-    weekday: Friday
-  beginMonth: August
+  beginDay: 5
+  beginMonth: August # Holidays.dm:91 BEER_DAY
 
 - type: holiday
   id: TalkLikeAPirateDay
   name: holiday-name-talk-like-a-pirate-day
   beginDay: 19
-  beginMonth: September
-  greet:
-    !type:Custom
-    text: holiday-custom-talk-like-a-pirate-day
-
-- type: holiday
-  id: ProgrammersDay
-  name: holiday-name-programmers-day
-  shouldCelebrate:
-    !type:DayOfYear
-    dayOfYear: 256
-
-- type: holiday
-  id: BisexualPrideDay
-  name: holiday-name-bisexual-pride-day
-  beginDay: 23
-  beginMonth: September
+  beginMonth: September # Holidays.dm:96 TALK_LIKE_A_PIRATE_DAY
 
 - type: holiday
   id: StupidQuestionsDay
   name: holiday-name-stupid-questions-day
   beginDay: 28
-  beginMonth: September
+  beginMonth: September # Holidays.dm:98 STUPID_QUESTIONS_DAY
 
 - type: holiday
   id: AnimalsDay
   name: holiday-name-animals-day
   beginDay: 4
-  beginMonth: October
+  beginMonth: October # Holidays.dm:103 ANIMALS_DAY
 
 - type: holiday
   id: SmilingDay
   name: holiday-name-smiling-day
   beginDay: 7
-  beginMonth: October
+  beginMonth: October # Holidays.dm:105 SMILING_DAY
 
 - type: holiday
-  id: LesbianDay
-  name: holiday-name-lesbian-day
-  beginDay: 8
-  beginMonth: October
+  id: BossDay
+  name: holiday-name-boss-day
+  beginDay: 16
+  beginMonth: October # Holidays.dm:107 BOSS_DAY
 
 - type: holiday
-  id: NationalComingOutDay
-  name: holiday-name-national-coming-out-day
-  beginDay: 11
-  beginMonth: October
-
-- type: holiday
-  id: CanadianThanksgiving
-  name: holiday-name-canadian-thanksgiving
-  beginMonth: October
-  shouldCelebrate:
-    !type:WeekdayInMonth
-    occurrence: 2
-    weekday: Monday
-
-- type: holiday
-  id: SpiritDay
-  name: holiday-name-spirit-day
-  beginMonth: October
-  shouldCelebrate:
-    !type:WeekdayInMonth
-    occurrence: 3
-    weekday: Thursday
+  id: SpaceAssholeDay
+  name: holiday-name-space-asshole-day
+  beginDay: 25
+  beginMonth: October # Holidays.dm:109 SPACE_ASSHOLE
 
 - type: holiday
   id: Halloween
   name: holiday-name-halloween
   beginDay: 31
-  beginMonth: October
-  greet:
-    !type:Custom
-    text: holiday-custom-halloween
+  beginMonth: October # Holidays.dm:111 HALLOWEEN
 
 - type: holiday
   id: VeganDay
   name: holiday-name-vegan-day
   beginDay: 1
-  beginMonth: November
-
-- type: holiday
-  id: ArmisticeDay
-  name: holiday-name-armistice-day
-  beginDay: 11
-  beginMonth: November
+  beginMonth: November # Holidays.dm:116 VEGAN_DAY
 
 - type: holiday
   id: KindnessDay
   name: holiday-name-kindness-day
   beginDay: 13
-  beginMonth: November
-  greet:
-    !type:Custom
-    text: holiday-custom-kindness-day
-
-- type: holiday
-  id: LifeDay
-  name: holiday-name-life-day
-  beginDay: 17
-  beginMonth: November
+  beginMonth: November # Holidays.dm:118 KINDNESS_DAY
 
 - type: holiday
   id: FlowersDay
   name: holiday-name-flowers-day
   beginDay: 19
-  beginMonth: November
-
-- type: holiday
-  id: TransgenderRemembranceDay
-  name: holiday-name-transgender-remembrance-day
-  beginDay: 20
-  beginMonth: November
+  beginMonth: November # Holidays.dm:120 FLOWERS_DAY
 
 - type: holiday
   id: SayingHelloDay
   name: holiday-name-saying-hello-day
   beginDay: 21
-  beginMonth: November
-
-- type: holiday
-  id: Thanksgiving
-  name: holiday-name-thanksgiving
-  beginMonth: November
-  shouldCelebrate:
-    !type:WeekdayInMonth
-    occurrence: 4
-    weekday: Thursday
+  beginMonth: November # Holidays.dm:122 SAYING_HELLO_DAY
 
 - type: holiday
   id: Sinterklaas
   name: holiday-name-sinterklaas
   beginDay: 5
-  beginMonth: December
+  beginMonth: December # Holidays.dm:127 SINTERKLAAS
 
 - type: holiday
   id: HumanRightsDay
   name: holiday-name-human-rights-day
   beginDay: 10
-  beginMonth: December
+  beginMonth: December # Holidays.dm:129 HUMAN_RIGHTS_DAY
 
 - type: holiday
   id: MonkeyDay
   name: holiday-name-monkey-day
   beginDay: 14
-  beginMonth: December
+  beginMonth: December # Holidays.dm:131 MONKEY_DAY
 
 - type: holiday
-  id: MayanDoomsday
-  name: holiday-name-mayan-doomsday
-  beginDay: 21
-  beginMonth: December
+  id: OrgasmingDay
+  name: holiday-name-orgasming-day
+  beginDay: 22
+  beginMonth: December # Holidays.dm:136 ORGASMING_DAY
+
+- type: holiday
+  id: ChristmasEve
+  name: holiday-name-christmas-eve
+  beginDay: 24
+  beginMonth: December # Holidays.dm:138 XMAS_EVE
 
 - type: holiday
   id: Christmas
   name: holiday-name-christmas
-  beginDay: 24
-  endDay: 26
-  beginMonth: December
-  greet:
-    !type:Custom
-    text: holiday-custom-christmas
-
-- type: holiday
-  id: FestiveSeason
-  name: holiday-name-festive-season
-  beginDay: 1
-  endDay: 31
-  beginMonth: December
-  greet:
-    !type:Custom
-    text: holiday-custom-festive-season
+  beginDay: 25
+  beginMonth: December # Holidays.dm:140 XMAS
 
 - type: holiday
   id: BoxingDay
   name: holiday-name-boxing-day
   beginDay: 26
-  beginMonth: December
+  beginMonth: December # Holidays.dm:142 BOXING_DAY
+
+- type: holiday
+  id: NewYearsEve
+  name: holiday-name-new-years-eve
+  beginDay: 31
+  beginMonth: December # Holidays.dm:144 NEW_YEARS_EVE
 
 - type: holiday
   id: FridayThirteenth
   name: holiday-name-friday-thirteenth
-  shouldCelebrate:
+  shouldCelebrate: # Holidays.dm:151 FRIDAY_THE_13TH
     !type:FridayThirteenth { }
 
+# --- Non-/vg/ holiday retained because upstream gameplay content references
+# its id (festive decorations); not present in vg13's Holidays.dm. Its window is
+# narrowed to Dec 20-25 to mirror /vg/station13's Christmas period. ---
+
 - type: holiday
-  id: PrideMonth
-  name: holiday-name-pride-month
-  beginDay: 1
-  endDay: 31
-  beginMonth: June
+  id: FestiveSeason # referenced by HolidayVisuals/requiredHoliday on fireplace, lights, trees, etc.
+  name: holiday-name-festive-season
+  beginDay: 20
+  endDay: 25
+  beginMonth: December
+
+# --- Removed: not in /vg/station13 Holidays.dm ---
+# removed: not in vg13 -- MikuDay (upstream-only musician role gift; broke parity)
+# removed: not in vg13 -- GarbageDay (upstream-only janitor role gift; broke parity)
+# removed: not in vg13 -- PrideMonth (upstream-only nuke visual; broke parity)
+# removed: not in vg13 -- MisterLizard
+# removed: not in vg13 -- ChineseNewYear
+# removed: not in vg13 -- Birthday13
+# removed: not in vg13 -- LeapDay
+# removed: not in vg13 -- TeaDay
+# removed: not in vg13 -- AnzacDay
+# removed: not in vg13 -- Birthday14
+# removed: not in vg13 -- CosmonauticsDay
+# removed: not in vg13 -- MothersDay
+# removed: not in vg13 -- TowelDay
+# removed: not in vg13 -- MoMMIDay
+# removed: not in vg13 -- FathersDay
+# removed: not in vg13 -- StonewallRiotsAnniversary
+# removed: not in vg13 -- USIndependenceDay
+# removed: not in vg13 -- BastilleDay
+# removed: not in vg13 -- ProgrammersDay
+# removed: not in vg13 -- BisexualPrideDay
+# removed: not in vg13 -- LesbianDay
+# removed: not in vg13 -- NationalComingOutDay
+# removed: not in vg13 -- CanadianThanksgiving
+# removed: not in vg13 -- SpiritDay
+# removed: not in vg13 -- ArmisticeDay
+# removed: not in vg13 -- LifeDay
+# removed: not in vg13 -- TransgenderRemembranceDay
+# removed: not in vg13 -- Thanksgiving
+# removed: not in vg13 -- MayanDoomsday (vg13 END_OF_THE_WORLD fires only when YY==12, Holidays.dm:133-134; unreachable)

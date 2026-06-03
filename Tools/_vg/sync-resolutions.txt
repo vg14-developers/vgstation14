@@ -452,3 +452,10 @@ path Resources/Prototypes/SoundCollections/lobby.yml                         # /
 glob Resources/Audio/Lobby/*.ogg                                             # only /vg/ title tracks
 path Resources/Audio/Lobby/attributions.yml                                  # /vg/ lobby music credits
 path Resources/Audio/Lobby/flip-flap.txt                                     # deleted: removed-track license note
+
+# /vg/ holiday calendar — the fork aligns the holiday list, dates, and greeting
+# names to /vg/station13 Holidays.dm / dates.dm (#107). Upstream's own calendar
+# (different list/dates/wording) would re-add removed holidays and revert dates
+# on sync; always keep ours.
+path Resources/Prototypes/holidays.yml                                       # /vg/ holiday calendar
+path Resources/Locale/en-US/holiday/greet/holiday-greet.ftl                  # /vg/ holiday greeting names

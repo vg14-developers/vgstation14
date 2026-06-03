@@ -1,0 +1,334 @@
+# Species-flavored monkey variants ported from vg13
+# code/modules/mob/living/carbon/monkey/. Each variant is the "primitive" form
+# a member of the matching species reverts to when monkeyized in vg13
+# (see code/modules/mob/transform_procs.dm:41 monkeyize -> species.primitive).
+#
+# These parent MobMonkey so they inherit the playable monkey behaviour set
+# (ghost role, sentience target, monkey accent, clumsiness, monkey speech).
+# Only the vg13 per-variant identity is overridden: display name and sprite
+# state (plus the plasma skellington's glow). vg13 gave none of these variants
+# a unique description, so they keep the inherited monkey description.
+#
+# Sprites ported from vg13 icons/mob/monkey.dmi (walking mushroom from
+# icons/mob/animal.dmi) into _vg/Mobs/Animals/monkey_variants.rsi.
+#
+# A Sprite component's layer list is replaced (not merged) by inheritance, so
+# each variant re-declares the full MobBaseAncestor layer set with only the Base
+# layer swapped to the variant RSI/state; the other mapped layers
+# (jumpsuit, handcuffs, ears, id, outerClothing, mask, head) keep stripping and
+# cuffing working.
+
+- type: entity
+  abstract: true
+  parent: MobMonkey
+  id: MobMonkeyVariant
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _vg/Mobs/Animals/monkey_variants.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: tajara
+    - map: [ "jumpsuit" ]
+    - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
+      color: "#ffffff"
+      sprite: Objects/Misc/handcuffs.rsi
+      state: body-overlay-2
+      visible: false
+    - map: [ "ears" ]
+    - map: [ "id" ]
+    - map: [ "outerClothing" ]
+    - map: [ "mask" ]
+    - map: [ "head" ]
+
+# tajara — /mob/living/carbon/monkey/tajara (monkey.dm:120)
+- type: entity
+  parent: MobMonkeyVariant
+  id: MobMonkeyTajara
+  name: farwa
+  suffix: tajara
+  components:
+  - type: Sprite
+    sprite: _vg/Mobs/Animals/monkey_variants.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: tajara
+    - map: [ "jumpsuit" ]
+    - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
+      color: "#ffffff"
+      sprite: Objects/Misc/handcuffs.rsi
+      state: body-overlay-2
+      visible: false
+    - map: [ "ears" ]
+    - map: [ "id" ]
+    - map: [ "outerClothing" ]
+    - map: [ "mask" ]
+    - map: [ "head" ]
+
+# skrell — /mob/living/carbon/monkey/skrell (monkey.dm:135)
+- type: entity
+  parent: MobMonkeyVariant
+  id: MobMonkeySkrell
+  name: neaera
+  suffix: skrell
+  components:
+  - type: Sprite
+    sprite: _vg/Mobs/Animals/monkey_variants.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: skrell
+    - map: [ "jumpsuit" ]
+    - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
+      color: "#ffffff"
+      sprite: Objects/Misc/handcuffs.rsi
+      state: body-overlay-2
+      visible: false
+    - map: [ "ears" ]
+    - map: [ "id" ]
+    - map: [ "outerClothing" ]
+    - map: [ "mask" ]
+    - map: [ "head" ]
+
+# unathi — /mob/living/carbon/monkey/unathi (monkey.dm:149)
+- type: entity
+  parent: MobMonkeyVariant
+  id: MobMonkeyUnathi
+  name: stok
+  suffix: unathi
+  components:
+  - type: Sprite
+    sprite: _vg/Mobs/Animals/monkey_variants.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: unathi
+    - map: [ "jumpsuit" ]
+    - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
+      color: "#ffffff"
+      sprite: Objects/Misc/handcuffs.rsi
+      state: body-overlay-2
+      visible: false
+    - map: [ "ears" ]
+    - map: [ "id" ]
+    - map: [ "outerClothing" ]
+    - map: [ "mask" ]
+    - map: [ "head" ]
+
+# grey — /mob/living/carbon/monkey/grey (monkey.dm:164)
+- type: entity
+  parent: MobMonkeyVariant
+  id: MobMonkeyGrey
+  name: greyling
+  suffix: grey
+  components:
+  - type: Sprite
+    sprite: _vg/Mobs/Animals/monkey_variants.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: grey
+    - map: [ "jumpsuit" ]
+    - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
+      color: "#ffffff"
+      sprite: Objects/Misc/handcuffs.rsi
+      state: body-overlay-2
+      visible: false
+    - map: [ "ears" ]
+    - map: [ "id" ]
+    - map: [ "outerClothing" ]
+    - map: [ "mask" ]
+    - map: [ "head" ]
+
+# diona nymph — /mob/living/carbon/monkey/diona (diona.dm:5)
+- type: entity
+  parent: MobMonkeyVariant
+  id: MobMonkeyDiona
+  name: diona nymph
+  suffix: diona
+  components:
+  - type: Sprite
+    sprite: _vg/Mobs/Animals/monkey_variants.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: diona
+    - map: [ "jumpsuit" ]
+    - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
+      color: "#ffffff"
+      sprite: Objects/Misc/handcuffs.rsi
+      state: body-overlay-2
+      visible: false
+    - map: [ "ears" ]
+    - map: [ "id" ]
+    - map: [ "outerClothing" ]
+    - map: [ "mask" ]
+    - map: [ "head" ]
+
+# walking mushroom — /mob/living/carbon/monkey/mushroom (monkey.dm:490)
+- type: entity
+  parent: MobMonkeyVariant
+  id: MobMonkeyMushroom
+  name: walking mushroom
+  suffix: mushroom
+  components:
+  - type: Sprite
+    sprite: _vg/Mobs/Animals/monkey_variants.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: mushroom
+    - map: [ "jumpsuit" ]
+    - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
+      color: "#ffffff"
+      sprite: Objects/Misc/handcuffs.rsi
+      state: body-overlay-2
+      visible: false
+    - map: [ "ears" ]
+    - map: [ "id" ]
+    - map: [ "outerClothing" ]
+    - map: [ "mask" ]
+    - map: [ "head" ]
+
+# rock — /mob/living/carbon/monkey/rock (rock.dm:1)
+- type: entity
+  parent: MobMonkeyVariant
+  id: MobMonkeyRock
+  name: rock
+  suffix: golem
+  components:
+  - type: Sprite
+    sprite: _vg/Mobs/Animals/monkey_variants.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: rock
+    - map: [ "jumpsuit" ]
+    - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
+      color: "#ffffff"
+      sprite: Objects/Misc/handcuffs.rsi
+      state: body-overlay-2
+      visible: false
+    - map: [ "ears" ]
+    - map: [ "id" ]
+    - map: [ "outerClothing" ]
+    - map: [ "mask" ]
+    - map: [ "head" ]
+
+# isopod — /mob/living/carbon/monkey/roach (roach.dm:1)
+- type: entity
+  parent: MobMonkeyVariant
+  id: MobMonkeyRoach
+  name: isopod
+  suffix: insectoid
+  components:
+  - type: Sprite
+    sprite: _vg/Mobs/Animals/monkey_variants.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: roach
+    - map: [ "jumpsuit" ]
+    - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
+      color: "#ffffff"
+      sprite: Objects/Misc/handcuffs.rsi
+      state: body-overlay-2
+      visible: false
+    - map: [ "ears" ]
+    - map: [ "id" ]
+    - map: [ "outerClothing" ]
+    - map: [ "mask" ]
+    - map: [ "head" ]
+
+# vox chicken — /mob/living/carbon/monkey/vox (vox.dm:3)
+- type: entity
+  parent: MobMonkeyVariant
+  id: MobMonkeyVox
+  name: chicken
+  suffix: vox
+  components:
+  - type: Sprite
+    sprite: _vg/Mobs/Animals/monkey_variants.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: vox
+    - map: [ "jumpsuit" ]
+    - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
+      color: "#ffffff"
+      sprite: Objects/Misc/handcuffs.rsi
+      state: body-overlay-2
+      visible: false
+    - map: [ "ears" ]
+    - map: [ "id" ]
+    - map: [ "outerClothing" ]
+    - map: [ "mask" ]
+    - map: [ "head" ]
+
+# skeleton vox chicken — /mob/living/carbon/monkey/vox/skeletal (vox.dm:50)
+- type: entity
+  parent: MobMonkeyVox
+  id: MobMonkeyVoxSkeletal
+  name: skeleton chicken
+  suffix: skeletal vox
+  components:
+  - type: Sprite
+    sprite: _vg/Mobs/Animals/monkey_variants.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: vox_skeletal
+    - map: [ "jumpsuit" ]
+    - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
+      color: "#ffffff"
+      sprite: Objects/Misc/handcuffs.rsi
+      state: body-overlay-2
+      visible: false
+    - map: [ "ears" ]
+    - map: [ "id" ]
+    - map: [ "outerClothing" ]
+    - map: [ "mask" ]
+    - map: [ "head" ]
+
+# skull — /mob/living/carbon/monkey/skellington (skeleton.dm:1)
+- type: entity
+  parent: MobMonkeyVariant
+  id: MobMonkeySkellington
+  name: skull
+  suffix: skellington
+  components:
+  - type: Sprite
+    sprite: _vg/Mobs/Animals/monkey_variants.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: skellington
+    - map: [ "jumpsuit" ]
+    - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
+      color: "#ffffff"
+      sprite: Objects/Misc/handcuffs.rsi
+      state: body-overlay-2
+      visible: false
+    - map: [ "ears" ]
+    - map: [ "id" ]
+    - map: [ "outerClothing" ]
+    - map: [ "mask" ]
+    - map: [ "head" ]
+
+# flaming skull — /mob/living/carbon/monkey/skellington/plasma (skeleton.dm:36)
+- type: entity
+  parent: MobMonkeySkellington
+  id: MobMonkeySkellingtonPlasma
+  name: flaming skull
+  suffix: plasma skellington
+  components:
+  - type: Sprite
+    sprite: _vg/Mobs/Animals/monkey_variants.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: skellington_plasma
+    - map: [ "jumpsuit" ]
+    - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
+      color: "#ffffff"
+      sprite: Objects/Misc/handcuffs.rsi
+      state: body-overlay-2
+      visible: false
+    - map: [ "ears" ]
+    - map: [ "id" ]
+    - map: [ "outerClothing" ]
+    - map: [ "mask" ]
+    - map: [ "head" ]
+  - type: PointLight
+    radius: 2
+    energy: 0.5
+    color: "#FAA019"

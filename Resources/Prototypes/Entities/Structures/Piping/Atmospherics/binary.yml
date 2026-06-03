@@ -608,16 +608,14 @@
   - type: PipeColorVisuals
   - type: AtmosDevice
   - type: HeatExchanger
+  # vg13 parity: code/game/machinery/ATMOSPHERICS/he_pipes.dm:5 — a /vg/ HE pipe is a single straight
+  # pipe segment that gas flows through, so it uses one pipe node with no distinct input/output side.
   - type: NodeContainer
     nodes:
-      inlet:
+      pipe:
         !type:PipeNode
         nodeGroupID: Pipe
-        pipeDirection: North
-      outlet:
-        !type:PipeNode
-        nodeGroupID: Pipe
-        pipeDirection: South
+        pipeDirection: Longitudinal
   - type: Construction
     graph: GasBinary
     node: radiator
@@ -642,16 +640,13 @@
         map: [ "enum.PipeVisualLayers.Pipe" ]
       - state: heBend
         map: [ "enum.SubfloorLayers.FirstLayer" ]
+    # vg13 parity: code/game/machinery/ATMOSPHERICS/he_pipes.dm:5 — single pipe node, no input/output side.
     - type: NodeContainer
       nodes:
-        inlet:
+        pipe:
           !type:PipeNode
           nodeGroupID: Pipe
-          pipeDirection: South
-        outlet:
-          !type:PipeNode
-          nodeGroupID: Pipe
-          pipeDirection: West
+          pipeDirection: SWBend
     - type: Construction
       graph: GasBinary
       node: bendradiator

@@ -3,20 +3,13 @@ namespace Content.Server.Atmos.Components;
 [RegisterComponent]
 public sealed partial class HeatExchangerComponent : Component
 {
+    // vg13 parity: code/game/machinery/ATMOSPHERICS/he_pipes.dm
+    // /vg/ HE pipes are a single straight pipe segment (/obj/machinery/atmospherics/pipe/simple/heat_exchanging)
+    // that gas flows through normally via the pipenet. They exchange heat with their surroundings only;
+    // they do not pump moles between two sides, so there is one pipe node and no inlet/outlet distinction.
     [ViewVariables(VVAccess.ReadWrite)]
-    [DataField("inlet")]
-    public string InletName { get; set; } = "inlet";
-
-    [ViewVariables(VVAccess.ReadWrite)]
-    [DataField("outlet")]
-    public string OutletName { get; set; } = "outlet";
-
-    /// <summary>
-    /// Pipe conductivity (mols/kPa/sec).
-    /// </summary>
-    [ViewVariables(VVAccess.ReadWrite)]
-    [DataField("conductivity")]
-    public float G { get; set; } = 1f;
+    [DataField("pipe")]
+    public string PipeName { get; set; } = "pipe";
 
     /// <summary>
     /// Thermal convection coefficient (J/degK/sec).

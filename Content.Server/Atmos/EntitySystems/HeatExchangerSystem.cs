@@ -41,38 +41,17 @@ public sealed partial class HeatExchangerSystem : EntitySystem
             return;
         }
 
-        if (!_nodeContainer.TryGetNodes(uid, comp.InletName, comp.OutletName, out PipeNode? inlet, out PipeNode? outlet))
+        // vg13 parity: code/game/machinery/ATMOSPHERICS/he_pipes.dm:5
+        // /vg/ HE pipes are a single straight pipe segment that gas flows through via the pipenet.
+        // They do not move moles between an inlet and an outlet; they only exchange heat between the
+        // pipe contents and the surrounding environment (he_pipes.dm:66 process / he_pipes.dm:132 radiate).
+        if (!_nodeContainer.TryGetNode(uid, comp.PipeName, out PipeNode? pipe))
             return;
 
         var dt = args.dt;
 
-        // Let n = moles(inlet) - moles(outlet), really a Δn
-        var P = inlet.Air.Pressure - outlet.Air.Pressure; // really a ΔP
-        // Such that positive P causes flow from the inlet to the outlet.
-
-        // We want moles transferred to be proportional to the pressure difference, i.e.
-        // dn/dt = G*P
-
-        // To solve this we need to write dn in terms of P. Since PV=nRT, dP/dn=RT/V.
-        // This assumes that the temperature change from transferring dn moles is negligible.
-        // Since we have P=Pi-Po, then dP/dn = dPi/dn-dPo/dn = R(Ti/Vi - To/Vo):
-        float dPdn = Atmospherics.R * (outlet.Air.Temperature / outlet.Air.Volume + inlet.Air.Temperature / inlet.Air.Volume);
-
-        // Multiplying both sides of the differential equation by dP/dn:
-        // dn/dt * dP/dn = dP/dt = G*P * (dP/dn)
-        // Which is a first-order linear differential equation with constant (heh...) coefficients:
-        // dP/dt + kP = 0, where k = -G*(dP/dn).
-        // This differential equation has a closed-form solution, namely:
-        float Pfinal = P * MathF.Exp(-comp.G * dPdn * dt);
-
-        // Finally, back out n, the moles transferred in this tick:
-        float n = (P - Pfinal) / dPdn;
-
-        GasMixture xfer;
-        if (n > 0)
-            xfer = inlet.Air.Remove(n);
-        else
-            xfer = outlet.Air.Remove(-n);
+        // Operate on the single pipe node's air directly: no mole transfer, no inlet/outlet side.
+        var xfer = pipe.Air;
 
         float CXfer = _atmosphereSystem.GetHeatCapacity(xfer, true);
         if (CXfer < Atmospherics.MinimumHeatCapacity)
@@ -123,10 +102,6 @@ public sealed partial class HeatExchangerSystem : EntitySystem
             _atmosphereSystem.AddHeat(environment, dE);
         }
 
-        if (n > 0)
-            _atmosphereSystem.Merge(outlet.Air, xfer);
-        else
-            _atmosphereSystem.Merge(inlet.Air, xfer);
-
+        // The heat was applied directly to the pipe node's own air, so there is nothing to merge back.
     }
 }

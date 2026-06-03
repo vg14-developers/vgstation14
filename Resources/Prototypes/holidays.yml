@@ -271,36 +271,21 @@
   shouldCelebrate: # Holidays.dm:151 FRIDAY_THE_13TH
     !type:FridayThirteenth { }
 
-# --- Non-/vg/ holidays retained because upstream gameplay content references
-# their id (decorations / role gifts); not present in vg13's Holidays.dm. ---
-
-- type: holiday
-  id: MikuDay # referenced by Roles/Jobs/Civilian/musician.yml (GiveItemOnHolidaySpecial)
-  name: holiday-name-miku-day
-  beginDay: 9
-  beginMonth: March
-
-- type: holiday
-  id: GarbageDay # referenced by Roles/Jobs/Civilian/janitor.yml (GiveItemOnHolidaySpecial)
-  name: holiday-name-garbage-day
-  beginDay: 17
-  beginMonth: June
+# --- Non-/vg/ holiday retained because upstream gameplay content references
+# its id (festive decorations); not present in vg13's Holidays.dm. Its window is
+# narrowed to Dec 20-25 to mirror /vg/station13's Christmas period. ---
 
 - type: holiday
   id: FestiveSeason # referenced by HolidayVisuals/requiredHoliday on fireplace, lights, trees, etc.
   name: holiday-name-festive-season
-  beginDay: 1
-  endDay: 31
+  beginDay: 20
+  endDay: 25
   beginMonth: December
 
-- type: holiday
-  id: PrideMonth # referenced by HolidayVisuals on nuke.yml
-  name: holiday-name-pride-month
-  beginDay: 1
-  endDay: 31
-  beginMonth: June
-
 # --- Removed: not in /vg/station13 Holidays.dm ---
+# removed: not in vg13 -- MikuDay (upstream-only musician role gift; broke parity)
+# removed: not in vg13 -- GarbageDay (upstream-only janitor role gift; broke parity)
+# removed: not in vg13 -- PrideMonth (upstream-only nuke visual; broke parity)
 # removed: not in vg13 -- MisterLizard
 # removed: not in vg13 -- ChineseNewYear
 # removed: not in vg13 -- Birthday13

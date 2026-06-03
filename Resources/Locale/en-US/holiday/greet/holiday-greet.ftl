@@ -50,10 +50,7 @@ holiday-name-boxing-day = Boxing Day
 holiday-name-new-years-eve = New Year's Eve
 holiday-name-friday-thirteenth = Friday the 13th
 
-## Non-/vg/ holiday names retained because upstream gameplay content
+## Non-/vg/ holiday name retained because upstream gameplay content
 ## references the holiday id.
 
-holiday-name-miku-day = Hatsune Miku Day
-holiday-name-garbage-day = Garbage Day
 holiday-name-festive-season = Festive Season
-holiday-name-pride-month = Pride Month

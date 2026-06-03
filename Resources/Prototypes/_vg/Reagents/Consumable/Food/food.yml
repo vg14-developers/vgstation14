@@ -1,0 +1,20 @@
+# vg13 parity: code/modules/reagents/reagents/reagents_food.dm (Gravy)
+# vg13 parity: code/modules/reagents/reagents/reagents_dan.dm (Discount Dan's Special Sauce)
+
+- type: reagent
+  id: Gravy
+  name: reagent-name-gravy
+  group: Foods
+  desc: reagent-desc-gravy
+  physicalDesc: reagent-physical-desc-gloopy
+  flavor: savory
+  color: "#E7A568"
+
+- type: reagent
+  id: DiscountDansSpecialSauce
+  name: reagent-name-discount-dans-special-sauce
+  group: Foods
+  desc: reagent-desc-discount-dans-special-sauce
+  physicalDesc: reagent-physical-desc-gloopy
+  flavor: bitter
+  color: "#6F884F"

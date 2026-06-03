@@ -110,12 +110,15 @@ The rules that hold the line:
   this).
 - **Reachability over admin-spawn.** A port a player cannot obtain in a normal
   round (no recipe/lathe/map spawn where vg13 had one) is a descope, not done.
-- **Confirm scope; file issues for the rest.** What a PR will and won't port is
-  confirmed with the maintainer before the PR opens, not assumed. Every
-  out-of-scope item — a deferred behaviour, an adjacent bug the work
-  surfaced — gets its own tracking issue, cited in the PR body as
-  `deferred (#123)`. A deferral with no issue is a silent gap, not a scope
-  decision.
+- **Record scope; no silent gaps.** What a PR does and does not port is written
+  in the PR body, never assumed. Every out-of-scope item — a deferred behaviour,
+  an adjacent bug the work surfaced — is listed under a "Deferred / out of scope"
+  heading with its `path.dm:line` citation, and reviewed at merge. A human-driven
+  PR may confirm the split with the maintainer up front and file a tracking issue
+  per item (`deferred (#123)`); the autonomous work-item flow records the split in
+  the PR body for the reviewer to act on at merge time (it cannot self-file
+  issues — the `require_vg13_source.py` hook gates `gh issue create`). Either
+  way, an out-of-scope item that appears nowhere is a silent gap, not a decision.
 
 The full mechanics live in `docs/vg/agents/work-item.md` (§ Porting fidelity,
 § Required PR-body artifacts).

@@ -2,48 +2,61 @@
 
 vgstation14 uses a small set of repo-committed agent roles that any contributor
 can run locally. This directory holds the canonical, tool-agnostic
-definition of each role. There is no agent that runs unattended in CI —
-every action that creates, edits, comments on, or relabels an issue or PR
-is gated on the contributor running the agent.
+definition of each role. No agent runs unattended in CI, and **no agent merges a
+PR**: a contributor initiates every run, and a human reviews and merges every PR
+the agents produce. Within a run, the work-item flow is autonomous — it
+implements, opens ready PRs, and fixes CI without per-action approval, then
+stops at green and hands the PRs to a human to merge.
 
 ## The roles
 
 | Role | Command | What it does |
 |------|---------|--------------|
-| [Work-item](work-item.md) | `/implement` | Implements an `agent-ready` issue into a draft pull request. |
+| [Work-item batch orchestrator](work-item-batch.md) | `/implement <count>` | Picks `N` non-conflicting open issues by priority, implements each in parallel into a ready PR, reviews every PR against its linked issue, then watches CI and dispatches fix agents until all `N` are green. |
+| [Work-item](work-item.md) | — (spawned per issue) | The per-issue implementation brief the orchestrator hands to each agent: one issue → one ready PR, with full porting fidelity. Not a standalone command. |
 
 ## Maintenance commands
 
 Beyond the issue-lifecycle role, repo maintenance has its own committed
-command, bound by the same human-approval rule:
+command, with its own pre-commit approval gate:
 
 | Command | What it does |
 |---------|--------------|
 | [Sync integrator](sync-integrator.md) — `/sync-integrate <pr#>` | Walks the "needs manual integration" items in a weekly upstream-sync PR (from `.github/workflows/vg-upstream-sync.yml`), reconciles each file against upstream, removes the `.sync-conflicts/` scaffolding, and stops before commit/push for approval. |
 
-## The human-approval rule
+## The human gate is merge
 
-Every action that creates, comments on, edits, or relabels a GitHub item
-is gated: the contributor running the agent must approve the draft before
-anything is applied. No agent runs unattended.
+The human gate did not disappear when the work-item flow became autonomous — it
+**moved to merge**. A contributor initiates each run (`/implement <count>`); the
+flow then implements, opens **ready** PRs, reviews them against their issues, and
+fixes CI without per-action approval. It **stops at a green, review-ready PR**.
+No agent is given merge authority — none of them run `gh pr merge`, and a human
+reviews and merges every PR. The guarantee is *"no agent merges without a
+human,"* not *"no agent acts without approval."*
+
+The `Sync integrator` maintenance command above keeps its own pre-commit
+approval gate (it stops before commit/push); the merge gate here is specific to
+the work-item issue→PR flow.
 
 ## Issue lifecycle
 
 PR-sized issues move forward through these states:
 
 ```
-agent-ready  ->  draft PR  ->  merged
-[/implement]     [human review]
+open issue    ->  ready PR  ->  merged
+[/implement N]    [human review + merge]
 ```
 
-A contributor specs an issue by writing the design and its vg13 `.dm`
-citations into the issue body, then labels it `agent-ready`. The
-`require_vg13_source.py` hook enforces a `## vg13 Source` citation block on
-`parity` / `needs-spec` issues at creation time, so an `agent-ready` issue
-carries the citations the Work-item agent needs to implement it faithfully.
+`/implement N` picks `N` open issues by assessed priority. A contributor specs
+an issue by writing the design and its vg13 `.dm` citations into the issue body;
+the `require_vg13_source.py` hook enforces a `## vg13 Source` citation block on
+`parity` / `needs-spec` issues at creation time. A grounded issue is safer to
+port faithfully and ranks higher — an agent handed an ungrounded issue
+implements only what is specified and labels anything it cannot trace to source
+as a divergence rather than parity.
 
-The lifecycle is monotonic — the agent only moves an issue forward, never
-back.
+The lifecycle is monotonic — the flow only moves an issue forward, never back,
+and stops at a ready PR for a human to merge.
 
 ## Divergence policy
 

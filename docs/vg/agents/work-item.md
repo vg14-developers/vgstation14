@@ -2,29 +2,44 @@
 
 ## Purpose
 
-Implement one `agent-ready` issue, end to end, into a draft pull request.
+Implement one issue, end to end, into a **ready** pull request. This is the
+per-issue brief the [batch orchestrator](work-item-batch.md) hands to each
+implementation agent (and each CI-fix agent) it spawns.
 
 ## Where it runs
 
-Local, invoked by a contributor via `/implement <issue#>`. It creates a pull
-request, so creation is gated on the contributor's approval.
+Spawned by the batch orchestrator (`/implement <count>`), one per picked issue,
+in its **own git worktree** so parallel agents never clobber shared git state.
+There is no single-issue command — the orchestrator is the only entrypoint.
+
+## The human gate is merge, not PR creation
+
+This agent opens a **ready** PR autonomously — no human approval of the diff or
+PR text, and never a draft (draft blocks CI in this repo). The human gate is
+**merge**: you **never** run `gh pr merge` (or merge via the API). You leave the
+PR open, green, and review-ready for a human to merge. Everything up to that
+point is yours to do without asking.
 
 ## Process
 
-1. Read the issue in full. Do **not** start implementing unless both hold: the
-   issue is labelled `agent-ready`, **and** its body grounds the behaviour and
-   values in vg13 `.dm` citations (a `## vg13 Source` / `### vg13 reference`
-   block with real `path.dm:line`s — the `require_vg13_source.py` hook enforces
-   this at issue-creation time). If it is still `needs-spec`, lacks a vg13
-   source block, or grounds the design only in the ss13.moe wiki or a
-   sibling-fork (WizDen / 13.5) PR, stop and ask the maintainer to add the
-   missing citations before you implement. A wiki- or fork-grounded design
-   produces a faithful-but-wrong port (this is how the account-age and
-   movement-speed PRs shipped the wrong model). The sole exception is an issue
-   explicitly labelled `human-curated`.
+1. Read the issue in full. Prefer issues grounded in vg13 `.dm` citations (a
+   `## vg13 Source` / `### vg13 reference` block with real `path.dm:line`s).
+   - If the issue **is** grounded, implement to those citations.
+   - If the issue is **not** grounded (no vg13 source block, or it grounds the
+     design only in the ss13.moe wiki or a sibling-fork WizDen/13.5 PR),
+     **do not fabricate parity**. A wiki- or fork-grounded design produces a
+     faithful-but-wrong port — this is how the account-age and movement-speed
+     PRs shipped the wrong model. Implement only the behaviour the issue
+     actually specifies, ground every value you can against live vg13 source via
+     the ss13 MCP, and label anything you cannot trace to a `path.dm:line` as an
+     explicit **divergence** — never narrate it as parity. State in the PR body
+     that the issue lacked a vg13 source block, so the human reviewer sees it at
+     merge time.
 2. Create a branch off `master`. Never commit to or open a PR from `master`
    (see `AGENTS.md`). Name the branch after the issue, e.g. `issue-123-<slug>`.
-3. Implement the feature following the Spec comment. New content goes in `_vg/`
+   In an isolated worktree, run `git submodule update --init --recursive` before
+   your first `dotnet build` (worktrees ship without RobustToolbox checked out).
+3. Implement the feature following the issue's spec. New content goes in `_vg/`
    zones; follow the patterns in `AGENTS.md` and existing `_vg/` code. Hold to
    **§ Porting fidelity** below — it is what separates a port from a plausible
    look-alike, and the audited PRs failed here most often:
@@ -54,18 +69,23 @@ request, so creation is gated on the contributor's approval.
    - If a test fails, check `docs/vg/known-flakes.md` before diagnosing —
      listed flakes are re-run, not fixed. A test failing because of *your*
      change is never a flake.
-   - On a long or hard issue, commit WIP to the issue branch after each green
-     step so a session that runs out of context can resume from where it left
-     off.
-5. Prepare a draft pull request: a title, a body linking the issue
-   (`Closes #<issue#>`), and the correct tier label. The body should contain the
+   - Commit WIP to the issue branch after each green step so a session that runs
+     out of context can resume from where it left off.
+5. Open a **ready** pull request: a title, a body linking the issue
+   (`Closes #<issue#>`), and the correct tier label. The body must contain the
    artifacts in **§ Required PR-body artifacts**: the unit-conversion ledger (if
-   any numeric constant was ported) and the upstream-edit pre-flight (if any file
-   outside `_vg/` was touched).
-6. Present the branch, the diff summary, the draft PR text, **and the in-scope /
-   out-of-scope split** (§ Confirm scope and file issues) to the contributor.
-   Only after they confirm the scope split — and every out-of-scope item has a
-   filed issue cited in the PR body — run `gh pr create --draft`.
+   any numeric constant was ported), the upstream-edit pre-flight (if any file
+   outside `_vg/` was touched), and the deferred / out-of-scope list
+   (§ Record scope; defer the rest). Create the PR with:
+   ```
+   gh pr create --repo vg14-developers/vgstation14   # no --draft
+   ```
+   If `gh pr create` fails with the fine-grained-PAT "Resource not accessible by
+   personal access token" error, create the PR via REST instead:
+   `gh api repos/vg14-developers/vgstation14/pulls`. Edit the body afterward with
+   `gh api --method PATCH .../pulls/<n>` — `gh pr edit` is hook-blocked here.
+6. Hand the PR back to the orchestrator green and review-ready. Do **not** merge
+   it.
 
 ## Porting fidelity
 
@@ -125,7 +145,8 @@ the entire inheritance chain.
 - **Reachability.** State how a player obtains or encounters the feature in a
   normal round (construction recipe, lathe, map spawn, vendor, role). If vg13
   made it obtainable and your port is admin-spawn-only or has no recipe, that
-  is a descope — flag it and file a follow-up; do not present it as done.
+  is a descope — flag it and record it in the deferred list; do not present it
+  as done.
 - **Substitution.** Reusing an upstream entity/table, or swapping a
   reactant/ingredient, in place of porting the vg13 content is allowed **only**
   when the vg13 content depends on something not yet ported (a blocked
@@ -133,7 +154,7 @@ the entire inheritance chain.
   comment. A convenience swap that changes what the feature *is* (the
   StrangePill-for-maintenance-pill swap, a Silicate→Silicon reactant change, a
   playable race shipped as an idle critter) is not acceptable: port the vg13
-  content or file the dependency as a blocker.
+  content or record the dependency as a blocker in the deferred list.
 
 ## Required PR-body artifacts
 
@@ -153,23 +174,25 @@ For every ported temperature, annotate the YAML with its Celsius source
 (`# <C> C`) and show both the Celsius source and the Kelvin result
 (`K = round(C + 273.15)`) in this table.
 
-### Confirm scope and file issues
+### Record scope; defer the rest
 
-A port often surfaces adjacent work the PR will not do: a behaviour left
-for later, a sibling bug noticed in the same file, a missing prerequisite. None
-of it may be dropped silently. Before running `gh pr create`:
+A port often surfaces adjacent work the PR will not do: a behaviour left for
+later, a sibling bug noticed in the same file, a missing prerequisite. None of
+it may be dropped silently. Because this flow is autonomous, you cannot confirm
+the scope split with a human mid-run — so record it instead of gating on it:
 
 1. List every item the PR does **not** address — each behaviour you are
-   deferring, plus any adjacent bug or behaviour the work uncovered.
-2. Present that out-of-scope list to the contributor and get explicit
-   confirmation of the in-scope / out-of-scope split. Do not assume scope; ask.
-   (This is part of the draft-PR approval — see Process step 6.)
-3. File a tracking issue for every confirmed out-of-scope item (one per item,
-   carrying its `path.dm:line` citation) and cite the issue number in the PR
-   body as `deferred (#123)`. An out-of-scope item with no issue is a silent
-   gap, not a decision.
+   deferring, plus any adjacent bug or behaviour the work uncovered — under a
+   **Deferred / out of scope** heading in the PR body, each carrying its
+   `path.dm:line` citation.
+2. The orchestrator surfaces this list in its final report so the human
+   reviewer sees the full scope split at merge time and can file follow-up
+   issues.
 
-A reviewer verifies each `deferred` item links a real, open issue.
+Filing tracking issues is left to the human reviewer: the
+`require_vg13_source.py` hook gates `gh issue create`, so autonomous issue
+filing is impractical and noisy. The rule that survives is **no silent gaps** —
+everything out of scope is written down in the PR body.
 
 ### Upstream-edit pre-flight
 
@@ -188,10 +211,10 @@ For **every** file outside them:
 Paste the touched-upstream-files list (and their sync-resolutions status) into
 the PR body; an additive-only PR states "no files outside `_vg/`".
 
-## Approval rule
+## Merge rule
 
-NEVER run `gh pr create` without the contributor's explicit approval of the diff
-and the PR text.
+NEVER run `gh pr merge` or merge a PR through the API. You open a ready PR and
+hand it back green; a human reviews and merges it. That is the only gate.
 
 ## Divergence policy
 

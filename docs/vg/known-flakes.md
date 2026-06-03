@@ -6,8 +6,9 @@ it here: if it is listed, **re-run the job** — do not spend a debugging cycle
 chasing it, and do not "fix" it by loosening an assertion unless you have
 root-caused a real regression.
 
-This list is the shared memory the `/implement` flow and human reviewers consult
-so the same flakes are not re-investigated every session. Add a row when a flake
+This list is the shared memory the `/implement` orchestrator's CI watch step and
+human reviewers consult so the same flakes are not re-investigated every session.
+A listed flake is **re-run**, not handed to a fix agent. Add a row when a flake
 is confirmed non-deterministic on an unrelated PR; remove a row when the flake
 is genuinely fixed (and say so in the PR that fixes it).
 

@@ -459,3 +459,11 @@ path Resources/Audio/Lobby/flip-flap.txt                                     # d
 # on sync; always keep ours.
 path Resources/Prototypes/holidays.yml                                       # /vg/ holiday calendar
 path Resources/Locale/en-US/holiday/greet/holiday-greet.ftl                  # /vg/ holiday greeting names
+
+# Mop clean SFX (#241) — the fork adds a nullable CleanSound to AbsorbentComponent and plays
+# it on a successful puddle clean, then sets the mop to vg13's MopSquish pool (get_sfx("mop"),
+# mop.dm:47). The field defaults null so other absorbents are unchanged. Keep ours on conflict
+# so an upstream edit to these files does not drop the field/play-call or the mop's cleanSound.
+path Content.Shared/Fluids/AbsorbentComponent.cs                             # #241 mop clean SFX field
+path Content.Shared/Fluids/SharedAbsorbentSystem.cs                          # #241 plays clean SFX
+path Resources/Prototypes/Entities/Objects/Specific/Janitorial/janitor.yml  # #241 mop cleanSound

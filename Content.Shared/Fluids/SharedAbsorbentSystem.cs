@@ -347,6 +347,12 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
 
         _audio.PlayPredicted(absorber.PickupSound, isRemoved ? absorbEnt : target, user);
 
+        // vgstation13 parity: play the wet-mop squish on a successful floor clean.
+        // vg13's mop does playsound(src, get_sfx("mop"), 25, 1) in clean()
+        // (code/game/objects/items/weapons/mop.dm:47). Null for absorbents without a clean cue.
+        if (absorber.CleanSound != null)
+            _audio.PlayPredicted(absorber.CleanSound, isRemoved ? absorbEnt : target, user);
+
         if (useDelay != null)
             _useDelay.TryResetDelay((absorbEnt, useDelay));
 

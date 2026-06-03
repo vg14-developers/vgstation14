@@ -439,6 +439,14 @@ path Resources/Textures/Structures/Storage/closet.rsi/warden.png                
 path Resources/Textures/Structures/Storage/closet.rsi/warden_open.png                           # vg13 icon port (wave 1)
 path Resources/Textures/Structures/Storage/closet.rsi/welded.png                                # vg13 icon port (wave 1)
 
+# /vg/ radiator / HE pipe behaviour (#109) — the fork reworks the radiator to match
+# /vg/station13 HE pipes (code/game/machinery/ATMOSPHERICS/he_pipes.dm): a single-node
+# heat-only pipe segment with no inlet/outlet mole transfer. Upstream's two-port
+# pressure-differential radiator must not clobber this; always keep ours on conflict.
+path Content.Server/Atmos/EntitySystems/HeatExchangerSystem.cs                # vg HE-pipe heat-only behaviour
+path Content.Server/Atmos/Components/HeatExchangerComponent.cs                # vg HE-pipe single pipe node
+path Resources/Prototypes/Entities/Structures/Piping/Atmospherics/binary.yml  # vg radiator single-port proto
+
 # /vg/ lobby branding — the fork ships only /vg/ lobby screens (vg13 icons/splashworks)
 # and title music (vg13 sound/music/login). Upstream's lobby screens, tracks, and their
 # wiring stay out; the _vg/ assets are the only lobby art and the playlist is title2/title3.

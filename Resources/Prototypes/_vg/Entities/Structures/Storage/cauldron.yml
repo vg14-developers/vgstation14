@@ -24,6 +24,16 @@
       map: ["enum.SolutionContainerLayers.Fill"]
       visible: false
   - type: Appearance
+  # Per-reagent alpha-blended fill overlay. vg13's cauldron/update_icon() draws a
+  # single fill image tinted by mix_color_from_reagents() and made translucent by
+  # mix_alpha_from_reagents() (reagent_dispenser.dm:679; Chemistry-Colours.dm:5,36).
+  # SS14's SolutionContainerVisuals reproduces this: Solution.GetColor() returns the
+  # volume-weighted RGBA blend of the reagents' SubstanceColor (which carries each
+  # reagent's alpha), and the fill layer is multiply-tinted by that RGBA — so the
+  # overlay's colour AND translucency both track the contained reagents. The fill
+  # sprite (cauldron-fill-1) is white so the multiply tint shows the reagent colour
+  # (vg13 adds colour onto a dark base via icon += colour; SS14 multiplies).
+  # maxFillLevels: 1 matches vg13's single, non-level-scaled fill image.
   - type: SolutionContainerVisuals
     maxFillLevels: 1
     fillBaseName: cauldron-fill-
@@ -39,6 +49,13 @@
     transferAmount: 10
   - type: ExaminableSolution
     solution: tank
+  # Marks the built entity as sitting at its construction graph's target node so the
+  # build recipe round-trips (ConstructionPrototypeTest requires the target-node entity
+  # to carry a Construction component). Deconstruction is the on-entity tool path
+  # (WelderDeconstructible), not a graph reverse-step, matching vg13's attackby weld.
+  - type: Construction
+    graph: Cauldron
+    node: cauldron
   - type: WelderDeconstructible
   - type: Damageable
     damageModifierSet: Metallic
@@ -101,7 +118,11 @@
 
 # Metal barrel — same base vessel, different name/icon, no dyeing in vg13.
 # vg13: /obj/structure/reagent_dispensers/cauldron/barrel
-# (code/modules/reagents/reagent_dispenser.dm:730).
+# (code/modules/reagents/reagent_dispenser.dm:726).
+# vg13's barrels override update_icon() WITHOUT a reagent fill overlay
+# (reagent_dispenser.dm:786 only swaps the barrel/flaming icon_state) — only the
+# cauldron has the alpha-blended fill image. So the barrel drops the Fill layer and
+# neutralises the inherited SolutionContainerVisuals (no fill base / 0 levels).
 - type: entity
   parent: Cauldron
   id: BarrelMetal
@@ -113,15 +134,20 @@
     noRot: true
     layers:
     - state: metalbarrel
-    - state: cauldron-fill-1
-      map: ["enum.SolutionContainerLayers.Fill"]
-      visible: false
+  - type: SolutionContainerVisuals
+    maxFillLevels: 0
+    fillBaseName: null
+  - type: Construction
+    graph: BarrelMetal
+    node: barrel
 
-# Wooden barrel — barrel variant deconstructed with a crowbar into wood in vg13.
-# Here it shares the welder-deconstruct path but drops wood; the crowbar->wood
-# deconstruct path is surfaced as a scope candidate.
+# Wooden barrel — barrel variant. vg13's /cauldron/barrel/wood/attackby deconstructs
+# with a CROWBAR (do_after(user, src, 50) → new /obj/item/stack/sheet/wood(loc, 20))
+# then ..() falls through to the inherited /cauldron/attackby welder path
+# (new /obj/item/stack/sheet/metal(loc, 20)). So the wood barrel offers BOTH paths:
+# a crowbar yields 20 wood planks, a welder yields 20 steel sheets.
 # vg13: /obj/structure/reagent_dispensers/cauldron/barrel/wood
-# (code/modules/reagents/reagent_dispenser.dm:744).
+# (code/modules/reagents/reagent_dispenser.dm:744 crowbar; :691 inherited welder).
 - type: entity
   parent: Cauldron
   id: BarrelWood
@@ -133,11 +159,26 @@
     noRot: true
     layers:
     - state: woodenbarrel
-    - state: cauldron-fill-1
-      map: ["enum.SolutionContainerLayers.Fill"]
-      visible: false
+  # Barrels have no reagent fill overlay in vg13; neutralise the inherited visuals.
+  - type: SolutionContainerVisuals
+    maxFillLevels: 0
+    fillBaseName: null
+  - type: Construction
+    graph: BarrelWood
+    node: barrel
   - type: Damageable
     damageModifierSet: Wood
   - type: WelderDeconstructible
-    spawn: MaterialWoodPlank1
-    amount: 20
+    entries:
+    # Crowbar pry → 20 wood planks (reagent_dispenser.dm:744; do_after 50 ds ÷10 = 5 s, no fuel).
+    - quality: Prying
+      time: 5
+      fuel: 0
+      spawn: MaterialWoodPlank1
+      amount: 20
+    # Welder weld → 20 steel sheets, inherited via ..() (reagent_dispenser.dm:691; 50 ds ÷10 = 5 s, 1 fuel).
+    - quality: Welding
+      time: 5
+      fuel: 1
+      spawn: SheetSteel1
+      amount: 20

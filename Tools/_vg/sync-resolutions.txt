@@ -51,6 +51,7 @@ path Resources/Prototypes/Species/arachnid.yml                      # roster cur
 path Resources/Prototypes/Species/moth.yml                          # roster curation
 path Resources/Prototypes/Species/slime.yml                         # roster curation
 path Resources/Prototypes/Species/species_weights.yml               # roster curation
+path Resources/Prototypes/Species/vox.yml                           # selectable sex (vs upstream sex-lock)
 
 # vg portable air pump (#41) — board wired into the engineering board pack and the
 # AdvancedAtmospherics research node; keep our additive list entries on sync.

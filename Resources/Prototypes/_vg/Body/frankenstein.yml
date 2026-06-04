@@ -1,0 +1,34 @@
+# Frankenstein body. vg13's frankenstein mob
+# (code/modules/mob/living/carbon/human/human.dm:107) has no own sprite or body
+# parts: it reuses a randomly-picked base species (and a random species per
+# external organ). SS14 additive YAML cannot pick a species per organ, so this
+# mirrors vg13's fallback/default by reusing the human appearance and human
+# organs wholesale — no new RSI is introduced, exactly as vg13 ships no
+# frankenstein.dmi. The per-organ-random-species and random-tail behaviours are
+# surfaced as scope candidates in the PR, not silently dropped.
+#
+# AppearanceFrankenstein parents AppearanceHuman so it inherits the human
+# InitialBody organ map and layers; it only overrides the HumanoidProfile species
+# tag so the dress-up doll and humanoid systems resolve the Frankenstein species.
+- type: entity
+  parent: AppearanceHuman
+  id: AppearanceFrankenstein
+  categories: [ HideSpawnMenu ]
+  name: frankenstein appearance
+  components:
+  - type: HumanoidProfile
+    species: Frankenstein
+
+# MobFrankenstein mirrors MobHuman (human organs, human butcherable) — vg13's
+# frankenstein has no own stats and falls back to the human/random base species.
+- type: entity
+  parent:
+  - AppearanceFrankenstein
+  - BaseSpeciesMobOrganic
+  id: MobFrankenstein
+  name: Urist McStitches
+  components:
+  - type: Butcherable
+    spawned:
+    - id: FoodMeatHuman
+      amount: 5

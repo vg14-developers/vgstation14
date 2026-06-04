@@ -50,6 +50,34 @@
     {
       "name": "nasute",
       "directions": 4
+    },
+    {
+      "name": "triple",
+      "directions": 4
+    },
+    {
+      "name": "mandibles",
+      "directions": 4
+    },
+    {
+      "name": "wedge",
+      "directions": 4
+    },
+    {
+      "name": "hiver",
+      "directions": 4
+    },
+    {
+      "name": "soldier",
+      "directions": 4
+    },
+    {
+      "name": "shiny",
+      "directions": 4
+    },
+    {
+      "name": "hornet",
+      "directions": 4
     }
   ]
 }

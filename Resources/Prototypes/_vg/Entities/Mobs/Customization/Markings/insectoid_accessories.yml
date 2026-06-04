@@ -92,3 +92,59 @@
   sprites:
   - sprite: _vg/Mobs/Customization/Insectoid/accessories.rsi
     state: nasute
+
+- type: marking
+  id: InsectoidHornsTriple
+  bodyPart: HeadTop
+  groupWhitelist: [Insectoid]
+  sprites:
+  - sprite: _vg/Mobs/Customization/Insectoid/accessories.rsi
+    state: triple
+
+- type: marking
+  id: InsectoidMandibles
+  bodyPart: HeadTop
+  groupWhitelist: [Insectoid]
+  sprites:
+  - sprite: _vg/Mobs/Customization/Insectoid/accessories.rsi
+    state: mandibles
+
+- type: marking
+  id: InsectoidWedge
+  bodyPart: HeadTop
+  groupWhitelist: [Insectoid]
+  sprites:
+  - sprite: _vg/Mobs/Customization/Insectoid/accessories.rsi
+    state: wedge
+
+- type: marking
+  id: InsectoidHiver
+  bodyPart: HeadTop
+  groupWhitelist: [Insectoid]
+  sprites:
+  - sprite: _vg/Mobs/Customization/Insectoid/accessories.rsi
+    state: hiver
+
+- type: marking
+  id: InsectoidSoldier
+  bodyPart: HeadTop
+  groupWhitelist: [Insectoid]
+  sprites:
+  - sprite: _vg/Mobs/Customization/Insectoid/accessories.rsi
+    state: soldier
+
+- type: marking
+  id: InsectoidShiny
+  bodyPart: HeadTop
+  groupWhitelist: [Insectoid]
+  sprites:
+  - sprite: _vg/Mobs/Customization/Insectoid/accessories.rsi
+    state: shiny
+
+- type: marking
+  id: InsectoidHornet
+  bodyPart: HeadTop
+  groupWhitelist: [Insectoid]
+  sprites:
+  - sprite: _vg/Mobs/Customization/Insectoid/accessories.rsi
+    state: hornet

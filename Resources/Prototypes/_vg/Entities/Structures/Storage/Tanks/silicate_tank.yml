@@ -1,0 +1,38 @@
+# vg13 parity: /obj/structure/reagent_dispensers/silicate
+# (code/modules/reagents/reagent_dispenser.dm:567)
+
+- type: entity
+  id: SilicateTank
+  parent: [StorageTank, StructureWheeled]
+  name: silicate tank
+  description: A tank filled with silicate.
+  suffix: Empty
+  components:
+  - type: StaticPrice
+    price: 500
+  - type: Sprite
+    sprite: _vg/Objects/Tools/silicate_tank.rsi
+    layers:
+    - state: tank
+  - type: Appearance
+  - type: ExaminableSolution
+    solution: tank
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 1000 # vg13 tank holds 1000u; larger than StorageTank's default 960u
+  - type: ReagentTank
+    transferAmount: 50 # vg13: amount_per_transfer_from_this = 50
+
+- type: entity
+  parent: SilicateTank
+  id: SilicateTankFull
+  suffix: Full
+  components:
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 1000
+      reagents:
+      - ReagentId: Silicate
+        Quantity: 1000 # vg13: reagents.add_reagent(SILICATE, 1000)

@@ -1,9 +1,10 @@
 - type: soundCollection
   id: RoundEnd
   files:
+  # vg13 parity (code/modules/credits/credits.dm:39-42): apc_destroyed mirrors
+  # vg13's classic "apcdestroyed" round-end jingle. The tg lines "disappointed"
+  # and "notevenpaidforthis" are not in any /vg/ jingle list and were pruned.
   - /Audio/Announcements/RoundEnd/apc_destroyed.ogg
-  - /Audio/Announcements/RoundEnd/disappointed.ogg
-  - /Audio/Announcements/RoundEnd/notevenpaidforthis.ogg
 
 - type: soundCollection
   id: PowerOn

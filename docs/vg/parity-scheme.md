@@ -185,11 +185,12 @@ So the catalog splits along the immutable/mutable line:
   (`docs/vg/parity/templates/`), and the pre-flight validator
   (`Tools/_vg/parity/validate_dossier.py`). These change rarely and never conflict.
 
-> **Automation note.** In this environment agents can *create* `parity` issues (REST `gh`
-> works) but cannot reliably write the board — Projects v2 is GraphQL-only, the
-> fine-grained PAT refuses GraphQL writes, and the local upstream-guard hook blocks
-> `gh project`. Board fields are therefore set by a human in the web UI; agents stop at
-> filing the issue and validating its body.
+> **Automation note.** Board writes work from a contributor token — verified: it reads and
+> mutates Projects v2 over GraphQL — and the repo's upstream-guard hook permits `gh project
+> --owner vg14-developers`. So agents both file `parity` issues *and* write the board; see
+> `docs/vg/parity/board-setup.md` for the field schema. (`/parity` still preflights
+> board-write and falls back to issue-only + a board-change plan if a contributor's token
+> lacks Projects access.)
 
 ### Unit issue body (the dossier — evidence only)
 

@@ -59,6 +59,36 @@ def test_allow_gh_api_with_fork_in_path(run_hook):
     assert decision is None
 
 
+def test_deny_gh_project_without_owner(run_hook):
+    rc, _, _, decision = run_hook(SCRIPT, "Bash", {
+        "command": "gh project list",
+    })
+    assert decision == "deny"
+
+
+def test_allow_gh_project_with_fork_owner(run_hook):
+    # `gh project` targets by org name (--owner), which carries no owner/repo
+    # slug, so the fork owner alone must be accepted.
+    rc, _, _, decision = run_hook(SCRIPT, "Bash", {
+        "command": "gh project list --owner vg14-developers",
+    })
+    assert decision is None
+
+
+def test_deny_gh_project_with_upstream_owner(run_hook):
+    rc, _, _, decision = run_hook(SCRIPT, "Bash", {
+        "command": "gh project list --owner space-wizards",
+    })
+    assert decision == "deny"
+
+
+def test_allow_gh_project_item_edit_with_fork_owner(run_hook):
+    rc, _, _, decision = run_hook(SCRIPT, "Bash", {
+        "command": "gh project item-edit --owner vg14-developers --id X --field-id F --project-id P",
+    })
+    assert decision is None
+
+
 def test_deny_explicit_upstream_repo_reference(run_hook):
     rc, _, _, decision = run_hook(SCRIPT, "Bash", {
         "command": "gh issue view 42 --repo space-wizards/space-station-14",

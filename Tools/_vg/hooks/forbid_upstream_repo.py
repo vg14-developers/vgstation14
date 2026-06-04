@@ -9,7 +9,9 @@ hook payload on stdin. Denies any Bash command that would touch
 - `gh` subcommands that default to the parent repo when no `--repo` is given
   (`pr`, `issue`, `release`, `run`, `workflow`, `label`, `browse`, `project`,
   `api`, `search`, `cache`, `attestation`, `ruleset`) — unless the command
-  explicitly names the fork `vg14-developers/vgstation14`.
+  explicitly names the fork `vg14-developers/vgstation14` or its owner
+  `vg14-developers` (the latter for owner-scoped subcommands that take no
+  `owner/repo` slug, e.g. `gh project --owner vg14-developers`).
 - `git push` / `git pull` against the `upstream` git remote. Read-only
   `git fetch upstream` is allowed so agents can still sync.
 
@@ -25,6 +27,7 @@ import sys
 
 UPSTREAM_REPO = "space-wizards/space-station-14"
 FORK_REPO = "vg14-developers/vgstation14"
+FORK_OWNER = "vg14-developers"
 
 # gh subcommands that operate on a repo and default to the parent repo when
 # no --repo is given. Agents must include --repo / -R or reference the fork
@@ -55,11 +58,13 @@ GIT_UPSTREAM_REASON = (
 
 
 def gh_missing_repo_reason(sub):
+    hint = (f"--owner {FORK_OWNER}" if sub == "project"
+            else f"--repo {FORK_REPO} (or -R {FORK_REPO})")
     return (
         f"Blocked: 'gh {sub} ...' defaults to the upstream parent repo "
         f"({UPSTREAM_REPO}) because this checkout is a fork. Re-run with "
-        f"--repo {FORK_REPO} (or -R {FORK_REPO}). For 'gh api', embed the "
-        f"fork in the path: 'repos/{FORK_REPO}/...'."
+        f"{hint}, or name the fork owner '{FORK_OWNER}' inline. For 'gh api', "
+        f"embed the fork in the path: 'repos/{FORK_REPO}/...'."
     )
 
 
@@ -95,8 +100,11 @@ def check_gh(tokens):
     sub = find_subcommand(args)
     if sub is None or sub in GH_SAFE or sub not in GH_REPO_SUBCOMMANDS:
         return
-    # Accept --repo/-R targeting the fork, or the fork appearing inline.
-    if FORK_REPO in " ".join(args):
+    # Accept the fork's repo slug, or its owner (for owner-scoped subcommands
+    # like `gh project --owner vg14-developers`, which carry no owner/repo
+    # slug), appearing anywhere in the args.
+    joined = " ".join(args)
+    if FORK_REPO in joined or FORK_OWNER in joined:
         return
     deny(gh_missing_repo_reason(sub))
 

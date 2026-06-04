@@ -34,22 +34,22 @@ and opens no PRs, so its sub-agents need no worktree isolation.
 - **No destructive issue ops.** Agents create `parity` issues; they never close,
   relabel, or edit existing ones outside their own run's filings.
 
-## Board write authority (preflight-gated)
+## Board write authority
 
-The catalog's status lives on an **org-owned Projects v2 board** ("Parity" under
-`vg14-developers`; see `docs/vg/parity/README.md`). Writing it is GraphQL-only and
-currently blocked here by (a) a local guard hook on the projects subcommand and
-(b) the fine-grained PAT refusing GraphQL writes (the same refusal that forces PRs
-through REST). Until a working token exists (relax the hook + a classic PAT with
-`project` scope, or a fine-grained PAT whose Projects:write actually mutates), the
-board can't be written by an agent.
+The catalog's status lives on the org-owned Projects v2 board **"vgstation14
+Parity"** (`vg14-developers` project #3; field schema and setup in
+`docs/vg/parity/board-setup.md`). Board writes **work in this environment** —
+verified: the contributor token reads and mutates Projects v2 over GraphQL, and the
+repo's upstream-guard hook permits the projects subcommand when it targets the fork
+owner (`--owner vg14-developers`). So **board-write is the normal mode** — agents
+add items and set fields directly via `gh project item-create` / `item-edit`.
 
-So every run **preflights board-write auth** and picks a mode:
+A run still **preflights** board-write with a no-op probe, so a contributor whose
+token lacks Projects access degrades gracefully instead of erroring:
 
-- **`board-write`** — the probe mutation succeeds. Agents write the board directly.
-- **`issue-only`** (default until proven otherwise) — agents file issues and emit a
-  **board-change plan** (the exact fields to set); a human applies it in the board
-  UI. The run is fully useful in this mode.
+- **`board-write`** (default) — the probe succeeds; agents write the board.
+- **`issue-only`** (fallback) — the probe fails; agents file issues and emit a
+  **board-change plan** for a human to apply. The run is still useful.
 
 ## Conventions every step inherits
 

@@ -36,6 +36,7 @@ Fidelity = Faithful`.
 4. Add the new issue to the **Parity** Projects v2 board and set its fields (Type, Tier,
    Domain, Presence, Reachability, Fidelity, Coverage).
 
-> **Automation note.** Agents can do steps 1–3 (REST `gh` works). Step 4 is done by a
-> human in the board UI: Projects v2 is GraphQL-only, the fine-grained PAT refuses GraphQL
-> writes, and the local upstream-guard hook blocks `gh project`.
+> **Automation note.** All four steps are automatable: board writes work from a contributor
+> token (verified — read + GraphQL mutate) and the repo's upstream-guard hook permits
+> `gh project --owner vg14-developers`, so step 4 is `gh project item-create` + `item-edit`.
+> See `board-setup.md` for the one-time field setup, and `/parity` to run it end to end.

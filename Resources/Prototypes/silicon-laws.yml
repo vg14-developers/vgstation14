@@ -1,4 +1,29 @@
-﻿# Crewsimov
+﻿# Asimov
+- type: siliconLaw
+  id: Asimov1
+  order: 1
+  lawString: law-asimov-1
+
+- type: siliconLaw
+  id: Asimov2
+  order: 2
+  lawString: law-asimov-2
+
+- type: siliconLaw
+  id: Asimov3
+  order: 3
+  lawString: law-asimov-3
+
+- type: siliconLawset
+  id: Asimov
+  name: law-asimov-name
+  laws:
+  - Asimov1
+  - Asimov2
+  - Asimov3
+  obeysTo: laws-owner-humans
+
+# Crewsimov
 - type: siliconLaw
   id: Crewsimov1
   order: 1
@@ -590,8 +615,9 @@
 - type: weightedRandom
   id: IonStormLawsets
   weights:
-    # its crewsimov by default dont be lame
-    Crewsimov: 0.25
+    # asimov is the default lawset; weight it low so ion storms don't just re-roll the default
+    Asimov: 0.25
+    Crewsimov: 1
     Corporate: 1
     NTDefault: 1
     CommandmentsLawset: 1

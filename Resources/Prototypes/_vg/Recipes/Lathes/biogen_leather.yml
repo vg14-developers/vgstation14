@@ -48,6 +48,16 @@
   materials:
     Biomass: 300
 
+# Slim Belt: vg13 cost=300 (code/game/machinery/biogenerator.dm:137).
+- type: latheRecipe
+  id: BioGenBeltSlim
+  result: ClothingBeltSlim
+  categories:
+  - Leather
+  completetime: 3
+  materials:
+    Biomass: 300
+
 - type: latheRecipe
   id: BioGenBeltJanitor
   result: ClothingBeltJanitor

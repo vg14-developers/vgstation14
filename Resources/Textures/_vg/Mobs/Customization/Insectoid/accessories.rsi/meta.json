@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Ported from vgstation13 (https://github.com/vgstation-coders/vgstation13) under CC-BY-SA-3.0; source icons/mob/hair_styles.dmi at commit 8f05182163946c4133aa829e5e4ea96c1abc3d37",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "antennae",
+      "directions": 4
+    },
+    {
+      "name": "antennae_long",
+      "directions": 4
+    },
+    {
+      "name": "curly",
+      "directions": 4
+    },
+    {
+      "name": "crest_short",
+      "directions": 4
+    },
+    {
+      "name": "thick",
+      "directions": 4
+    },
+    {
+      "name": "crest_sharp",
+      "directions": 4
+    },
+    {
+      "name": "quad",
+      "directions": 4
+    },
+    {
+      "name": "swept",
+      "directions": 4
+    },
+    {
+      "name": "ridges",
+      "directions": 4
+    },
+    {
+      "name": "wide",
+      "directions": 4
+    },
+    {
+      "name": "nasute",
+      "directions": 4
+    }
+  ]
+}

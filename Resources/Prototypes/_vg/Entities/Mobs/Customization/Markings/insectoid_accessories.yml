@@ -1,0 +1,94 @@
+# Insectoid head accessories (antennae / crests / carapaces), ported from vg13
+# /datum/sprite_accessory/hair/insect_* entries in
+# code/modules/mob/new_player/sprite_accessories.dm (species_allowed=Insectoid,
+# gender=NEUTER). In vg13 these inherit do_colouration=1, so they are tinted by
+# the player's chosen hair colour — left player-colourable here (no
+# forcedColoring), matching standard hair markings.
+
+- type: marking
+  id: InsectoidAntennae
+  bodyPart: HeadTop
+  groupWhitelist: [Insectoid]
+  sprites:
+  - sprite: _vg/Mobs/Customization/Insectoid/accessories.rsi
+    state: antennae
+
+- type: marking
+  id: InsectoidAntennaeLong
+  bodyPart: HeadTop
+  groupWhitelist: [Insectoid]
+  sprites:
+  - sprite: _vg/Mobs/Customization/Insectoid/accessories.rsi
+    state: antennae_long
+
+- type: marking
+  id: InsectoidAntennaeCurly
+  bodyPart: HeadTop
+  groupWhitelist: [Insectoid]
+  sprites:
+  - sprite: _vg/Mobs/Customization/Insectoid/accessories.rsi
+    state: curly
+
+- type: marking
+  id: InsectoidCrestShort
+  bodyPart: HeadTop
+  groupWhitelist: [Insectoid]
+  sprites:
+  - sprite: _vg/Mobs/Customization/Insectoid/accessories.rsi
+    state: crest_short
+
+- type: marking
+  id: InsectoidCarapaceThick
+  bodyPart: HeadTop
+  groupWhitelist: [Insectoid]
+  sprites:
+  - sprite: _vg/Mobs/Customization/Insectoid/accessories.rsi
+    state: thick
+
+- type: marking
+  id: InsectoidCrestSharp
+  bodyPart: HeadTop
+  groupWhitelist: [Insectoid]
+  sprites:
+  - sprite: _vg/Mobs/Customization/Insectoid/accessories.rsi
+    state: crest_sharp
+
+- type: marking
+  id: InsectoidAntennaeQuad
+  bodyPart: HeadTop
+  groupWhitelist: [Insectoid]
+  sprites:
+  - sprite: _vg/Mobs/Customization/Insectoid/accessories.rsi
+    state: quad
+
+- type: marking
+  id: InsectoidAntennaeSwept
+  bodyPart: HeadTop
+  groupWhitelist: [Insectoid]
+  sprites:
+  - sprite: _vg/Mobs/Customization/Insectoid/accessories.rsi
+    state: swept
+
+- type: marking
+  id: InsectoidCarapaceRidged
+  bodyPart: HeadTop
+  groupWhitelist: [Insectoid]
+  sprites:
+  - sprite: _vg/Mobs/Customization/Insectoid/accessories.rsi
+    state: ridges
+
+- type: marking
+  id: InsectoidCarapaceWide
+  bodyPart: HeadTop
+  groupWhitelist: [Insectoid]
+  sprites:
+  - sprite: _vg/Mobs/Customization/Insectoid/accessories.rsi
+    state: wide
+
+- type: marking
+  id: InsectoidNasute
+  bodyPart: HeadTop
+  groupWhitelist: [Insectoid]
+  sprites:
+  - sprite: _vg/Mobs/Customization/Insectoid/accessories.rsi
+    state: nasute

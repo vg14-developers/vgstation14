@@ -1,0 +1,83 @@
+# /vg/station13 filth & grime floor decals, ported from icons/turf/floors.dmi.
+# These are mapper-placed decals (selectable in the integrated map editor's
+# decal picker); no recipe is needed to reach them.
+
+- type: decal
+  id: FloorGrime
+  tags: ["station", "dirty"]
+  defaultCleanable: true
+  sprite:
+    sprite: _vg/Decals/filth.rsi
+    state: grime
+
+- type: decal
+  id: FloorScorched1
+  tags: ["station", "dirty", "burnt"]
+  defaultCleanable: true
+  sprite:
+    sprite: _vg/Decals/filth.rsi
+    state: scorched1
+
+- type: decal
+  id: FloorScorched2
+  tags: ["station", "dirty", "burnt"]
+  defaultCleanable: true
+  sprite:
+    sprite: _vg/Decals/filth.rsi
+    state: scorched2
+
+- type: decal
+  id: FloorDamaged1
+  tags: ["station", "dirty"]
+  defaultCleanable: true
+  sprite:
+    sprite: _vg/Decals/filth.rsi
+    state: damaged1
+
+- type: decal
+  id: FloorDamaged2
+  tags: ["station", "dirty"]
+  defaultCleanable: true
+  sprite:
+    sprite: _vg/Decals/filth.rsi
+    state: damaged2
+
+- type: decal
+  id: FloorDamaged3
+  tags: ["station", "dirty"]
+  defaultCleanable: true
+  sprite:
+    sprite: _vg/Decals/filth.rsi
+    state: damaged3
+
+- type: decal
+  id: FloorDamaged4
+  tags: ["station", "dirty"]
+  defaultCleanable: true
+  sprite:
+    sprite: _vg/Decals/filth.rsi
+    state: damaged4
+
+- type: decal
+  id: FloorDamaged5
+  tags: ["station", "dirty"]
+  defaultCleanable: true
+  sprite:
+    sprite: _vg/Decals/filth.rsi
+    state: damaged5
+
+- type: decal
+  id: LoadingAreaDirty1
+  tags: ["station", "dirty", "markings"]
+  defaultCleanable: true
+  sprite:
+    sprite: _vg/Decals/filth.rsi
+    state: loadingdirty1
+
+- type: decal
+  id: LoadingAreaDirty2
+  tags: ["station", "dirty", "markings"]
+  defaultCleanable: true
+  sprite:
+    sprite: _vg/Decals/filth.rsi
+    state: loadingdirty2

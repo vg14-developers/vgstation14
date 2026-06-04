@@ -467,3 +467,9 @@ path Resources/Audio/Lobby/flip-flap.txt                                     # d
 # on sync; always keep ours.
 path Resources/Prototypes/holidays.yml                                       # /vg/ holiday calendar
 path Resources/Locale/en-US/holiday/greet/holiday-greet.ftl                  # /vg/ holiday greeting names
+
+# vg13 tri-channel APC power model — BaseAPC carries an additive TriChannelApc
+# component so the per-area equip/light/environ model is driven in-round off the
+# APC charge ladder (apc.dm:1287-1331). Upstream's BaseAPC has no such component;
+# if an upstream edit to apc.yml conflicts, keep our component line on sync.
+path Resources/Prototypes/Entities/Structures/Power/apc.yml                   # vg tri-channel APC component on BaseAPC

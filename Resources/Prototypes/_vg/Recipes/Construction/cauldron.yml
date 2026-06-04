@@ -1,0 +1,54 @@
+# vg: Construction recipes that surface the cauldron and barrels in the build
+# menu, matching vg13's craftable-from-sheets reachability
+# (code/game/objects/items/stacks/stack_recipes.dm:408,411,517).
+
+- type: construction
+  id: Cauldron
+  graph: Cauldron
+  startNode: start
+  targetNode: cauldron
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  name: cauldron
+  description: Double, double, toil and trouble. Fire burn, and cauldron bubble.
+  icon:
+    sprite: _vg/Structures/cauldron.rsi
+    state: cauldron
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: BarrelMetal
+  graph: BarrelMetal
+  startNode: start
+  targetNode: barrel
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  name: metal barrel
+  description: Originally used to store liquids & powder. It is now used as a source of comfort. This one is made of metal.
+  icon:
+    sprite: _vg/Structures/cauldron.rsi
+    state: metalbarrel
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: BarrelWood
+  graph: BarrelWood
+  startNode: start
+  targetNode: barrel
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  name: wooden barrel
+  description: Originally used to store liquids & powder. It is now used as a source of comfort. This one is made of wood.
+  icon:
+    sprite: _vg/Structures/cauldron.rsi
+    state: woodenbarrel
+  conditions:
+    - !type:TileNotBlocked

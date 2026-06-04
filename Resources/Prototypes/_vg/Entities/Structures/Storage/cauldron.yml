@@ -1,0 +1,143 @@
+# vg: Cauldron — an open-container reagent vessel distinct from kegs/tanks.
+# Ports vg13 /obj/structure/reagent_dispensers/cauldron and its barrel/witch
+# subvariants (code/modules/reagents/reagent_dispenser.dm:663).
+#
+# vg13 disambiguates pour-in vs drain-out by a_intent (help pours in via
+# can_transfer, other intents drain out). SS14 has no intent system, so the
+# vessel carries both RefillableSolution (pour a held container in) and
+# DrainableSolution (fill a held container from it); the held container's
+# SolutionTransfer drives the direction (held-into-target takes priority, then
+# fill-from-target), matching the upstream open-container convention.
+
+- type: entity
+  parent: [SolutionTank, BaseStructureDynamic]
+  id: Cauldron
+  name: cauldron
+  description: Double, double, toil and trouble. Fire burn, and cauldron bubble.
+  components:
+  - type: Sprite
+    sprite: _vg/Structures/cauldron.rsi
+    noRot: true
+    layers:
+    - state: cauldron
+    - state: cauldron-fill-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: Appearance
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    fillBaseName: cauldron-fill-
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 1000
+  - type: RefillableSolution
+    solution: tank
+  - type: DrainableSolution
+    solution: tank
+  - type: ReagentTank
+    transferAmount: 10
+  - type: ExaminableSolution
+    solution: tank
+  - type: WelderDeconstructible
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:SpillBehavior
+        solution: tank
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+# Witch's cauldron — same vessel, but its contents are hidden on examine
+# (vg13 hide_own_reagents() returns TRUE) and it starts full of mutagen.
+# vg13: /obj/structure/reagent_dispensers/cauldron/witch
+# (code/modules/procedural mapping/planetGenerator/ruins/snow_vault_definitions.dm:69).
+- type: entity
+  parent: Cauldron
+  id: CauldronWitch
+  name: witch's cauldron
+  components:
+  # No real ExaminableSolution: examine must not reveal the contents
+  # (hide_own_reagents). Pointed at a non-existent solution so nothing is shown.
+  - type: ExaminableSolution
+    solution: hidden
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 1000
+      reagents:
+      - ReagentId: UnstableMutagen
+        Quantity: 100
+
+# Laundromat (drug-lab) cauldron — the vault drug-lab base cauldron. In vg13 it
+# reuses the base cauldron icon and behaviour; its meth/spessdrugs children are
+# map flavour pre-fills. This one ships full of space drugs (the meth pre-fill is
+# a scope candidate: vg14 has no Methamphetamine reagent yet).
+# vg13: /obj/structure/reagent_dispensers/cauldron/laundromat/spessdrugs
+# (maps/randomvaults/laundromat.dm:33).
+- type: entity
+  parent: Cauldron
+  id: CauldronLaundromat
+  name: space drugs cauldron
+  description: HE CAN'T KEEP GETTING AWAY WITH IT!
+  components:
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 1000
+      reagents:
+      - ReagentId: SpaceDrugs
+        Quantity: 1000
+
+# Metal barrel — same base vessel, different name/icon, no dyeing in vg13.
+# vg13: /obj/structure/reagent_dispensers/cauldron/barrel
+# (code/modules/reagents/reagent_dispenser.dm:730).
+- type: entity
+  parent: Cauldron
+  id: BarrelMetal
+  name: metal barrel
+  description: Originally used to store liquids & powder. It is now used as a source of comfort. This one is made of metal.
+  components:
+  - type: Sprite
+    sprite: _vg/Structures/cauldron.rsi
+    noRot: true
+    layers:
+    - state: metalbarrel
+    - state: cauldron-fill-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+
+# Wooden barrel — barrel variant deconstructed with a crowbar into wood in vg13.
+# Here it shares the welder-deconstruct path but drops wood; the crowbar->wood
+# deconstruct path is surfaced as a scope candidate.
+# vg13: /obj/structure/reagent_dispensers/cauldron/barrel/wood
+# (code/modules/reagents/reagent_dispenser.dm:744).
+- type: entity
+  parent: Cauldron
+  id: BarrelWood
+  name: wooden barrel
+  description: Originally used to store liquids & powder. It is now used as a source of comfort. This one is made of wood.
+  components:
+  - type: Sprite
+    sprite: _vg/Structures/cauldron.rsi
+    noRot: true
+    layers:
+    - state: woodenbarrel
+    - state: cauldron-fill-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: WelderDeconstructible
+    spawn: MaterialWoodPlank1
+    amount: 20

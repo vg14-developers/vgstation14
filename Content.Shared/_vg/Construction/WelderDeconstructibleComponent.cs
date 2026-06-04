@@ -1,3 +1,5 @@
+using Content.Shared.DoAfter;
+using Content.Shared.Tools;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -18,6 +20,12 @@ namespace Content.Shared._vg.Construction;
 [RegisterComponent, NetworkedComponent]
 public sealed partial class WelderDeconstructibleComponent : Component
 {
+    /// <summary>
+    /// The tool quality required to deconstruct (a welder).
+    /// </summary>
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    public ProtoId<ToolQualityPrototype> Quality = "Welding";
+
     /// <summary>
     /// The weld do-after duration, in seconds. vg13 uses 50 deciseconds
     /// (do_weld(user, src, 50, 1), tools.dm:343) = 5 s at weld_speed 1.

@@ -16,12 +16,12 @@ namespace Content.Server._vg.Construction;
 /// <c>WT.do_weld(user, src, 50, 1)</c> → <c>dump_reagents()</c> →
 /// <c>new /obj/item/stack/sheet/metal(loc, 20)</c> → <c>qdel(src)</c>.
 /// </summary>
-public sealed class WelderDeconstructibleSystem : EntitySystem
+public sealed partial class WelderDeconstructibleSystem : EntitySystem
 {
-    [Dependency] private readonly SharedToolSystem _tool = default!;
-    [Dependency] private readonly StackSystem _stack = default!;
-    [Dependency] private readonly PuddleSystem _puddle = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
+    [Dependency] private SharedToolSystem _tool = default!;
+    [Dependency] private StackSystem _stack = default!;
+    [Dependency] private PuddleSystem _puddle = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
 
     public override void Initialize()
     {
@@ -43,7 +43,7 @@ public sealed class WelderDeconstructibleSystem : EntitySystem
             args.User,
             ent.Owner,
             ent.Comp.WeldTime,
-            "Welding",
+            ent.Comp.Quality,
             new WelderDeconstructDoAfterEvent(),
             ent.Comp.Fuel);
     }

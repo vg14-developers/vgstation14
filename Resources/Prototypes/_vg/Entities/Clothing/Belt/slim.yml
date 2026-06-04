@@ -16,9 +16,9 @@
   description: Grey belt that holds less and matches certain jumpsuits. It looks like it can fit in a backpack.
   components:
   - type: Sprite
-    sprite: _VG/Clothing/Belt/slim.rsi
+    sprite: _vg/Clothing/Belt/slim.rsi
   - type: Clothing
-    sprite: _VG/Clothing/Belt/slim.rsi
+    sprite: _vg/Clothing/Belt/slim.rsi
   - type: Storage
     maxItemSize: Small
     grid:

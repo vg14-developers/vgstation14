@@ -16,12 +16,12 @@ namespace Content.Server._vg.Chemistry;
 /// (<c>code/modules/reagents/reagent_dispenser.dm:392</c>), called from its
 /// <c>New()</c> (<c>:505</c>).
 /// </summary>
-public sealed class BreweryKegSystem : EntitySystem
+public sealed partial class BreweryKegSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private readonly MetaDataSystem _metaData = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
 
     public override void Initialize()
     {
@@ -105,7 +105,7 @@ public sealed class BreweryKegSystem : EntitySystem
 
             // Variant entity spawns (e.g. Disco Elysium instruments). reagent_dispenser.dm:469-472
             foreach (var proto in rolled.SpawnEntities)
-                EntityManager.SpawnNextToOrDrop(proto, ent.Owner);
+                SpawnNextToOrDrop(proto, ent.Owner);
         }
 
         // The randomized pool fill + base-chem only run when a base chem is set. reagent_dispenser.dm:496

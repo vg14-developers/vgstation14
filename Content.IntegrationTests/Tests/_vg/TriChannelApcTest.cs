@@ -1,6 +1,7 @@
 #nullable enable
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
+using Content.Server._vg.Power.TriChannelApc;
 using Content.Shared._vg.Power.TriChannelApc;
 using Robust.Shared.GameObjects;
 
@@ -12,7 +13,10 @@ namespace Content.IntegrationTests.Tests._vg;
 /// Each test pins a vg13 <c>/area</c> proc behaviour: powered(), usage(),
 /// use_power(), addStaticPower(), clear_usage(), the APC channel-status drive
 /// (<c>apc.dm:907-916</c>), and the power_change callback
-/// (<c>areas.dm:382-387</c>).
+/// (<c>areas.dm:382-387</c>). Also covers the in-round drive
+/// (<see cref="TriChannelApcDriverSystem"/>, the apc.dm:1287-1331 charge ladder)
+/// and the machine-side responder (<see cref="TriChannelPowerResponderSystem"/>,
+/// the machinery.dm:398-413 per-machine power_change()).
 /// </summary>
 [TestFixture]
 [TestOf(typeof(TriChannelApcComponent))]
@@ -20,6 +24,8 @@ public sealed class TriChannelApcTest : GameTest
 {
     [SidedDependency(Side.Server)] private readonly TriChannelApcSystem _triApc = default!;
     [SidedDependency(Side.Server)] private readonly TriChannelApcListenerSystem _listener = default!;
+    [SidedDependency(Side.Server)] private readonly TriChannelApcDriverSystem _driver = default!;
+    [SidedDependency(Side.Server)] private readonly TriChannelPowerResponderSystem _responder = default!;
 
     /// <summary>
     /// The component's default vars must match the vg13 <c>/area</c> defaults
@@ -245,6 +251,146 @@ public sealed class TriChannelApcTest : GameTest
             // Flip the rest off → another event.
             _triApc.SetPower(ent, equip: false, light: false, environ: false);
             Assert.That(_listener.Changes, Has.Count.EqualTo(2));
+        });
+    }
+
+    /// <summary>
+    /// vg13 process_autoset charge ladder (apc.dm:1294-1321) drives the channels
+    /// from the cell-charge fraction: &gt;=30% all on, &lt;30% equip off,
+    /// &lt;15% equip+light off (environ stays on), &lt;=0 all off. An APC with the
+    /// main breaker off (vg13 <c>operating</c>=false) forces every channel off
+    /// regardless of charge.
+    /// </summary>
+    [Test]
+    public async Task DriverChargeLadderMatchesProcessAutoset()
+    {
+        EntityUid apc = default;
+        await Server.WaitPost(() =>
+        {
+            apc = SSpawn(null);
+            SEntMan.AddComponent<TriChannelApcComponent>(apc);
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            var comp = SEntMan.GetComponent<TriChannelApcComponent>(apc);
+            var ent = new Entity<TriChannelApcComponent>(apc, comp);
+
+            // >=30% (no ApcComponent → operating defaults true): all on.
+            _driver.Drive(ent, 0.50f);
+            Assert.Multiple(() =>
+            {
+                Assert.That(comp.PowerEquip, Is.True, ">=30% powers equip.");
+                Assert.That(comp.PowerLight, Is.True, ">=30% powers light.");
+                Assert.That(comp.PowerEnviron, Is.True, ">=30% powers environ.");
+            });
+
+            // <30%: equip off, light + environ on.
+            _driver.Drive(ent, 0.20f);
+            Assert.Multiple(() =>
+            {
+                Assert.That(comp.PowerEquip, Is.False, "<30% drops equip.");
+                Assert.That(comp.PowerLight, Is.True, "<30% keeps light.");
+                Assert.That(comp.PowerEnviron, Is.True, "<30% keeps environ.");
+            });
+
+            // <15%: equip + light off, environ on.
+            _driver.Drive(ent, 0.10f);
+            Assert.Multiple(() =>
+            {
+                Assert.That(comp.PowerEquip, Is.False, "<15% drops equip.");
+                Assert.That(comp.PowerLight, Is.False, "<15% drops light.");
+                Assert.That(comp.PowerEnviron, Is.True, "<15% keeps environ.");
+            });
+
+            // <=0: all off.
+            _driver.Drive(ent, 0f);
+            Assert.Multiple(() =>
+            {
+                Assert.That(comp.PowerEquip, Is.False, "0 charge drops equip.");
+                Assert.That(comp.PowerLight, Is.False, "0 charge drops light.");
+                Assert.That(comp.PowerEnviron, Is.False, "0 charge drops environ.");
+            });
+        });
+    }
+
+    /// <summary>
+    /// vg13 per-machine power_change() (machinery.dm:398-413): when the area's
+    /// power on a machine's channel changes, the machine flips its NOPOWER stat
+    /// bit. A responder on the EQUIP channel goes unpowered when equip drops and
+    /// powered when it returns; dropping a different channel leaves it alone.
+    /// </summary>
+    [Test]
+    public async Task ResponderFollowsItsOwnChannel()
+    {
+        EntityUid machine = default;
+        await Server.WaitPost(() =>
+        {
+            machine = SSpawn(null);
+            var responder = SEntMan.AddComponent<TriChannelPowerResponderComponent>(machine);
+            responder.Channel = PowerChannel.Equip;
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            var comp = SEntMan.GetComponent<TriChannelPowerResponderComponent>(machine);
+            var ent = new Entity<TriChannelPowerResponderComponent>(machine, comp);
+
+            // Equip powered → NOPOWER cleared (machinery.dm:399-400).
+            _responder.ApplyPowerChange(ent, equip: true, light: true, environ: true);
+            Assert.That(comp.NoPower, Is.False, "Equip powered clears NOPOWER on an equip-channel machine.");
+
+            // Dropping light only must not touch an equip-channel machine.
+            _responder.ApplyPowerChange(ent, equip: true, light: false, environ: true);
+            Assert.That(comp.NoPower, Is.False, "Dropping a different channel must not flip this machine.");
+
+            // Dropping equip → NOPOWER set (machinery.dm:409-410).
+            _responder.ApplyPowerChange(ent, equip: false, light: true, environ: true);
+            Assert.That(comp.NoPower, Is.True, "Dropping equip sets NOPOWER on an equip-channel machine.");
+
+            // Equip returns → NOPOWER cleared again.
+            _responder.ApplyPowerChange(ent, equip: true, light: true, environ: true);
+            Assert.That(comp.NoPower, Is.False, "Restoring equip clears NOPOWER again.");
+        });
+    }
+
+    /// <summary>
+    /// The APC's power_change() (areas.dm:382-387) broadcasts
+    /// <see cref="TriChannelMachinePowerChangedEvent"/>, and a responder reacts to
+    /// it — the SS14 stand-in for vg13's
+    /// <c>for(var/obj/machinery/M in src) M.power_change()</c> loop
+    /// (areas.dm:383-384).
+    /// </summary>
+    [Test]
+    public async Task ApcBroadcastReachesResponder()
+    {
+        EntityUid apc = default;
+        EntityUid machine = default;
+        await Server.WaitPost(() =>
+        {
+            apc = SSpawn(null);
+            SEntMan.AddComponent<TriChannelApcComponent>(apc);
+
+            machine = SSpawn(null);
+            var responder = SEntMan.AddComponent<TriChannelPowerResponderComponent>(machine);
+            responder.Channel = PowerChannel.Equip;
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            var apcComp = SEntMan.GetComponent<TriChannelApcComponent>(apc);
+            var apcEnt = new Entity<TriChannelApcComponent>(apc, apcComp);
+            var machineComp = SEntMan.GetComponent<TriChannelPowerResponderComponent>(machine);
+
+            // APC drops equip → broadcast → responder goes NOPOWER.
+            _triApc.SetPower(apcEnt, equip: false, light: true, environ: true);
+            Assert.That(machineComp.NoPower, Is.True,
+                "APC equip drop must reach the equip-channel responder via broadcast.");
+
+            // APC restores equip → broadcast → responder powered.
+            _triApc.SetPower(apcEnt, equip: true, light: true, environ: true);
+            Assert.That(machineComp.NoPower, Is.False,
+                "APC equip restore must clear the responder's NOPOWER via broadcast.");
         });
     }
 }

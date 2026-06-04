@@ -180,14 +180,20 @@ public sealed class TriChannelApcSystem : EntitySystem
     /// <summary>
     /// vg13 <c>/area/proc/power_change()</c> (areas.dm:382-387). Fires the
     /// callback that lets every machine in the area reverify its power status.
-    /// In SS14 the machine loop is replaced by the broadcast
-    /// <see cref="TriChannelPowerChangedEvent"/>, which interested systems
-    /// subscribe to in lieu of vg13's
-    /// <c>for(var/obj/machinery/M in src) M.power_change()</c>.
+    /// In SS14 the per-area machine loop is replaced by two raises: a directed
+    /// <see cref="TriChannelPowerChangedEvent"/> on the APC (for systems watching
+    /// a specific APC), and a broadcast <see cref="TriChannelMachinePowerChangedEvent"/>
+    /// that the machine-side responder
+    /// (<see cref="TriChannelPowerResponderSystem"/>) reacts to, standing in for
+    /// vg13's <c>for(var/obj/machinery/M in src) M.power_change()</c>.
     /// </summary>
     public void PowerChange(Entity<TriChannelApcComponent> ent)
     {
         var ev = new TriChannelPowerChangedEvent(ent.Comp.PowerEquip, ent.Comp.PowerLight, ent.Comp.PowerEnviron);
         RaiseLocalEvent(ent, ref ev);
+
+        var machineEv = new TriChannelMachinePowerChangedEvent(
+            ent.Owner, ent.Comp.PowerEquip, ent.Comp.PowerLight, ent.Comp.PowerEnviron);
+        RaiseLocalEvent(ref machineEv);
     }
 }

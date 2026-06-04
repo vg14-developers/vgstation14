@@ -23,6 +23,7 @@ command, with its own pre-commit approval gate:
 | Command | What it does |
 |---------|--------------|
 | [Sync integrator](sync-integrator.md) — `/sync-integrate <pr#>` | Walks the "needs manual integration" items in a weekly upstream-sync PR (from `.github/workflows/vg-upstream-sync.yml`), reconciles each file against upstream, removes the `.sync-conflicts/` scaffolding, and stops before commit/push for approval. |
+| [Parity Catalog orchestrator](parity.md) — `/parity [focus]` | Discovers vg13 content systems with no `parity` issue and files up to **10/run**, reconciles the Projects v2 board status of already-tracked units against vg14, verifies both, and reports. Preflights board-write auth and falls back to issue-only + a board-change plan when the board can't be written. Tracks parity per `docs/vg/parity-scheme.md`. |
 
 ## The human gate is merge
 

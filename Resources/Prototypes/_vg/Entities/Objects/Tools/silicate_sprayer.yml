@@ -29,7 +29,6 @@
   - type: DrainableSolution
     solution: silicate
   - type: SolutionTransfer
-    solution: silicate
     transferAmount: 50
     maxTransferAmount: 50
     minTransferAmount: 50
@@ -88,7 +87,6 @@
     solution: silicate
     maxRefill: 100
   - type: SolutionTransfer
-    solution: silicate
     transferAmount: 100
     maxTransferAmount: 100
     minTransferAmount: 100

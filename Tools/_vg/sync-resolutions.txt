@@ -57,6 +57,10 @@ path Resources/Prototypes/Species/species_weights.yml               # roster cur
 path Resources/Prototypes/Recipes/Lathes/Packs/engineering.yml      # vg air pump board recipe
 path Resources/Prototypes/Research/industrial.yml                   # vg air pump research unlock
 
+# vg photocopier — board added to the static service-board pack so it prints at the
+# circuit imprinter; keep our additive list entry on sync.
+path Resources/Prototypes/Recipes/Lathes/Packs/service.yml          # vg photocopier board recipe
+
 # Curated job role gates — /vg/station13 leaves most jobs open and gates a small
 # set by account age (days), not playtime. We strip upstream's playtime gates and,
 # on the gated roles, attach a !type:AccountAgeRequirement. Upstream's playtime

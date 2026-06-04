@@ -17,7 +17,7 @@ namespace Content.Server._vg.Tools;
 /// dispatching to <c>/obj/structure/window/silicate_act</c> (window.dm:166): each use
 /// heals as much window damage as the held silicate allows, at a fixed cost per point.
 /// </summary>
-public sealed class SilicateSprayerSystem : EntitySystem
+public sealed partial class SilicateSprayerSystem : EntitySystem
 {
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private DamageableSystem _damageable = default!;

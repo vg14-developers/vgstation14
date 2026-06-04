@@ -163,13 +163,16 @@ So the catalog splits along the immutable/mutable line:
 
   | Field | Type | Values |
   |---|---|---|
-  | **Type** | single-select | Unit · Role View |
+  | **Kind** | single-select | Unit · Role View |
   | **Tier** | single-select | 1 (core) · 2 (secondary) · 3 (long tail) |
   | **Domain** | single-select | engineering · medical · science · service · cargo · security · command · antagonist · world-orphan · cross-cutting |
   | **Presence** | single-select | Absent · Partial · Present |
   | **Reachability** | single-select | Unreachable · Admin-only · In-round |
   | **Fidelity** | single-select | Faithful · Divergent · Reimagined |
   | **Coverage** | number | 0–100 (named sub-loops done / total) |
+
+  (The Unit/Role-View discriminator is the board field **Kind**, not "Type" — GitHub
+  reserves `Type` as a built-in Projects v2 field name, so it can't be created.)
 
   "**At parity**" is the saved board view `Presence = Present AND Reachability = In-round
   AND Fidelity = Faithful`. The three status axes are three work queues (build · map/wire ·
@@ -178,7 +181,7 @@ So the catalog splits along the immutable/mutable line:
   R&D, the engines, headline antag-units); Tier 2 = secondary (telescience, forensics, ERT,
   silicon); Tier 3 = long-tail oddities (`luck/`, joke vendors), a one-line stub until
   picked up.
-- **Role Views are `Type = Role View` issues** that link their unit issues via a task list;
+- **Role Views are `Kind = Role View` issues** that link their unit issues via a task list;
   their rolled-up status is read from the referenced unit issues plus the integration check,
   not stored.
 - **The repo keeps only the immutable rails:** this scheme, the issue-body templates
@@ -220,7 +223,7 @@ other units this needs to function (dependency closure)
 
 ### Role View issue body
 
-`Type` and `Archetype` are board fields; rolled-up status is read from the referenced unit
+`Kind` and `Archetype` are board fields; rolled-up status is read from the referenced unit
 issues. Canonical skeleton: `docs/vg/parity/templates/role-view.md`.
 
 ```

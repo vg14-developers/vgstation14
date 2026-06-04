@@ -142,7 +142,7 @@ up to **10**.
      --title "<Unit name>" --body-file <draft>
    ```
    Then discard the draft file — the issue is canonical.
-6. **Status.** Judge the unit's initial board fields (Type=Unit; Tier; Domain; and
+6. **Status.** Judge the unit's initial board fields (Kind=Unit; Tier; Domain; and
    a quick vg14 check for Presence / Reachability / Coverage — default Presence
    `Absent` if unported; Fidelity left unset/`—` for a human).
    - `MODE = board-write`: add the issue to the board and set those fields.

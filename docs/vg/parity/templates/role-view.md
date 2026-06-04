@@ -19,7 +19,7 @@ unit statuses alone don't capture?>
 
 <!--
 After filing, add to the Parity board and set these FIELDS:
-  Type:      Role View
+  Kind:      Role View
   Archetype: <one of the Appendix A archetypes>
 Rolled-up status is READ from the referenced unit issues + the integration check, not stored.
 -->

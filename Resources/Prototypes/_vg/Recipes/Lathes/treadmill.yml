@@ -1,0 +1,8 @@
+# Lathe recipe for the treadmill generator's machine board. Additive (_vg) — the recipe
+# prototype lives here; it is wired into the upstream EngineeringBoards pack and the
+# PowerGeneration research node (both pinned in Tools/_vg/sync-resolutions.txt) so it
+# prints at the circuit imprinter the same way the portable generator boards do.
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseEngineeringMachineRecipeCategory ]
+  id: TreadmillMachineCircuitBoard
+  result: TreadmillMachineCircuitBoard

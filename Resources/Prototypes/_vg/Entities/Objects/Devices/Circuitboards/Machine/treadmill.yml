@@ -1,0 +1,22 @@
+# Machine board for the treadmill generator. Prints at the circuit imprinter via the
+# EngineeringBoards pack and is gated behind the PowerGeneration research node (vg13's
+# treadmill design needs POWERSTORAGE=4 / ENGINEERING=2, machine_engie.dm:40). The lathe
+# recipe lives additively in _vg/Recipes/Lathes/treadmill.yml.
+#
+# vg13's board requires 4 capacitors + 1 console_screen (constructable_frame.dm:582);
+# SS14 has no capacitor stock part, so the build cost maps to the available machine
+# parts (Manipulator drive belt, Glass screen) plus the HV cabling the supplier needs.
+- type: entity
+  id: TreadmillMachineCircuitBoard
+  parent: BaseMachineCircuitboard
+  name: treadmill generator machine board
+  description: A machine printed circuit board for a treadmill generator. Converts kinetic energy into power.
+  components:
+  - type: Sprite
+    state: engineering
+  - type: MachineBoard
+    prototype: Treadmill
+    stackRequirements:
+      Manipulator: 2
+      Glass: 1
+      CableHV: 5

@@ -1,0 +1,97 @@
+# Treadmill generator — crew (or animals) run across it and each step feeds a burst
+# of power into the local HV power network. Mirrors vg13
+# /obj/machinery/power/treadmill (code/modules/power/treadmill.dm:9).
+#
+# Built from a machine board in a standard machine frame (the board is research-gated
+# behind PowerGeneration and prints at the circuit imprinter), mirroring vg13's
+# /obj/item/weapon/circuitboard/treadmill build path (constructable_frame.dm:576) and
+# its /datum/design/treadmill imprinter design (machine_engie.dm:37).
+#
+# Sprite RSI under _vg/ is ported from vg13's icons/obj/power.dmi "treadmill" /
+# "treadmill-running" states (attribution in meta.json).
+- type: entity
+  id: Treadmill
+  parent: [BaseStructure, ConstructibleMachine]
+  name: treadmill generator
+  description: A low-power device that generates power based on how quickly someone runs across it.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    noRot: true
+  - type: Anchorable
+    delay: 2
+  - type: Physics
+    bodyType: Static
+    fixedRotation: true
+  # Non-hard fixture so a mob can stand on and run across the treadmill tile (vg13's
+  # treadmill is dense ON_BORDER + PASSGLASS — you stand on its square, treadmill.dm:13-16),
+  # while still intersecting the step trigger.
+  - type: Fixtures
+    fixtures:
+      stepTrigger:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        hard: false
+        layer:
+        - LowImpassable
+  # Fires StepTriggeredOff per pass-over at running speed; a runner must keep moving
+  # across it to keep producing power (vg13: power only on Bumped, treadmill.dm:109-111).
+  - type: StepTrigger
+    intersectRatio: 0.2
+  - type: Sprite
+    sprite: _vg/Structures/Power/Generation/treadmill.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: treadmill
+      map: ["enum.TreadmillVisualLayers.Base"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.TreadmillVisuals.Running:
+        enum.TreadmillVisualLayers.Base:
+          True: { state: treadmill-running }
+          False: { state: treadmill }
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      output:
+        !type:CableDeviceNode
+        nodeGroupID: HVPower
+  - type: PowerSupplier
+    voltage: High
+    supplyRate: 0
+    supplyRampRate: 10000
+    supplyRampTolerance: 10000
+    enabled: false
+  - type: PowerMonitoringDevice
+    group: Generator
+    loadNode: output
+    sprite: _vg/Structures/Power/Generation/treadmill.rsi
+    state: treadmill
+  - type: Treadmill
+  - type: Machine
+    board: TreadmillMachineCircuitBoard
+  - type: Damageable
+    damageModifierSet: StructuralMetallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 2
+  - type: StaticPrice
+    price: 80

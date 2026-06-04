@@ -52,10 +52,11 @@ path Resources/Prototypes/Species/moth.yml                          # roster cur
 path Resources/Prototypes/Species/slime.yml                         # roster curation
 path Resources/Prototypes/Species/species_weights.yml               # roster curation
 
-# vg portable air pump (#41) — board wired into the engineering board pack and the
-# AdvancedAtmospherics research node; keep our additive list entries on sync.
-path Resources/Prototypes/Recipes/Lathes/Packs/engineering.yml      # vg air pump board recipe
-path Resources/Prototypes/Research/industrial.yml                   # vg air pump research unlock
+# vg additive machine boards wired into the engineering board pack and the industrial
+# research tree — portable air pump (#41, AdvancedAtmospherics) and treadmill generator
+# (PowerGeneration). Keep our additive list entries on sync.
+path Resources/Prototypes/Recipes/Lathes/Packs/engineering.yml      # vg air pump + treadmill board recipes
+path Resources/Prototypes/Research/industrial.yml                   # vg air pump + treadmill research unlocks
 
 # Curated job role gates — /vg/station13 leaves most jobs open and gates a small
 # set by account age (days), not playtime. We strip upstream's playtime gates and,

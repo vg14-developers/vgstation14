@@ -467,3 +467,9 @@ path Resources/Audio/Lobby/flip-flap.txt                                     # d
 # on sync; always keep ours.
 path Resources/Prototypes/holidays.yml                                       # /vg/ holiday calendar
 path Resources/Locale/en-US/holiday/greet/holiday-greet.ftl                  # /vg/ holiday greeting names
+
+# /vg/ Vox cold adaptation — the fork lowers MobVox's coldDamageThreshold to 80 K to
+# match vg13 /datum/species/vox cold_level_1 = 80 (species/vox.dm). Upstream's generic
+# 260 K threshold (inherited from BaseSpeciesMobOrganic) would re-add human-like cold
+# vulnerability on sync; always keep ours.
+path Resources/Prototypes/Body/Species/vox.yml                               # /vg/ Vox cold adaptation

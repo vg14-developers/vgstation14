@@ -27,7 +27,7 @@ This body is the IMMUTABLE vg13 evidence and is written once. Do NOT put status 
 After filing as a `parity` issue, add it to the Parity board and set these FIELDS
 (keeping status off the body is what makes the catalog conflict-free):
 
-  Type:         Unit
+  Kind:         Unit
   Tier:         1 | 2 | 3
   Domain:       engineering | medical | science | service | cargo | security |
                 command | antagonist | world-orphan | cross-cutting

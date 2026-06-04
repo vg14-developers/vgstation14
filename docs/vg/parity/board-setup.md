@@ -17,7 +17,7 @@ board carries the schema below — this setup is a **one-time** step.
 
 | Field | Type | Options |
 |---|---|---|
-| **Type** | single-select | `Unit`, `Role View` |
+| **Kind** | single-select | `Unit`, `Role View` |
 | **Tier** | single-select | `1`, `2`, `3` |
 | **Domain** | single-select | `engineering`, `medical`, `science`, `service`, `cargo`, `security`, `command`, `antagonist`, `world-orphan`, `cross-cutting` |
 | **Presence** | single-select | `Absent`, `Partial`, `Present` |
@@ -25,15 +25,17 @@ board carries the schema below — this setup is a **one-time** step.
 | **Fidelity** | single-select | `Faithful`, `Divergent`, `Reimagined` |
 | **Coverage** | number | 0–100 (named sub-loops done / total) |
 
-The built-in `Status` (Todo / In Progress / Done) and the other default fields can
-stay; the scheme doesn't use them.
+The Unit/Role-View discriminator is named **Kind**, not "Type": GitHub reserves `Type`
+as a built-in Projects v2 field name, so `field-create --name "Type"` is rejected with
+*"Name cannot have a reserved value."* The built-in `Status` (Todo / In Progress / Done)
+and the other default fields can stay; the scheme doesn't use them.
 
 ## 1. Create the seven fields
 
 ```bash
 OWNER=vg14-developers; PROJ=3
 R="--owner $OWNER"
-gh project field-create $PROJ $R --name "Type"         --data-type SINGLE_SELECT --single-select-options "Unit,Role View"
+gh project field-create $PROJ $R --name "Kind"         --data-type SINGLE_SELECT --single-select-options "Unit,Role View"
 gh project field-create $PROJ $R --name "Tier"         --data-type SINGLE_SELECT --single-select-options "1,2,3"
 gh project field-create $PROJ $R --name "Domain"       --data-type SINGLE_SELECT --single-select-options "engineering,medical,science,service,cargo,security,command,antagonist,world-orphan,cross-cutting"
 gh project field-create $PROJ $R --name "Presence"     --data-type SINGLE_SELECT --single-select-options "Absent,Partial,Present"
@@ -48,7 +50,9 @@ The board was first set up for the abandoned per-atom ledger. Delete those vesti
 custom fields — **Atom Class**, **Ledger Status**, **Behaviors Missing**,
 **Last Scan**, **/vg/13 path** — so the board matches the scheme. (Built-in fields
 can't be deleted; only the custom ones above.) The board currently has no items, so
-this loses no data.
+this loses no data. `field-delete` takes only `--id` (a global node ID, no `--owner`);
+the repo's upstream-guard hook permits owner-less `gh project … --id …` because a node
+ID names no repo and so can't be defaulted to the upstream parent.
 
 ```bash
 # Look up the custom field IDs:

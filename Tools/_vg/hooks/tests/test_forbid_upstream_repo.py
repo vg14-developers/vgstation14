@@ -89,6 +89,32 @@ def test_allow_gh_project_item_edit_with_fork_owner(run_hook):
     assert decision is None
 
 
+def test_allow_gh_project_field_delete_by_node_id(run_hook):
+    # `gh project field-delete` takes only --id (a global node ID) and no
+    # --owner, so the owner can't appear inline; the node-ID form is accepted
+    # because a node ID names no repo and can't default to the upstream parent.
+    rc, _, _, decision = run_hook(SCRIPT, "Bash", {
+        "command": "gh project field-delete --id PVTSSF_lADOERrlrM4BYxj9zhT06y4",
+    })
+    assert decision is None
+
+
+def test_allow_gh_project_item_delete_by_node_id(run_hook):
+    rc, _, _, decision = run_hook(SCRIPT, "Bash", {
+        "command": "gh project item-delete --id PVTI_x --project-id PVT_y",
+    })
+    assert decision is None
+
+
+def test_deny_gh_project_without_owner_or_node_id(run_hook):
+    # The node-ID exception must not over-broaden: a `project` subcommand with
+    # neither --owner/fork ref nor an explicit --id is still denied.
+    rc, _, _, decision = run_hook(SCRIPT, "Bash", {
+        "command": "gh project field-list 3",
+    })
+    assert decision == "deny"
+
+
 def test_deny_explicit_upstream_repo_reference(run_hook):
     rc, _, _, decision = run_hook(SCRIPT, "Bash", {
         "command": "gh issue view 42 --repo space-wizards/space-station-14",

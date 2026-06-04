@@ -106,6 +106,16 @@ def check_gh(tokens):
     joined = " ".join(args)
     if FORK_REPO in joined or FORK_OWNER in joined:
         return
+    # `gh project` subcommands that act on an explicit Projects v2 node ID
+    # (--id / --project-id / --field-id) are scoped to that opaque global ID,
+    # not to a repo, so gh can't default them to the upstream parent. Some of
+    # them take no --owner at all (e.g. `field-delete --id <FIELD_ID>`), so the
+    # owner can't appear inline — accept the node-ID form. A node ID names no
+    # repo, so this cannot reach the upstream repo.
+    if sub == "project" and any(
+        a in ("--id", "--project-id", "--field-id") for a in args
+    ):
+        return
     deny(gh_missing_repo_reason(sub))
 
 

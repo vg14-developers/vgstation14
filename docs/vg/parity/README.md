@@ -15,7 +15,7 @@ This directory holds only the **immutable rails** — they change rarely and nev
 
 - **Issue body = immutable vg13 evidence** (core loop, capabilities, `path.dm:line`
   citations). Written once, essentially never edited.
-- **Projects v2 board fields = all mutable status** (Type, Tier, Domain, Presence,
+- **Projects v2 board fields = all mutable status** (Kind, Tier, Domain, Presence,
   Reachability, Fidelity, Coverage). Updating status is a field change on the board —
   it touches no file and no issue body, so it can never merge-conflict.
 
@@ -33,7 +33,7 @@ Fidelity = Faithful`.
    `gh issue create --repo vg14-developers/vgstation14 --label parity \
        --title "<Unit name>" --body-file <draft.md>`
    then delete the draft — the issue is canonical, not the file.
-4. Add the new issue to the **Parity** Projects v2 board and set its fields (Type, Tier,
+4. Add the new issue to the **Parity** Projects v2 board and set its fields (Kind, Tier,
    Domain, Presence, Reachability, Fidelity, Coverage).
 
 > **Automation note.** All four steps are automatable: board writes work from a contributor

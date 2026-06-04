@@ -14,8 +14,10 @@ The wiring has three layers:
 
 1. **The CVar** — `server.rules_file` (defined in
    `Content.Shared/CCVar/CCVars.Server.cs`). Its value is the **id of a
-   `guideEntry` prototype**, *not* a file path. It defaults to `DefaultRuleset`,
-   which is the placeholder "this server has not written any rules" stub.
+   `guideEntry` prototype**, *not* a file path. On vgstation14 it defaults to
+   `vgStationRuleset` (the /vg/-authored ruleset below), so the fork ships with
+   the /vg/ rules active out of the box. Upstream's default is `DefaultRuleset`,
+   the placeholder "this server has not written any rules" stub.
 2. **The `guideEntry` prototype** — a prototype whose `text` field is the
    `ResPath` of the actual rules document under `Resources/ServerInfo/`.
 3. **The rules document** — an `.xml` Guidebook document containing the rules

@@ -467,3 +467,9 @@ path Resources/Audio/Lobby/flip-flap.txt                                     # d
 # on sync; always keep ours.
 path Resources/Prototypes/holidays.yml                                       # /vg/ holiday calendar
 path Resources/Locale/en-US/holiday/greet/holiday-greet.ftl                  # /vg/ holiday greeting names
+
+# /vg/ server rules default (#100) — the fork flips the server.rules_file CVar
+# default from upstream's DefaultRuleset placeholder stub to vgStationRuleset so
+# vgstation14 ships with the /vg/-authored ruleset active out of the box.
+# Upstream's default would silently revert the flip on sync; always keep ours.
+path Content.Shared/CCVar/CCVars.Server.cs                                    # /vg/ ruleset shipped default

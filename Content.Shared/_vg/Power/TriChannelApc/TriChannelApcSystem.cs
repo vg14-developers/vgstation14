@@ -132,9 +132,9 @@ public sealed class TriChannelApcSystem : EntitySystem
         if (operating && !shorted)
         {
             // vg13 apc.dm:907-909 — power_* = (channel > 1).
-            newEquip = (byte) equip > 1;
-            newLight = (byte) light > 1;
-            newEnviron = (byte) environ > 1;
+            newEquip = (byte)equip > 1;
+            newLight = (byte)light > 1;
+            newEnviron = (byte)environ > 1;
         }
         else
         {

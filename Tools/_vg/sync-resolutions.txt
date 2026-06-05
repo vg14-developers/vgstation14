@@ -469,6 +469,14 @@ path Resources/Audio/Lobby/flip-flap.txt                                     # d
 path Resources/Prototypes/holidays.yml                                       # /vg/ holiday calendar
 path Resources/Locale/en-US/holiday/greet/holiday-greet.ftl                  # /vg/ holiday greeting names
 
+# /vg/ random-event cadence (#101) — the ramping event scheduler is retuned to a
+# ~6 minute average interval at 90+ min (AverageChaos 12->8, AverageEndTime
+# 90->300 min, baseline window 4-12 -> 10-30 min, exposed as MinimumEventTime/
+# MaximumEventTime DataFields). Upstream's faster cadence would clobber this on
+# conflict; always keep ours. Matches WizDen prior-art PR #38.
+path Content.Server/StationEvents/RampingStationEventSchedulerSystem.cs              # /vg/ event cadence
+path Content.Server/StationEvents/Components/RampingStationEventSchedulerComponent.cs # /vg/ event cadence
+
 # /vg/ Asimov silicon default (#104) — the fork adds an Asimov lawset (pure three
 # laws) and makes it the default silicon lawset on stations, base borg chassis, and
 # AI cores, replacing upstream's "Crewsimov" default. Upstream's Crewsimov defaults

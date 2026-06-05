@@ -1,0 +1,65 @@
+# vg13 parity: grey meat, the butcher product of the Grey species.
+# vg13 `/datum/species/grey` sets meat_type to
+# /obj/item/weapon/reagent_containers/food/snacks/meat/grey
+# (code/modules/mob/living/carbon/species.dm:578).
+#
+# The grey meat object itself
+# (code/modules/reagents/reagent_containers/food/snacks/meat.dm:92-101):
+#   name        "grey meat"
+#   desc        "A slab of greyish meat, slightly acidic in taste."
+#   icon_state  "greymeat"
+#   New()       inherits the base meat's NUTRIMENT 3 / bitesize 3, then adds
+#               SACID 3 (sulfuric acid) — meat.dm:99-101.
+#
+# Modelled on the upstream FoodMeatHuman (the species-meat baseline, raw and
+# refinable). vg13's SACID maps to SS14's SulfuricAcid; the 3-unit dose is
+# carried over literally on top of FoodMeatRawBase's standard meat solution,
+# which keeps it "slightly acidic" rather than the caustic xeno meat (30u).
+# The world sprite is vg13's dedicated `greymeat` icon_state, ported from
+# icons/obj/food.dmi into _vg/Objects/Consumable/Food/meat.rsi. vg13 has no
+# separate in-hand sprite for grey meat, so the held visuals reuse upstream
+# meat.rsi's plain in-hand frames desaturated toward the greymeat palette
+# (mirroring vg13's meatcolor tinting for species without a dedicated sprite),
+# stored as greymeat-inhand-left/right in the same _vg RSI as the world sprite.
+- type: entity
+  parent: [FoodMeatRawBase, BaseSlicingRefinableFood]
+  id: FoodMeatGrey
+  name: grey meat
+  description: A slab of greyish meat, slightly acidic in taste.
+  components:
+  - type: FlavorProfile
+    flavors:
+      - meaty
+      - acid
+  - type: Sprite
+    sprite: _vg/Objects/Consumable/Food/meat.rsi
+    state: greymeat
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 5
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 20
+      - ReagentId: Fat
+        Quantity: 5
+      # vg13 grey meat adds SACID 3 in New() (meat.dm:101); SACID -> SulfuricAcid.
+      - ReagentId: SulfuricAcid
+        Quantity: 3
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodMeatCutlet
+      amount: 5
+  - type: Item
+    storedOffset: -2,1
+    # vg13 grey meat has no dedicated in-hand sprite. The upstream plain
+    # in-hand frames are pink, which clashes with the grey world sprite, so
+    # they are desaturated toward the greymeat palette and shipped as
+    # greymeat-inhand-left/right in the _vg RSI (alongside the world sprite).
+    inhandVisuals:
+      left:
+      - sprite: _vg/Objects/Consumable/Food/meat.rsi
+        state: greymeat-inhand-left
+      right:
+      - sprite: _vg/Objects/Consumable/Food/meat.rsi
+        state: greymeat-inhand-right

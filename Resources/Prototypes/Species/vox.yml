@@ -9,5 +9,8 @@
   maleFirstNames: NamesVox
   femaleFirstNames: NamesVox
   naming: First
+  # vg: Vox can pick a sex at character creation like other species,
+  # diverging from the upstream SS14 sex-lock (sexes: [Unsexed]).
   sexes:
-  - Unsexed
+  - Male
+  - Female

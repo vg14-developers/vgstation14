@@ -1,11 +1,20 @@
+using System.Linq;
 using Content.IntegrationTests.Fixtures;
+using Content.Server.Body.Systems;
+using Content.Server.Station.Systems;
 using Content.Shared._vg.Species.Plasmaman;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Body;
+using Content.Shared.Body.Components;
 using Content.Shared.Damage.Components;
 using Content.Shared.Hands.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
+using Content.Server.Speech.Components;
+using Content.Shared.Inventory;
+using Content.Shared.Nutrition.Components;
+using Content.Shared.Preferences;
+using Content.Shared.Temperature.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
 using Robust.Shared.Prototypes;
@@ -14,10 +23,9 @@ namespace Content.IntegrationTests.Tests._vg;
 
 /// <summary>
 /// Port of the /vg/station13 Plasmaman species. Confirms the species prototype,
-/// MobPlasmaman entity, containment clothing, and locale strings all load
-/// cleanly, and that a freshly spawned Plasmaman is a flammable humanoid
-/// carrying the plasmaman ignite marker. Grounded in vg13
-/// /datum/species/plasmaman
+/// MobPlasmaman entity, containment clothing, butcher meat, accent, no-blood
+/// anatomy, heat thresholds, and the playability-critical roundstart sealed gear
+/// all load and behave correctly. Grounded in vg13 /datum/species/plasmaman
 /// (code/modules/mob/living/carbon/human/species/plasmaman.dm:1).
 /// </summary>
 [TestFixture]
@@ -29,6 +37,7 @@ public sealed class PlasmamanSpeciesTest : GameTest
     private const string AppearanceProto = "AppearancePlasmaman";
     private const string SuitProto = "ClothingOuterSuitPlasmaman";
     private const string HelmetProto = "ClothingHeadHelmetPlasmaman";
+    private const string MeatProto = "FoodMeatPlasmaman";
 
     [Test]
     public async Task PlasmamanSpeciesPrototypeLoadsAndIsRoundStart()
@@ -139,4 +148,155 @@ public sealed class PlasmamanSpeciesTest : GameTest
                 "ClothingHeadHelmetPlasmaman should carry PlasmamanContainment (CONTAINPLASMAMAN).");
         });
     }
+
+    [Test]
+    public async Task PlasmamanHasAccentAndButcherMeat()
+    {
+        EntityUid uid = default;
+
+        await Server.WaitPost(() =>
+        {
+            uid = SSpawn(MobProto);
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            // vg13 plasmamen speak with the unathi/lizard hiss filter
+            // (plasmaman.dm:42-44). SS14 reuses the reptilian LizardAccent.
+            Assert.That(SEntMan.HasComponent<LizardAccentComponent>(uid), Is.True,
+                "MobPlasmaman should hiss like a lizard (vg13 unathi speech filter).");
+
+            // vg13 meat_type = .../meat/plasmaman (plasmaman.dm:38): butchering a
+            // plasmaman yields plasmaman meat, not normal meat.
+            Assert.That(SEntMan.TryGetComponent<ButcherableComponent>(uid, out var butcherable), Is.True,
+                "MobPlasmaman should be butcherable.");
+            Assert.That(butcherable!.SpawnedEntities.Any(e => e.PrototypeId == MeatProto), Is.True,
+                "Butchering a plasmaman should drop plasmaman meat (vg13 meat_type).");
+        });
+    }
+
+    [Test]
+    public async Task PlasmamanMeatSpawns()
+    {
+        EntityUid uid = default;
+
+        await Server.WaitPost(() =>
+        {
+            uid = SSpawn(MeatProto);
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.EntityExists(uid), Is.True, "Plasmaman meat should spawn.");
+
+            // vg13 plasmaman meat carries 5u PLASMA (meat.dm:487) — eating it
+            // feeds a plasmaman and poisons everyone else.
+            Assert.That(SEntMan.HasComponent<Content.Shared.Chemistry.Components.SolutionManager.SolutionContainerManagerComponent>(uid), Is.True,
+                "Plasmaman meat should have a reagent solution.");
+        });
+    }
+
+    [Test]
+    public async Task PlasmamanDoesNotBleedAndHasPlasmaBlood()
+    {
+        EntityUid uid = default;
+
+        await Server.WaitPost(() =>
+        {
+            uid = SSpawn(MobProto);
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            // vg13 anatomy_flags = NO_BLOOD (plasmaman.dm:9): plasmamen never
+            // bleed. We keep a bloodstream (for plasma metabolism) but zero the
+            // bleed and color the blood plasma-purple (plasmaman.dm:10).
+            Assert.That(SEntMan.TryGetComponent<BloodstreamComponent>(uid, out var blood), Is.True,
+                "MobPlasmaman should have a bloodstream for plasma metabolism.");
+            Assert.That(blood!.MaxBleedAmount, Is.EqualTo(0f),
+                "Plasmamen do not bleed (vg13 NO_BLOOD).");
+            Assert.That(blood.BloodReferenceSolution.Contents.Any(r => r.Reagent.Prototype == "PlasmamanBlood"), Is.True,
+                "Plasmaman blood should be the plasma-purple PlasmamanBlood reagent.");
+        });
+    }
+
+    [Test]
+    public async Task PlasmamanHasHighHeatThreshold()
+    {
+        EntityUid uid = default;
+
+        await Server.WaitPost(() =>
+        {
+            uid = SSpawn(MobProto);
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            // vg13 heat_level_1 = 350 K (plasmaman.dm:33, already Kelvin) — far
+            // above the 325 K base. Plasmamen shrug off heat that burns humans.
+            Assert.That(SEntMan.TryGetComponent<TemperatureDamageComponent>(uid, out var temp), Is.True,
+                "MobPlasmaman should have temperature-damage thresholds.");
+            Assert.That(temp!.HeatDamageThreshold, Is.EqualTo(350f),
+                "Plasmaman heat damage should begin at 350 K (vg13 heat_level_1).");
+        });
+    }
+
+    /// <summary>
+    /// Playability-critical: a freshly-spawned roundstart plasmaman with NO
+    /// chosen loadout must still come out SEALED (containment suit + helmet) and
+    /// carrying a plasma tank, so it does not instantly ignite in the station's
+    /// oxygen and can actually breathe. Mirrors vg13 final_equip (plasmaman.dm:47-53).
+    /// </summary>
+    [Test]
+    public async Task PlasmamanRoundStartSpawnsSealedWithPlasmaTank()
+    {
+        var stationSpawning = Server.System<StationSpawningSystem>();
+        var internals = Server.System<InternalsSystem>();
+        var inventory = Server.System<InventorySystem>();
+
+        var testMap = await Pair.CreateTestMap();
+
+        await Server.WaitAssertion(() =>
+        {
+            var profile = HumanoidCharacterProfile.DefaultWithSpecies(SpeciesId);
+            var mob = stationSpawning.SpawnPlayerMob(testMap.GridCoords, "TestPlasmamanRoundStart", profile, station: null);
+
+            Assert.That(SEntMan.HasComponent<PlasmamanComponent>(mob), Is.True,
+                "Spawned mob should be a plasmaman.");
+
+            // Sealed: both containment slots filled by PlasmamanSpawnGearSystem.
+            Assert.That(inventory.TryGetSlotEntity(mob, "outerClothing", out var suit), Is.True,
+                "Roundstart plasmaman should be wearing an outer suit.");
+            Assert.That(SEntMan.HasComponent<PlasmamanContainmentComponent>(suit!.Value), Is.True,
+                "The outer suit must be a containment suit so the plasmaman stays sealed.");
+
+            Assert.That(inventory.TryGetSlotEntity(mob, "head", out var head), Is.True,
+                "Roundstart plasmaman should be wearing a helmet.");
+            Assert.That(SEntMan.HasComponent<PlasmamanContainmentComponent>(head!.Value), Is.True,
+                "The helmet must be a containment helmet so the plasmaman stays sealed.");
+
+            // Plasma tank in suit storage — the breathing supply.
+            Assert.That(inventory.TryGetSlotEntity(mob, "suitstorage", out var tank), Is.True,
+                "Roundstart plasmaman should have a tank in suit storage.");
+            Assert.That(SEntMan.HasComponent<GasTankComponent>(tank!.Value), Is.True,
+                "The suit-storage item should be a gas tank.");
+
+            // Internals auto-engaged on the plasma tank — they breathe plasma.
+            Assert.That(internals.AreInternalsWorking(mob), Is.True,
+                "A sealed plasmaman should have internals running on its plasma tank.");
+
+            SEntMan.DeleteEntity(mob);
+        });
+    }
+
+    [TestPrototypes]
+    private const string Prototypes = @"
+- type: playTimeTracker
+  id: PlayTimePlasmamanRoundStart
+
+# A bare job with NO starting gear — the species pre-equip must do all the work.
+- type: job
+  id: TestPlasmamanRoundStart
+  playTimeTracker: PlayTimePlasmamanRoundStart
+";
 }

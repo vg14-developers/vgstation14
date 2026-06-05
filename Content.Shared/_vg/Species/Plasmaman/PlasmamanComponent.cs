@@ -25,4 +25,21 @@ public sealed partial class PlasmamanComponent : Component
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadWrite)]
     public float IgnitionFireStacks = 2f;
+
+    /// <summary>
+    /// Body temperature (Kelvin) the containment suit regulates the plasmaman
+    /// toward while sealed. vg13 <c>regulate_temp_of_wearer</c> nudges the wearer
+    /// toward <c>T0C+37</c> (plasmamen.dm:32-36); T0C is 273.15 K, so
+    /// T0C+37 = 310.15 K — the SS14 normal body temperature.
+    /// </summary>
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    public float RegulatedBodyTemperature = 310.15f;
+
+    /// <summary>
+    /// Maximum Kelvin step the suit moves the wearer's body temperature each
+    /// regulation tick. vg13 moves the wearer ±5 K toward the target per
+    /// handle_environment call (plasmamen.dm:33-36).
+    /// </summary>
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    public float TemperatureRegulationStep = 5f;
 }

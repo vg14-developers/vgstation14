@@ -71,6 +71,91 @@
     damage:
       types:
         Heat: 3
+  # vg13 plasmamen speak with the unathi speech filter (plasmaman.dm:42-44:
+  # speech_filter = new /datum/speech_filter/unathi), which lisps "s" -> "s-s"
+  # (speech.dm:114-120). The SS14 lizard/reptilian accent is the same hiss
+  # treatment, so reuse it as the plasmaman accent.
+  - type: LizardAccent
+  # vg13 meat_type = .../meat/plasmaman (plasmaman.dm:38): butchering a plasmaman
+  # yields plasmaman meat (charred plasma slabs) instead of normal meat.
+  - type: Butcherable
+    spawned:
+    - id: FoodMeatPlasmaman
+      amount: 5
+  # vg13 heat damage thresholds: heat_level_1/2/3 = 350/400/500 K
+  # (plasmaman.dm:33-35; already Kelvin in vg13). Plasmamen tolerate far more
+  # heat than humans before burning. Map heat_level_1 (350 K) onto the SS14
+  # heatDamageThreshold (where heat damage begins); cold is unchanged from
+  # BaseSpeciesMobOrganic (vg13 plasmamen set no cold_level overrides).
+  - type: TemperatureDamage
+    heatDamageThreshold: 350
+  # vg13 plasmamen are skeletal solid plasma: anatomy_flags = NO_BLOOD
+  # (plasmaman.dm:9) — they do not bleed. Keep a bloodstream so reagent
+  # metabolism (plasma/oxygen breathing) still runs, but zero the bleed so cuts
+  # never make them bleed out, and color the blood plasma-purple (vg13
+  # blood_color = "#743474", plasmaman.dm:10) for any spill/gib decal.
+  - type: Bloodstream
+    maxBleedAmount: 0
+    bloodlossDamage:
+      types:
+        Bloodloss: 0
+    bloodlossHealDamage:
+      types:
+        Bloodloss: 0
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: PlasmamanBlood
+        Quantity: 600
+  # vg13 /datum/species/plasmaman/gib (plasmaman.dm:78-86): when a plasmaman is
+  # destroyed it leaves plasma-skeleton remains (new /obj/effect/decal/remains/
+  # human, with the skull dropped as a separate limb). SS14 has no plasma-remains
+  # decal, so the faithful analogue is to gib AND spawn skeletal remains: the
+  # blunt-gib threshold drops a stack of bones (the skeleton it leaves behind).
+  # Heat/radiation thresholds are kept identical to MobDamageable's base so only
+  # the skeleton-on-gib behaviour diverges.
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Blunt
+        damage: 400
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialBones1:
+            min: 1
+            max: 1
+      - !type:GibBehavior { }
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Heat
+        damage: 1500
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawnInContainer: true
+        spawn:
+          Ash:
+            min: 1
+            max: 1
+      - !type:BurnBodyBehavior
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MeatLaserImpact
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Radiation
+        damage: 15
+      behaviors:
+      - !type:PopupBehavior
+        popup: mouth-taste-metal
+        popupType: LargeCaution
+        targetOnly: true
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Radiation
+        damage: 40
+      behaviors:
+      - !type:VomitBehavior
 
 - type: entity
   parent: OrganBase

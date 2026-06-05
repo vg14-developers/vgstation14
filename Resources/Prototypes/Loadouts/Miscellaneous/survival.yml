@@ -27,6 +27,23 @@
     species:
     - Vox
 
+# vg: plasmamen breathe plasma (vg13 /datum/species/plasmaman breath_type =
+# GAS_PLASMA) and carry the plasmaman survival box + a plasma tank, mirroring
+# Vox's nitrogen handling.
+- type: loadoutEffectGroup
+  id: PlasmaBreather
+  effects:
+  - !type:SpeciesLoadoutEffect
+    species:
+    - Plasmaman
+
+- type: loadoutEffectGroup
+  id: EffectSpeciesPlasmaman
+  effects:
+  - !type:SpeciesLoadoutEffect
+    species:
+    - Plasmaman
+
 # Basic
 - type: loadout
   id: EmergencyOxygen
@@ -45,6 +62,15 @@
   storage:
     back:
     - BoxSurvivalNitrogen
+
+- type: loadout
+  id: EmergencyPlasma
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: PlasmaBreather
+  storage:
+    back:
+    - BoxSurvivalPlasmaman
 
 # Clown
 - type: loadout
@@ -221,6 +247,16 @@
     proto: EffectSpeciesVox
   equipment:
     suitstorage: NitrogenTankFilled
+
+# Full plasma tank for plasmamen as part of any Survival loadout (vg13
+# final_equip plasma tank in suit storage, plasmaman.dm:50-52).
+- type: loadout
+  id: LoadoutSpeciesPlasmamanPlasma
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: EffectSpeciesPlasmaman
+  equipment:
+    suitstorage: PlasmaTankFilled
 
 # Full EVA Tank, Any Species
 - type: loadout

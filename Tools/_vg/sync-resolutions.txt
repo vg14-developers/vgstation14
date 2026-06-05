@@ -504,6 +504,14 @@ path Resources/Prototypes/Entities/Mobs/Cyborgs/base_borg_chassis.yml           
 # same mechanism upstream already uses for Vox). Upstream's plain reagent
 # metabolisms would drop the plasmaman branches on conflict; always keep ours.
 path Resources/Prototypes/Reagents/gases.yml                                  # /vg/ Plasmaman plasma-breathing metabolism
+# /vg/ Plasmaman survival loadouts (#225) — the fork adds a PlasmaBreather effect
+# group, the BoxSurvivalPlasmaman loadout (EmergencyPlasma), and a plasma tank
+# loadout (LoadoutSpeciesPlasmamanPlasma) so a plasmaman gets plasma internals at
+# roundstart (vg13 final_equip/survival_gear, plasmaman.dm:40,50-52), and wires
+# them into the Survival + EVA-tank loadout groups. Upstream's survival loadouts
+# omit the plasmaman branch; always keep our additive entries on conflict.
+path Resources/Prototypes/Loadouts/Miscellaneous/survival.yml                 # /vg/ Plasmaman survival loadouts
+path Resources/Prototypes/Loadouts/LoadoutGroups/loadout_groups.yml           # /vg/ Plasmaman survival loadout-group entries
 
 # /vg/ round-end jingle pool — the fork prunes the tg "disappointed" and
 # "notevenpaidforthis" round-end lines (not in any /vg/ jingle list,

@@ -1,0 +1,42 @@
+# vg: Construction recipes that surface the cauldron and barrels in the build
+# menu, matching vg13's craftable-from-sheets reachability
+# (code/game/objects/items/stacks/stack_recipes.dm:408,411,517).
+# Name, description, and icon are inherited from each graph's target-node
+# entity (Cauldron / BarrelMetal / BarrelWood), matching the repo convention
+# for construction recipes (see furniture.yml).
+
+- type: construction
+  id: Cauldron
+  graph: Cauldron
+  startNode: start
+  targetNode: cauldron
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: BarrelMetal
+  graph: BarrelMetal
+  startNode: start
+  targetNode: barrel
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: BarrelWood
+  graph: BarrelWood
+  startNode: start
+  targetNode: barrel
+  category: construction-category-storage
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked

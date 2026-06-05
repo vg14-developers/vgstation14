@@ -2,10 +2,13 @@
 # (code/modules/mob/living/carbon/human/human.dm:107), NOT a /datum/species —
 # there is no /datum/species/frankenstein in vg13. The mob has no own sprite and
 # no damage/resistance modifiers of its own: it picks a random base species from
-# all_species (minus Krampus/Horror/Manifested) and reuses that species' body and
-# stats. SS14 has no "random species per organ" mechanism in additive YAML, so
-# this port reuses the human appearance/body — human is in the vg13 random pool
-# and is the species' fallback, so it is the faithful additive substitute.
+# all_species (minus Krampus/Horror/Manifested) and then gives each external organ
+# its own independent random species' sprite, producing a patchwork amalgamation.
+# SS14 renders a living humanoid from its organ entities, so the amalgamation is
+# reproduced by the Frankenstein component on MobFrankenstein, which re-rolls the
+# external organs to random donor species at spawn (see _vg/Body/frankenstein.yml
+# and Content.Server._vg.Body.FrankensteinSystem). The base appearance stays human
+# (vg13's fallback / a member of its random pool); no new RSI is introduced.
 #
 # Reachability: vg13 never offers Frankenstein in character creation. It is only
 # spawned by admins/events (the Rambler ghost-role Frankensteinize()
@@ -15,9 +18,10 @@
 # code/game/gamemodes/meteor/meteors.dm:421, and a trader crate
 # code/modules/trader/crates/yantar.dm:65). roundStart: false keeps it out of the
 # character editor while leaving it admin/event spawnable — the closest SS14
-# analog to vg13's actual gating. See the PR DIVERGENCES section: the issue's
-# "admin toggle", "reduced blunt / extra burn damage", and "mismatched limb-color"
-# claims have no source in vg13 and are NOT implemented as parity.
+# analog to vg13's actual gating. Remaining divergences (see the PR): the random
+# *base* species (we keep human as the base/fallback), the random tail, and the
+# wiki-flavored "admin toggle" / "reduced blunt, extra burn damage" claims, which
+# have no source in vg13 and are NOT implemented as parity.
 - type: species
   id: Frankenstein
   name: species-name-frankenstein

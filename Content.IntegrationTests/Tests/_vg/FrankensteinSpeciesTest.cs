@@ -1,9 +1,12 @@
+using System.Collections.Generic;
 using Content.IntegrationTests.Fixtures;
+using Content.Shared._vg.Body;
 using Content.Shared.Body;
 using Content.Shared.Body.Components;
 using Content.Shared.Hands.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
+using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
 using Robust.Shared.Prototypes;
@@ -16,15 +19,17 @@ namespace Content.IntegrationTests.Tests._vg;
 /// Grounding note: vg13 Frankenstein is NOT a /datum/species. It is the
 /// /mob/living/carbon/human/frankenstein mob
 /// (code/modules/mob/living/carbon/human/human.dm:107) which picks a random base
-/// species and a random species per external organ, with no own sprite and no
-/// damage/resistance modifiers. It is never offered in character creation — only
-/// admins/events spawn it (Rambler Frankensteinize, change projectile, dynamic
-/// midround ruleset, meteor, trader crate). This port reuses the human
-/// appearance/body (the species' fallback and a member of the vg13 random pool)
-/// and is gated out of chargen with RoundStart=false, the closest SS14 analog to
-/// vg13's actual reachability. The wiki-flavored "reduced blunt / extra burn
-/// damage", "admin toggle", and "mismatched limb-color" descriptions have no vg13
-/// source and are intentionally NOT implemented as parity (see PR DIVERGENCES).
+/// species and then gives each external organ its own random species' sprite — a
+/// patchwork amalgamation — with no own sprite and no damage/resistance modifiers.
+/// It is never offered in character creation — only admins/events spawn it (Rambler
+/// Frankensteinize, change projectile, dynamic midround ruleset, meteor, trader
+/// crate). This port reproduces the amalgamation with a FrankensteinComponent that
+/// re-rolls each external organ to a random donor species at spawn (the base
+/// appearance stays human, vg13's fallback) and is gated out of chargen with
+/// RoundStart=false, the closest SS14 analog to vg13's reachability. The random
+/// *base* species and random tail are noted divergences; the wiki-flavored "reduced
+/// blunt / extra burn damage" and "admin toggle" descriptions have no vg13 source
+/// and are intentionally NOT implemented as parity (see PR DIVERGENCES).
 /// </summary>
 [TestFixture]
 [TestOf(typeof(SpeciesPrototype))]
@@ -110,6 +115,67 @@ public sealed class FrankensteinSpeciesTest : GameTest
                 "AppearanceFrankenstein doll should spawn for the species preview.");
             Assert.That(SEntMan.HasComponent<HumanoidProfileComponent>(uid), Is.True,
                 "AppearanceFrankenstein should be a humanoid (BaseSpeciesAppearance parent).");
+        });
+    }
+
+    [Test]
+    public async Task FrankensteinMobCarriesOrganRandomizer()
+    {
+        await Server.WaitIdleAsync();
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Server.ProtoMan.TryIndex<EntityPrototype>(MobProto, out var proto), Is.True,
+                "MobFrankenstein prototype should be registered.");
+            Assert.That(proto!.TryGetComponent<FrankensteinComponent>(out var frank, SEntMan.ComponentFactory), Is.True,
+                "MobFrankenstein must carry the Frankenstein organ-randomizer component.");
+            Assert.That(frank!.SpeciesPool, Is.Not.Empty,
+                "Frankenstein needs a donor species pool to build a patchwork from.");
+            Assert.That(frank.Categories, Is.Not.Empty,
+                "Frankenstein needs external organ categories to randomize.");
+        });
+    }
+
+    [Test]
+    public async Task FrankensteinExternalOrgansAreAPatchwork()
+    {
+        // vg13 gives each external organ a random species' sprite. Spawn several
+        // Frankensteins and confirm the torso organ (one fixed external slot) is drawn
+        // from more than one species' organ entity. With a multi-species pool, seeing a
+        // single torso across 8 spawns is astronomically unlikely, so this is not flaky.
+        // Organs are read via the container system so the test needs no privileged
+        // access to the body/organ components.
+        var torsoOrgans = new HashSet<string>();
+
+        await Server.WaitAssertion(() =>
+        {
+            var containers = SEntMan.System<SharedContainerSystem>();
+
+            for (var i = 0; i < 8; i++)
+            {
+                var mob = SSpawn(MobProto);
+
+                Assert.That(containers.TryGetContainer(mob, BodyComponent.ContainerID, out var organs), Is.True,
+                    "Body organ container should exist after map-init.");
+
+                foreach (var organ in organs!.ContainedEntities)
+                {
+                    if (!SEntMan.TryGetComponent<OrganComponent>(organ, out var organComp))
+                        continue;
+                    if (organComp.Category is not { } category || category.Id != "Torso")
+                        continue;
+
+                    var protoId = SEntMan.GetComponent<MetaDataComponent>(organ).EntityPrototype?.ID;
+                    if (protoId != null)
+                        torsoOrgans.Add(protoId);
+                }
+
+                SEntMan.DeleteEntity(mob);
+            }
+
+            Assert.That(torsoOrgans, Has.Count.GreaterThanOrEqualTo(2),
+                "Frankenstein torso should be randomized across donor species, but only saw: "
+                + string.Join(", ", torsoOrgans));
         });
     }
 }

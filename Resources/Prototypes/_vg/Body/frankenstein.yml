@@ -1,15 +1,21 @@
 # Frankenstein body. vg13's frankenstein mob
-# (code/modules/mob/living/carbon/human/human.dm:107) has no own sprite or body
-# parts: it reuses a randomly-picked base species (and a random species per
-# external organ). SS14 additive YAML cannot pick a species per organ, so this
-# mirrors vg13's fallback/default by reusing the human appearance and human
-# organs wholesale — no new RSI is introduced, exactly as vg13 ships no
-# frankenstein.dmi. The per-organ-random-species and random-tail behaviours are
-# surfaced as scope candidates in the PR, not silently dropped.
+# (code/modules/mob/living/carbon/human/human.dm:107) has no own sprite: it picks a
+# random base species and then gives every external organ its own random species'
+# sprite, producing a patchwork amalgamation.
 #
-# AppearanceFrankenstein parents AppearanceHuman so it inherits the human
-# InitialBody organ map and layers; it only overrides the HumanoidProfile species
-# tag so the dress-up doll and humanoid systems resolve the Frankenstein species.
+# SS14 renders a living humanoid from its organ entities — each external organ carries
+# its own VisualOrgan sprite — so the amalgamation is reproduced by re-rolling the
+# external organs per spawn. The Frankenstein component (see
+# Content.Server._vg.Body.FrankensteinSystem) rewrites the InitialBody organ map at
+# map-init, before InitialBodySystem spawns it, picking an independent random donor
+# species for each external limb. Internal organs and the base appearance stay human
+# (vg13's fallback / a member of its random pool); no new RSI is introduced.
+#
+# AppearanceFrankenstein parents AppearanceHuman so it inherits the human InitialBody
+# organ map and layers as the fallback; it only overrides the HumanoidProfile species
+# tag so the dress-up doll and humanoid systems resolve the Frankenstein species. The
+# randomizer lives on MobFrankenstein, not here, so the species-preview doll stays a
+# plain human while actual spawns are patchwork.
 - type: entity
   parent: AppearanceHuman
   id: AppearanceFrankenstein
@@ -19,8 +25,11 @@
   - type: HumanoidProfile
     species: Frankenstein
 
-# MobFrankenstein mirrors MobHuman (human organs, human butcherable) — vg13's
-# frankenstein has no own stats and falls back to the human/random base species.
+# MobFrankenstein has no own stats (vg13's frankenstein doesn't either). The
+# Frankenstein component randomizes each external organ to a donor species at spawn.
+# The donor pool is the humanoid species with full external organ sets; it is easy to
+# extend in YAML. vg13 draws from all_species minus Krampus/Horror/Manifested, none of
+# which exist as SS14 species here yet.
 - type: entity
   parent:
   - AppearanceFrankenstein
@@ -28,6 +37,17 @@
   id: MobFrankenstein
   name: Urist McStitches
   components:
+  - type: Frankenstein
+    speciesPool:
+    - AppearanceHuman
+    - AppearanceReptilian
+    - AppearanceVox
+    - AppearanceArachnid
+    - AppearanceMoth
+    - AppearanceVulpkanin
+    - AppearanceSkeletonPerson
+    - AppearanceSlimePerson
+    - AppearanceInsectoid
   - type: Butcherable
     spawned:
     - id: FoodMeatHuman

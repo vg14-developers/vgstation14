@@ -1,0 +1,11 @@
+# vg: leather briefcase produced by the biogenerator's leather category.
+# Mirrors vg13 /obj/item/weapon/storage/briefcase/biogen, which inherits the
+# plain briefcase (sprite/storage/force) and overrides only its flavour desc
+# (code/game/objects/items/weapons/storage/briefcase.dm:22). Parents the
+# upstream BriefcaseBrown so sprite, storage grid, and melee force stay shared;
+# overrides only the description to match the vg13 biogen variant.
+- type: entity
+  parent: BriefcaseBrown
+  id: BriefcaseLeatherBiogen
+  suffix: Biogenerator
+  description: Smells faintly of potato.

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Ported from vgstation13 (https://github.com/vgstation-coders/vgstation13) under CC-BY-SA-3.0; source icons/obj/food.dmi state greymeat at commit 8f05182163946c4133aa829e5e4ea96c1abc3d37",
+  "copyright": "Ported from vgstation13 (https://github.com/vgstation-coders/vgstation13) under CC-BY-SA-3.0; source icons/obj/food.dmi state greymeat at commit 8f05182163946c4133aa829e5e4ea96c1abc3d37. greymeat-inhand-left and greymeat-inhand-right are derived from the upstream Objects/Consumable/Food/meat.rsi plain-inhand states (a lot of inhands by Orsoniks, CC-BY-SA-3.0) desaturated toward the greymeat palette, since vg13 has no dedicated grey in-hand sprite.",
   "size": {
     "x": 32,
     "y": 32
@@ -10,6 +10,14 @@
     {
       "name": "greymeat",
       "directions": 1
+    },
+    {
+      "name": "greymeat-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "greymeat-inhand-right",
+      "directions": 4
     }
   ]
 }

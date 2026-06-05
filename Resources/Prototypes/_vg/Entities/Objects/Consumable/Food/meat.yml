@@ -18,7 +18,9 @@
 # The world sprite is vg13's dedicated `greymeat` icon_state, ported from
 # icons/obj/food.dmi into _vg/Objects/Consumable/Food/meat.rsi. vg13 has no
 # separate in-hand sprite for grey meat, so the held visuals reuse upstream
-# meat.rsi's plain in-hand states untinted.
+# meat.rsi's plain in-hand frames desaturated toward the greymeat palette
+# (mirroring vg13's meatcolor tinting for species without a dedicated sprite),
+# stored as greymeat-inhand-left/right in the same _vg RSI as the world sprite.
 - type: entity
   parent: [FoodMeatRawBase, BaseSlicingRefinableFood]
   id: FoodMeatGrey
@@ -50,13 +52,14 @@
       amount: 5
   - type: Item
     storedOffset: -2,1
-    # vg13 grey meat has no dedicated in-hand sprite, so reuse upstream
-    # meat.rsi's plain in-hand states (the world sprite lives in the _vg RSI,
-    # so the in-hand layers must point back at the upstream meat.rsi).
+    # vg13 grey meat has no dedicated in-hand sprite. The upstream plain
+    # in-hand frames are pink, which clashes with the grey world sprite, so
+    # they are desaturated toward the greymeat palette and shipped as
+    # greymeat-inhand-left/right in the _vg RSI (alongside the world sprite).
     inhandVisuals:
       left:
-      - sprite: Objects/Consumable/Food/meat.rsi
-        state: plain-inhand-left
+      - sprite: _vg/Objects/Consumable/Food/meat.rsi
+        state: greymeat-inhand-left
       right:
-      - sprite: Objects/Consumable/Food/meat.rsi
-        state: plain-inhand-right
+      - sprite: _vg/Objects/Consumable/Food/meat.rsi
+        state: greymeat-inhand-right

@@ -44,9 +44,9 @@
 # tajara — /mob/living/carbon/monkey/tajara (monkey.dm:120)
 - type: entity
   parent: MobMonkeyVariant
-  id: MobMonkeyTajara
+  id: MobMonkeyTajaran
   name: farwa
-  suffix: tajara
+  suffix: tajaran
   components:
   - type: Sprite
     sprite: _vg/Mobs/Animals/monkey_variants.rsi

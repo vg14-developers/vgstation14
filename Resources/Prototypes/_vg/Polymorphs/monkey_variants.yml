@@ -12,9 +12,9 @@
 # matching the vg13 gene deactivation restoring greaterform.
 
 - type: polymorph
-  id: MonkeyTajara
+  id: MonkeyTajaran
   configuration:
-    entity: MobMonkeyTajara
+    entity: MobMonkeyTajaran
     forced: true
     inventory: Drop
     transferName: true

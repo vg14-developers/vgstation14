@@ -1,6 +1,6 @@
 reagent-desc-monkey-mutagen = A retroviral mutagen that rewrites the subject's genome, collapsing them into a species-flavored monkey.
 
-reagent-name-monkey-mutagen-tajara = tajara monkey mutagen
+reagent-name-monkey-mutagen-tajaran = tajaran monkey mutagen
 reagent-name-monkey-mutagen-skrell = skrell monkey mutagen
 reagent-name-monkey-mutagen-unathi = unathi monkey mutagen
 reagent-name-monkey-mutagen-grey = grey monkey mutagen

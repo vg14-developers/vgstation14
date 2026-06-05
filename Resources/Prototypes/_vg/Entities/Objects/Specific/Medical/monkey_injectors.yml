@@ -6,16 +6,16 @@
 
 - type: entity
   parent: PrefilledSyringe
-  id: MonkeyInjectorTajara
-  name: tajara monkey injector
-  suffix: tajara
+  id: MonkeyInjectorTajaran
+  name: tajaran monkey injector
+  suffix: tajaran
   components:
   - type: Label
-    currentLabel: reagent-name-monkey-mutagen-tajara
+    currentLabel: reagent-name-monkey-mutagen-tajaran
   - type: Solution
     solution:
       reagents:
-      - ReagentId: MonkeyMutagenTajara
+      - ReagentId: MonkeyMutagenTajaran
         Quantity: 15
 
 - type: entity

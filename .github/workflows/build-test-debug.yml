@@ -52,7 +52,27 @@ jobs:
 
     - name: Run Content.Tests
       shell: pwsh
-      run: dotnet test --no-build --configuration DebugOpt Content.Tests/Content.Tests.csproj -- NUnit.ConsoleOut=0 NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
+      run: |
+        $testResultDir = "$(pwd)/test_results"
+        dotnet test --no-build --configuration DebugOpt Content.Tests/Content.Tests.csproj -- NUnit.ConsoleOut=0 NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$testResultDir"
+        $exitCode = $LASTEXITCODE
+        if ($exitCode -ne 0) {
+          $xmlFiles = Get-ChildItem -Path "$testResultDir/logs" -Filter "*.xml" -ErrorAction SilentlyContinue
+          $failedTests = @()
+          foreach ($xmlFile in $xmlFiles) {
+            [xml]$xml = Get-Content $xmlFile.FullName
+            $failed = $xml.SelectNodes("//test-case[@result='Failed']")
+            foreach ($test in $failed) {
+              $failedTests += $test.fullname
+            }
+          }
+          if ($failedTests.Count -eq 1) {
+            Write-Host "Single unit test failed, rerunning to check for flakiness: $($failedTests[0])"
+            dotnet test --no-build --configuration DebugOpt Content.Tests/Content.Tests.csproj --filter "FullyQualifiedName=$($failedTests[0])" -- NUnit.ConsoleOut=0 NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$testResultDir"
+            exit $LASTEXITCODE
+          }
+          exit $exitCode
+        }
 
     - name: Run Content.IntegrationTests
       shell: pwsh

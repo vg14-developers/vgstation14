@@ -261,7 +261,10 @@ can a normal round of this role be played faithfully end-to-end?
   individual antags.
 - **Human playtest probes.** For units/roles present in both, the final "does it *feel* like
   vg13?" gate stays human (per the project's no-in-game-automation rule). Fidelity downgrades
-  to `Divergent` are flagged from playtests.
+  to `Divergent` are flagged from playtests. A unit that is `Present` + `In-round` but whose
+  Fidelity is not yet human-confirmed carries the **`needs-playtest`** label — the queryable
+  marker that build + map-wire are done and only the human playtest remains. The `/parity`
+  reconcile agent adds it; a human removes it after playtesting (when they set Fidelity).
 
 ## Honest weaknesses & mitigations
 

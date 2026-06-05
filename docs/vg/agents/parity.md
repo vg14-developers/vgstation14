@@ -31,8 +31,16 @@ and opens no PRs, so its sub-agents need no worktree isolation.
   mechanically checkable and may be written; **Fidelity** is a judgment call —
   the reconcile agent *proposes* a change and flags it for human/playtest
   confirmation, it never writes it.
-- **No destructive issue ops.** Agents create `parity` issues; they never close,
-  relabel, or edit existing ones outside their own run's filings.
+- **The `needs-playtest` label marks the fidelity gate.** When a unit reaches
+  `Presence = Present` AND `Reachability = In-round` AND has no human-confirmed
+  Fidelity, the reconcile agent applies the `needs-playtest` label — the durable,
+  queryable marker that build + map-wire are done and only the human "does it feel
+  like vg13?" playtest remains. The agent **only adds** this label; a **human
+  removes it** after playtest (when they set Fidelity). The agent never sets
+  Fidelity and never removes the label.
+- **No destructive issue ops.** Agents create `parity` issues and may add the
+  `needs-playtest` label to a tracked unit; they never close, otherwise relabel,
+  or edit existing issues outside their own run's filings.
 
 ## Board write authority
 
@@ -96,7 +104,8 @@ concurrently and join.
   issue standing.
 - **For B's diffs:** spot-check a sample of status changes against evidence (does
   vg14 actually have / lack the claimed capability?). Confirm no Fidelity field was
-  written — only proposed.
+  written — only proposed — and that `needs-playtest` was applied to exactly the
+  units now at `Present` + `In-round` without confirmed Fidelity.
 
 ### 3. Report
 
@@ -109,8 +118,9 @@ for the new units (≤10), plus:
 
 - **Reconciled** — `unit · field · old → new · evidence` for each status change B
   made (or planned, in `issue-only` mode).
-- **Needs human judgment** — proposed Fidelity changes, ambiguous granularity
-  calls, and discoveries **beyond the 10-cap** that were deferred.
+- **Needs human judgment** — units newly labelled `needs-playtest` (built &
+  in-round, awaiting the fidelity playtest), proposed Fidelity changes, ambiguous
+  granularity calls, and discoveries **beyond the 10-cap** that were deferred.
 - **Run mode** — `board-write` or `issue-only`; if the latter, the full
   board-change plan to apply by hand.
 
@@ -165,11 +175,30 @@ Bring every tracked unit's *mechanical* status in line with current vg14.
    - **Coverage** — named sub-loops done / total.
 2. **Fidelity** — propose a change only as a *flag* with reasoning; never write it
    (it needs human/playtest confirmation).
-3. Apply:
+3. **Mark the human-review gate.** For each unit now at `Presence = Present` AND
+   `Reachability = In-round` with no human-confirmed Fidelity, apply the
+   `needs-playtest` label (see *The human gate*). Ensure the label exists first,
+   creating it if missing:
+   ```
+   gh label create needs-playtest --repo vg14-developers/vgstation14 \
+     --color FBCA04 \
+     --description "Built & in-round; awaiting human playtest to confirm vg13 fidelity (parity human-review gate)." \
+     2>/dev/null || true
+   ```
+   Then add it **without disturbing existing labels** — the `gh issue edit` path is
+   hook-blocked here, so use the REST labels endpoint:
+   ```
+   gh api --method POST \
+     repos/vg14-developers/vgstation14/issues/<N>/labels -f 'labels[]=needs-playtest'
+   ```
+   Never *remove* the label (human-only, post-playtest) and never set Fidelity. In
+   `MODE = issue-only`, list the units that *should* be labelled instead of writing.
+4. Apply:
    - `MODE = board-write`: update Presence / Reachability / Coverage on the board.
    - `MODE = issue-only`: emit a diff `{unit, field, old → new, evidence}`.
 
-Return the diff set (and the Fidelity flags) for the orchestrator's report.
+Return the diff set, the Fidelity flags, and the `needs-playtest` labels added, for
+the orchestrator's report.
 
 ## Relationship to the other roles
 

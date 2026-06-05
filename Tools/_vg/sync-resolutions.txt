@@ -507,3 +507,10 @@ path Resources/Prototypes/SoundCollections/announcements.yml                  # 
 path Resources/Audio/Announcements/RoundEnd/attributions.yml                  # /vg/ round-end credits
 path Resources/Audio/Announcements/RoundEnd/disappointed.ogg                  # deleted: tg round-end line
 path Resources/Audio/Announcements/RoundEnd/notevenpaidforthis.ogg            # deleted: tg round-end line
+
+# /vg/ first-aid kit fills (#191) — the fork aligns each medkit's contents to the
+# /vg/ first-aid kits (code/game/objects/items/weapons/storage/firstaid.dm) and
+# enlarges the shared Medkit storage grid so the full /vg/ fill fits. Upstream's
+# tg fill lists / smaller grid would revert the alignment on sync; always keep ours.
+path Resources/Prototypes/Catalog/Fills/Items/firstaidkits.yml                # /vg/ medkit fill alignment
+path Resources/Prototypes/Entities/Objects/Specific/Medical/medkits.yml       # /vg/ medkit grid capacity

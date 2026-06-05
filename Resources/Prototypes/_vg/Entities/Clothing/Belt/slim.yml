@@ -1,0 +1,25 @@
+# VG: Slim Belt, ported from vg13's /obj/item/weapon/storage/belt/slim
+# (code/game/objects/items/weapons/storage/belt.dm:202, vg13_sha
+# 8f05182163946c4133aa829e5e4ea96c1abc3d37). Produced by the biogenerator's
+# leather pack (BioGenLeatherStatic) — see Recipes/Lathes/biogen_leather.yml.
+#
+# vg13 storage model (storage_slots=0 -> weight-limited only):
+#   max_combined_w_class = 14, fits_max_w_class = 2 (W_CLASS_SMALL, inherited
+#   from /obj/item/weapon/storage). The belt itself is w_class 3 (Normal,
+#   "fits in a backpack"). SS14 mapping: maxItemSize Small (== fits_max_w_class
+#   2) and a 7x2 = 14-cell grid (== max_combined_w_class 14, == 7 vertical
+#   Small items).
+- type: entity
+  parent: ClothingBeltStorageBase
+  id: ClothingBeltSlim
+  name: slim belt
+  description: Grey belt that holds less and matches certain jumpsuits. It looks like it can fit in a backpack.
+  components:
+  - type: Sprite
+    sprite: _vg/Clothing/Belt/slim.rsi
+  - type: Clothing
+    sprite: _vg/Clothing/Belt/slim.rsi
+  - type: Storage
+    maxItemSize: Small
+    grid:
+    - 0,0,6,1

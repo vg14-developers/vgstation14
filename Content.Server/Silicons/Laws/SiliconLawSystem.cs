@@ -34,7 +34,7 @@ public sealed partial class SiliconLawSystem : SharedSiliconLawSystem
     [Dependency] private UserInterfaceSystem _userInterface = default!;
     [Dependency] private EmagSystem _emag = default!;
 
-    private static readonly ProtoId<SiliconLawsetPrototype> DefaultCrewLawset = "Crewsimov";
+    private static readonly ProtoId<SiliconLawsetPrototype> DefaultCrewLawset = "Asimov";
 
     /// <inheritdoc/>
     public override void Initialize()

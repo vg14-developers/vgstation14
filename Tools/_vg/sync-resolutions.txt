@@ -469,6 +469,20 @@ path Resources/Audio/Lobby/flip-flap.txt                                     # d
 path Resources/Prototypes/holidays.yml                                       # /vg/ holiday calendar
 path Resources/Locale/en-US/holiday/greet/holiday-greet.ftl                  # /vg/ holiday greeting names
 
+# /vg/ Asimov silicon default (#104) — the fork adds an Asimov lawset (pure three
+# laws) and makes it the default silicon lawset on stations, base borg chassis, and
+# AI cores, replacing upstream's "Crewsimov" default. Upstream's Crewsimov defaults
+# (and its AsimovCircuitBoard->Crewsimov mislabel) would revert the default-flip on
+# sync; always keep ours.
+path Content.Server/Silicons/Laws/SiliconLawSystem.cs                                 # Asimov default-crew-lawset constant
+path Resources/Prototypes/silicon-laws.yml                                            # Asimov lawset + ion-storm weights
+path Resources/Locale/en-US/station-laws/laws.ftl                                     # Asimov law + owner strings
+path Resources/Prototypes/Entities/Objects/Devices/Circuitboards/law_boards.yml       # Asimov/Crewsimov law boards
+path Resources/Prototypes/Entities/Stations/base.yml                                  # Asimov station default lawset
+path Resources/Prototypes/Entities/Stations/nanotrasen.yml                            # Asimov station default lawset
+path Resources/Prototypes/Entities/Mobs/Player/silicon.yml                            # Asimov AI-core default lawset
+path Resources/Prototypes/Entities/Mobs/Cyborgs/base_borg_chassis.yml                 # Asimov borg-chassis default lawset
+
 # /vg/ round-end jingle pool — the fork prunes the tg "disappointed" and
 # "notevenpaidforthis" round-end lines (not in any /vg/ jingle list,
 # code/modules/credits/credits.dm:39-57) and keeps only apc_destroyed, which

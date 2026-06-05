@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Ported from vgstation13 (https://github.com/vgstation-coders/vgstation13) under CC-BY-SA-3.0; source icons/obj/food.dmi state greymeat at commit 8f05182163946c4133aa829e5e4ea96c1abc3d37",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "greymeat",
+      "directions": 1
+    }
+  ]
+}

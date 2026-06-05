@@ -15,9 +15,10 @@
 # refinable). vg13's SACID maps to SS14's SulfuricAcid; the 3-unit dose is
 # carried over literally on top of FoodMeatRawBase's standard meat solution,
 # which keeps it "slightly acidic" rather than the caustic xeno meat (30u).
-# There is no dedicated greymeat sprite, so — as vg13 itself does for grey
-# meat via meat_colorless + a grey meatcolor — the plain meat state is tinted
-# to the grey flesh color #B5B5B5 (species.dm:590).
+# The world sprite is vg13's dedicated `greymeat` icon_state, ported from
+# icons/obj/food.dmi into _vg/Objects/Consumable/Food/meat.rsi. vg13 has no
+# separate in-hand sprite for grey meat, so the held visuals reuse upstream
+# meat.rsi's plain in-hand states untinted.
 - type: entity
   parent: [FoodMeatRawBase, BaseSlicingRefinableFood]
   id: FoodMeatGrey
@@ -29,8 +30,8 @@
       - meaty
       - acid
   - type: Sprite
-    state: plain
-    color: "#B5B5B5"
+    sprite: _vg/Objects/Consumable/Food/meat.rsi
+    state: greymeat
   - type: Solution
     solution:
       reagents:
@@ -49,10 +50,13 @@
       amount: 5
   - type: Item
     storedOffset: -2,1
+    # vg13 grey meat has no dedicated in-hand sprite, so reuse upstream
+    # meat.rsi's plain in-hand states (the world sprite lives in the _vg RSI,
+    # so the in-hand layers must point back at the upstream meat.rsi).
     inhandVisuals:
       left:
-      - state: plain-inhand-left
-        color: "#B5B5B5"
+      - sprite: Objects/Consumable/Food/meat.rsi
+        state: plain-inhand-left
       right:
-      - state: plain-inhand-right
-        color: "#B5B5B5"
+      - sprite: Objects/Consumable/Food/meat.rsi
+        state: plain-inhand-right

@@ -1,0 +1,8 @@
+# vg13 /mob/living/carbon/human/krampus has a fixed real_name = "Krampus"
+# (code/game/gamemodes/endgame/xmas/krampus.dm:27). A single-entry unisex dataset
+# combined with naming: First always yields the name "Krampus".
+- type: localizedDataset
+  id: NamesKrampus
+  values:
+    prefix: names-krampus-dataset-
+    count: 1

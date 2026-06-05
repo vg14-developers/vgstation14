@@ -1,0 +1,210 @@
+# vg13 Krampus body. vg13 /mob/living/carbon/human/krampus is a /human subtype
+# (code/game/gamemodes/endgame/xmas/krampus.dm:26) and reuses standard human
+# anatomy (no override of has_organ on /datum/species/krampus), so the Krampus
+# organ set mirrors the human one.
+- type: markingsGroup
+  parent: Undergarments
+  id: Krampus
+  onlyGroupWhitelisted: true
+  limits:
+    enum.HumanoidVisualLayers.Hair:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.FacialHair:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.Chest:
+      limit: 2
+      required: false
+
+- type: entity
+  parent: BaseSpeciesAppearance
+  id: AppearanceKrampus
+  categories: [ HideSpawnMenu ]
+  name: krampus appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganKrampusTorso
+      Head: OrganKrampusHead
+      ArmLeft: OrganKrampusArmLeft
+      ArmRight: OrganKrampusArmRight
+      HandRight: OrganKrampusHandRight
+      HandLeft: OrganKrampusHandLeft
+      LegLeft: OrganKrampusLegLeft
+      LegRight: OrganKrampusLegRight
+      FootLeft: OrganKrampusFootLeft
+      FootRight: OrganKrampusFootRight
+      Brain: OrganKrampusBrain
+      Eyes: OrganKrampusEyes
+      Tongue: OrganKrampusTongue
+      Appendix: OrganKrampusAppendix
+      Ears: OrganKrampusEars
+      Lungs: OrganKrampusLungs
+      Heart: OrganKrampusHeart
+      Stomach: OrganKrampusStomach
+      Liver: OrganKrampusLiver
+      Kidneys: OrganKrampusKidneys
+  - type: HumanoidProfile
+    species: Krampus
+
+- type: entity
+  parent:
+  - AppearanceKrampus
+  - BaseSpeciesMobOrganic
+  id: MobKrampus
+  name: Krampus
+  components:
+  # vg13 /mob/living/carbon/human/krampus is invulnerable: status_flags = GODMODE
+  # (krampus.dm:28), maxHealth/health = 999999 (krampus.dm:31-33), and Stun /
+  # Knockdown / Paralyse are overridden to no-ops (krampus.dm:36-43). GodmodeComponent
+  # is the SS14 equivalent: it cancels all damage, stamina damage and incoming
+  # (bad) status effects, and blocks destruction.
+  - type: Godmode
+  # vg13 eyecheck() returns 2 — immune to flashes (krampus.dm:45-46).
+  - type: FlashImmunity
+  # vg13 cold_level_1 = 50, heat_level_1 = 2000 (krampus.dm:16, 20). vg13 species
+  # *_level temperature thresholds are absolute Kelvin air temperatures, so they
+  # carry across unchanged; *_level_1 is the threshold where damage begins.
+  - type: TemperatureDamage
+    coldDamageThreshold: 50
+    heatDamageThreshold: 2000
+    coldDamage:
+      types:
+        Cold: 0.1
+    heatDamage:
+      types:
+        Heat: 1.5
+  # vg13 flags = NO_BREATHE (krampus.dm:9) and default_mutations includes
+  # M_NO_BREATH (krampus.dm:12): Krampus does not need to breathe.
+  - type: Respirator
+    damage:
+      types:
+        Asphyxiation: 0.0
+    damageRecovery:
+      types:
+        Asphyxiation: 0.0
+
+- type: entity
+  parent: OrganBase
+  id: OrganKrampus
+  abstract: true
+  suffix: Krampus
+
+- type: entity
+  id: OrganKrampusMetabolizer
+  abstract: true
+  components:
+  - type: Metabolizer
+    metabolizerTypes: [ Human ]
+
+- type: entity
+  parent: OrganKrampus
+  id: OrganKrampusInternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Human/organs.rsi
+
+- type: entity
+  parent: OrganKrampus
+  id: OrganKrampusExternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Human/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: Mobs/Species/Human/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Krampus
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganKrampusExternal ]
+  id: OrganKrampusTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganKrampusExternal ]
+  id: OrganKrampusHead
+  components:
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Hair
+    - enum.HumanoidVisualLayers.Snout
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganKrampusExternal ]
+  id: OrganKrampusArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganKrampusExternal ]
+  id: OrganKrampusArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganKrampusExternal ]
+  id: OrganKrampusHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganKrampusExternal ]
+  id: OrganKrampusHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganKrampusExternal ]
+  id: OrganKrampusLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganKrampusExternal ]
+  id: OrganKrampusLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganKrampusExternal ]
+  id: OrganKrampusFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganKrampusExternal ]
+  id: OrganKrampusFootRight
+
+- type: entity
+  parent: [ OrganBaseBrain, OrganKrampusInternal ]
+  id: OrganKrampusBrain
+
+- type: entity
+  parent: [ OrganBaseEyes, OrganKrampusInternal, OrganKrampusExternal ]
+  id: OrganKrampusEyes
+  components:
+  - type: VisualOrgan
+    data:
+      sprite: Mobs/Customization/eyes.rsi
+
+- type: entity
+  parent: [ OrganBaseTongue, OrganKrampusInternal ]
+  id: OrganKrampusTongue
+
+- type: entity
+  parent: [ OrganBaseAppendix, OrganKrampusInternal ]
+  id: OrganKrampusAppendix
+
+- type: entity
+  parent: [ OrganBaseEars, OrganKrampusInternal ]
+  id: OrganKrampusEars
+
+- type: entity
+  parent: [ OrganBaseLungs, OrganKrampusInternal, OrganKrampusMetabolizer ]
+  id: OrganKrampusLungs
+
+- type: entity
+  parent: [ OrganBaseHeart, OrganKrampusInternal, OrganKrampusMetabolizer ]
+  id: OrganKrampusHeart
+
+- type: entity
+  parent: [ OrganBaseStomach, OrganKrampusInternal, OrganKrampusMetabolizer ]
+  id: OrganKrampusStomach
+
+- type: entity
+  parent: [ OrganBaseLiver, OrganKrampusInternal, OrganKrampusMetabolizer ]
+  id: OrganKrampusLiver
+
+- type: entity
+  parent: [ OrganBaseKidneys, OrganKrampusInternal, OrganKrampusMetabolizer ]
+  id: OrganKrampusKidneys

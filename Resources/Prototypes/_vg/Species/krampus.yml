@@ -1,0 +1,16 @@
+# vg13 /datum/species/krampus
+# (code/game/gamemodes/endgame/xmas/krampus.dm:1). Krampus is an event/admin
+# mob, not a character-creation race: vg13 gives it no chargen path
+# (no roundstart pool, no conditional_playable), so RoundStart is false.
+# vg13 /mob/living/carbon/human/krampus has a fixed real_name = "Krampus"
+# (krampus.dm:27); a single-entry unisex name dataset reproduces that.
+- type: species
+  id: Krampus
+  name: species-name-krampus
+  roundStart: false
+  prototype: MobKrampus
+  dollPrototype: AppearanceKrampus
+  skinColoration: Hues
+  naming: First
+  maleFirstNames: NamesKrampus
+  femaleFirstNames: NamesKrampus

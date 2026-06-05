@@ -467,3 +467,14 @@ path Resources/Audio/Lobby/flip-flap.txt                                     # d
 # on sync; always keep ours.
 path Resources/Prototypes/holidays.yml                                       # /vg/ holiday calendar
 path Resources/Locale/en-US/holiday/greet/holiday-greet.ftl                  # /vg/ holiday greeting names
+
+# /vg/ round-end jingle pool — the fork prunes the tg "disappointed" and
+# "notevenpaidforthis" round-end lines (not in any /vg/ jingle list,
+# code/modules/credits/credits.dm:39-57) and keeps only apc_destroyed, which
+# mirrors vg13's classic "apcdestroyed" jingle. Upstream re-adding the tg lines
+# (collection entry, attribution, or the deleted .ogg files) must not win on
+# sync; always keep ours.
+path Resources/Prototypes/SoundCollections/announcements.yml                  # /vg/ round-end jingle pool
+path Resources/Audio/Announcements/RoundEnd/attributions.yml                  # /vg/ round-end credits
+path Resources/Audio/Announcements/RoundEnd/disappointed.ogg                  # deleted: tg round-end line
+path Resources/Audio/Announcements/RoundEnd/notevenpaidforthis.ogg            # deleted: tg round-end line

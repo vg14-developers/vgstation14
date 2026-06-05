@@ -1,0 +1,58 @@
+# vg13 parity: grey meat, the butcher product of the Grey species.
+# vg13 `/datum/species/grey` sets meat_type to
+# /obj/item/weapon/reagent_containers/food/snacks/meat/grey
+# (code/modules/mob/living/carbon/species.dm:578).
+#
+# The grey meat object itself
+# (code/modules/reagents/reagent_containers/food/snacks/meat.dm:92-101):
+#   name        "grey meat"
+#   desc        "A slab of greyish meat, slightly acidic in taste."
+#   icon_state  "greymeat"
+#   New()       inherits the base meat's NUTRIMENT 3 / bitesize 3, then adds
+#               SACID 3 (sulfuric acid) — meat.dm:99-101.
+#
+# Modelled on the upstream FoodMeatHuman (the species-meat baseline, raw and
+# refinable). vg13's SACID maps to SS14's SulfuricAcid; the 3-unit dose is
+# carried over literally on top of FoodMeatRawBase's standard meat solution,
+# which keeps it "slightly acidic" rather than the caustic xeno meat (30u).
+# There is no dedicated greymeat sprite, so — as vg13 itself does for grey
+# meat via meat_colorless + a grey meatcolor — the plain meat state is tinted
+# to the grey flesh color #B5B5B5 (species.dm:590).
+- type: entity
+  parent: [FoodMeatRawBase, BaseSlicingRefinableFood]
+  id: FoodMeatGrey
+  name: grey meat
+  description: A slab of greyish meat, slightly acidic in taste.
+  components:
+  - type: FlavorProfile
+    flavors:
+      - meaty
+      - acid
+  - type: Sprite
+    state: plain
+    color: "#B5B5B5"
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 5
+      - ReagentId: UncookedAnimalProteins
+        Quantity: 20
+      - ReagentId: Fat
+        Quantity: 5
+      # vg13 grey meat adds SACID 3 in New() (meat.dm:101); SACID -> SulfuricAcid.
+      - ReagentId: SulfuricAcid
+        Quantity: 3
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodMeatCutlet
+      amount: 5
+  - type: Item
+    storedOffset: -2,1
+    inhandVisuals:
+      left:
+      - state: plain-inhand-left
+        color: "#B5B5B5"
+      right:
+      - state: plain-inhand-right
+        color: "#B5B5B5"

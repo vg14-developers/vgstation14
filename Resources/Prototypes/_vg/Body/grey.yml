@@ -51,6 +51,14 @@
   id: MobGrey
   name: Urist McAbduct
   components:
+  # vg13 `/datum/species/grey` sets meat_type to the grey meat snack
+  # (code/modules/mob/living/carbon/species.dm:578), so butchering a dead grey
+  # yields grey meat. SS14 models species butcher meat via Butcherable on the
+  # mob, mirroring MobHuman -> FoodMeatHuman.
+  - type: Butcherable
+    spawned:
+    - id: FoodMeatGrey
+      amount: 5
   # vg13 greys are physically frail: max_hurt_damage 3 vs the human 5
   # (code/modules/mob/living/carbon/species.dm:586). The base species unarmed
   # MeleeWeapon does Blunt 5; grey hands cap at Blunt 3.

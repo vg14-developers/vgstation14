@@ -5,8 +5,10 @@ using Content.Shared.Body.Components;
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Content.Shared.Hands.Components;
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
+using Content.Shared.Nutrition.Components;
 using Content.Shared.Weapons.Melee;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
@@ -28,6 +30,7 @@ public sealed class GreySpeciesTest : GameTest
     private const string SpeciesId = "Grey";
     private const string MobProto = "MobGrey";
     private const string AppearanceProto = "AppearanceGrey";
+    private const string MeatProto = "FoodMeatGrey";
 
     [Test]
     public async Task GreySpeciesPrototypeLoadsAndIsRoundStart()
@@ -180,6 +183,52 @@ public sealed class GreySpeciesTest : GameTest
             Assert.That(blood!.BloodReferenceSolution.Contents.Any(r => r.Reagent.Prototype == "GreyBlood"),
                 Is.True,
                 "MobGrey bloodstream should be seeded with GreyBlood (grey-pink).");
+        });
+    }
+
+    [Test]
+    public async Task GreyButchersIntoGreyMeat()
+    {
+        EntityUid uid = default;
+
+        await Server.WaitPost(() =>
+        {
+            uid = SSpawn(MobProto);
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            // vg13 `/datum/species/grey` sets meat_type to the grey meat snack
+            // (species.dm:578); SS14 models species butcher meat via Butcherable,
+            // mirroring MobHuman -> FoodMeatHuman.
+            Assert.That(SEntMan.TryGetComponent<ButcherableComponent>(uid, out var butcherable), Is.True,
+                "MobGrey should be butcherable.");
+            Assert.That(butcherable!.SpawnedEntities.Any(e => e.PrototypeId == MeatProto), Is.True,
+                "Butchering a Grey should yield FoodMeatGrey (vg13 grey meat_type).");
+        });
+    }
+
+    [Test]
+    public async Task GreyMeatExistsAndIsAcidic()
+    {
+        EntityUid uid = default;
+
+        await Server.WaitPost(() =>
+        {
+            uid = SSpawn(MeatProto);
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.EntityExists(uid), Is.True, "FoodMeatGrey should spawn.");
+
+            // vg13 grey meat's New() adds SACID 3 (meat.dm:101); SACID -> SulfuricAcid.
+            var solutionContainer = SEntMan.System<SharedSolutionContainerSystem>();
+            Assert.That(solutionContainer.TryGetSolution(uid, "food", out _, out var solution), Is.True,
+                "FoodMeatGrey should carry a 'food' solution.");
+            Assert.That(solution!.Contents.Any(r => r.Reagent.Prototype == "SulfuricAcid"),
+                Is.True,
+                "FoodMeatGrey should contain SulfuricAcid (vg13 grey meat is slightly acidic).");
         });
     }
 }

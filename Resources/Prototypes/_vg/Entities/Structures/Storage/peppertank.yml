@@ -1,0 +1,58 @@
+# Pepper Spray Refiller
+# Port of /obj/structure/reagent_dispensers/peppertank from vgstation13.
+# An anchored, non-dense Security reagent tank that holds 1000u of pepper-spray
+# reagent and dispenses 45u per click to refill pepper-spray containers.
+
+- type: entity
+  id: PepperSprayRefiller
+  parent: StorageTank
+  name: pepper spray refiller
+  description: Refill pepper spray canisters.
+  components:
+  - type: Sprite
+    sprite: _vg/Structures/Storage/peppertank.rsi
+    noRot: true
+    layers:
+    - state: peppertank
+  # vg13 peppertank is anchored = 1, density = 0: bolted down and walk-through.
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 155
+        mask:
+        - HighImpassable
+        layer:
+        - BulletImpassable
+        - InteractImpassable
+  # Mounted on a wall, the wall would obstruct the interaction reach-check and you
+  # couldn't refill from it. WallMount exempts the anchored wall on its tile; a full
+  # (>=360 deg) arc keeps it interactable from any approach since the tank is non-directional.
+  - type: WallMount
+    arc: 360
+  - type: ReagentTank
+    transferAmount: 45
+  # vg13 reagent refillers play sound/effects/refill.ogg when a container is filled
+  # from them (cf. the silicate/sacid dispensers). Play it whenever a refillable
+  # container is used on the tank. The handler does not set Handled, so the
+  # DrainableSolution refill still runs as normal.
+  - type: EmitSoundOnInteractUsing
+    sound:
+      path: /Audio/Effects/refill.ogg
+      params:
+        volume: -6
+    whitelist:
+      components:
+      - RefillableSolution
+  - type: Solution
+    solution:
+      maxVol: 1000
+      reagents:
+      - ReagentId: CapsaicinOil
+        Quantity: 1000

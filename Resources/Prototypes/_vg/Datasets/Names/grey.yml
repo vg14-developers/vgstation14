@@ -1,0 +1,23 @@
+# vg13 greys draw names from dedicated pools in
+# `/datum/species/grey/makeName` (code/modules/mob/living/carbon/species.dm:626):
+# grey_first_male / grey_first_female / grey_last (config/names/grey_first_male.txt
+# etc. at sha 8f05182). These are the "alien" pools (the 90% common case); the
+# humanized pools and the probabilistic 90/10 + surname split are surfaced as
+# scope candidates since SS14 has no proc-driven name generation.
+- type: localizedDataset
+  id: NamesGreyFirstMale
+  values:
+    prefix: names-grey-first-male-dataset-
+    count: 69
+
+- type: localizedDataset
+  id: NamesGreyFirstFemale
+  values:
+    prefix: names-grey-first-female-dataset-
+    count: 58
+
+- type: localizedDataset
+  id: NamesGreyLast
+  values:
+    prefix: names-grey-last-dataset-
+    count: 47

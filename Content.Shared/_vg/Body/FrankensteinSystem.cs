@@ -20,7 +20,7 @@ namespace Content.Shared._vg.Body;
 /// The roll is authoritative on the server; the spawned organs are then networked, so
 /// the client renders the same patchwork without re-rolling.
 /// </summary>
-public sealed class FrankensteinSystem : EntitySystem
+public sealed partial class FrankensteinSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
     [Dependency] private IRobustRandom _random = default!;

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Ported from vgstation13 (https://github.com/vgstation-coders/vgstation13) under CC-BY-SA-3.0; source skrell tentacle hair states in icons/mob/hair_styles.dmi at commit 8f05182163946c4133aa829e5e4ea96c1abc3d37",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    { "name": "tentacles_m", "directions": 4 },
+    { "name": "tentacles_f", "directions": 4 },
+    { "name": "tentacles_gold_m", "directions": 4 },
+    { "name": "tentacles_gold_f", "directions": 4 },
+    { "name": "tentacles_cloth_m", "directions": 4 },
+    { "name": "tentacles_cloth_f", "directions": 4 }
+  ]
+}

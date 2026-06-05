@@ -1,0 +1,10 @@
+- type: species
+  id: Skrell
+  name: species-name-skrell
+  roundStart: true
+  prototype: MobSkrell
+  dollPrototype: AppearanceSkrell
+  skinColoration: Hues
+  # vg13 Skrell default flesh_color (`/datum/species/skrell`,
+  # code/modules/mob/living/carbon/species.dm:711).
+  defaultSkinTone: "#8CD7A3"

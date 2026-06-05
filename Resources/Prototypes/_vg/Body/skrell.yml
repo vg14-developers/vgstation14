@@ -1,0 +1,172 @@
+- type: markingsGroup
+  parent: Undergarments
+  id: Skrell
+  limits:
+    enum.HumanoidVisualLayers.Hair:
+      limit: 1
+      onlyGroupWhitelisted: true
+      required: false
+    enum.HumanoidVisualLayers.FacialHair:
+      limit: 0
+      required: false
+
+- type: entity
+  parent: BaseSpeciesAppearance
+  id: AppearanceSkrell
+  categories: [ HideSpawnMenu ]
+  name: skrell appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganSkrellTorso
+      Head: OrganSkrellHead
+      ArmLeft: OrganSkrellArmLeft
+      ArmRight: OrganSkrellArmRight
+      HandRight: OrganSkrellHandRight
+      HandLeft: OrganSkrellHandLeft
+      LegLeft: OrganSkrellLegLeft
+      LegRight: OrganSkrellLegRight
+      FootLeft: OrganSkrellFootLeft
+      FootRight: OrganSkrellFootRight
+      Brain: OrganSkrellBrain
+      Eyes: OrganSkrellEyes
+      Tongue: OrganSkrellTongue
+      Appendix: OrganSkrellAppendix
+      Ears: OrganSkrellEars
+      Lungs: OrganSkrellLungs
+      Heart: OrganSkrellHeart
+      Stomach: OrganSkrellStomach
+      Liver: OrganSkrellLiver
+      Kidneys: OrganSkrellKidneys
+  - type: HumanoidProfile
+    species: Skrell
+
+- type: entity
+  parent:
+  - AppearanceSkrell
+  - BaseSpeciesMobOrganic
+  id: MobSkrell
+  name: Urist McWarble
+  components:
+  # vg13 Skrell speak Skrellian, a warbling language
+  # (code/modules/mob/language.dm:102-109).
+  - type: Speech
+    speechVerb: Skrell
+
+- type: entity
+  parent: OrganBase
+  id: OrganSkrell
+  abstract: true
+  suffix: Skrell
+
+- type: entity
+  parent: OrganSkrell
+  id: OrganSkrellInternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Human/organs.rsi
+
+- type: entity
+  id: OrganSkrellVisual
+  abstract: true
+  components:
+  - type: VisualOrgan
+    data:
+      sprite: _vg/Mobs/Species/Skrell/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Skrell
+
+- type: entity
+  parent: [ OrganSkrell, OrganSkrellVisual ]
+  id: OrganSkrellExternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _vg/Mobs/Species/Skrell/parts.rsi
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganSkrellExternal ]
+  id: OrganSkrellTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganSkrellExternal ]
+  id: OrganSkrellHead
+  components:
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Hair
+    - enum.HumanoidVisualLayers.FacialHair
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganSkrellExternal ]
+  id: OrganSkrellArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganSkrellExternal ]
+  id: OrganSkrellArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganSkrellExternal ]
+  id: OrganSkrellHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganSkrellExternal ]
+  id: OrganSkrellHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganSkrellExternal ]
+  id: OrganSkrellLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganSkrellExternal ]
+  id: OrganSkrellLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganSkrellExternal ]
+  id: OrganSkrellFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganSkrellExternal ]
+  id: OrganSkrellFootRight
+
+- type: entity
+  parent: [ OrganBaseBrain, OrganSpriteHumanInternal, OrganSkrellInternal ]
+  id: OrganSkrellBrain
+
+- type: entity
+  parent: [ OrganBaseEyes, OrganSkrellInternal ]
+  id: OrganSkrellEyes
+
+- type: entity
+  parent: [ OrganBaseTongue, OrganSkrellInternal ]
+  id: OrganSkrellTongue
+
+- type: entity
+  parent: [ OrganBaseAppendix, OrganSpriteHumanInternal, OrganSkrellInternal ]
+  id: OrganSkrellAppendix
+
+- type: entity
+  parent: [ OrganBaseEars, OrganSpriteHumanInternal, OrganSkrellInternal ]
+  id: OrganSkrellEars
+
+- type: entity
+  parent: [ OrganBaseLungs, OrganSkrellInternal, OrganAnimalMetabolizer ]
+  id: OrganSkrellLungs
+
+- type: entity
+  parent: [ OrganBaseHeart, OrganSkrellInternal, OrganAnimalMetabolizer ]
+  id: OrganSkrellHeart
+
+- type: entity
+  parent: [ OrganBaseStomach, OrganSkrellInternal, OrganAnimalMetabolizer ]
+  id: OrganSkrellStomach
+
+- type: entity
+  parent: [ OrganBaseLiver, OrganSpriteHumanInternal, OrganSkrellInternal, OrganAnimalMetabolizer ]
+  id: OrganSkrellLiver
+
+- type: entity
+  parent: [ OrganBaseKidneys, OrganSpriteHumanInternal, OrganSkrellInternal, OrganAnimalMetabolizer ]
+  id: OrganSkrellKidneys

@@ -1,0 +1,8 @@
+# Dedicated speech verb for the Skrell species. Mirrors vg13's Skrellian
+# language (code/modules/mob/language.dm:102-109), which warbles for say, ask,
+# and exclaim alike.
+- type: speechVerb
+  id: Skrell
+  name: chat-speech-verb-name-skrell
+  speechVerbStrings:
+  - chat-speech-verb-_vg-skrell-1

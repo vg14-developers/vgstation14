@@ -1,0 +1,94 @@
+# Skrell tentacle "hair". vg13 ships six gender-gated styles as
+# `/datum/sprite_accessory/hair`, all with do_colouration = 0
+# (code/modules/mob/new_player/sprite_accessories.dm:837-878), so they render at
+# their baked-in color via SimpleColoring #FFFFFF rather than the player palette.
+
+- type: marking
+  id: SkrellTentaclesMale
+  bodyPart: Hair
+  sexRestriction: Male
+  canBeDisplaced: false
+  groupWhitelist: [Skrell]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+          color: "#FFFFFF"
+  sprites:
+  - sprite: _vg/Mobs/Customization/skrell_hair.rsi
+    state: tentacles_m
+
+- type: marking
+  id: SkrellTentaclesFemale
+  bodyPart: Hair
+  sexRestriction: Female
+  canBeDisplaced: false
+  groupWhitelist: [Skrell]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+          color: "#FFFFFF"
+  sprites:
+  - sprite: _vg/Mobs/Customization/skrell_hair.rsi
+    state: tentacles_f
+
+- type: marking
+  id: SkrellTentaclesGoldMale
+  bodyPart: Hair
+  sexRestriction: Male
+  canBeDisplaced: false
+  groupWhitelist: [Skrell]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+          color: "#FFFFFF"
+  sprites:
+  - sprite: _vg/Mobs/Customization/skrell_hair.rsi
+    state: tentacles_gold_m
+
+- type: marking
+  id: SkrellTentaclesGoldFemale
+  bodyPart: Hair
+  sexRestriction: Female
+  canBeDisplaced: false
+  groupWhitelist: [Skrell]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+          color: "#FFFFFF"
+  sprites:
+  - sprite: _vg/Mobs/Customization/skrell_hair.rsi
+    state: tentacles_gold_f
+
+- type: marking
+  id: SkrellTentaclesClothMale
+  bodyPart: Hair
+  sexRestriction: Male
+  canBeDisplaced: false
+  groupWhitelist: [Skrell]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+          color: "#FFFFFF"
+  sprites:
+  - sprite: _vg/Mobs/Customization/skrell_hair.rsi
+    state: tentacles_cloth_m
+
+- type: marking
+  id: SkrellTentaclesClothFemale
+  bodyPart: Hair
+  sexRestriction: Female
+  canBeDisplaced: false
+  groupWhitelist: [Skrell]
+  coloring:
+    default:
+      type:
+        !type:SimpleColoring
+          color: "#FFFFFF"
+  sprites:
+  - sprite: _vg/Mobs/Customization/skrell_hair.rsi
+    state: tentacles_cloth_f

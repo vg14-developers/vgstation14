@@ -82,8 +82,11 @@ public sealed partial class PressureControlledValveSystem : EntitySystem
 
     private void OnFilterLeaveAtmosphere(EntityUid uid, PressureControlledValveComponent comp, ref AtmosDeviceDisabledEvent args)
     {
-        comp.Enabled = false;
-        UpdateAppearance(uid, comp);
+        // Do not flip comp.Enabled here: that conflates the user/map-defined toggle
+        // with off-grid state and gets stomped at roundstart when devices initialize
+        // before the grid atmosphere and are later rejoined by AtmosDeviceSystem.
+        // OnUpdate recomputes Enabled (and the appearance) from pressure on the next
+        // atmos tick once the device is back on a grid.
         _ambientSoundSystem.SetAmbience(uid, false);
     }
 

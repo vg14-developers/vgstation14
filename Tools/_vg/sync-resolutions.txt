@@ -448,6 +448,12 @@ path Content.Server/Atmos/EntitySystems/HeatExchangerSystem.cs                # 
 path Content.Server/Atmos/Components/HeatExchangerComponent.cs                # vg HE-pipe single pipe node
 path Resources/Prototypes/Entities/Structures/Piping/Atmospherics/binary.yml  # vg radiator single-port proto
 
+# Atmos device Enabled-across-rejoin fix (#207, follow-up to #40/#206) — the valve's
+# AtmosDeviceDisabledEvent handler must not force-disable Enabled on atmos leave (it is
+# recomputed from pressure each tick by OnUpdate). Upstream re-adding the force-disable
+# would revert this; always keep ours on conflict. Sibling systems were fixed in #206/#283.
+path Content.Server/Atmos/Piping/Trinary/EntitySystems/PressureControlledValveSystem.cs  # vg valve no-force-disable on leave
+
 # /vg/ lobby branding — the fork ships only /vg/ lobby screens (vg13 icons/splashworks)
 # and title music (vg13 sound/music/login). Upstream's lobby screens, tracks, and their
 # wiring stay out; the _vg/ assets are the only lobby art and the playlist is title2/title3.

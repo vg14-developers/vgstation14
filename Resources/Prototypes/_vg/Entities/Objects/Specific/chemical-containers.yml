@@ -14,3 +14,17 @@
       reagents:
       - ReagentId: SulfuricAcid
         Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: tungsten
+  id: JugTungsten
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    currentLabel: reagent-name-tungsten
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Tungsten
+        Quantity: 240

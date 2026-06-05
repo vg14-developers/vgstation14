@@ -1,0 +1,132 @@
+# One polymorph per species-flavored monkey variant. In vg13 a humanoid is
+# turned into the monkey form matching their own species by the Monkey DNA gene
+# (code/modules/dna/genes/monkey.dm -> monkeyize() picks species.primitive,
+# code/modules/mob/transform_procs.dm:41); reverting restores the species
+# (greaterform) on death/crit. The species-auto-selection front-end is not
+# ported yet (it depends on the species DNA system), so each variant is exposed
+# as its own polymorph: spawnable on a humanoid via addpolymorphaction and
+# referenced by the matching transformation injector.
+#
+# Config mirrors the upstream Monkey polymorph (forced, inventory Drop,
+# revertOnCrit/revertOnDeath) so reverting restores the original on death,
+# matching the vg13 gene deactivation restoring greaterform.
+
+- type: polymorph
+  id: MonkeyTajaran
+  configuration:
+    entity: MobMonkeyTajaran
+    forced: true
+    inventory: Drop
+    transferName: true
+    revertOnCrit: true
+    revertOnDeath: true
+
+- type: polymorph
+  id: MonkeySkrell
+  configuration:
+    entity: MobMonkeySkrell
+    forced: true
+    inventory: Drop
+    transferName: true
+    revertOnCrit: true
+    revertOnDeath: true
+
+- type: polymorph
+  id: MonkeyUnathi
+  configuration:
+    entity: MobMonkeyUnathi
+    forced: true
+    inventory: Drop
+    transferName: true
+    revertOnCrit: true
+    revertOnDeath: true
+
+- type: polymorph
+  id: MonkeyGrey
+  configuration:
+    entity: MobMonkeyGrey
+    forced: true
+    inventory: Drop
+    transferName: true
+    revertOnCrit: true
+    revertOnDeath: true
+
+- type: polymorph
+  id: MonkeyDiona
+  configuration:
+    entity: MobMonkeyDiona
+    forced: true
+    inventory: Drop
+    transferName: true
+    revertOnCrit: true
+    revertOnDeath: true
+
+- type: polymorph
+  id: MonkeyMushroom
+  configuration:
+    entity: MobMonkeyMushroom
+    forced: true
+    inventory: Drop
+    transferName: true
+    revertOnCrit: true
+    revertOnDeath: true
+
+- type: polymorph
+  id: MonkeyRock
+  configuration:
+    entity: MobMonkeyRock
+    forced: true
+    inventory: Drop
+    transferName: true
+    revertOnCrit: true
+    revertOnDeath: true
+
+- type: polymorph
+  id: MonkeyRoach
+  configuration:
+    entity: MobMonkeyRoach
+    forced: true
+    inventory: Drop
+    transferName: true
+    revertOnCrit: true
+    revertOnDeath: true
+
+- type: polymorph
+  id: MonkeyVox
+  configuration:
+    entity: MobMonkeyVox
+    forced: true
+    inventory: Drop
+    transferName: true
+    revertOnCrit: true
+    revertOnDeath: true
+
+- type: polymorph
+  id: MonkeyVoxSkeletal
+  configuration:
+    entity: MobMonkeyVoxSkeletal
+    forced: true
+    inventory: Drop
+    transferName: true
+    revertOnCrit: true
+    revertOnDeath: true
+
+- type: polymorph
+  id: MonkeySkellington
+  configuration:
+    entity: MobMonkeySkellington
+    forced: true
+    inventory: Drop
+    transferName: true
+    revertOnCrit: true
+    revertOnDeath: true
+
+- type: polymorph
+  id: MonkeySkellingtonPlasma
+  configuration:
+    entity: MobMonkeySkellingtonPlasma
+    forced: true
+    inventory: Drop
+    transferName: true
+    revertOnCrit: true
+    revertOnDeath: true

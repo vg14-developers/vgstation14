@@ -12,18 +12,33 @@
   components:
   - type: Sprite
     sprite: _vg/Structures/Storage/brewery_keg.rsi
+    # vg13 draws an uncolored keg base, then overlays a tinted "_colorbase" image on top.
+    # reagent_dispenser.dm:486-489. The base layer stays untinted; only the overlay is coloured.
     layers:
       - state: beertank
         map: ["base"]
+      - state: beertank_colorbase
+        map: ["color"]
   - type: Appearance
-  # vg13 picks one of beertank/bloodkeg/liquidtank and tints it a random colour.
-  # reagent_dispenser.dm:485-488 (icon_state pick + rgb(rand(75,255),...) overlay).
+  # vg13 picks one of beertank/bloodkeg/liquidtank, then overlays its matching "_colorbase"
+  # state tinted rgb(rand(75,255),rand(75,255),rand(75,255)). reagent_dispenser.dm:486-489.
+  # One group per keg keeps the base and its colorbase overlay matched; only the overlay is
+  # coloured, so e.g. the liquidtank's transparent left half is filled by the tinted overlay
+  # instead of rendering blank.
   - type: RandomSprite
     available:
       - base:
-          beertank: Rainbow
-          bloodkeg: Rainbow
-          liquidtank: Rainbow
+          beertank: ""
+        color:
+          beertank_colorbase: Rainbow
+      - base:
+          bloodkeg: ""
+        color:
+          bloodkeg_colorbase: Rainbow
+      - base:
+          liquidtank: ""
+        color:
+          liquidtank_colorbase: Rainbow
   # 1000u base + up to 4x175u extras + guaranteed variant adds. reagent_dispenser.dm:497-503
   - type: Solution
     solution:

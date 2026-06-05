@@ -12,11 +12,23 @@
       "directions": 1
     },
     {
+      "name": "beertank_colorbase",
+      "directions": 1
+    },
+    {
       "name": "bloodkeg",
       "directions": 1
     },
     {
+      "name": "bloodkeg_colorbase",
+      "directions": 1
+    },
+    {
       "name": "liquidtank",
+      "directions": 1
+    },
+    {
+      "name": "liquidtank_colorbase",
       "directions": 1
     }
   ]

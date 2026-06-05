@@ -1,9 +1,10 @@
 # vg13 parity: the largecrate that ships a randomized brewery beer keg.
 # vg13 /datum/supply_packs/brewerybeer wraps the keg in a /obj/structure/largecrate
-# (code/datums/supply_packs/hospitality.dm:173-180).
+# (code/datums/supply_packs/hospitality.dm:173-180). CrateLivestock is SS14's big wooden
+# crate (the one cargo's animal orders ship in), the closest stand-in for vg13's largecrate.
 
 - type: entity
-  parent: CrateGenericSteel
+  parent: CrateLivestock
   id: CrateBreweryBeerKeg
   name: brewery beer keg crate
   description: A special beer keg containing a custom-flavoured beer, made with effort and dedication in a small town brewery.
@@ -14,7 +15,7 @@
         id: BreweryBeerKeg
 
 - type: entity
-  parent: CrateGenericSteel
+  parent: CrateLivestock
   id: CrateBreweryBeerKegContraband
   name: off-brand beer keg crate
   description: A beer keg containing the assorted failed brews of experimental small town beer research.

@@ -3,6 +3,7 @@ using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Shared._vg.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.FixedPoint;
+using Content.Shared.Sprite;
 using Robust.Shared.GameObjects;
 
 namespace Content.IntegrationTests.Tests._vg;
@@ -54,6 +55,50 @@ public sealed class BreweryKegTest : GameTest
                     "Keg should be filled with reagents.");
                 Assert.That(solution.Volume, Is.LessThanOrEqualTo(solution.MaxVolume),
                     "Keg fill must not exceed its max volume.");
+            }
+        });
+    }
+
+    /// <summary>
+    /// The keg renders an uncolored base plus a tinted "_colorbase" overlay, mirroring vg13
+    /// (<c>reagent_dispenser.dm:486-489</c>): only the overlay is coloured, and it must match the
+    /// chosen base. Without the overlay layer, kegs whose base has a transparent body (e.g.
+    /// liquidtank) render a blank, untinted left half.
+    /// </summary>
+    [Test]
+    public async Task BreweryKegTintsMatchingColorbaseOverlay()
+    {
+        // Spawn a batch so every base/overlay pair gets exercised by the random pick.
+        const int batch = 40;
+        var uids = new EntityUid[batch];
+
+        await Server.WaitPost(() =>
+        {
+            for (var i = 0; i < batch; i++)
+                uids[i] = SSpawn("BreweryBeerKeg");
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            foreach (var uid in uids)
+            {
+                Assert.That(SEntMan.TryGetComponent<RandomSpriteComponent>(uid, out var random), Is.True,
+                    "Brewery keg should have a RandomSprite component.");
+
+                var selected = random!.Selected;
+                Assert.That(selected.ContainsKey("base"), Is.True, "Keg should select a 'base' layer.");
+                Assert.That(selected.ContainsKey("color"), Is.True, "Keg should select a 'color' overlay layer.");
+
+                var baseLayer = selected["base"];
+                var colorLayer = selected["color"];
+
+                // vg13 leaves the base icon_state untinted; only the overlay carries the random colour.
+                Assert.That(baseLayer.Color, Is.Null, "The base layer must stay untinted.");
+                Assert.That(colorLayer.Color, Is.Not.Null, "The colorbase overlay must be tinted.");
+
+                // The overlay must be the chosen base's matching "_colorbase" companion.
+                Assert.That(colorLayer.State, Is.EqualTo($"{baseLayer.State}_colorbase"),
+                    $"Overlay '{colorLayer.State}' should match base '{baseLayer.State}'.");
             }
         });
     }

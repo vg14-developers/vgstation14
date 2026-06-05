@@ -111,9 +111,8 @@ public sealed partial class BreweryKegComponent : Component
     [DataField]
     public List<KegVariant> Variants = new();
 
-    /// <summary>RSI sprite states the keg randomly picks among. vg13 <c>pick("beertank","bloodkeg","liquidtank")</c> (<c>reagent_dispenser.dm:485</c>).</summary>
-    [DataField]
-    public List<string> SpriteStates = new() { "beertank", "bloodkeg", "liquidtank" };
+    // The randomized sprite pick + tinted "_colorbase" overlay (vg13 reagent_dispenser.dm:486-489)
+    // is handled entirely by the RandomSprite component in YAML, not by this system.
 }
 
 /// <summary>

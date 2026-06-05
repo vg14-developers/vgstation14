@@ -1,0 +1,9 @@
+# vg13 parity: code/modules/reagents/reagents/reagents_misc.dm
+
+- type: reagent
+  id: Glycerol
+  name: reagent-name-glycerol
+  desc: reagent-desc-glycerol
+  physicalDesc: reagent-physical-desc-sweet
+  flavor: sweet
+  color: "#808080"

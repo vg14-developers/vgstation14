@@ -1,0 +1,210 @@
+# vg13 /datum/species/plasmaman (code/modules/mob/living/carbon/human/species/plasmaman.dm:1).
+# Plasmamen are bald (h_style "Bald", code/modules/mob/living/carbon/human/human.dm:67),
+# breathe plasma (breath_type = GAS_PLASMA, plasmaman.dm:21; lungs accept plasma,
+# code/modules/organs/internal/lungs/lung.dm:143), are plasma-immune
+# (PLASMA_IMMUNE, plasmaman.dm:13), resist burns but are brittle (burn_mod 0.5,
+# brute_mod 1.5, plasmaman.dm:24-25), and ignite in oxygen unless sealed
+# (handle_environment, plasmaman.dm:58 — see PlasmamanIgniteSystem).
+
+# Bald: vg13 plasmamen force h_style "Bald" on spawn. Gate hair/facial hair off.
+- type: markingsGroup
+  parent: Undergarments
+  id: Plasmaman
+  onlyGroupWhitelisted: true
+  limits:
+    enum.HumanoidVisualLayers.Hair:
+      limit: 0
+      required: false
+    enum.HumanoidVisualLayers.FacialHair:
+      limit: 0
+      required: false
+
+- type: entity
+  parent: BaseSpeciesAppearance
+  id: AppearancePlasmaman
+  categories: [ HideSpawnMenu ]
+  name: plasmaman appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganPlasmamanTorso
+      Head: OrganPlasmamanHead
+      ArmLeft: OrganPlasmamanArmLeft
+      ArmRight: OrganPlasmamanArmRight
+      HandRight: OrganPlasmamanHandRight
+      HandLeft: OrganPlasmamanHandLeft
+      LegLeft: OrganPlasmamanLegLeft
+      LegRight: OrganPlasmamanLegRight
+      FootLeft: OrganPlasmamanFootLeft
+      FootRight: OrganPlasmamanFootRight
+      Brain: OrganPlasmamanBrain
+      Eyes: OrganPlasmamanEyes
+      Tongue: OrganPlasmamanTongue
+      Appendix: OrganPlasmamanAppendix
+      Ears: OrganPlasmamanEars
+      Lungs: OrganPlasmamanLungs
+      Heart: OrganPlasmamanHeart
+      Stomach: OrganPlasmamanStomach
+      Liver: OrganPlasmamanLiver
+      Kidneys: OrganPlasmamanKidneys
+  - type: HumanoidProfile
+    species: Plasmaman
+
+- type: entity
+  parent:
+  - AppearancePlasmaman
+  - BaseSpeciesMobOrganic
+  id: MobPlasmaman
+  name: Urist McPlasma
+  components:
+  # vg13 resistances: burn_mod 0.5 (plasma shrugs off burns), brute_mod 1.5
+  # (brittle, takes extra physical damage) — plasmaman.dm:24-25.
+  - type: Damageable
+    damageModifierSet: Plasmaman
+  # Marks the mob as a plasmaman so PlasmamanIgniteSystem ignites it in oxygen
+  # unless a containment suit + helmet are worn (handle_environment, plasmaman.dm:58).
+  - type: Plasmaman
+  # vg13 plasmamen are extremely flammable solid plasma — the species' core
+  # hazard. They catch fire trivially; PlasmamanIgniteSystem ignites them at
+  # >=1% oxygen (handle_environment, plasmaman.dm:66) unless sealed.
+  - type: Flammable
+    damage:
+      types:
+        Heat: 3
+
+- type: entity
+  parent: OrganBase
+  id: OrganPlasmaman
+  abstract: true
+  suffix: Plasmaman
+
+# Plasmamen metabolise reagents and gases as a plasmaman: their lungs breathe
+# plasma instead of oxygen and they take no plasma toxicity (PLASMA_IMMUNE,
+# plasmaman.dm:13). The Metabolizer type drives the MetabolizerTypeConditions in
+# Reagents/gases.yml.
+- type: entity
+  id: OrganPlasmamanMetabolizer
+  abstract: true
+  components:
+  - type: Metabolizer
+    metabolizerTypes: [ Plasmaman ]
+
+- type: entity
+  parent: OrganPlasmaman
+  id: OrganPlasmamanInternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Human/organs.rsi
+
+- type: entity
+  id: OrganPlasmamanVisual
+  abstract: true
+  components:
+  - type: VisualOrgan
+    data:
+      sprite: _vg/Mobs/Species/Plasmaman/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Plasmaman
+
+- type: entity
+  parent: [ OrganPlasmaman, OrganPlasmamanVisual ]
+  id: OrganPlasmamanExternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _vg/Mobs/Species/Plasmaman/parts.rsi
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganPlasmamanExternal ]
+  id: OrganPlasmamanTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganPlasmamanExternal ]
+  id: OrganPlasmamanHead
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganPlasmamanExternal ]
+  id: OrganPlasmamanArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganPlasmamanExternal ]
+  id: OrganPlasmamanArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganPlasmamanExternal ]
+  id: OrganPlasmamanHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganPlasmamanExternal ]
+  id: OrganPlasmamanHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganPlasmamanExternal ]
+  id: OrganPlasmamanLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganPlasmamanExternal ]
+  id: OrganPlasmamanLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganPlasmamanExternal ]
+  id: OrganPlasmamanFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganPlasmamanExternal ]
+  id: OrganPlasmamanFootRight
+
+- type: entity
+  parent: [ OrganBaseBrain, OrganSpriteHumanInternal, OrganPlasmamanInternal ]
+  id: OrganPlasmamanBrain
+
+# Eyes keep OrganBaseEyes' standard eyes.rsi customization sprite (vg13
+# plasmamen have no dedicated eye sprite — eyes are drawn into the skull). They
+# only need the Plasmaman markings group; supply it inline rather than via
+# OrganPlasmamanVisual, whose parts.rsi has no eyes state.
+- type: entity
+  parent: [ OrganBaseEyes, OrganSpriteHumanInternal, OrganPlasmamanInternal ]
+  id: OrganPlasmamanEyes
+  components:
+  - type: VisualOrganMarkings
+    markingData:
+      group: Plasmaman
+      layers:
+      - Eyes
+
+- type: entity
+  parent: [ OrganBaseTongue, OrganPlasmamanInternal ]
+  id: OrganPlasmamanTongue
+
+- type: entity
+  parent: [ OrganBaseAppendix, OrganSpriteHumanInternal, OrganPlasmamanInternal ]
+  id: OrganPlasmamanAppendix
+
+- type: entity
+  parent: [ OrganBaseEars, OrganSpriteHumanInternal, OrganPlasmamanInternal ]
+  id: OrganPlasmamanEars
+
+# Plasma-breathing lungs: vg13 /datum/organ/internal/lungs/plasmaman accepts
+# GAS_PLASMA as the metabolisable gas (lung.dm:143). The Plasmaman metabolizer +
+# the Plasma reagent's Oxygenate condition in gases.yml make plasma sustain them.
+- type: entity
+  parent: [ OrganBaseLungs, OrganPlasmamanInternal, OrganPlasmamanMetabolizer ]
+  id: OrganPlasmamanLungs
+
+- type: entity
+  parent: [ OrganBaseHeart, OrganPlasmamanInternal, OrganPlasmamanMetabolizer ]
+  id: OrganPlasmamanHeart
+
+- type: entity
+  parent: [ OrganBaseStomach, OrganPlasmamanInternal, OrganPlasmamanMetabolizer ]
+  id: OrganPlasmamanStomach
+
+- type: entity
+  parent: [ OrganBaseLiver, OrganSpriteHumanInternal, OrganPlasmamanInternal, OrganPlasmamanMetabolizer ]
+  id: OrganPlasmamanLiver
+
+- type: entity
+  parent: [ OrganBaseKidneys, OrganSpriteHumanInternal, OrganPlasmamanInternal, OrganPlasmamanMetabolizer ]
+  id: OrganPlasmamanKidneys

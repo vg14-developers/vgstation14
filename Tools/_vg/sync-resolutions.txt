@@ -497,6 +497,14 @@ path Resources/Prototypes/Entities/Stations/nanotrasen.yml                      
 path Resources/Prototypes/Entities/Mobs/Player/silicon.yml                            # Asimov AI-core default lawset
 path Resources/Prototypes/Entities/Mobs/Cyborgs/base_borg_chassis.yml                 # Asimov borg-chassis default lawset
 
+# /vg/ Plasmaman species (#225) — plasmamen breathe plasma and are plasma-immune
+# (vg13 /datum/species/plasmaman breath_type = GAS_PLASMA, PLASMA_IMMUNE). The
+# fork gates the Plasma reagent's poison/Inaprovaline metabolism and the Oxygen
+# reagent's oxygenate/poison paths on a Plasmaman MetabolizerTypeCondition (the
+# same mechanism upstream already uses for Vox). Upstream's plain reagent
+# metabolisms would drop the plasmaman branches on conflict; always keep ours.
+path Resources/Prototypes/Reagents/gases.yml                                  # /vg/ Plasmaman plasma-breathing metabolism
+
 # /vg/ round-end jingle pool — the fork prunes the tg "disappointed" and
 # "notevenpaidforthis" round-end lines (not in any /vg/ jingle list,
 # code/modules/credits/credits.dm:39-57) and keeps only apc_destroyed, which

@@ -1,0 +1,37 @@
+# Plasmaman containment envirosuit + helmet. vg13
+# /obj/item/clothing/suit/space/plasmaman and
+# /obj/item/clothing/head/helmet/space/plasmaman
+# (code/modules/clothing/spacesuits/plasmamen.dm:3,38) are sealed containment
+# clothing carrying the CONTAINPLASMAMAN flag (__DEFINES/clothing.dm:16). A
+# plasmaman only avoids igniting in oxygen while BOTH a suit and a helmet with
+# this flag are worn (handle_environment, plasmaman.dm:61).
+#
+# PlasmamanContainmentComponent is the SS14 analogue of the CONTAINPLASMAMAN
+# clothing flag; PlasmamanIgniteSystem checks for it on the outerClothing and
+# head slots. These items reuse the existing SS14 sealed-EVA pressure/temperature
+# protection; the dedicated vg13 plasmaman-suit sprites and the in-suit
+# auto-extinguish / temperature-regulation behaviour are surfaced as scope
+# candidates in the PR body.
+- type: entity
+  parent: [ ClothingOuterEVASuitBase, AllowSuitStorageClothing ]
+  id: ClothingOuterSuitPlasmaman
+  name: plasmaman envirosuit
+  description: A special containment suit designed to protect a plasmaman's volatile body from outside exposure.
+  components:
+  - type: Sprite
+    sprite: Clothing/OuterClothing/Suits/eva_emergency.rsi
+  - type: Clothing
+    sprite: Clothing/OuterClothing/Suits/eva_emergency.rsi
+  - type: PlasmamanContainment
+
+- type: entity
+  parent: ClothingHeadEVAHelmetBase
+  id: ClothingHeadHelmetPlasmaman
+  name: plasmaman helmet
+  description: A special containment helmet designed to protect a plasmaman's volatile body from outside exposure.
+  components:
+  - type: Sprite
+    sprite: Clothing/Head/Helmets/eva.rsi
+  - type: Clothing
+    sprite: Clothing/Head/Helmets/eva.rsi
+  - type: PlasmamanContainment

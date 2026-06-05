@@ -20,5 +20,8 @@ mode (file issues + emit a board-change plan for a human) instead of writing the
 board.
 
 Hard rules from your role definition: **never file more than 10 new units per
-run**, **never set the Fidelity field mechanically** (propose + flag it), and
-**never close or edit pre-existing issues**.
+run**, **never set the Fidelity field mechanically** (propose + flag it; instead
+apply the **`needs-playtest`** label to units that are `Present` + `In-round`
+without confirmed Fidelity — the human-review gate marker), and **never close or
+otherwise edit pre-existing issues** (adding `needs-playtest` is the one permitted
+label op; a human removes it after playtest).

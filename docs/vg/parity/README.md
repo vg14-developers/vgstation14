@@ -20,7 +20,10 @@ This directory holds only the **immutable rails** — they change rarely and nev
   it touches no file and no issue body, so it can never merge-conflict.
 
 "At parity" is the board view `Presence = Present AND Reachability = In-round AND
-Fidelity = Faithful`.
+Fidelity = Faithful`. A built, in-round unit still awaiting that human fidelity
+check carries the **`needs-playtest`** label (added by the `/parity` reconcile
+agent, removed by a human after playtest) — it never auto-flips to parity, since
+the agent never sets Fidelity.
 
 ## Adding a unit (or Role View)
 

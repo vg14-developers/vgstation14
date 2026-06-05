@@ -55,7 +55,7 @@ Phase 0/1/2.
 ## Maintenance
 
 - **Seed / top up:** `python Tools/_vg/icon_port/tracker.py seed` walks the vg13
-  checkout (`VG13_PATH` env, default `C:\Users\tsear\Desktop\Coding\vgstation13`),
+  checkout (`VG13_PATH` env, default sibling `../vgstation13`),
   adds any new DMI as `unreviewed`, and **preserves** existing reviewed rows.
   Safe to re-run after a vg13 sync.
 - The TSV is sorted by `dmi` and one-row-per-line, so concurrent edits and

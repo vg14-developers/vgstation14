@@ -25,7 +25,7 @@ import os, sys, re, glob
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 TRACKER = os.path.join(REPO, "docs", "vg", "icon-port", "tracker.tsv")
 README = os.path.join(REPO, "docs", "vg", "icon-port", "README.md")
-VG13 = os.environ.get("VG13_PATH", r"C:\Users\tsear\Desktop\Coding\vgstation13")
+VG13 = os.environ.get("VG13_PATH", os.path.join(REPO, os.pardir, "vgstation13"))
 COLS = ["dmi", "status", "states", "ported", "noop", "skipped", "reviewed_sha", "notes"]
 STATUSES = ("unreviewed", "in_progress", "reviewed")
 

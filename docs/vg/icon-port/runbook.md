@@ -31,7 +31,7 @@ breathalyzer) on 2026-06-02.
 
 | Fact | Value |
 |---|---|
-| vg13 checkout | `C:\Users\tsear\Desktop\Coding\vgstation13`, also via ss13 MCP |
+| vg13 checkout | sibling dir `../vgstation13` (override with `VG13_PATH`), also via ss13 MCP |
 | vg13 sha (snapshot) | `8f05182163946c4133aa829e5e4ea96c1abc3d37` (`snapshot_info`) |
 | vg13 DMI count | **1,178** files, ~44,246 states, mostly 32×32 |
 | vg14 RSI count | **3,020** dirs under `Resources/Textures`, ~24,381 states |

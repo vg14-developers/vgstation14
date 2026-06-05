@@ -1,0 +1,16 @@
+# Additional reagent jugs stocked by the default chem dispenser to match
+# /vg/station13's dispensable_reagents loadout
+# (code/modules/reagents/machinery/chem_dispenser.dm:38).
+- type: entity
+  parent: Jug
+  suffix: sulfuric acid
+  id: JugSulfuricAcid
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    currentLabel: reagent-name-sulfuric-acid
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: SulfuricAcid
+        Quantity: 240

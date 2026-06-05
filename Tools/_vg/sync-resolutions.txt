@@ -507,3 +507,52 @@ path Resources/Prototypes/SoundCollections/announcements.yml                  # 
 path Resources/Audio/Announcements/RoundEnd/attributions.yml                  # /vg/ round-end credits
 path Resources/Audio/Announcements/RoundEnd/disappointed.ogg                  # deleted: tg round-end line
 path Resources/Audio/Announcements/RoundEnd/notevenpaidforthis.ogg            # deleted: tg round-end line
+
+# vg13 icon port wave2 (icons/obj item sheets) — keep fork art on sync.
+path Resources/Textures/Objects/Consumable/Food/Baked/donut.rsi/box.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pizza.rsi/box-open.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pizza.rsi/box-tag-overlay.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pizza.rsi/box.png
+path Resources/Textures/Objects/Consumable/Food/egg.rsi/box-closed.png
+path Resources/Textures/Objects/Misc/utensils.rsi/fork.png
+path Resources/Textures/Objects/Misc/utensils.rsi/plastic_fork.png
+path Resources/Textures/Objects/Misc/utensils.rsi/plastic_knife.png
+path Resources/Textures/Objects/Misc/utensils.rsi/plastic_spoon.png
+path Resources/Textures/Objects/Misc/utensils.rsi/spoon.png
+path Resources/Textures/Objects/Specific/Medical/hypospray.rsi/borghypo.png
+path Resources/Textures/Objects/Specific/Medical/hypospray.rsi/borghypo_s.png
+path Resources/Textures/Objects/Specific/Medical/hypospray.rsi/hypo.png
+path Resources/Textures/Objects/Tools/Hydroponics/hoe.rsi/icon.png
+path Resources/Textures/Objects/Tools/Hydroponics/scythe.rsi/icon.png
+path Resources/Textures/Objects/Tools/rolling_pin.rsi/icon.png
+path Resources/Textures/Objects/Weapons/Melee/cane.rsi/cane.png
+path Resources/Textures/Objects/Weapons/Melee/claymore.rsi/icon.png
+path Resources/Textures/Objects/Weapons/Melee/e_shield.rsi/eshield-on.png
+path Resources/Textures/Objects/Weapons/Melee/e_sword.rsi/e_sword.png
+path Resources/Textures/Objects/Weapons/Melee/katana.rsi/icon.png
+path Resources/Textures/Objects/Weapons/Melee/kitchen_knife.rsi/icon.png
+path Resources/Textures/Objects/Weapons/Melee/shields.rsi/riot-icon.png
+path Resources/Textures/Objects/Weapons/Melee/stunprod.rsi/stunprod_nocell.png
+path Resources/Textures/Objects/Weapons/Melee/stunprod.rsi/stunprod_off.png
+path Resources/Textures/Objects/Weapons/Throwable/bola.rsi/icon.png
+path Resources/Textures/Structures/Furniture/furniture.rsi/rack.png
+path Resources/Textures/Structures/Machines/VendingMachines/tankdispenser.rsi/dispenser.png
+path Resources/Textures/Structures/Machines/microwave.rsi/mw.png
+path Resources/Textures/Structures/Machines/microwave.rsi/mw0.png
+path Resources/Textures/Structures/Machines/microwave.rsi/mwb.png
+path Resources/Textures/Structures/Machines/microwave.rsi/mwbloody.png
+path Resources/Textures/Structures/Storage/barrels.rsi/metalbarrel.png
+path Resources/Textures/Structures/Storage/barrels.rsi/silicatebarrel.png
+path Resources/Textures/Structures/Storage/tanks.rsi/fueltank.png
+path Resources/Textures/Structures/Storage/tanks.rsi/watertank.png
+
+# vg13 icon port wave2 (icons/obj item sheets) — keep fork art on sync.
+path Resources/Textures/Objects/Economy/cash.rsi/cash.png
+path Resources/Textures/Objects/Economy/cash.rsi/cash_10.png
+path Resources/Textures/Objects/Economy/cash.rsi/cash_100.png
+path Resources/Textures/Objects/Economy/cash.rsi/cash_1000.png
+path Resources/Textures/Objects/Fun/Plushies/bee.rsi/icon.png
+path Resources/Textures/Objects/Fun/Plushies/carp.rsi/carpplush.png
+path Resources/Textures/Objects/Fun/Plushies/penguin.rsi/icon.png
+path Resources/Textures/Objects/Weapons/Melee/baseball_bat.rsi/icon.png
+path Resources/Textures/Objects/Weapons/Melee/fireaxe.rsi/icon.png

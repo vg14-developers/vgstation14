@@ -195,11 +195,10 @@
           - "Elysium"
         safeOverrides: [Ethanol]      # ETHANOL
         specialOverrides: [Ethanol]
-        spawnEntities:
-          # vg13 spawns a trombone OR saxophone (50/50) + a horrible tie; we ship both
-          # instruments. The horrible tie has no vg14 entity. reagent_dispenser.dm:469-473
-          - TromboneInstrument
-          - SaxophoneInstrument
+        # vg13 also spawns a trombone/saxophone (50/50) + a horrible tie
+        # (reagent_dispenser.dm:469-473). The free-standing entity spawns are intentionally
+        # not shipped: they orphan on keg deletion. The SpawnEntities field stays wired so
+        # the spawn can be re-added once that lifetime is handled.
       - weight: 7 # Uncle Ian's. reagent_dispenser.dm:475
         firstNameOverrides:
           "Uncle Ian's": 1

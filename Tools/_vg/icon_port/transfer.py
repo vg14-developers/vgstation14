@@ -16,8 +16,8 @@ Usage:
 import os, re, sys, json
 from PIL import Image
 
-VG13 = os.environ.get("VG13_PATH", r"C:\Users\tsear\Desktop\Coding\vgstation13")
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+VG13 = os.environ.get("VG13_PATH", os.path.join(REPO, os.pardir, "vgstation13"))
 VG14T = os.path.join(REPO, "Resources", "Textures")
 
 

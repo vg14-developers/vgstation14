@@ -497,6 +497,20 @@ path Resources/Prototypes/Entities/Stations/nanotrasen.yml                      
 path Resources/Prototypes/Entities/Mobs/Player/silicon.yml                            # Asimov AI-core default lawset
 path Resources/Prototypes/Entities/Mobs/Cyborgs/base_borg_chassis.yml                 # Asimov borg-chassis default lawset
 
+# /vg/ morgue "revivable" indicator (#404) — the fork adds a fifth morgue contents
+# tier (HasRevivable) mirroring vgstation13 morgue5 ("potential clone candidate",
+# code/game/objects/structures/morgue.dm:46-55): a dead body whose player is online
+# but ghosted out and whose ghost can still re-enter the corpse shows a distinct blue
+# light. Upstream's 4-state morgue (enum, detection, visualizer, light state, examine
+# string) would drop our fifth state on conflict; always keep ours. The morgue.rsi
+# meta.json is intentionally NOT listed (same as the icon-port convention) so a human
+# reconciles any upstream state-list change against our morgue_revivable_light entry.
+path Content.Shared/Morgue/SharedMorgue.cs                                           # HasRevivable enum value
+path Content.Shared/Morgue/SharedMorgueSystem.cs                                     # revivable detection
+path Resources/Prototypes/Entities/Structures/Storage/morgue.yml                     # revivable light visualizer
+path Resources/Locale/en-US/morgue/components/morgue-entity-storage-component.ftl    # revivable examine string
+path Resources/Textures/Structures/Storage/morgue.rsi/morgue_revivable_light.png     # vg13 morgue5 blue light
+
 # /vg/ round-end jingle pool — the fork prunes the tg "disappointed" and
 # "notevenpaidforthis" round-end lines (not in any /vg/ jingle list,
 # code/modules/credits/credits.dm:39-57) and keeps only apc_destroyed, which

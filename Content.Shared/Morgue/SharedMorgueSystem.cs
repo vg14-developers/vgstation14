@@ -12,7 +12,6 @@ namespace Content.Shared.Morgue;
 public abstract partial class SharedMorgueSystem : EntitySystem
 {
     [Dependency] private SharedAppearanceSystem _appearance = default!;
-    [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
 
     public override void Initialize()

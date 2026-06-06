@@ -1,0 +1,76 @@
+# Washing machine — parity with vg13 /obj/machinery/washing_machine
+# (code/game/machinery/washing_machine.dm:1). Load dirty clothing into the drum,
+# start a wash cycle, and after ~20s the contents come out cleaned of blood.
+#
+# This slice ports the core wash loop: load (whitelist) -> start (verb) -> timed
+# cycle -> clean_blood() on contents. Dyeing, leather tanning, mob-gibbing, stock
+# parts tiering and power-loss dumping are surfaced as scope candidates on the PR.
+- type: entity
+  id: WashingMachine
+  parent: BaseStructure
+  name: washing machine
+  description: A heavy-duty laundry machine. Load it with dirty clothing, shut the door, and run a cycle to wash the blood out.
+  components:
+  - type: WashingMachine
+    # vg13 whitelist: jumpsuits, masks, headgear, gloves, shoes, suits, bedsheets
+    # (washing_machine.dm:34). All wearable clothing shares the Clothing component;
+    # bedsheets are tagged. Cable coil / hairless hide are tied to the unported
+    # recolour & tanning capabilities and left out of this slice's load set.
+    whitelist:
+      components:
+      - Clothing
+      tags:
+      - Bedsheet
+  - type: Sprite
+    sprite: _vg/Structures/Machines/washing_machine.rsi
+    snapCardinals: true
+    noRot: true
+    layers:
+    - state: wm_20
+      map: ["baseLayer"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.Content.Shared._vg.Laundry.WashingMachineVisuals.State:
+        baseLayer:
+          ClosedEmpty: { state: wm_20 }
+          ClosedLoaded: { state: wm_40 }
+          Running: { state: wm_50 }
+          OpenEmpty: { state: wm_10 }
+          OpenLoaded: { state: wm_30 }
+  - type: Storage
+    grid:
+    - 0,0,9,3
+    whitelist:
+      components:
+      - Clothing
+      tags:
+      - Bedsheet
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: InteractionOutline
+  - type: Anchorable
+  - type: Pullable

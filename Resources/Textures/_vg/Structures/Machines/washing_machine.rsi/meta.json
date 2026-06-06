@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at commit 8f05182163946c4133aa829e5e4ea96c1abc3d37, icons/obj/machines/washing_machine.dmi (states wm_10 empty/open, wm_20 empty/closed, wm_30 full/open, wm_40 full/closed, wm_50 running).",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "wm_10",
+      "directions": 1
+    },
+    {
+      "name": "wm_20",
+      "directions": 1
+    },
+    {
+      "name": "wm_30",
+      "directions": 1
+    },
+    {
+      "name": "wm_40",
+      "directions": 1
+    },
+    {
+      "name": "wm_50",
+      "directions": 1,
+      "delays": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    }
+  ]
+}

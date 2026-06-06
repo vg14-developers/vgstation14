@@ -1,0 +1,63 @@
+# Teleporter hub pad — parity with vg13 /obj/machinery/teleport/hub
+# (code/game/machinery/teleporter.dm:239). A walkable floor pad: while engaged (toggled by
+# interacting with it), any mob or object that steps onto it is teleported to the nearest
+# tracking beacon on the same frequency. Mirrors the hub's Crossed() → teleport (teleporter.dm:307).
+- type: entity
+  id: TeleporterHub
+  parent: BaseStructure
+  name: teleporter hub
+  description: This generates the portal through which you step to teleport elsewhere.
+  components:
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+    canCollide: true
+  - type: Transform
+    anchored: true
+    noRot: true
+  # Soft fixture on a low layer so mobs and items walk over the pad (and trip the step
+  # trigger) instead of bumping into it. vg13's hub is density = 0 (teleporter.dm:262).
+  - type: Fixtures
+    fixtures:
+      pad:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        hard: false
+        layer:
+          - LowImpassable
+  - type: StepTrigger
+    requiredTriggeredSpeed: 0
+    stepOn: true
+    intersectRatio: 0.2
+  - type: Sprite
+    sprite: Structures/cargo_telepad.rsi
+    drawdepth: HighFloorObjects
+    layers:
+    - state: offline
+      map: [ "enum.TeleporterHubVisuals.Engaged" ]
+  - type: GenericVisualizer
+    visuals:
+      enum.TeleporterHubVisuals.Engaged:
+        enum.TeleporterHubVisuals.Engaged:
+          True: { state: idle }
+          False: { state: offline }
+  - type: Appearance
+  - type: TeleporterHub
+    frequency: 1459
+  - type: Damageable
+    damageModifierSet: StructuralMetallicStrong
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Anchorable

@@ -1,0 +1,17 @@
+# Tracking beacon — parity with vg13 /obj/item/beacon
+# (code/game/objects/items/beacon.dm:3). A portable device that registers itself as an
+# available teleporter destination on a radio frequency (default 1459). A teleporter hub
+# pad on the same frequency teleports anything stepping onto it to the nearest such beacon.
+- type: entity
+  id: TrackingBeacon
+  parent: BaseItem
+  name: tracking beacon
+  description: A beacon used by a teleporter.
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/communication.rsi
+    state: beacon
+  - type: Item
+    size: Small
+  - type: TrackingBeacon
+    frequency: 1459

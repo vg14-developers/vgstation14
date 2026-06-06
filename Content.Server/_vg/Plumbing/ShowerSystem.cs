@@ -18,7 +18,7 @@ namespace Content.Server._vg.Plumbing;
 /// Ports vg13 /obj/machinery/shower/process() (code/game/objects/structures/watercloset.dm:548)
 /// and check_heat() (code/game/objects/structures/watercloset.dm:564).
 /// </summary>
-public sealed class ShowerSystem : SharedShowerSystem
+public sealed partial class ShowerSystem : SharedShowerSystem
 {
     [Dependency] private TemperatureSystem _temperature = default!;
     [Dependency] private SharedSolutionContainerSystem _solution = default!;

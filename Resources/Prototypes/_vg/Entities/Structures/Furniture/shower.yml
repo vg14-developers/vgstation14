@@ -42,8 +42,6 @@
   - type: Transform
     noRot: false
   - type: Rotatable
-  - type: Physics
-    bodyType: Static
   - type: Damageable
     damageModifierSet: Metallic
   - type: Injurable

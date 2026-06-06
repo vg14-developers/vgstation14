@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/commit/31d88c7454e429a64fbae4a9f7b4aecaf838e9a1",
+  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation/commit/31d88c7454e429a64fbae4a9f7b4aecaf838e9a1. morgue_revivable_light recolored from morgue_soul_light by vg14-developers to mirror vgstation13 morgue5 (icons/obj/stationobjs.dmi).",
   "size": {
     "x": 32,
     "y": 32
@@ -41,6 +41,10 @@
     },
     {
       "name": "morgue_open",
+      "directions": 4
+    },
+    {
+      "name": "morgue_revivable_light",
       "directions": 4
     },
     {

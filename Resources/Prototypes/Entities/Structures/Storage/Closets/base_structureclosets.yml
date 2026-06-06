@@ -289,3 +289,8 @@
     stateDoorOpen: base
     stateDoorClosed: door
   - type: LockVisuals
+  # vg: UV decontamination cycle (vg13 /obj/machinery/suit_storage_unit/proc/start_UV)
+  - type: SuitStorageDecontamination
+    burnDamage:
+      types:
+        Heat: 1

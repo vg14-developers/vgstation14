@@ -245,12 +245,12 @@ public sealed class GreySpeciesTest : GameTest
                 }
             }
 
-            var humanizedRatio = (double) humanized / samples;
+            var humanizedRatio = (double)humanized / samples;
             // 10% humanized (prob 90 alien else humanized) — generous bound for RNG.
             Assert.That(humanizedRatio, Is.InRange(0.07, 0.13),
                 $"Humanized share {humanizedRatio:P1} should sit near the source's 10% (else branch).");
 
-            var surnameRatio = (double) alienWithSurname / alien;
+            var surnameRatio = (double)alienWithSurname / alien;
             // 50/50 surname on the alien branch (rand(0,1)).
             Assert.That(surnameRatio, Is.InRange(0.45, 0.55),
                 $"Alien surname share {surnameRatio:P1} should sit near the source's 50% (rand(0,1)).");

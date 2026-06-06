@@ -18,6 +18,11 @@
     size: Normal
   - type: DeployableFurniture
     structure: RackDeployable
+  # Built via the RackKit construction graph; the target-node entity must carry a
+  # Construction component or ConstructionFormsValidGraph("RackKit") fails.
+  - type: Construction
+    graph: RackKit
+    node: RackKit
   - type: PhysicalComposition
     materialComposition:
       Steel: 100 # vg13 starting_materials MAT_IRON = 3750 ~= 1 steel sheet

@@ -24,8 +24,10 @@
   - type: Tag
     tags:
     - ConstructionMaterial
+  # Must be >= the value of its material composition (100 Steel * 0.15 = 15)
+  # or NoMaterialArbitrage flags it; rack parts are literally one folded steel sheet.
   - type: StaticPrice
-    price: 10
+    price: 15
 
 # Rack structure — vg13 /obj/structure/rack (tables_racks.dm:765).
 # Wrench disassembles back to one rack parts item (tables_racks.dm:840 -> destroy(TRUE)).

@@ -122,6 +122,9 @@
         - RawMaterial
         - Ingot
   - type: OreSiloClient
+  # VG: vg13 autolathe recycler (FAB_RECYCLER, code/game/machinery/autolathe.dm:33)
+  # — banks the material content of a finished item handed to it back into the bin.
+  - type: LatheRecycler
   - type: Lathe
     idleState: icon
     runningState: building

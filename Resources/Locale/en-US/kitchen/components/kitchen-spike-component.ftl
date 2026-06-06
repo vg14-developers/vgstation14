@@ -32,7 +32,9 @@ comp-kitchen-spike-unhook-verb = Unhook
 
 comp-kitchen-spike-hooked = [color=red]{ CAPITALIZE(THE($victim)) } is on this spike![/color]
 
-comp-kitchen-spike-meat-name = { $name } ({ $victim })
+# vg13 base-meat New(M): name becomes "[M.name] [meatword]" (meatword = "meat"),
+# e.g. "Urist meat" / "cat meat" (meat.dm:15-22).
+comp-kitchen-spike-meat-name = { $victim } meat
 
 comp-kitchen-spike-victim-examine = [color=orange]{ CAPITALIZE(SUBJECT($target)) } looks quite lean.[/color]
 

@@ -1,0 +1,8 @@
+# vg13 parity: craft rack parts from a steel sheet (stack_recipes.dm:382).
+- type: construction
+  id: RackKit
+  graph: RackKit
+  startNode: start
+  targetNode: RackKit
+  category: construction-category-furniture
+  objectType: Item

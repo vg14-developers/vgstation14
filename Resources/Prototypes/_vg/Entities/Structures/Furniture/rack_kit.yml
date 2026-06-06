@@ -1,0 +1,90 @@
+# vg13 parity: the carryable rack-parts item that deploys into a rack, and the rack
+# structure that wrenches back into rack parts.
+# Source: code/game/objects/items/weapons/table_rack_parts.dm (rack_parts) and
+#         code/game/objects/structures/tables_racks.dm (rack) @ vg13_sha 8f05182163946c4133aa829e5e4ea96c1abc3d37
+
+# Rack parts item — vg13 /obj/item/weapon/rack_parts (table_rack_parts.dm:206).
+# attack_self deploys a rack (table_rack_parts.dm:226).
+- type: entity
+  parent: BaseItem
+  id: RackKit
+  name: rack parts
+  description: Parts of a rack.
+  components:
+  - type: Sprite
+    sprite: _vg/Objects/Furniture/rack_parts.rsi
+    state: rack_parts
+  - type: Item
+    size: Normal
+  - type: DeployableFurniture
+    structure: RackDeployable
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 100 # vg13 starting_materials MAT_IRON = 3750 ~= 1 steel sheet
+  - type: Tag
+    tags:
+    - ConstructionMaterial
+  - type: StaticPrice
+    price: 10
+
+# Rack structure — vg13 /obj/structure/rack (tables_racks.dm:765).
+# Wrench disassembles back to one rack parts item (tables_racks.dm:840 -> destroy(TRUE)).
+- type: entity
+  parent: BaseStructure
+  id: RackDeployable
+  name: rack
+  description: Different from the Middle Ages version.
+  components:
+  - type: MeleeSound
+    soundGroups:
+      Brute:
+        path:
+          "/Audio/Weapons/dodgeball.ogg"
+  - type: Anchorable
+  - type: InteractionOutline
+  - type: PlaceableSurface
+  - type: Sprite
+    sprite: Structures/Furniture/furniture.rsi
+    state: rack
+    snapCardinals: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.3,0.3,0.3"
+        density: 140
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: DisassemblesInto
+    parts: RackKit
+  # vg13 rack health = 20 (tables_racks.dm); checkhealth() destroys at <= 0 and drops parts.
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 20
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -6
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          RackKit:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Climbable
+  - type: Transform
+    anchored: true
+  - type: StaticPrice
+    price: 20

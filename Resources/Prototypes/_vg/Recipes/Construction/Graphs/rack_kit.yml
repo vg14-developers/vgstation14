@@ -1,0 +1,16 @@
+# vg13 parity: fold 1 steel sheet into rack parts.
+# Source: code/game/objects/items/stacks/stack_recipes.dm:382
+# new/datum/stack_recipe("rack parts", /obj/item/weapon/rack_parts) -- default amount = 1 sheet.
+- type: constructionGraph
+  id: RackKit
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: RackKit
+          steps:
+            - material: Steel
+              amount: 1
+
+    - node: RackKit
+      entity: RackKit

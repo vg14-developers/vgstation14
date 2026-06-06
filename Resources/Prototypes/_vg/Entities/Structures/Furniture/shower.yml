@@ -1,0 +1,82 @@
+# vg13 /obj/machinery/shower (code/game/objects/structures/watercloset.dm:330)
+- type: entity
+  parent: [SolutionTank, SolutionHuge]
+  id: ShowerEmpty
+  name: shower
+  description: The HS-451. Installed in the 2550s by the Nanotrasen Hygiene Division.
+  suffix: Empty
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _vg/Structures/Furniture/shower.rsi
+    layers:
+    - state: shower
+    - map: [ "enum.ShowerVisualLayers.Water" ]
+      state: water
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ShowerVisuals.Running:
+        enum.ShowerVisualLayers.Water:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Shower
+  - type: WiresPanel
+  # vg13's shower draws from an internal water reservoir (watersource); we hold a
+  # Water solution directly like the sink/toilet, as plumbing supply is not yet ported.
+  - type: SolutionManager
+    solutions:
+    - SolutionDrainNormal
+  - type: SolutionRegeneration
+    generated:
+      reagents:
+      - ReagentId: Water
+        Quantity: 1
+  - type: DrainableSolution
+    solution: tank
+  - type: ReagentTank
+  - type: Transform
+    noRot: false
+  - type: Rotatable
+  - type: Physics
+    bodyType: Static
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 2
+            max: 2
+  - type: StaticPrice
+    price: 100
+  - type: Construction
+    graph: Shower
+    node: shower
+
+- type: entity
+  parent: ShowerEmpty
+  id: Shower
+  suffix: Water
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Water
+        Quantity: 480

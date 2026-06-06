@@ -1,0 +1,16 @@
+- type: construction
+  id: ShowerEmpty
+  name: shower
+  description: The HS-451. Installed in the 2550s by the Nanotrasen Hygiene Division.
+  graph: Shower
+  startNode: start
+  targetNode: shower
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  icon:
+    sprite: _vg/Structures/Furniture/shower.rsi
+    state: shower
+  conditions:
+    - !type:TileNotBlocked

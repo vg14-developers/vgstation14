@@ -469,6 +469,13 @@ path Resources/Audio/Lobby/flip-flap.txt                                     # d
 path Resources/Prototypes/holidays.yml                                       # /vg/ holiday calendar
 path Resources/Locale/en-US/holiday/greet/holiday-greet.ftl                  # /vg/ holiday greeting names
 
+# /vg/ medkit round-start icon randomisation — the fork randomises the fire and toxin
+# first-aid kits' world icon at round start from the vg13 icon-state sets
+# (firstaid.dm:38 / firstaid.dm:72), via a RandomSprite layer over the additive
+# _vg/Objects/Specific/Medical/firstaidkits.rsi. Upstream's static Sprite state on
+# MedkitBurn/MedkitToxin would revert the randomisation on sync; always keep ours.
+path Resources/Prototypes/Entities/Objects/Specific/Medical/medkits.yml       # /vg/ medkit icon randomisation
+
 # /vg/ Vox cold adaptation — the fork lowers MobVox's coldDamageThreshold to 80 K to
 # match vg13 /datum/species/vox cold_level_1 = 80 (species/vox.dm). Upstream's generic
 # 260 K threshold (inherited from BaseSpeciesMobOrganic) would re-add human-like cold

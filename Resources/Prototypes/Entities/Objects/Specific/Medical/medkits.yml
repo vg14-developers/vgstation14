@@ -28,8 +28,17 @@
   parent: Medkit
   id: MedkitBurn
   components:
+  # vg13 picks the world icon at round start from {ointment, firefirstaid}: firstaid.dm:38
   - type: Sprite
-    state: burnkit
+    sprite: _vg/Objects/Specific/Medical/firstaidkits.rsi
+    layers:
+    - state: ointment
+      map: ["skin"]
+  - type: RandomSprite
+    available:
+      - skin:
+          ointment: ""
+          firefirstaid: ""
   - type: Item
     heldPrefix: burnkit
 
@@ -39,8 +48,19 @@
   parent: Medkit
   id: MedkitToxin
   components:
+  # vg13 picks the world icon at round start from {antitoxin, antitoxfirstaid, antitoxfirstaid2, antitoxfirstaid3}: firstaid.dm:72
   - type: Sprite
-    state: toxinkit
+    sprite: _vg/Objects/Specific/Medical/firstaidkits.rsi
+    layers:
+    - state: antitoxin
+      map: ["skin"]
+  - type: RandomSprite
+    available:
+      - skin:
+          antitoxin: ""
+          antitoxfirstaid: ""
+          antitoxfirstaid2: ""
+          antitoxfirstaid3: ""
   - type: Item
     heldPrefix: toxinkit
 

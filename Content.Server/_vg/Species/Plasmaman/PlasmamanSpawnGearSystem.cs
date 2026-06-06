@@ -16,9 +16,12 @@ namespace Content.Server._vg.Species.Plasmaman;
 /// unconditionally hands a roundstart plasmaman a plasma tank in suit storage,
 /// switches it to plasma internals, and (via survival_gear, plasmaman.dm:40) a
 /// plasmaman survival box. SS14 loadouts are optional, so this runs on every
-/// plasmaman at <see cref="StartingGearEquippedEvent"/> and only fills the
-/// containment slots that the player's chosen loadout left empty — it never
-/// overwrites gear the player already equipped.
+/// plasmaman at <see cref="StartingGearEquippedEvent"/>. The two sealing slots
+/// (outer suit + helmet) are guaranteed to hold containment clothing: any
+/// incompatible garment a role or antag loadout placed there is swapped out,
+/// because a plasmaman bursts into flame the instant it is left unsealed (this
+/// also keeps randomly-assigned plasmaman antags — e.g. nukies — from igniting).
+/// The plasma tank and survival box only fill slots a loadout left empty.
 /// </summary>
 public sealed partial class PlasmamanSpawnGearSystem : EntitySystem
 {
@@ -47,9 +50,11 @@ public sealed partial class PlasmamanSpawnGearSystem : EntitySystem
 
         // Seal the plasmaman: a containment suit + helmet are the only thing
         // standing between it and bursting into flame (handle_environment,
-        // plasmaman.dm:61). Only fill empty slots so a player-chosen loadout wins.
-        EnsureSlot(uid, "outerClothing", SuitProto, coords);
-        EnsureSlot(uid, "head", HelmetProto, coords);
+        // plasmaman.dm:61). These slots MUST end up sealed, so a non-containment
+        // garment (a role/antag loadout's suit or helmet) is replaced — a
+        // plasmaman cannot survive wearing ordinary clothing here.
+        EnsureContainmentSlot(uid, "outerClothing", SuitProto, coords);
+        EnsureContainmentSlot(uid, "head", HelmetProto, coords);
 
         // A plasma tank in suit storage is the breathing supply; InternalsSystem
         // auto-switches the mob to it after this handler (plasmaman.dm:52).
@@ -67,6 +72,36 @@ public sealed partial class PlasmamanSpawnGearSystem : EntitySystem
 
         if (_inventory.TryGetSlotEntity(uid, slot, out _))
             return; // Player loadout already filled this slot; respect it.
+
+        var item = Spawn(proto, coords);
+        if (!_inventory.TryEquip(uid, item, slot, silent: true, force: true))
+            QueueDel(item);
+    }
+
+    /// <summary>
+    /// Guarantees a sealing containment garment in one of the two ignition-
+    /// critical slots. Unlike <see cref="EnsureSlot"/>, this does not defer to a
+    /// loadout: a plasmaman cannot wear ordinary clothing in its suit/head slots
+    /// without bursting into flame, so any non-containment item placed there is
+    /// removed and replaced with the containment piece. A containment garment the
+    /// player already chose (it carries <see cref="PlasmamanContainmentComponent"/>)
+    /// is left untouched.
+    /// </summary>
+    private void EnsureContainmentSlot(EntityUid uid, string slot, string proto, EntityCoordinates coords)
+    {
+        if (!_inventory.HasSlot(uid, slot))
+            return;
+
+        if (_inventory.TryGetSlotEntity(uid, slot, out var existing))
+        {
+            if (HasComp<PlasmamanContainmentComponent>(existing.Value))
+                return; // Already sealed by a containment garment; keep it.
+
+            // Drop the incompatible garment at the plasmaman's feet; it cannot
+            // safely wear it. Bail if it somehow can't be removed.
+            if (!_inventory.TryUnequip(uid, slot, silent: true, force: true))
+                return;
+        }
 
         var item = Spawn(proto, coords);
         if (!_inventory.TryEquip(uid, item, slot, silent: true, force: true))

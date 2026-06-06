@@ -6,6 +6,7 @@ using Content.Shared._vg.Species.Plasmaman;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Body;
 using Content.Shared.Body.Components;
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage.Components;
 using Content.Shared.Hands.Components;
 using Content.Shared.Humanoid;
@@ -38,6 +39,10 @@ public sealed class PlasmamanSpeciesTest : GameTest
     private const string SuitProto = "ClothingOuterSuitPlasmaman";
     private const string HelmetProto = "ClothingHeadHelmetPlasmaman";
     private const string MeatProto = "FoodMeatPlasmaman";
+    // Food edibles hold their reagents in a solution named "food"
+    // (EdibleComponent.Solution default). vg13 plasmaman meat is mostly plasma.
+    private const string FoodSolutionName = "food";
+    private const string PlasmaReagent = "Plasma";
 
     [Test]
     public async Task PlasmamanSpeciesPrototypeLoadsAndIsRoundStart()
@@ -191,8 +196,11 @@ public sealed class PlasmamanSpeciesTest : GameTest
 
             // vg13 plasmaman meat carries 5u PLASMA (meat.dm:487) — eating it
             // feeds a plasmaman and poisons everyone else.
-            Assert.That(SEntMan.HasComponent<Content.Shared.Chemistry.Components.SolutionManager.SolutionContainerManagerComponent>(uid), Is.True,
-                "Plasmaman meat should have a reagent solution.");
+            var solutions = Server.System<SharedSolutionContainerSystem>();
+            Assert.That(solutions.TryGetSolution(uid, FoodSolutionName, out _, out var solution), Is.True,
+                "Plasmaman meat should have a food solution.");
+            Assert.That(solution!.ContainsPrototype(PlasmaReagent), Is.True,
+                "Plasmaman meat's food solution should contain plasma (vg13 meat.dm:487).");
         });
     }
 

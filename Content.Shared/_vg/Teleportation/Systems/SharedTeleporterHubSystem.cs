@@ -30,13 +30,26 @@ public abstract partial class SharedTeleporterHubSystem : EntitySystem
         if (args.Handled || !args.Complex)
             return;
 
-        ent.Comp.Engaged = !ent.Comp.Engaged;
-        Dirty(ent);
-        UpdateAppearance(ent);
+        SetEngaged(ent, !ent.Comp.Engaged);
 
         var msg = ent.Comp.Engaged ? "teleporter-hub-engaged" : "teleporter-hub-disengaged";
         _popup.PopupClient(Loc.GetString(msg), ent, args.User);
         args.Handled = true;
+    }
+
+    /// <summary>
+    /// Engages or disengages the hub pad. A disengaged pad never teleports — mirrors vg13's
+    /// station controller engage/disengage toggling the hub's <c>engaged</c> flag
+    /// (teleporter.dm:419 / :433).
+    /// </summary>
+    public void SetEngaged(Entity<TeleporterHubComponent> ent, bool engaged)
+    {
+        if (ent.Comp.Engaged == engaged)
+            return;
+
+        ent.Comp.Engaged = engaged;
+        Dirty(ent);
+        UpdateAppearance(ent);
     }
 
     private void OnHubExamined(Entity<TeleporterHubComponent> ent, ref ExaminedEvent args)

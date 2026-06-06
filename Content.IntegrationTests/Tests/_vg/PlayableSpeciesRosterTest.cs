@@ -26,6 +26,7 @@ public sealed class PlayableSpeciesRosterTest : GameTest
         "Vox",
         "Diona",
         "Insectoid",
+        "Grey",
         "Plasmaman",
     };
 

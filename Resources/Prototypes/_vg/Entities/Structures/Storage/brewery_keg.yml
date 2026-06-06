@@ -1,0 +1,229 @@
+# vg13 parity: /obj/structure/reagent_dispensers/brewerybeerkeg
+# code/modules/reagents/reagent_dispenser.dm:382 (entity), :392 (makerandomkeg), :505 (New)
+# vg13_sha 8f05182163946c4133aa829e5e4ea96c1abc3d37
+# A mining/cargo loot keg whose name, sprite tint and contents are randomized at spawn.
+
+- type: entity
+  abstract: true
+  id: BaseBreweryBeerKeg
+  parent: [StorageTank, StructureWheeled]
+  name: beer keg
+  description: A randomized brewery beer keg.
+  components:
+  - type: Sprite
+    sprite: _vg/Structures/Storage/brewery_keg.rsi
+    # vg13 draws an uncolored keg base, then overlays a tinted "_colorbase" image on top.
+    # reagent_dispenser.dm:486-489. The base layer stays untinted; only the overlay is coloured.
+    layers:
+      - state: beertank
+        map: ["base"]
+      - state: beertank_colorbase
+        map: ["color"]
+  - type: Appearance
+  # vg13 picks one of beertank/bloodkeg/liquidtank, then overlays its matching "_colorbase"
+  # state tinted rgb(rand(75,255),rand(75,255),rand(75,255)). reagent_dispenser.dm:486-489.
+  # One group per keg keeps the base and its colorbase overlay matched; only the overlay is
+  # coloured, so e.g. the liquidtank's transparent left half is filled by the tinted overlay
+  # instead of rendering blank.
+  - type: RandomSprite
+    available:
+      - base:
+          beertank: ""
+        color:
+          beertank_colorbase: Rainbow
+      - base:
+          bloodkeg: ""
+        color:
+          bloodkeg_colorbase: Rainbow
+      - base:
+          liquidtank: ""
+        color:
+          liquidtank_colorbase: Rainbow
+  # 1000u base + up to 4x175u extras + guaranteed variant adds. reagent_dispenser.dm:497-503
+  - type: Solution
+    solution:
+      maxVol: 2000
+  - type: ExaminableSolution
+    solution: tank
+  - type: BreweryKeg
+    solution: tank
+    baseChem: Beer
+    firstNames:
+      # vg13 firstname pool, re-themed to vg14-appropriate names. reagent_dispenser.dm:393
+      "Old Bartholomew's": 150
+      "Granny Agatha's": 150
+      "The Cosmic": 200
+      "Fancy": 50
+      "Supermatter": 75
+      "Plasma": 75
+      "Singularity": 110
+    secondNames:
+      # vg13 secondname pool. reagent_dispenser.dm:394
+      "Greyshirt": 50
+      "- Formerly Chuck's": 100
+      "Loser": 50
+      "Imbecile": 50
+      "Selects": 100
+      "Kit'tens": 25
+      "Elysium": 50
+      "Cascade": 50
+      "Loose": 50
+      "Mimes": 50
+      "ai please print the label how do i erase text????": 70
+      "Spittoon": 50
+      "Liberator": 50
+      "Shit-Tronics": 65
+    thirdNames:
+      # vg13 thirdname pool; empty entry dominates so most kegs have no suffix. reagent_dispenser.dm:395
+      ", featuring the Space Dragon": 25
+      " & Friends": 10
+      "": 965
+    safeIngredients:
+      # vg13 safeingredients. reagent_dispenser.dm:399 (PLUMPHJUICE, CORNSYRUP, MINTESSENCE,
+      # TRIPLESEC dropped - no vg14 reagent; see PR scope candidates)
+      - JuiceApple
+      - JuiceBanana
+      - JuiceLemon
+      - JuiceWatermelon
+      - Sugar
+      - GargleBlaster
+      - Whiskey
+      - Vodka
+      - Ice
+    dangerousIngredients:
+      # vg13 dangerousingredients. reagent_dispenser.dm:401 (DANS_WHISKEY, BLISTEROL,
+      # CHEMICAL_WASTE, VIRUSFOOD, SALTWATER, SUX, CYANIDE, DIAMONDDUST, SILICATE,
+      # DIABEETUSOL, MOMMIMILK, PUNCTUALITE dropped - no vg14 reagent; see scope candidates)
+      - JuiceBerryPoison      # POISONBERRYJUICE
+      - Impedrezene           # IMPEDREZENE
+      - Simpolinol            # SIMPOLINOL
+      - PoisonWine            # PWINE
+      - UnstableMutagen       # MUTAGEN
+      - Plasma                # PLASMA
+      - Vomit                 # VOMIT
+      - Mercury               # MERCURY
+      - FrostOil              # FROSTOIL
+      - CapsaicinOil          # CONDENSEDCAPSAICIN
+      - Neurotoxin            # NEUROTOXIN
+      - SpaceLube             # LUBE
+      - PolytrinicAcid        # PACID
+    variants:
+      # vg13 switch(rand(1,520)). reagent_dispenser.dm:403. Normal buckets carry their
+      # vg13 range width as weight (120 each); the 6 hardcoded rares split the 481-520 band.
+      - weight: 120 # "normal shit". reagent_dispenser.dm:405
+        specialIngredients:
+          - JuiceCarrot         # CARROTJUICE
+          - JuiceLime           # LIMEJUICE
+          - JuiceTomato         # TOMATOJUICE
+          - JuiceOrange         # ORANGEJUICE
+          # HONEY, MAPLESYRUP dropped - no vg14 reagent; see scope candidates
+      - weight: 120 # "HONK". reagent_dispenser.dm:408
+        forceGoodChance: true
+        secondNameOverrides:
+          - "Clown"
+          - "Honking"
+          - "The Unfunny"
+        specialIngredients:
+          - Honk                # HONKSERUM (closest vg14 reagent)
+          - SpaceLube           # LUBE
+          - JuiceBanana         # BANANA
+      - weight: 120 # "assorted shit". reagent_dispenser.dm:415
+        firstNameOverrides:
+          "Horny": 70
+          "Sneed's": 110
+          "The Confused": 75
+          "The Salty": 25
+          "Syndicate": 50
+          "Tum'mie": 30
+          "The Eccentric": 75
+          "DO NOT REDEEM": 50
+          "Slow Moe's": 50
+        specialIngredients:
+          - Honk                # HONKSERUM
+          # CHILLWAX, GYRO, MEDCOFFEE, MONSTERMASH, SPORTDRINK, QUANTUM dropped - no vg14
+          # reagent; see scope candidates
+      - weight: 120 # "medical?". reagent_dispenser.dm:419
+        firstNameOverrides:
+          "Doc Mitchell's": 10
+          "Doc Bartholomew's": 45
+          "Doctor's": 10
+          "Doc Agatha's": 45
+        specialIngredients:
+          - Imidazoline         # IMIDAZOLINE
+          - Inacusiate          # INACUSIATE
+          - Ethylredoxrazine    # ETHYLREDOXRAZINE
+          - Allicin             # ALLICIN
+          # SPRINKLES, TANNIC_ACID, OPIUM, THYMOL dropped - no vg14 reagent; see scope candidates
+      # ---- 6 hardcoded ultra-rare variants. reagent_dispenser.dm:423-482 ----
+      - weight: 7 # ROID RAT / BULK RATIONS (meat or cheese keg). reagent_dispenser.dm:425
+        firstNameOverrides:
+          "ROID RAT": 1
+        secondNameOverrides:
+          - "BULK RATIONS"
+        nullBaseChem: true
+        guaranteedReagents:
+          # vg13 rolls meat (clonexadone + blood) or cheese (enzyme + milk); we ship the meat
+          # mix. reagent_dispenser.dm:431-438. The 50/50 meat-vs-cheese + NOREACT/transfer-rate
+          # tweaks are surfaced as scope candidates.
+          Clonexadone: 166
+          Blood: 830
+      - weight: 7 # vomit keg. reagent_dispenser.dm:440
+        firstNameOverrides:
+          "help i'm being forced to work on a beer manufacture": 1
+        secondNameOverrides:
+          - "they took my kids last time i tried to escape"
+        baseChemOverride: Vomit
+        safeOverrides: [Vomit]
+        specialOverrides: [Vomit]
+        dangerousOverrides: [Vomit]
+      - weight: 7 # Slow Moe's / Time to Go-Go. reagent_dispenser.dm:447
+        firstNameOverrides:
+          "Slow Moe's": 1
+        secondNameOverrides:
+          - "Time to Go-Go"
+        safeOverrides: [MilkSoy]   # SOYMILK
+        # CHILLWAX (special) and PUNCTUALITE (dangerous) dropped - no vg14 reagent; see scope candidates
+      - weight: 7 # The Dogshit. reagent_dispenser.dm:455
+        firstNameOverrides:
+          "The Dogshit": 1
+        specialOverrides: [Nutriment]   # NUTRIMENT
+        # vg13 also spawns 10x corgi animalhide - no vg14 corgi-hide entity; see scope candidates
+      - weight: 7 # Disco Elysium. reagent_dispenser.dm:462
+        firstNameOverrides:
+          "Disco": 1
+        secondNameOverrides:
+          - "Elysium"
+        safeOverrides: [Ethanol]      # ETHANOL
+        specialOverrides: [Ethanol]
+        # vg13 also spawns a trombone/saxophone (50/50) + a horrible tie
+        # (reagent_dispenser.dm:469-473). The free-standing entity spawns are intentionally
+        # not shipped: they orphan on keg deletion. The SpawnEntities field stays wired so
+        # the spawn can be re-added once that lifetime is handled.
+      - weight: 7 # Uncle Ian's. reagent_dispenser.dm:475
+        firstNameOverrides:
+          "Uncle Ian's": 1
+        safeOverrides: [Ice, IcedBeer]        # ICE, ICED_BEER
+        specialOverrides: [Ice, IcedBeer]
+        dangerousOverrides: [Ice, HotCocoa]   # ICE, HOT_COCO
+        # vg13 also adds 250u MINTESSENCE - no vg14 reagent; see scope candidates
+
+- type: entity
+  parent: BaseBreweryBeerKeg
+  id: BreweryBeerKeg
+  suffix: Random
+  components:
+  # vg13 default: dangerchance 0, goodchance 50. reagent_dispenser.dm:389-390
+  - type: BreweryKeg
+    dangerChance: 0
+    goodChance: 50
+
+- type: entity
+  parent: BaseBreweryBeerKeg
+  id: BreweryBeerKegContraband
+  suffix: Random, Contraband
+  description: The results of failed beer science.
+  components:
+  # vg13 contraband: dangerchance 10, goodchance 65. reagent_dispenser.dm:521-524
+  - type: BreweryKeg
+    dangerChance: 10
+    goodChance: 65

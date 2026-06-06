@@ -4,3 +4,6 @@
 # really the purple plasma they are made of.
 reagent-name-plasmaman-blood = plasma blood
 reagent-desc-plasmaman-blood = The volatile purple plasma a plasmaman is made of. It is not meant to be outside the body.
+
+reagent-name-grey-blood = grey blood
+reagent-desc-grey-blood = A thin, faintly acrid grey-pink fluid.

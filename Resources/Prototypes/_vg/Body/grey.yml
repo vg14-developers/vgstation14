@@ -1,0 +1,193 @@
+# vg13 greys are bald (`/mob/living/carbon/human/grey/New` sets h_style "Bald",
+# code/modules/mob/living/carbon/human/human.dm:77), so the grey markings group
+# zeroes out hair and facial hair.
+- type: markingsGroup
+  parent: Undergarments
+  id: Grey
+  onlyGroupWhitelisted: true
+  limits:
+    enum.HumanoidVisualLayers.Hair:
+      limit: 0
+      required: false
+    enum.HumanoidVisualLayers.FacialHair:
+      limit: 0
+      required: false
+
+- type: entity
+  parent: BaseSpeciesAppearance
+  id: AppearanceGrey
+  categories: [ HideSpawnMenu ]
+  name: grey appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganGreyTorso
+      Head: OrganGreyHead
+      ArmLeft: OrganGreyArmLeft
+      ArmRight: OrganGreyArmRight
+      HandRight: OrganGreyHandRight
+      HandLeft: OrganGreyHandLeft
+      LegLeft: OrganGreyLegLeft
+      LegRight: OrganGreyLegRight
+      FootLeft: OrganGreyFootLeft
+      FootRight: OrganGreyFootRight
+      Brain: OrganGreyBrain
+      Eyes: OrganGreyEyes
+      Tongue: OrganGreyTongue
+      Appendix: OrganGreyAppendix
+      Ears: OrganGreyEars
+      Lungs: OrganGreyLungs
+      Heart: OrganGreyHeart
+      Stomach: OrganGreyStomach
+      Liver: OrganGreyLiver
+      Kidneys: OrganGreyKidneys
+  - type: HumanoidProfile
+    species: Grey
+
+- type: entity
+  parent:
+  - AppearanceGrey
+  - BaseSpeciesMobOrganic
+  id: MobGrey
+  name: Urist McAbduct
+  components:
+  # vg13 `/datum/species/grey` sets meat_type to the grey meat snack
+  # (code/modules/mob/living/carbon/species.dm:578), so butchering a dead grey
+  # yields grey meat. SS14 models species butcher meat via Butcherable on the
+  # mob, mirroring MobHuman -> FoodMeatHuman.
+  - type: Butcherable
+    spawned:
+    - id: FoodMeatGrey
+      amount: 5
+  # vg13 greys are physically frail: max_hurt_damage 3 vs the human 5
+  # (code/modules/mob/living/carbon/species.dm:586). The base species unarmed
+  # MeleeWeapon does Blunt 5; grey hands cap at Blunt 3.
+  - type: MeleeWeapon
+    soundHit:
+      collection: Punch
+    angle: 30
+    animation: WeaponArcFist
+    attackRate: 1
+    damage:
+      types:
+        Blunt: 3
+  # vg13 greys bleed grey-pink blood (blood_color #CFAAAA, species.dm:589);
+  # GreyBlood is a dedicated reagent so the tint cannot leak onto other mobs.
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: GreyBlood
+        Quantity: 600
+
+- type: entity
+  parent: OrganBase
+  id: OrganGrey
+  abstract: true
+  suffix: Grey
+
+- type: entity
+  parent: OrganGrey
+  id: OrganGreyInternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Human/organs.rsi
+
+- type: entity
+  id: OrganGreyVisual
+  abstract: true
+  components:
+  - type: VisualOrgan
+    data:
+      sprite: _vg/Mobs/Species/Grey/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Grey
+
+- type: entity
+  parent: [ OrganGrey, OrganGreyVisual ]
+  id: OrganGreyExternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _vg/Mobs/Species/Grey/parts.rsi
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganGreyExternal ]
+  id: OrganGreyTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganGreyExternal ]
+  id: OrganGreyHead
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganGreyExternal ]
+  id: OrganGreyArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganGreyExternal ]
+  id: OrganGreyArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganGreyExternal ]
+  id: OrganGreyHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganGreyExternal ]
+  id: OrganGreyHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganGreyExternal ]
+  id: OrganGreyLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganGreyExternal ]
+  id: OrganGreyLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganGreyExternal ]
+  id: OrganGreyFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganGreyExternal ]
+  id: OrganGreyFootRight
+
+- type: entity
+  parent: [ OrganBaseBrain, OrganSpriteHumanInternal, OrganGreyInternal ]
+  id: OrganGreyBrain
+
+- type: entity
+  parent: [ OrganGreyVisual, OrganBaseEyes, OrganGreyInternal ]
+  id: OrganGreyEyes
+
+- type: entity
+  parent: [ OrganBaseTongue, OrganGreyInternal ]
+  id: OrganGreyTongue
+
+- type: entity
+  parent: [ OrganBaseAppendix, OrganSpriteHumanInternal, OrganGreyInternal ]
+  id: OrganGreyAppendix
+
+- type: entity
+  parent: [ OrganBaseEars, OrganSpriteHumanInternal, OrganGreyInternal ]
+  id: OrganGreyEars
+
+- type: entity
+  parent: [ OrganBaseLungs, OrganGreyInternal, OrganAnimalMetabolizer ]
+  id: OrganGreyLungs
+
+- type: entity
+  parent: [ OrganBaseHeart, OrganGreyInternal, OrganAnimalMetabolizer ]
+  id: OrganGreyHeart
+
+- type: entity
+  parent: [ OrganBaseStomach, OrganGreyInternal, OrganAnimalMetabolizer ]
+  id: OrganGreyStomach
+
+- type: entity
+  parent: [ OrganBaseLiver, OrganSpriteHumanInternal, OrganGreyInternal, OrganAnimalMetabolizer ]
+  id: OrganGreyLiver
+
+- type: entity
+  parent: [ OrganBaseKidneys, OrganSpriteHumanInternal, OrganGreyInternal, OrganAnimalMetabolizer ]
+  id: OrganGreyKidneys

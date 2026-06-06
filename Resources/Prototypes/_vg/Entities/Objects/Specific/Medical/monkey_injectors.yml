@@ -1,0 +1,173 @@
+# Species-monkey DNA injectors. Each is a prefilled syringe carrying the
+# matching species mutagen; injecting a humanoid polymorphs them into that
+# species' monkey form. See _vg/Reagents/monkey_injectors.yml for the vg13
+# reachability note (these substitute for the unported Monkey DNA gene that
+# auto-selects the subject's own species.primitive).
+
+- type: entity
+  parent: PrefilledSyringe
+  id: MonkeyInjectorTajaran
+  name: tajaran monkey injector
+  suffix: tajaran
+  components:
+  - type: Label
+    currentLabel: reagent-name-monkey-mutagen-tajaran
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MonkeyMutagenTajaran
+        Quantity: 15
+
+- type: entity
+  parent: PrefilledSyringe
+  id: MonkeyInjectorSkrell
+  name: skrell monkey injector
+  suffix: skrell
+  components:
+  - type: Label
+    currentLabel: reagent-name-monkey-mutagen-skrell
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MonkeyMutagenSkrell
+        Quantity: 15
+
+- type: entity
+  parent: PrefilledSyringe
+  id: MonkeyInjectorUnathi
+  name: unathi monkey injector
+  suffix: unathi
+  components:
+  - type: Label
+    currentLabel: reagent-name-monkey-mutagen-unathi
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MonkeyMutagenUnathi
+        Quantity: 15
+
+- type: entity
+  parent: PrefilledSyringe
+  id: MonkeyInjectorGrey
+  name: grey monkey injector
+  suffix: grey
+  components:
+  - type: Label
+    currentLabel: reagent-name-monkey-mutagen-grey
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MonkeyMutagenGrey
+        Quantity: 15
+
+- type: entity
+  parent: PrefilledSyringe
+  id: MonkeyInjectorDiona
+  name: diona monkey injector
+  suffix: diona
+  components:
+  - type: Label
+    currentLabel: reagent-name-monkey-mutagen-diona
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MonkeyMutagenDiona
+        Quantity: 15
+
+- type: entity
+  parent: PrefilledSyringe
+  id: MonkeyInjectorMushroom
+  name: mushroom monkey injector
+  suffix: mushroom
+  components:
+  - type: Label
+    currentLabel: reagent-name-monkey-mutagen-mushroom
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MonkeyMutagenMushroom
+        Quantity: 15
+
+- type: entity
+  parent: PrefilledSyringe
+  id: MonkeyInjectorRock
+  name: rock monkey injector
+  suffix: golem
+  components:
+  - type: Label
+    currentLabel: reagent-name-monkey-mutagen-rock
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MonkeyMutagenRock
+        Quantity: 15
+
+- type: entity
+  parent: PrefilledSyringe
+  id: MonkeyInjectorRoach
+  name: isopod monkey injector
+  suffix: insectoid
+  components:
+  - type: Label
+    currentLabel: reagent-name-monkey-mutagen-roach
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MonkeyMutagenRoach
+        Quantity: 15
+
+- type: entity
+  parent: PrefilledSyringe
+  id: MonkeyInjectorVox
+  name: vox monkey injector
+  suffix: vox
+  components:
+  - type: Label
+    currentLabel: reagent-name-monkey-mutagen-vox
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MonkeyMutagenVox
+        Quantity: 15
+
+- type: entity
+  parent: PrefilledSyringe
+  id: MonkeyInjectorVoxSkeletal
+  name: skeletal vox monkey injector
+  suffix: skeletal vox
+  components:
+  - type: Label
+    currentLabel: reagent-name-monkey-mutagen-vox-skeletal
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MonkeyMutagenVoxSkeletal
+        Quantity: 15
+
+- type: entity
+  parent: PrefilledSyringe
+  id: MonkeyInjectorSkellington
+  name: skellington monkey injector
+  suffix: skellington
+  components:
+  - type: Label
+    currentLabel: reagent-name-monkey-mutagen-skellington
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MonkeyMutagenSkellington
+        Quantity: 15
+
+- type: entity
+  parent: PrefilledSyringe
+  id: MonkeyInjectorSkellingtonPlasma
+  name: plasma skellington monkey injector
+  suffix: plasma skellington
+  components:
+  - type: Label
+    currentLabel: reagent-name-monkey-mutagen-skellington-plasma
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MonkeyMutagenSkellingtonPlasma
+        Quantity: 15

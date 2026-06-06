@@ -26,12 +26,12 @@ namespace Content.Server._vg.Laundry;
 /// that (respecting <c>CanDnaBeCleaned</c>). It deliberately does NOT touch
 /// fingerprints/fibers — vg13's <c>clean_blood()</c> leaves those alone.
 /// </summary>
-public sealed class WashingMachineSystem : EntitySystem
+public sealed partial class WashingMachineSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ContainerSystem _container = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private ContainerSystem _container = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {

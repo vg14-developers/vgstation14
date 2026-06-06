@@ -1,0 +1,40 @@
+# vg13 parity: /obj/structure/safe (two-tumbler dial-combination safe)
+# code/game/objects/structures/safe.dm:8
+# vg13_sha 8f05182163946c4133aa829e5e4ea96c1abc3d37
+# A heavy combination safe. Rotate the dial one notch at a time; the dial carries the
+# tumblers, and when both tumblers reach their randomized open positions the safe springs
+# open and dumps its contents onto the floor. Close it (click while open) to suck loose
+# floor items back in and re-scramble the tumblers. Explosion- and blob-immune in vg13.
+
+- type: entity
+  id: Safe
+  parent: BaseStructure
+  name: safe
+  # vg13 desc verbatim. safe.dm:11
+  description: A huge chunk of metal with a dial embedded in it. Fine print on the dial reads "Scarborough Arms - 2 tumbler safe, guaranteed thermite resistant, explosion resistant, and assistant resistant."
+  components:
+  - type: Sprite
+    sprite: _vg/Structures/Storage/safe.rsi
+    noRot: true
+    layers:
+    - state: safe
+      map: ["enum.SafeVisualLayers.Base"]
+  - type: Appearance
+  # vg13 swaps the safe / safe-open icon states. safe.dm:106-110
+  - type: GenericVisualizer
+    visuals:
+      enum.SafeVisuals.Open:
+        enum.SafeVisualLayers.Base:
+          True: { state: safe-open }
+          False: { state: safe }
+  - type: Safe
+  - type: ContainerContainer
+    containers:
+      safe: !type:Container
+  # vg13 ex_act() / blob_act() both return: the safe is explosion-immune. safe.dm:237-240
+  # No Damageable/Destructible at all (vg13 safe has no health var), so it cannot be broken
+  # by normal means; ExplosionResistance:0 also zeroes any blast push/throw.
+  - type: ExplosionResistance
+    damageCoefficient: 0
+  - type: StaticPrice
+    price: 400

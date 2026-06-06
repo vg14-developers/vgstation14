@@ -45,6 +45,19 @@ public sealed class ShowerSystem : SharedShowerSystem
         }
     }
 
+    /// <summary>
+    /// Runs one shower process tick (wash + body-temperature nudge) on demand,
+    /// for tests that don't want to spin real frames. Mirrors the per-tick body
+    /// of <see cref="Update"/>.
+    /// </summary>
+    public void ProcessForTest(Entity<ShowerComponent> ent)
+    {
+        if (!ent.Comp.On)
+            return;
+
+        Process(ent, Transform(ent));
+    }
+
     private void Process(Entity<ShowerComponent> ent, TransformComponent xform)
     {
         if (xform.GridUid is not { } gridUid || !TryComp<MapGridComponent>(gridUid, out var grid))

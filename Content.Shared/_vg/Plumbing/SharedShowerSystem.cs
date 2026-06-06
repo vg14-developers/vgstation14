@@ -121,7 +121,22 @@ public abstract partial class SharedShowerSystem : EntitySystem
         if (args.Cancelled || args.Handled)
             return;
 
-        // vg13 cool → freezing cold → searing hot → cool (watercloset.dm:415-422).
+        CycleWaterTemp(ent);
+
+        _popup.PopupClient(
+            Loc.GetString("shower-valve-adjusted", ("temp", Loc.GetString(TempLoc(ent.Comp.WaterTemp)))),
+            ent,
+            args.User);
+
+        args.Handled = true;
+    }
+
+    /// <summary>
+    /// Advances the water-temperature valve one step: cool → freezing cold →
+    /// searing hot → cool. vg13 watertemp switch (watercloset.dm:415-422).
+    /// </summary>
+    public void CycleWaterTemp(Entity<ShowerComponent> ent)
+    {
         ent.Comp.WaterTemp = ent.Comp.WaterTemp switch
         {
             ShowerWaterTemp.Cool => ShowerWaterTemp.FreezingCold,
@@ -130,13 +145,6 @@ public abstract partial class SharedShowerSystem : EntitySystem
             _ => ShowerWaterTemp.Cool,
         };
         Dirty(ent);
-
-        _popup.PopupClient(
-            Loc.GetString("shower-valve-adjusted", ("temp", Loc.GetString(TempLoc(ent.Comp.WaterTemp)))),
-            ent,
-            args.User);
-
-        args.Handled = true;
     }
 
     private void OnExamined(Entity<ShowerComponent> ent, ref ExaminedEvent args)

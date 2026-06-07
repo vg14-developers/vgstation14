@@ -4,14 +4,6 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._vg.Harness;
 
-/// <summary>Server to client: point the main viewport at <see cref="Target"/>.</summary>
-[Serializable, NetSerializable]
-public sealed class HarnessFrameCameraEvent : EntityEventArgs
-{
-    public NetEntity Target;
-    public HarnessFrameCameraEvent(NetEntity target) => Target = target;
-}
-
 /// <summary>Server to client: capture a screenshot of the next frame to
 /// <see cref="Path"/> and reply with <see cref="HarnessScreenshotAckEvent"/>.</summary>
 [Serializable, NetSerializable]

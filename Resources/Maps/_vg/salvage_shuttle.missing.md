@@ -1,0 +1,68 @@
+# Atoms omitted from salvage_shuttle.yml
+
+Converted from vg13 `salvage_shuttle.dmm` (z=1).
+63 atom types had no vg14 equivalent and were omitted:
+
+- `/obj/docking_port/destination/salvage/start` (obj) — no entity match
+- `/obj/docking_port/shuttle` (obj) — no entity match
+- `/obj/effect/decal/cleanable/cobweb` (obj) — no entity match
+- `/obj/effect/decal/cleanable/dirt` (obj) — no entity match
+- `/obj/effect/decal/warning_stripes` (obj) — no entity match
+- `/obj/item/clothing/accessory/medal/gold/captain` (obj) — no entity match
+- `/obj/item/clothing/glasses/eyepatch` (obj) — no entity match
+- `/obj/item/clothing/glasses/scanner/meson` (obj) — no entity match
+- `/obj/item/clothing/glasses/welding` (obj) — no entity match
+- `/obj/item/clothing/head/hgpiratecap` (obj) — no entity match
+- `/obj/item/clothing/shoes/jackboots` (obj) — no entity match
+- `/obj/item/clothing/suit/hgpirate` (obj) — no entity match
+- `/obj/item/clothing/suit/storage/hazardvest` (obj) — no entity match
+- `/obj/item/clothing/under/captain_fly` (obj) — no entity match
+- `/obj/item/device/analyzer` (obj) — no entity match
+- `/obj/item/device/flashlight/flare` (obj) — no entity match
+- `/obj/item/device/flashlight/lantern` (obj) — no entity match
+- `/obj/item/device/radio` (obj) — no entity match
+- `/obj/item/stack/cable_coil/random` (obj) — no entity match
+- `/obj/item/stack/sheet/metal` (obj) — no entity match
+- `/obj/item/tool/weldingtool` (obj) — no entity match
+- `/obj/item/weapon/card/id/salvage_captain` (obj) — no entity match
+- `/obj/item/weapon/folder/yellow` (obj) — no entity match
+- `/obj/item/weapon/gun/energy/bison` (obj) — no entity match
+- `/obj/item/weapon/lighter/zippo` (obj) — no entity match
+- `/obj/item/weapon/rack_parts` (obj) — no entity match
+- `/obj/item/weapon/reagent_containers/food/drinks/bottle/vodka` (obj) — no entity match
+- `/obj/item/weapon/reagent_containers/food/drinks/flask` (obj) — no entity match
+- `/obj/item/weapon/spacecash/c1000` (obj) — no entity match
+- `/obj/item/weapon/storage/backpack/satchel` (obj) — no entity match
+- `/obj/item/weapon/storage/belt/utility/full` (obj) — no entity match
+- `/obj/item/weapon/storage/fancy/cigarettes` (obj) — no entity match
+- `/obj/item/weapon/storage/fancy/donut_box` (obj) — no entity match
+- `/obj/item/weapon/storage/firstaid/regular` (obj) — no entity match
+- `/obj/item/weapon/storage/firstaid/toxin` (obj) — no entity match
+- `/obj/item/weapon/storage/secure/briefcase` (obj) — no entity match
+- `/obj/machinery/computer/shuttle_control/salvage` (obj) — no entity match
+- `/obj/machinery/door/airlock/multi_tile/glass` (obj) — no entity match
+- `/obj/machinery/door/poddoor` (obj) — no entity match
+- `/obj/machinery/door_control` (obj) — no entity match
+- `/obj/machinery/light` (obj) — no entity match
+- `/obj/machinery/light/small` (obj) — no entity match
+- `/obj/machinery/portable_atmospherics/canister/oxygen` (obj) — no entity match
+- `/obj/machinery/suit_storage_unit/standard_unit` (obj) — no entity match
+- `/obj/machinery/vending/wallmed1` (obj) — no entity match
+- `/obj/structure/bed/chair/shuttle/red` (obj) — no entity match
+- `/obj/structure/bed/roller` (obj) — no entity match
+- `/obj/structure/closet/cabinet` (obj) — no entity match
+- `/obj/structure/closet/crate` (obj) — no entity match
+- `/obj/structure/closet/hydrant` (obj) — no entity match
+- `/obj/structure/closet/walllocker/emerglocker/north` (obj) — no entity match
+- `/obj/structure/grille/window_spawner/reinforced/full` (obj) — no entity match
+- `/obj/structure/shuttle/diag_wall/black` (obj) — no entity match
+- `/obj/structure/shuttle/engine/heater` (obj) — no entity match
+- `/obj/structure/shuttle/engine/propulsion` (obj) — no entity match
+- `/obj/structure/shuttle/engine/propulsion/left` (obj) — no entity match
+- `/obj/structure/shuttle/engine/propulsion/right` (obj) — no entity match
+- `/obj/structure/table/woodentable` (obj) — no entity match
+- `/obj/structure/window/reinforced` (obj) — no entity match
+- `/turf/simulated/floor` (turf) — floor turf, no tile match
+- `/turf/simulated/floor/carpet` (turf) — floor turf, no tile match
+- `/turf/simulated/floor/engine` (turf) — floor turf, no tile match
+- `/turf/simulated/wall/shuttle/unsmoothed/black` (turf) — wall-like turf, no entity match

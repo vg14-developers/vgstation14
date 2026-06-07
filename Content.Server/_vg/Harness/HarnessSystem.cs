@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using Content.Shared._vg.Harness;
+using Content.Shared.GameTicking;
 using Robust.Server;
 using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
@@ -121,6 +122,12 @@ public sealed partial class HarnessSystem : EntitySystem
         _state.User = SpawnAtPosition(HarnessUserProto, center);
         _state.SpawnCoords = new EntityCoordinates(grid.Owner, 1, 0);
         _player.SetAttachedEntity(session, _state.User, true);
+
+        // The dummy ticker never runs the content GameTicker, so the client is never
+        // told to leave the main menu. Send the same event a real round start would:
+        // it makes the client switch to GameplayState and render the world from the
+        // attached user's eye (without it, screenshots capture the menu UI instead).
+        RaiseNetworkEvent(new TickerJoinGameEvent(), session.Channel);
     }
 
     public override void Update(float frameTime)
@@ -203,8 +210,9 @@ public sealed partial class HarnessSystem : EntitySystem
                 // parking in AwaitingAck forever waiting for an ack that can't come.
                 if (session == null)
                     throw new Exception("no client session to screenshot");
-                var file = Path.Combine(_artifactsDir, "screenshots", $"{name}.png");
-                RaiseNetworkEvent(new HarnessScreenshotEvent(file, name), session.Channel);
+                // The client writes the file (its sandboxed user-data dir); we only
+                // name the shot. The launcher copies it into the artifacts dir.
+                RaiseNetworkEvent(new HarnessScreenshotEvent(name), session.Channel);
                 _awaitName = name;
                 _phase = Phase.AwaitingAck;
                 return false;

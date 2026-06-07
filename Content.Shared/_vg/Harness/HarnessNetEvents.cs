@@ -4,14 +4,15 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._vg.Harness;
 
-/// <summary>Server to client: capture a screenshot of the next frame to
-/// <see cref="Path"/> and reply with <see cref="HarnessScreenshotAckEvent"/>.</summary>
+/// <summary>Server to client: capture a screenshot of the next frame under the
+/// name <see cref="Name"/> and reply with <see cref="HarnessScreenshotAckEvent"/>.
+/// The client chooses the on-disk location (its sandboxed user-data dir); the
+/// launcher copies the result into the run's artifacts directory.</summary>
 [Serializable, NetSerializable]
 public sealed class HarnessScreenshotEvent : EntityEventArgs
 {
-    public string Path;
     public string Name;
-    public HarnessScreenshotEvent(string path, string name) { Path = path; Name = name; }
+    public HarnessScreenshotEvent(string name) { Name = name; }
 }
 
 /// <summary>Client to server: a screenshot finished (or failed).</summary>

@@ -24,6 +24,7 @@ command, with its own pre-commit approval gate:
 |---------|--------------|
 | [Sync integrator](sync-integrator.md) — `/sync-integrate <pr#>` | Walks the "needs manual integration" items in a weekly upstream-sync PR (from `.github/workflows/vg-upstream-sync.yml`), reconciles each file against upstream, removes the `.sync-conflicts/` scaffolding, and stops before commit/push for approval. |
 | [Parity Catalog orchestrator](parity.md) — `/parity [focus]` | Discovers vg13 content systems with no `parity` issue and files up to **10/run**, reconciles the Projects v2 board status of already-tracked units against vg14, verifies both, and reports. Preflights board-write auth and falls back to issue-only + a board-change plan when the board can't be written. Tracks parity per `docs/vg/parity-scheme.md`. |
+| [In-game PR verification orchestrator](verify-pr.md) — `/verify-pr <pr#>` | Verifies one PR **in the running game**: spawns the [planner](verify-plan.md) to post a sticky test plan, builds the PR, drives the two-process harness (`Tools/_vg/harness/run_harness.py`) to spawn the content and exercise simple interactions, reads the screenshots + authoritative state, adjudicates, and labels `llm-reviewed` / `human review required`. Needs a GPU/display — local only, never CI. **Never merges.** |
 
 ## The human gate is merge
 
@@ -38,6 +39,12 @@ human,"* not *"no agent acts without approval."*
 The `Sync integrator` maintenance command above keeps its own pre-commit
 approval gate (it stops before commit/push); the merge gate here is specific to
 the work-item issue→PR flow.
+
+The `verify-pr` command also honors the merge gate: its `llm-reviewed` label
+substitutes for the contributor's manual **playtest** (for the in-scope checks the
+harness actually ran), not for the merge. A human still reviews and merges; the
+agent only labels, and biases to `human review required` whenever a check is
+ambiguous or out of the harness's scope.
 
 ## Issue lifecycle
 

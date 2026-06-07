@@ -245,7 +245,7 @@ public sealed partial class HarnessSystem : EntitySystem
     {
         var target = _state.Named.TryGetValue(step.Target ?? "", out var t) ? t : _state.User;
         var dump = new Dictionary<string, object?>();
-        foreach (var comp in EntityManager.GetComponents(target))
+        foreach (var comp in AllComps(target))
         {
             var typeName = comp.GetType().Name;
             if (step.Components != null

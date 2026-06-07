@@ -16,6 +16,7 @@ decides whether to continue without it or halt.
 | `emit.py` | Render the SS14 grid YAML: `tilemap`, base64 tile chunks (format 7, 7 bytes/tile), and one entity per mapped atom. |
 | `convert.py` | CLI orchestrator with `--phase analyze` / `--phase emit`. |
 | `mapping.tsv` | Persistent, human-auditable atom→vg14 ledger. Grows across runs. |
+| `reports/` | `<name>.report.json` + reviewable `<name>.missing.md` per run. Kept here (not under `Resources/Maps/`, which is map-schema-validated in CI). |
 | `tests/test_map_port.py` | Self-contained test suite (`python tests/test_map_port.py`). |
 
 ## Usage
@@ -27,6 +28,11 @@ python Tools/_vg/map_port/convert.py tgstation.dmm --phase analyze
 # 2. Emit: write Resources/Maps/_vg/<name>.yml. --allow-missing required if gaps remain.
 python Tools/_vg/map_port/convert.py tgstation.dmm --phase emit --allow-missing
 ```
+
+Only valid map `.yml` files may live under `Resources/Maps/`; reports and the
+reviewable missing-atom dumps go to `Tools/_vg/map_port/reports/` so the map
+schema CI validator (which globs `.*Resources/Maps/.*`) doesn't try to parse
+them as maps.
 
 The vg13 source root is found via `--vg13-root`, then `$VG13_SRC`, then a sibling
 `../vgstation13`. No machine paths are baked in.

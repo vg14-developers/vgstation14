@@ -185,6 +185,50 @@ def test_real_map_optional():
           "salvage has a door machine")
 
 
+def test_schema_validation_optional():
+    print("test_schema_validation_optional (skips if yamale/schema absent)")
+    try:
+        import yaml
+        import yamale
+        from yamale.validators import DefaultValidators, Validator
+    except ImportError:
+        print("  skip: yamale not installed")
+        return
+    schema_path = PKG.parents[2] / "RobustToolbox" / "Schemas" / "mapfile.yml"
+    if not schema_path.is_file():
+        print("  skip: mapfile.yml schema not found (submodule not checked out)")
+        return
+    for L in (yaml.SafeLoader, getattr(yaml, "CSafeLoader", yaml.SafeLoader)):
+        yaml.add_multi_constructor("!type:", lambda l, s, n: None, Loader=L)
+        yaml.add_multi_constructor("", lambda l, s, n: None, Loader=L)
+
+    class Component(Validator):
+        tag = "comp"
+
+        def _is_valid(self, value):
+            return isinstance(value, dict) and "type" in value
+
+    validators = DefaultValidators.copy()
+    validators[Component.tag] = Component
+    schema = yamale.make_schema(str(schema_path), validators=validators)
+
+    index = {"entities": ["Table"], "tiles": ["Space", "Plating"]}
+    pm = dmm.parse_dmm(SAMPLE)
+    led = Ledger(PKG / "tests" / ".nonexistent_ledger.tsv")
+    res = resolve_atoms(pm.unique_atoms(), led, HeuristicMatcher(index))
+    yaml_text, _ = emit.render_map(pm, res, z=1, name="sample")
+    tmp = PKG / "tests" / ".rendered_sample.yml"
+    tmp.write_text(yaml_text, encoding="utf-8")
+    try:
+        data = yamale.make_data(str(tmp))
+        yamale.validate(schema, data)
+        check(True, "rendered map passes the SS14 map schema")
+    except Exception as e:  # noqa: BLE001
+        check(False, f"rendered map FAILED schema: {type(e).__name__}: {e}")
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 def main():
     for fn in [
         test_parse_basic,
@@ -194,6 +238,7 @@ def main():
         test_resolution,
         test_render_map,
         test_real_map_optional,
+        test_schema_validation_optional,
     ]:
         fn()
     print()

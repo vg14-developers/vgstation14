@@ -14,9 +14,9 @@ and resolve every unique atom against the ledger + vg14 prototype index —
 **verify all atoms have a vg14 equivalent.** If any are missing, print the
 grouped missing list and ask the human via `AskUserQuestion` whether to
 **continue without the missing atoms** or **halt**. Only on continue (or when
-nothing is missing), run `--phase emit --allow-missing` to write
-`Resources/Maps/_vg/<name>.yml` plus a `<name>.missing.md` sidecar, then report
-totals and the output path.
+nothing is missing), run `--phase emit --allow-missing` to write the map
+`Resources/Maps/_vg/<name>.yml` plus a `Tools/_vg/map_port/reports/<name>.missing.md`
+sidecar, then report totals and the output path.
 
 Hard rules from your role definition: **the verification gate is mandatory** (a
 map with missing atoms is never emitted without an explicit human "continue"),

@@ -39,8 +39,10 @@ Run from the repo root.
 
    This parses the `.dmm`, builds/uses the cached vg14 prototype index, resolves
    every unique atom through the ledger + deterministic heuristics, and writes
-   `Resources/Maps/_vg/<name>.report.json` plus a printed summary:
-   `resolved`, `missing`, and `areas/skipped`. Read the report.
+   `Tools/_vg/map_port/reports/<name>.report.json` and a reviewable
+   `<name>.missing.md` dump, plus a printed summary: `resolved`, `missing`, and
+   `areas/skipped`. Read the report. (Reports live outside `Resources/Maps/`
+   because that tree is map-schema-validated in CI.)
 
 2. **(Optional) semantic escalation.** For maps where the missing list is small
    enough to be worth it, fan out sub-agents over the `missing` atoms (batched,
@@ -69,9 +71,9 @@ Run from the repo root.
    ```
 
    (`--allow-missing` is required only when the human approved continuing with
-   gaps.) This writes `Resources/Maps/_vg/<name>.yml`, a
-   `<name>.missing.md` sidecar listing every omitted atom, and grows
-   `mapping.tsv` with this run's resolved mappings.
+   gaps.) This writes the map `Resources/Maps/_vg/<name>.yml`, a
+   `Tools/_vg/map_port/reports/<name>.missing.md` sidecar listing every omitted
+   atom, and grows `mapping.tsv` with this run's resolved mappings.
 
 5. **Sanity-check** the output: it must be valid YAML with `meta` (format 7,
    category Grid), `tilemap`, `grids`, and `entities`. The package tests

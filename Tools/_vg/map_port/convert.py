@@ -150,6 +150,10 @@ def main() -> int:
     ap.add_argument("--repo-root", default=None, help="vg14 repo root (default: auto)")
     ap.add_argument("--z", type=int, default=None, help="z-level to convert")
     ap.add_argument("--out", default=None, help="output map path (emit phase)")
+    ap.add_argument("--reports-dir", default=None,
+                    help="where the .report.json / .missing.md go "
+                         "(default: Tools/_vg/map_port/reports/; never under "
+                         "Resources/Maps, which is map-schema-validated)")
     ap.add_argument("--refresh-index", action="store_true")
     args = ap.parse_args()
 
@@ -173,7 +177,11 @@ def main() -> int:
 
     out_dir = pathlib.Path(args.out).parent if args.out else (
         repo_root / "Resources" / "Maps" / "_vg")
-    report_path = out_dir / f"{map_stem}.report.json"
+    # Reports/sidecars must NOT live under Resources/Maps — the map schema CI
+    # validator globs `.*Resources/Maps/.*` and would try to parse them as maps.
+    reports_dir = (pathlib.Path(args.reports_dir) if args.reports_dir
+                   else pathlib.Path(__file__).resolve().parent / "reports")
+    report_path = reports_dir / f"{map_stem}.report.json"
 
     print(f"map: {map_path.name}  ({pmap.width}x{pmap.height}, "
           f"z-levels {pmap.z_levels}, converting z={z})")
@@ -182,7 +190,7 @@ def main() -> int:
           f"areas/skipped: {len(skipped)}")
 
     if args.phase == "analyze":
-        out_dir.mkdir(parents=True, exist_ok=True)
+        reports_dir.mkdir(parents=True, exist_ok=True)
         report = {
             "map": map_path.name,
             "z": z,
@@ -205,7 +213,7 @@ def main() -> int:
             "skipped": [{"path": r.vg13_path, "notes": r.notes} for r in skipped],
         }
         report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
-        missing_md = out_dir / f"{map_stem}.missing.md"
+        missing_md = reports_dir / f"{map_stem}.missing.md"
         write_missing_md(missing_md, map_path.name, z, missing, skipped)
         print(f"\nreport written: {report_path}")
         print(f"reviewable missing-atom dump: {missing_md}")
@@ -230,6 +238,7 @@ def main() -> int:
     out_path = (pathlib.Path(args.out) if args.out
                 else out_dir / f"{map_stem}.yml")
     out_dir.mkdir(parents=True, exist_ok=True)
+    reports_dir.mkdir(parents=True, exist_ok=True)
 
     header = (f"Converted from vg13 {map_path.name} by Tools/_vg/map_port.\n"
               f"{len(resolved)} atom types mapped; {len(missing)} omitted "
@@ -237,8 +246,9 @@ def main() -> int:
     yaml_text, stats = render_map(pmap, resolutions, z, map_stem, header)
     out_path.write_text(yaml_text, encoding="utf-8")
 
-    # missing sidecar
-    sidecar = out_path.with_suffix(".missing.md")
+    # missing sidecar (kept out of Resources/Maps so the schema validator
+    # doesn't try to parse it as a map)
+    sidecar = reports_dir / f"{map_stem}.missing.md"
     ml = [f"# Atoms omitted from {out_path.name}", ""]
     ml.append(f"Converted from vg13 `{map_path.name}` (z={z}).")
     ml.append(f"{len(missing)} atom types had no vg14 equivalent and were omitted:")

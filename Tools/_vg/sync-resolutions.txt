@@ -176,6 +176,7 @@ path Resources/Textures/Clothing/Head/Hoods/cult.rsi/icon.png                   
 path Resources/Textures/Clothing/Head/Hoods/rad.rsi/icon.png                                    # vg13 icon port (wave 1)
 path Resources/Textures/Clothing/Head/Misc/cake.rsi/icon.png                                    # vg13 icon port (wave 1)
 path Resources/Textures/Clothing/Head/Misc/hairflower.rsi/icon.png                              # vg13 icon port (wave 1)
+path Resources/Textures/Clothing/Head/Misc/hairflower.rsi/meta.json                             # vg13 icon port (wave 1) attribution
 path Resources/Textures/Clothing/Head/Soft/blacksoft.rsi/icon.png                               # vg13 icon port (wave 1)
 path Resources/Textures/Clothing/Head/Soft/blacksoft.rsi/icon_flipped.png                       # vg13 icon port (wave 1)
 path Resources/Textures/Clothing/Head/Soft/cargosoft.rsi/icon.png                               # vg13 icon port (wave 1)

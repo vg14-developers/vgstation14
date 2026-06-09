@@ -7,6 +7,7 @@ using Content.Shared.Damage.Components;
 using Content.Shared.Hands.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
+using Content.Shared.Inventory;
 using Content.Shared.Speech;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
@@ -145,6 +146,29 @@ public sealed class InsectoidSpeciesTest : GameTest
                 "AppearanceInsectoid doll should spawn for chargen preview.");
             Assert.That(SEntMan.HasComponent<HumanoidProfileComponent>(uid), Is.True,
                 "AppearanceInsectoid should be a humanoid (BaseSpeciesAppearance parent).");
+        });
+    }
+
+    [Test]
+    public async Task InsectoidInventoryTaggedWithSpeciesId()
+    {
+        // Worn clothing only resolves its Insectoid-fitted sprite when the wearer's
+        // InventoryComponent is tagged with the species id (the same hook upstream
+        // uses for Vox). Without this, equipped-<SLOT>-Insectoid RSI states and
+        // <slot>-Insectoid clothingVisuals keys are never consulted.
+        EntityUid uid = default;
+
+        await Server.WaitPost(() =>
+        {
+            uid = SSpawn(AppearanceProto);
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.TryGetComponent<InventoryComponent>(uid, out var inv), Is.True,
+                "AppearanceInsectoid should have an Inventory component (InventoryBase parent).");
+            Assert.That(inv!.SpeciesId, Is.EqualTo(SpeciesId),
+                "Insectoid inventory must be tagged speciesId: Insectoid so worn clothing resolves its fitted sprite.");
         });
     }
 

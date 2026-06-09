@@ -55,6 +55,11 @@
       - state: equipped-INNERCLOTHING
         color: "#b3b3b3"
       - state: trinkets-equipped-INNERCLOTHING
+      # Insectoid-fitted worn sprite (vg13 uniform.dmi:grey_s); already grey so no
+      # color tint. Resolved via inventory.SpeciesId == Insectoid.
+      jumpsuit-Insectoid:
+      - state: equipped-INNERCLOTHING-Insectoid
+      - state: trinkets-equipped-INNERCLOTHING
 
 # Black Jumpsuit
 - type: entity

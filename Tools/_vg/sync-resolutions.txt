@@ -588,3 +588,19 @@ path Resources/Textures/Objects/Fun/Plushies/carp.rsi/carpplush.png
 path Resources/Textures/Objects/Fun/Plushies/penguin.rsi/icon.png
 path Resources/Textures/Objects/Weapons/Melee/baseball_bat.rsi/icon.png
 path Resources/Textures/Objects/Weapons/Melee/fireaxe.rsi/icon.png
+
+# Insectoid-fitted worn clothing (#213) — the fork adds species-fitted worn
+# sprites for the Insectoid silhouette to three shared clothing RSIs, mirroring
+# how upstream ships equipped-<SLOT>-vox states inside the same RSIs. The added
+# PNG states are vg13 art (CC-BY-SA-3.0, attributed in each RSI's meta.json) and
+# must win on sync so an upstream redraw of the human/vox states never clobbers
+# the Insectoid grids. The companion meta.json files are intentionally NOT listed
+# (same policy as the vg13 icon-port waves): they take the default
+# snapshot+ours+flag treatment so a human reconciles any upstream meta change
+# against our Insectoid attribution lines. The grey-jumpsuit / black-shoe YAML
+# wiring (the <slot>-Insectoid clothingVisuals keys) must also win on conflict.
+path Resources/Textures/Clothing/Uniforms/Jumpsuit/color.rsi/equipped-INNERCLOTHING-Insectoid.png # /vg/ Insectoid uniform (#213)
+path Resources/Textures/Clothing/Shoes/color.rsi/equipped-FEET-Insectoid.png                      # /vg/ Insectoid shoes (#213)
+path Resources/Textures/Clothing/Head/Soft/greysoft.rsi/equipped-HELMET-Insectoid.png             # /vg/ Insectoid head (#213)
+path Resources/Prototypes/Entities/Clothing/Uniforms/color_jumpsuits.yml                          # /vg/ Insectoid uniform clothingVisuals key (#213)
+path Resources/Prototypes/Entities/Clothing/Shoes/color.yml                                        # /vg/ Insectoid shoes clothingVisuals key (#213)

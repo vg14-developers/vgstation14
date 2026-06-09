@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/c838ba21dae97db345e0113f99596decd1d66039 and modified by Flareguy for Space Station 14",
+  "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/c838ba21dae97db345e0113f99596decd1d66039 and modified by Flareguy for Space Station 14. equipped-FEET-Insectoid taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8f05182163946c4133aa829e5e4ea96c1abc3d37/icons/mob/species/insectoid/feet.dmi (state black)",
   "size": {
     "x": 32,
     "y": 32
@@ -16,6 +16,10 @@
     },
     {
       "name": "equipped-FEET-vox",
+      "directions": 4
+    },
+    {
+      "name": "equipped-FEET-Insectoid",
       "directions": 4
     },
     {

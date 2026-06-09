@@ -23,6 +23,11 @@
   categories: [ HideSpawnMenu ]
   name: insectoid appearance
   components:
+  # Tags the inventory with the Insectoid species id so worn clothing can resolve
+  # its species-fitted sprite (the equipped-<SLOT>-Insectoid RSI states and the
+  # <slot>-Insectoid clothingVisuals keys), mirroring how Vox sets speciesId: vox.
+  - type: Inventory
+    speciesId: Insectoid
   - type: InitialBody
     organs:
       Torso: OrganInsectoidTorso

@@ -8,9 +8,7 @@
 # the heavier finished items, and rounded to the nearest 50 to match
 # vg13's coarse cost tiers.
 #
-# Recipes whose vg13 counterparts have no SS14 entity (e.g. vg13's
-# `wallet`) are intentionally omitted rather than producing a
-# placeholder item. The leather briefcase produces BriefcaseLeatherBiogen,
+# The leather briefcase produces BriefcaseLeatherBiogen,
 # a _vg/ variant that parents the upstream BriefcaseBrown and overrides only
 # its flavour desc to match the vg13 biogen briefcase, which differs from a
 # plain briefcase by flavour text alone
@@ -124,3 +122,13 @@
   completetime: 3
   materials:
     Biomass: 400
+
+# Wallet: vg13 cost=100 (code/game/machinery/biogenerator.dm:107).
+- type: latheRecipe
+  id: BioGenWallet
+  result: Wallet
+  categories:
+  - Leather
+  completetime: 3
+  materials:
+    Biomass: 100

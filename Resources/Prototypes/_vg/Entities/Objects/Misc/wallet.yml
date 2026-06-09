@@ -1,0 +1,39 @@
+# vg: wallet — small leather storage produced by the biogenerator's leather
+# category. Ports /obj/item/weapon/storage/wallet
+# (code/game/objects/items/weapons/storage/wallets.dm:1).
+#
+# Parity notes:
+#  - name/desc copied verbatim from vg13 source (wallets.dm:2-3).
+#  - vg13 w_class = W_CLASS_SMALL (__DEFINES/setup.dm:148, the 2/5 tier) -> SS14
+#    Item size: Small.
+#  - vg13 holds only small/personal items (its can_only_hold list, wallets.dm:12-34,
+#    is entirely W_CLASS_SMALL-or-smaller types) -> Storage maxItemSize: Small caps
+#    contents to that size band. The exact 22-type can_only_hold whitelist and the
+#    front_id ID-face display (wallets.dm:36-67) are NOT ported here; see the PR's
+#    Scope candidates.
+- type: entity
+  parent: BaseStorageItem
+  id: Wallet
+  name: wallet
+  description: It can hold a few small and personal things.
+  components:
+  - type: Sprite
+    sprite: _vg/Objects/Misc/wallet.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: Storage
+    maxItemSize: Small
+    grid:
+    - 0,0,4,1
+  # vg13 flammable = TRUE (wallets.dm:9).
+  - type: Flammable
+    fireSpread: true
+    alwaysCombustible: true
+    canExtinguish: true
+    damage:
+      types:
+        Heat: 1
+  - type: FireVisuals
+    sprite: Effects/fire.rsi
+    normalState: fire

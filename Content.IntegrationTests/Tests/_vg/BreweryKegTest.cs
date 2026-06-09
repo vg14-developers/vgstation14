@@ -3,12 +3,15 @@ using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Shared._vg.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Construction.Components;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Sprite;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Physics;
+using Robust.Shared.Physics.Components;
 
 namespace Content.IntegrationTests.Tests._vg;
 
@@ -145,6 +148,64 @@ public sealed class BreweryKegTest : GameTest
                 "The keg suicide should apply toxin (Poison) damage.");
             Assert.That(damageable.GetTotalDamage((victim, damageComp)), Is.GreaterThan(damageBefore),
                 "The keg suicide should increase the victim's total damage.");
+        });
+    }
+
+    /// <summary>
+    /// The keg is wrenchable/anchorable, mirroring vg13 <c>brewerybeerkeg/wrenchable()</c>
+    /// (<c>reagent_dispenser.dm:514</c>, returns 1). Anchoring it flips the body to Static, which
+    /// is what makes the shipped <see cref="BreweryKegSuicideComponent"/> reachable: SS14's suicide
+    /// command only raises <see cref="SuicideByEnvironmentEvent"/> on entities found via a
+    /// <c>LookupFlags.Static</c> sweep, so a Dynamic (unanchored) keg is never offered. This proves
+    /// the keg spawns Dynamic (loot, as vg13), can be anchored, and once anchored its suicide fires.
+    /// </summary>
+    [Test]
+    public async Task AnchoredKegIsStaticAndSuicideReachable()
+    {
+        var pair = Pair;
+        var server = pair.Server;
+        var testMap = await pair.CreateTestMap();
+        var em = server.ResolveDependency<IEntityManager>();
+        var xformSys = em.System<SharedTransformSystem>();
+        var damageable = em.System<DamageableSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var keg = em.SpawnEntity("BreweryBeerKeg", testMap.GridCoords);
+
+            // vg13 brewerybeerkeg/wrenchable() returns 1: the keg must carry Anchorable so a wrench
+            // can bolt it down. reagent_dispenser.dm:514.
+            Assert.That(em.HasComponent<AnchorableComponent>(keg), Is.True,
+                "Brewery keg should be anchorable (vg13 wrenchable() returns 1).");
+
+            // vg13 keg spawns as cargo/mining loot, anchored = 0: it starts as a Dynamic body that
+            // can be shoved around. The suicide lookup (LookupFlags.Static) cannot see it yet.
+            Assert.That(em.TryGetComponent<PhysicsComponent>(keg, out var body), Is.True);
+            Assert.That(em.GetComponent<TransformComponent>(keg).Anchored, Is.False,
+                "Keg should spawn unanchored (vg13 anchored = 0).");
+            Assert.That(body!.BodyType, Is.EqualTo(BodyType.Dynamic),
+                "An unanchored keg should be a Dynamic body, invisible to the static suicide sweep.");
+
+            // Wrench it down. Anchoring flips the body to Static (SharedTransformSystem.AnchorEntity),
+            // which is exactly the lookup category the suicide command searches.
+            Assert.That(xformSys.AnchorEntity(keg), Is.True, "Anchoring the keg should succeed.");
+            Assert.That(em.GetComponent<TransformComponent>(keg).Anchored, Is.True,
+                "The keg should report as anchored after being wrenched down.");
+            Assert.That(em.GetComponent<PhysicsComponent>(keg).BodyType, Is.EqualTo(BodyType.Static),
+                "An anchored keg must be a Static body so the suicide command's static lookup reaches it.");
+
+            // With the keg now reachable, the shipped suicide_act actually fires.
+            var victim = em.SpawnEntity("MobHuman", testMap.GridCoords);
+            Assert.That(em.TryGetComponent<DamageableComponent>(victim, out var damageComp), Is.True);
+            var damageBefore = damageable.GetTotalDamage((victim, damageComp));
+
+            var ev = new SuicideByEnvironmentEvent(victim);
+            em.EventBus.RaiseLocalEvent(keg, ev);
+
+            Assert.That(ev.Handled, Is.True,
+                "The anchored keg should handle the environmental suicide raised by the suicide command.");
+            Assert.That(damageable.GetTotalDamage((victim, damageComp)), Is.GreaterThan(damageBefore),
+                "The reachable keg suicide should damage the victim.");
         });
     }
 

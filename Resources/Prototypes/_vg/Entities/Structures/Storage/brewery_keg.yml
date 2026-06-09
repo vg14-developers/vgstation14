@@ -45,7 +45,13 @@
       maxVol: 2000
   - type: ExaminableSolution
     solution: tank
-  # vg13 brewerybeerkeg/suicide_act: drink the keg, die of toxin loss. reagent_dispenser.dm:509
+  # vg13 brewerybeerkeg/suicide_act: drink the keg, die of toxin loss. reagent_dispenser.dm:509.
+  # This only fires once the keg is anchored: SS14's suicide command raises SuicideByEnvironmentEvent
+  # via a LookupFlags.Static sweep, so a Dynamic (unanchored) keg is never offered. Anchorable comes
+  # in via the StorageTank -> BaseStructureDynamic parent (base_structure.yml), matching vg13
+  # brewerybeerkeg/wrenchable() returning 1 (reagent_dispenser.dm:514) - wrenching the keg down flips
+  # the body to Static and makes this suicide reachable. (No explicit Anchorable here: it would just
+  # re-declare the inherited default. See BreweryKegTest.AnchoredKegIsStaticAndSuicideReachable.)
   - type: BreweryKegSuicide
     solution: tank
   - type: BreweryKeg

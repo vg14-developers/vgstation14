@@ -1,10 +1,11 @@
 # vg13 parity: code/modules/reagents/Chemistry-Recipes.dm (medicine block)
 # Reactions for /vg/ medicine reagents added in _vg/Reagents/medicine.yml.
 # The /vg/ "primary" Nanobots reaction (Nanites + Uranium + Gold + Nutriment +
-# Silicon) and the Piccolyn / Priaxate / Peptobismol / Trinitrine reactions are
-# intentionally omitted; their respective inputs (Nanites, Tungsten, Gravy,
-# DiscountDansSpecialSauce, Glycerol) are not yet ported to vgstation14. The
-# nanobot-chain recipes (CombatNanobots, MedicalNanobots, Nanofloxacin,
+# Silicon) and the Piccolyn reaction are intentionally omitted; their inputs
+# (Nanites, Tungsten) are not yet ported to vgstation14. The Priaxate,
+# Peptobismol, and Trinitrine reactions ARE included now that their reactants
+# (Gravy, DiscountDansSpecialSauce, Glycerol) exist as prototypes.
+# The nanobot-chain recipes (CombatNanobots, MedicalNanobots, Nanofloxacin,
 # Nanobots2) ARE included because every reactant they cite exists as a
 # prototype — the chain is dormant until Nanobots can be obtained (admin
 # spawn, loot, or a future Nanites port), at which point it lights up.
@@ -218,6 +219,27 @@
   products:
     Paroxetine: 3
 
+# vg13 anti_toxin == Dylovene; discount == DiscountDansSpecialSauce.
+- type: reaction
+  id: Peptobismol
+  reactants:
+    Dylovene:
+      amount: 1
+    DiscountDansSpecialSauce:
+      amount: 1
+  products:
+    Peptobismol: 2
+
+- type: reaction
+  id: Priaxate
+  reactants:
+    Gravy:
+      amount: 1
+    Tricordrazine:
+      amount: 1
+  products:
+    Priaxate: 2
+
 - type: reaction
   id: Rezadone
   reactants:
@@ -297,3 +319,20 @@
       amount: 1
   products:
     Tramadol: 3
+
+# vg13 SACIDS == list(sacid, formic_acid); the canonical first reagent is sacid
+# (SulfuricAcid). Nitrogen is a vg13 required_catalyst (present, not consumed).
+- type: reaction
+  id: Trinitrine
+  reactants:
+    Glycerol:
+      amount: 1
+    SulfuricAcid:
+      amount: 1
+    Water:
+      amount: 3
+    Nitrogen:
+      amount: 5
+      catalyst: true
+  products:
+    Trinitrine: 5

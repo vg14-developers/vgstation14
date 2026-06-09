@@ -1,0 +1,32 @@
+# vg13 parity: cargo reachability for the sulphuric acid dispenser.
+# vg13 ships this as a "Supplies"-group cargo supply pack:
+#   /datum/supply_packs/sacidtank (code/datums/supply_packs/supplies.dm:351-359)
+#     contains = list(/obj/structure/reagent_dispensers/sacid)  (supplies.dm:353)
+#     cost = 15                                                  (supplies.dm:354)
+#     group = "Supplies"                                         (supplies.dm:357)
+#     one_access = list(access_engine_minor, access_science)     (supplies.dm:358)
+#
+# The dispenser is shipped directly as the cargoProduct (no crate wrapper), matching
+# how vg14 already sells reagent-dispenser tanks (MaterialFuelTank / MaterialWaterTank,
+# Catalog/Cargo/cargo_materials.yml:146-164) and how vg13's pack `contains` only the
+# dispenser itself.
+#
+# Cost: vg13's flat 15 cargo points do not map 1:1 to vg14's economy (vg14's welding-fuel
+# tank is 1500, water tank 1000). The 2000 below is a vg14-balance value reflecting the
+# hazardous acid + vg13's restricted engineering/science access gate; it is NOT a ported
+# constant. vg13 cost = 15 (supplies.dm:354).
+#
+# Category: vg13's pack is gated to access_engine_minor + access_science (supplies.dm:358);
+# vg14 has no equivalent per-product access gate, so engineering is the closest single
+# category (its sibling silicate window-repair tank, supplies.dm:343, is likewise an
+# engineering supply). vg14 group "Supplies" maps to no single vg14 category.
+
+- type: cargoProduct
+  id: SacidTank
+  icon:
+    sprite: _vg/Structures/Storage/sacidtank.rsi
+    state: sacidtank
+  product: SulfuricAcidDispenser
+  cost: 2000
+  category: cargoproduct-category-name-engineering
+  group: market

@@ -1,0 +1,20 @@
+# vg13 /datum/species/mushroom (code/modules/mob/living/carbon/species.dm:1158).
+# A fungal humanoid grown from botany mushroom mutations: pale fungal flesh,
+# brute-fragile but burn- and toxin-resistant, gender-neutral.
+- type: species
+  id: Mushroom
+  name: species-name-mushroom
+  roundStart: true
+  prototype: MobMushroom
+  # vg13 flesh_color is "#D3D3D3" (light grey fungal flesh, species.dm:1183).
+  defaultSkinTone: "#D3D3D3"
+  dollPrototype: AppearanceMushroom
+  skinColoration: Hues
+  # vg13 mushroom names are a genus + species-epithet pair built from two fungal
+  # pools in `/datum/species/mushroom/makeName` (species.dm:1221). The species is
+  # gender NEUTER (species.dm:1170): the single first-name (genus) pool is shared
+  # by both first-name slots, and the surname pool feeds the last-name slot.
+  naming: FirstLast
+  maleFirstNames: NamesMushroomFirst
+  femaleFirstNames: NamesMushroomFirst
+  lastNames: NamesMushroomLast

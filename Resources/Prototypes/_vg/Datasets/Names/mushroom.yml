@@ -1,0 +1,19 @@
+# vg13 mushroom people build a name from two fungal pools in
+# `/datum/species/mushroom/makeName` (code/modules/mob/living/carbon/species.dm:1221):
+#   capitalize(pick(mush_first)) + " " + capitalize(pick(mush_last))
+# mush_first / mush_last are file2list("config/names/mushman_first.txt" /
+# "mushman_last.txt") at sha 8f05182 — a genus first name plus a species-epithet
+# surname. The species is gender NEUTER (species.dm:1170), so the single
+# first-name pool is shared by both first-name slots and the surname pool feeds
+# the last-name slot (naming: FirstLast on the species prototype).
+- type: localizedDataset
+  id: NamesMushroomFirst
+  values:
+    prefix: names-mushroom-first-dataset-
+    count: 54
+
+- type: localizedDataset
+  id: NamesMushroomLast
+  values:
+    prefix: names-mushroom-last-dataset-
+    count: 97

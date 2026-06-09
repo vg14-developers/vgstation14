@@ -28,6 +28,7 @@ public sealed class PlayableSpeciesRosterTest : GameTest
         "Insectoid",
         "Grey",
         "Plasmaman",
+        "Mushroom",
     };
 
     [Test]

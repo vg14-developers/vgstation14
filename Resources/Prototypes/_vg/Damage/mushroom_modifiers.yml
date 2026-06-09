@@ -1,0 +1,18 @@
+# Mirrors vg13 /datum/species/mushroom resistances
+# (code/modules/mob/living/carbon/species.dm:1173-1175):
+#   brute_mod = 1.8  -> brute weakness (Blunt/Slash/Piercing take +80%)
+#   burn_mod  = 0.6  -> burn RESISTANCE (Heat takes -40%)
+#   tox_mod   = 0.8  -> toxin resistance (Poison takes -20%)
+#
+# The mushroom person's own species_intro confirms the direction: "You have a
+# resistance to burn and toxin, but you are vulnerable to brute attacks"
+# (species.dm:1214). These are the source-true coefficients; the burn value is a
+# resistance, not a weakness.
+- type: damageModifierSet
+  id: Mushroom
+  coefficients:
+    Blunt: 1.8
+    Slash: 1.8
+    Piercing: 1.8
+    Heat: 0.6
+    Poison: 0.8

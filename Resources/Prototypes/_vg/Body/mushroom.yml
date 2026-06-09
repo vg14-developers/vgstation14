@@ -1,0 +1,182 @@
+# vg13 mushroom people are bald fungal humanoids: anatomy_flags = NO_BALD keeps
+# the cap but they have no hair styling (code/modules/mob/living/carbon/species.dm:1167),
+# so the markings group zeroes out hair and facial hair like the Grey species.
+- type: markingsGroup
+  parent: Undergarments
+  id: Mushroom
+  onlyGroupWhitelisted: true
+  limits:
+    enum.HumanoidVisualLayers.Hair:
+      limit: 0
+      required: false
+    enum.HumanoidVisualLayers.FacialHair:
+      limit: 0
+      required: false
+
+- type: entity
+  parent: BaseSpeciesAppearance
+  id: AppearanceMushroom
+  categories: [ HideSpawnMenu ]
+  name: mushroom appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganMushroomTorso
+      Head: OrganMushroomHead
+      ArmLeft: OrganMushroomArmLeft
+      ArmRight: OrganMushroomArmRight
+      HandRight: OrganMushroomHandRight
+      HandLeft: OrganMushroomHandLeft
+      LegLeft: OrganMushroomLegLeft
+      LegRight: OrganMushroomLegRight
+      FootLeft: OrganMushroomFootLeft
+      FootRight: OrganMushroomFootRight
+      Brain: OrganMushroomBrain
+      Eyes: OrganMushroomEyes
+      Tongue: OrganMushroomTongue
+      Appendix: OrganMushroomAppendix
+      Ears: OrganMushroomEars
+      Lungs: OrganMushroomLungs
+      Heart: OrganMushroomHeart
+      Stomach: OrganMushroomStomach
+      Liver: OrganMushroomLiver
+      Kidneys: OrganMushroomKidneys
+  - type: HumanoidProfile
+    species: Mushroom
+
+- type: entity
+  parent:
+  - AppearanceMushroom
+  - BaseSpeciesMobOrganic
+  id: MobMushroom
+  name: Urist McSpore
+  components:
+  # vg13 resistances: brute_mod 1.8 (frail), burn_mod 0.6 (burn-resistant),
+  # tox_mod 0.8 (toxin-resistant) — see _vg/Damage/mushroom_modifiers.yml
+  # (code/modules/mob/living/carbon/species.dm:1173-1175).
+  - type: Damageable
+    damageModifierSet: Mushroom
+  # vg13 mushroom people bleed pale fungal sap (blood_color MUSHROOM_BLOOD
+  # #D3D3D3, species.dm:1182); MushroomBlood is a dedicated reagent so the tint
+  # cannot leak onto other mobs.
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: MushroomBlood
+        Quantity: 600
+
+- type: entity
+  parent: OrganBase
+  id: OrganMushroom
+  abstract: true
+  suffix: Mushroom
+
+- type: entity
+  parent: OrganMushroom
+  id: OrganMushroomInternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Human/organs.rsi
+
+- type: entity
+  id: OrganMushroomVisual
+  abstract: true
+  components:
+  - type: VisualOrgan
+    data:
+      sprite: _vg/Mobs/Species/Mushroom/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Mushroom
+
+- type: entity
+  parent: [ OrganMushroom, OrganMushroomVisual ]
+  id: OrganMushroomExternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _vg/Mobs/Species/Mushroom/parts.rsi
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganMushroomExternal ]
+  id: OrganMushroomTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganMushroomExternal ]
+  id: OrganMushroomHead
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganMushroomExternal ]
+  id: OrganMushroomArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganMushroomExternal ]
+  id: OrganMushroomArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganMushroomExternal ]
+  id: OrganMushroomHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganMushroomExternal ]
+  id: OrganMushroomHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganMushroomExternal ]
+  id: OrganMushroomLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganMushroomExternal ]
+  id: OrganMushroomLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganMushroomExternal ]
+  id: OrganMushroomFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganMushroomExternal ]
+  id: OrganMushroomFootRight
+
+- type: entity
+  parent: [ OrganBaseBrain, OrganSpriteHumanInternal, OrganMushroomInternal ]
+  id: OrganMushroomBrain
+
+# vg13's r_mushman.dmi has no dedicated eye sprite, so the mushroom eyes use the
+# shared base eye visual (Mobs/Customization/eyes.rsi) rather than a species RSI
+# state, unlike the Grey/Insectoid eyes.
+- type: entity
+  parent: [ OrganBaseEyes, OrganMushroomInternal ]
+  id: OrganMushroomEyes
+
+- type: entity
+  parent: [ OrganBaseTongue, OrganMushroomInternal ]
+  id: OrganMushroomTongue
+
+- type: entity
+  parent: [ OrganBaseAppendix, OrganSpriteHumanInternal, OrganMushroomInternal ]
+  id: OrganMushroomAppendix
+
+- type: entity
+  parent: [ OrganBaseEars, OrganSpriteHumanInternal, OrganMushroomInternal ]
+  id: OrganMushroomEars
+
+- type: entity
+  parent: [ OrganBaseLungs, OrganMushroomInternal, OrganAnimalMetabolizer ]
+  id: OrganMushroomLungs
+
+- type: entity
+  parent: [ OrganBaseHeart, OrganMushroomInternal, OrganAnimalMetabolizer ]
+  id: OrganMushroomHeart
+
+- type: entity
+  parent: [ OrganBaseStomach, OrganMushroomInternal, OrganAnimalMetabolizer ]
+  id: OrganMushroomStomach
+
+- type: entity
+  parent: [ OrganBaseLiver, OrganSpriteHumanInternal, OrganMushroomInternal, OrganAnimalMetabolizer ]
+  id: OrganMushroomLiver
+
+- type: entity
+  parent: [ OrganBaseKidneys, OrganSpriteHumanInternal, OrganMushroomInternal, OrganAnimalMetabolizer ]
+  id: OrganMushroomKidneys

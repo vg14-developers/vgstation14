@@ -43,3 +43,18 @@
   color: "#CFAAAA"
   recognizable: true
   physicalDesc: reagent-physical-desc-metallic
+
+# vg13 mushroom people bleed a pale light-grey sap (blood_color MUSHROOM_BLOOD =
+# #D3D3D3, code/modules/mob/living/carbon/species.dm:1182; the define's literal
+# value is annotated #D3D3D3 in reagents_bio.dm:117). A dedicated reagent keeps
+# the tint off other mobs, mirroring GreyBlood/InsectoidBlood above.
+- type: reagent
+  parent: Blood
+  id: MushroomBlood
+  name: reagent-name-mushroom-blood
+  group: Biological
+  desc: reagent-desc-mushroom-blood
+  flavor: horrible
+  color: "#D3D3D3"
+  recognizable: true
+  physicalDesc: reagent-physical-desc-slimy

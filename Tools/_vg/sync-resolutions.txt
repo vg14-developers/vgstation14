@@ -498,6 +498,22 @@ path Resources/Prototypes/Entities/Stations/nanotrasen.yml                      
 path Resources/Prototypes/Entities/Mobs/Player/silicon.yml                            # Asimov AI-core default lawset
 path Resources/Prototypes/Entities/Mobs/Cyborgs/base_borg_chassis.yml                 # Asimov borg-chassis default lawset
 
+# /vg/ Plasmaman species (#225) — plasmamen breathe plasma and are plasma-immune
+# (vg13 /datum/species/plasmaman breath_type = GAS_PLASMA, PLASMA_IMMUNE). The
+# fork gates the Plasma reagent's poison/Inaprovaline metabolism and the Oxygen
+# reagent's oxygenate/poison paths on a Plasmaman MetabolizerTypeCondition (the
+# same mechanism upstream already uses for Vox). Upstream's plain reagent
+# metabolisms would drop the plasmaman branches on conflict; always keep ours.
+path Resources/Prototypes/Reagents/gases.yml                                  # /vg/ Plasmaman plasma-breathing metabolism
+# /vg/ Plasmaman survival loadouts (#225) — the fork adds a PlasmaBreather effect
+# group, the BoxSurvivalPlasmaman loadout (EmergencyPlasma), and a plasma tank
+# loadout (LoadoutSpeciesPlasmamanPlasma) so a plasmaman gets plasma internals at
+# roundstart (vg13 final_equip/survival_gear, plasmaman.dm:40,50-52), and wires
+# them into the Survival + EVA-tank loadout groups. Upstream's survival loadouts
+# omit the plasmaman branch; always keep our additive entries on conflict.
+path Resources/Prototypes/Loadouts/Miscellaneous/survival.yml                 # /vg/ Plasmaman survival loadouts
+path Resources/Prototypes/Loadouts/LoadoutGroups/loadout_groups.yml           # /vg/ Plasmaman survival loadout-group entries
+
 # /vg/ round-end jingle pool — the fork prunes the tg "disappointed" and
 # "notevenpaidforthis" round-end lines (not in any /vg/ jingle list,
 # code/modules/credits/credits.dm:39-57) and keeps only apc_destroyed, which

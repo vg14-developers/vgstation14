@@ -1,0 +1,19 @@
+# vg13 /datum/species/plasmaman (code/modules/mob/living/carbon/human/species/plasmaman.dm:1).
+# A skeletal being of solid plasma: ignites in oxygen unless sealed in a
+# containment suit + helmet, breathes plasma, and is bald
+# (/mob/living/carbon/human/plasmaman/New sets h_style = "Bald",
+# code/modules/mob/living/carbon/human/human.dm:67).
+- type: species
+  id: Plasmaman
+  name: species-name-plasmaman
+  roundStart: true
+  prototype: MobPlasmaman
+  dollPrototype: AppearancePlasmaman
+  # Plasmamen are solid plasma — flesh_color "#898476" (plasmaman.dm:11). They do
+  # not tan; skin colour is a fixed hue rather than a tone slider.
+  skinColoration: Hues
+  defaultSkinTone: "#898476"
+  # vg13 plasmamen have no custom makeName, so they fall through to the base
+  # /datum/species/makeName (code/modules/mob/living/carbon/species.dm:300):
+  # a standard gendered first name plus a surname. Use the default human name
+  # pools and FirstLast naming (both are SpeciesPrototype defaults).

@@ -27,6 +27,7 @@ public sealed class PlayableSpeciesRosterTest : GameTest
         "Diona",
         "Insectoid",
         "Grey",
+        "Plasmaman",
     };
 
     [Test]

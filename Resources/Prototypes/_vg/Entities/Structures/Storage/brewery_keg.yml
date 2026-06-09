@@ -45,6 +45,9 @@
       maxVol: 2000
   - type: ExaminableSolution
     solution: tank
+  # vg13 brewerybeerkeg/suicide_act: drink the keg, die of toxin loss. reagent_dispenser.dm:509
+  - type: BreweryKegSuicide
+    solution: tank
   - type: BreweryKeg
     solution: tank
     baseChem: Beer
@@ -119,6 +122,10 @@
           # HONEY, MAPLESYRUP dropped - no vg14 reagent; see scope candidates
       - weight: 120 # "HONK". reagent_dispenser.dm:408
         forceGoodChance: true
+        # vg13: prob(50) sets first name "[pick(clown_names)]'s", else the second name.
+        # reagent_dispenser.dm:410-414. clown_names = config/names/clown.txt -> NamesClown dataset.
+        firstNameFromDataset: NamesClown
+        firstNameFromDatasetChance: 0.5
         secondNameOverrides:
           - "Clown"
           - "Honking"

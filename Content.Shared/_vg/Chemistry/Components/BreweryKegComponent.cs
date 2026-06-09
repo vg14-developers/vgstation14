@@ -1,6 +1,8 @@
 using Robust.Shared.GameObjects;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 using Content.Shared.Chemistry.Reagent;
+using Content.Shared.Dataset;
 
 namespace Content.Shared._vg.Chemistry.Components;
 
@@ -134,6 +136,24 @@ public sealed partial class KegVariant
     /// <summary>If set, forces the second name to one of these (uniform pick).</summary>
     [DataField]
     public List<string> SecondNameOverrides = new();
+
+    /// <summary>
+    /// If set, the first name may be drawn from this clown-name dataset (with a trailing "'s")
+    /// instead of using <see cref="SecondNameOverrides"/>. Mirrors vg13's HONK bucket
+    /// <c>if(prob(50)) selectedfirstname = "[pick(clown_names)]'s" else selectedsecondname = ...</c>
+    /// (<c>reagent_dispenser.dm:410-414</c>); <c>clown_names</c> is the
+    /// <c>config/names/clown.txt</c> pool, ported as the <c>NamesClown</c> dataset.
+    /// </summary>
+    [DataField]
+    public ProtoId<LocalizedDatasetPrototype>? FirstNameFromDataset;
+
+    /// <summary>
+    /// Probability (0-1) the <see cref="FirstNameFromDataset"/> clown name is used; otherwise the
+    /// variant falls back to <see cref="SecondNameOverrides"/>. vg13 HONK bucket <c>prob(50)</c>
+    /// (<c>reagent_dispenser.dm:410</c>).
+    /// </summary>
+    [DataField]
+    public float FirstNameFromDatasetChance = 0.5f;
 
     /// <summary>Reagents appended to the special pool for this variant.</summary>
     [DataField]

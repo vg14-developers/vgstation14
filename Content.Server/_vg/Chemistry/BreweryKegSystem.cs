@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Shared._vg.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Dataset;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
 using Content.Shared.Random.Helpers;
@@ -55,8 +56,18 @@ public sealed partial class BreweryKegSystem : EntitySystem
             if (variant.FirstNameOverrides.Count > 0)
                 firstName = _random.Pick(variant.FirstNameOverrides);
 
-            if (variant.SecondNameOverrides.Count > 0)
+            // vg13 HONK bucket: prob(50) draws the first name from the clown-name pool (+ "'s"),
+            // otherwise it forces one of the second-name overrides. reagent_dispenser.dm:410-414
+            if (variant.FirstNameFromDataset != null
+                && _random.Prob(variant.FirstNameFromDatasetChance)
+                && _proto.TryIndex(variant.FirstNameFromDataset.Value, out var clownNames))
+            {
+                firstName = $"{_random.Pick(clownNames)}'s";
+            }
+            else if (variant.SecondNameOverrides.Count > 0)
+            {
                 secondName = _random.Pick(variant.SecondNameOverrides);
+            }
 
             if (variant.ForceGoodChance)
                 goodChance = 100; // vg13 HONK bucket: goodchance = 100. reagent_dispenser.dm:412

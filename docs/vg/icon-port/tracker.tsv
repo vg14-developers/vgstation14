@@ -639,29 +639,29 @@ icons/obj/clothing/suits.dmi	in_progress	457	86	10	360	8f05182163946c4133aa829e5
 icons/obj/clothing/uniforms.dmi	unreviewed	304					
 icons/obj/coatrack.dmi	reviewed	52	0	0	52	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 52 skip
 icons/obj/coins.dmi	reviewed	16	0	5	11		5 already vg13 (no-op); 11 no vg14 home incl. rejected chocolate coin; sha 8f05182
-icons/obj/computer.dmi	unreviewed	243					
+icons/obj/computer.dmi	reviewed	243	0	0	241	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 30 mismatch(overlay/ratio) skipped
 icons/obj/condiment_overlays.dmi	reviewed	26	0	0	26	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 26 skip
 icons/obj/cooking_machines.dmi	reviewed	20	0	0	20	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 20 skip
 icons/obj/crayons.dmi	reviewed	17	3	7	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 3 ported, 7 no-op, 7 skip
 icons/obj/cryobag.dmi	reviewed	5	0	0	5	8f05182163946c4133aa829e5e4ea96c1abc3d37	stasis bag absent in vg14 (distinct from the regular body bag)
 icons/obj/cryogenics.dmi	reviewed	23	0	0	23	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 0 no-op, 23 skip
 icons/obj/cryogenics3.dmi	in_progress	14	0	2	12	8f05182163946c4133aa829e5e4ea96c1abc3d37	obj wave1: 0 ported, 2 no-op, 11 skip, 1 deferred(anim/multidir #228)
-icons/obj/cuffs.dmi	unreviewed	68					
-icons/obj/cuffs_monkey.dmi	unreviewed	72					
-icons/obj/cult.dmi	unreviewed	91					
-icons/obj/cult_64x64.dmi	unreviewed	79					
-icons/obj/cult_96x96.dmi	unreviewed	13					
-icons/obj/cult_radial.dmi	unreviewed	10					
-icons/obj/cult_radial2.dmi	unreviewed	15					
-icons/obj/cult_radial3.dmi	unreviewed	28					
+icons/obj/cuffs.dmi	reviewed	68	0	0	68	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/cuffs_monkey.dmi	reviewed	72	0	0	72	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/cult.dmi	reviewed	91	0	0	91	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/cult_64x64.dmi	reviewed	79	0	0	79	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/cult_96x96.dmi	reviewed	13	0	0	13	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/cult_radial.dmi	reviewed	10	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/cult_radial2.dmi	reviewed	15	0	0	15	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/cult_radial3.dmi	reviewed	28	0	0	28	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
 icons/obj/curtain.dmi	reviewed	4	0	0	4	8f05182163946c4133aa829e5e4ea96c1abc3d37	closed/open_1 are vg13 runtime color-tint BASE sprites; vg14 hospital.rsi is baked-color translucent SS14 redesign -> judgment skip (not a faithful pixel port); open_2/open_3 no counterpart
-icons/obj/datadisks.dmi	unreviewed	19					
-icons/obj/decal_warning_stripes.dmi	unreviewed	21					
-icons/obj/decals.dmi	unreviewed	85					
-icons/obj/detector.dmi	unreviewed	3					
-icons/obj/device.dmi	unreviewed	188					
+icons/obj/datadisks.dmi	reviewed	19	0	1	18	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/decal_warning_stripes.dmi	reviewed	21	0	0	21	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/decals.dmi	reviewed	85	0	9	76	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/detector.dmi	reviewed	3	0	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/device.dmi	reviewed	188	7	1	180	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 16 mismatch(overlay/ratio) skipped
 icons/obj/dice.dmi	reviewed	89	0	0	89	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave2: vg13 dice faces are number/pip OVERLAYS over a base body; vg14 bakes them -> all skipped (decomposition mismatch)
-icons/obj/dimma.dmi	unreviewed	1					
+icons/obj/dimma.dmi	reviewed	1	0	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
 icons/obj/doors/1x2blast_hor.dmi	unreviewed	5					
 icons/obj/doors/1x2blast_vert.dmi	unreviewed	5					
 icons/obj/doors/1x4blast_hor.dmi	unreviewed	5					
@@ -726,187 +726,187 @@ icons/obj/doors/shuttle.dmi	unreviewed	5
 icons/obj/doors/tabledoor.dmi	unreviewed	14					
 icons/obj/doors/vault.dmi	unreviewed	25					
 icons/obj/doors/windoor.dmi	unreviewed	41					
-icons/obj/drinks.dmi	unreviewed	343					
+icons/obj/drinks.dmi	reviewed	343	88	52	203	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 15 mismatch(overlay/ratio) skipped
 icons/obj/dropper.dmi	reviewed	18	0	0	18	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave2: orphan DMI (live dropper uses chemical.dmi); no atom binds these states
-icons/obj/engine.dmi	unreviewed	11					
+icons/obj/engine.dmi	reviewed	11	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 1 mismatch(overlay/ratio) skipped
 icons/obj/eyes.dmi	reviewed	4	0	0	4	8f05182163946c4133aa829e5e4ea96c1abc3d37	dead legacy eye states, unreferenced in vg14
-icons/obj/fakegun.dmi	unreviewed	1					
-icons/obj/fireplace.dmi	unreviewed	8					
-icons/obj/fish.dmi	unreviewed	9					
-icons/obj/fish_items.dmi	unreviewed	61					
-icons/obj/fissionreactor/controller.dmi	unreviewed	8					
-icons/obj/fissionreactor/controlrod.dmi	unreviewed	23					
-icons/obj/fissionreactor/corium.dmi	unreviewed	3					
-icons/obj/fissionreactor/fuelmaker.dmi	unreviewed	6					
-icons/obj/fissionreactor/fuelrod.dmi	unreviewed	26					
-icons/obj/fissionreactor/items.dmi	unreviewed	10					
-icons/obj/fissionreactor/reactorcase.dmi	unreviewed	18					
-icons/obj/fitness.dmi	unreviewed	15					
-icons/obj/flamethrower.dmi	unreviewed	6					
-icons/obj/flora/ausflora.dmi	unreviewed	66					
-icons/obj/flora/barren_tree.dmi	unreviewed	1					
-icons/obj/flora/big_pots.dmi	unreviewed	5					
-icons/obj/flora/bigtrees.dmi	unreviewed	6					
-icons/obj/flora/deadtrees.dmi	unreviewed	6					
-icons/obj/flora/hellflora.dmi	unreviewed	27					
-icons/obj/flora/lavarocks.dmi	unreviewed	7					
-icons/obj/flora/lavatrees.dmi	unreviewed	7					
-icons/obj/flora/pinetrees.dmi	unreviewed	9					
-icons/obj/flora/rocks.dmi	unreviewed	84					
-icons/obj/flora/snowflora.dmi	unreviewed	34					
-icons/obj/flora/tall_trees.dmi	unreviewed	10					
-icons/obj/flora/tall_trees_dead.dmi	unreviewed	5					
-icons/obj/flora/trees.dmi	unreviewed	1					
-icons/obj/flora/universal_spawner.dmi	unreviewed	4					
-icons/obj/food.dmi	unreviewed	565					
-icons/obj/food2.dmi	unreviewed	8					
-icons/obj/food_condiment.dmi	unreviewed	67					
+icons/obj/fakegun.dmi	reviewed	1	0	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/fireplace.dmi	reviewed	8	1	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 2 mismatch(overlay/ratio) skipped
+icons/obj/fish.dmi	reviewed	9	0	0	9	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/fish_items.dmi	reviewed	61	0	0	60	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/fissionreactor/controller.dmi	reviewed	8	0	0	8	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/fissionreactor/controlrod.dmi	reviewed	23	0	0	23	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/fissionreactor/corium.dmi	reviewed	3	0	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/fissionreactor/fuelmaker.dmi	reviewed	6	0	0	6	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/fissionreactor/fuelrod.dmi	reviewed	26	0	0	26	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/fissionreactor/items.dmi	reviewed	10	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/fissionreactor/reactorcase.dmi	reviewed	18	0	0	18	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/fitness.dmi	reviewed	15	0	0	15	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/flamethrower.dmi	reviewed	6	0	0	6	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/flora/ausflora.dmi	reviewed	66	0	0	65	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/flora/barren_tree.dmi	reviewed	1	0	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/flora/big_pots.dmi	reviewed	5	0	0	5	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/flora/bigtrees.dmi	reviewed	6	0	0	6	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/flora/deadtrees.dmi	reviewed	6	0	0	6	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/flora/hellflora.dmi	reviewed	27	0	0	27	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/flora/lavarocks.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/flora/lavatrees.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/flora/pinetrees.dmi	reviewed	9	0	0	9	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/flora/rocks.dmi	reviewed	84	0	0	48	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/flora/snowflora.dmi	reviewed	34	0	0	33	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/flora/tall_trees.dmi	reviewed	10	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/flora/tall_trees_dead.dmi	reviewed	5	0	0	5	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/flora/trees.dmi	reviewed	1	0	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/flora/universal_spawner.dmi	reviewed	4	0	0	4	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/food.dmi	reviewed	565	98	31	435	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 41 mismatch(overlay/ratio) skipped
+icons/obj/food2.dmi	reviewed	8	0	0	8	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/food_condiment.dmi	reviewed	67	6	3	58	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 2 mismatch(overlay/ratio) skipped
 icons/obj/food_container.dmi	reviewed	42	6	0	36	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave2: egg/donut/pizza closed-box ports; per-count egg/donut/pizza states are vg14 overlays -> skipped
-icons/obj/food_custom.dmi	unreviewed	67					
-icons/obj/food_huge.dmi	unreviewed	6					
-icons/obj/food_ingredients.dmi	unreviewed	13					
-icons/obj/food_seasonal.dmi	unreviewed	36					
-icons/obj/gashapon.dmi	unreviewed	14					
+icons/obj/food_custom.dmi	reviewed	67	1	0	66	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 1 mismatch(overlay/ratio) skipped
+icons/obj/food_huge.dmi	reviewed	6	0	0	6	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/food_ingredients.dmi	reviewed	13	5	0	8	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/food_seasonal.dmi	reviewed	36	2	0	34	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/gashapon.dmi	reviewed	14	0	0	14	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
 icons/obj/gate.dmi	unreviewed	0					
-icons/obj/ghost_spells.dmi	unreviewed	9					
+icons/obj/ghost_spells.dmi	reviewed	9	0	0	9	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
 icons/obj/grenade.dmi	reviewed	64	0	0	64	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave2: vg14 grenades are tg/ss14 art; primed/overlay frames no atom
-icons/obj/gun.dmi	unreviewed	529					
-icons/obj/gun_experimental.dmi	unreviewed	87					
-icons/obj/gun_part.dmi	unreviewed	12					
-icons/obj/gun_temperature.dmi	unreviewed	18					
-icons/obj/guncabinet.dmi	unreviewed	28					
-icons/obj/hacktool.dmi	unreviewed	2					
-icons/obj/halloween.dmi	unreviewed	5					
-icons/obj/holosign.dmi	unreviewed	10					
-icons/obj/hrrrrm.dmi	unreviewed	1					
-icons/obj/hrrrrm2.dmi	unreviewed	1					
-icons/obj/hydroponics/aloe.dmi	unreviewed	7					
-icons/obj/hydroponics/amanita.dmi	unreviewed	7					
-icons/obj/hydroponics/amauri.dmi	unreviewed	12					
-icons/obj/hydroponics/ambrosiadeus.dmi	unreviewed	34					
-icons/obj/hydroponics/ambrosiavulgaris.dmi	unreviewed	18					
-icons/obj/hydroponics/angel.dmi	unreviewed	7					
-icons/obj/hydroponics/apple.dmi	unreviewed	10					
-icons/obj/hydroponics/appleold.dmi	unreviewed	10					
-icons/obj/hydroponics/avocado.dmi	unreviewed	13					
-icons/obj/hydroponics/banana.dmi	unreviewed	11					
-icons/obj/hydroponics/berry.dmi	unreviewed	11					
-icons/obj/hydroponics/bloodtomato.dmi	unreviewed	18					
-icons/obj/hydroponics/bluespacebanana.dmi	unreviewed	11					
-icons/obj/hydroponics/bluespacetomato.dmi	unreviewed	18					
-icons/obj/hydroponics/bluetomato.dmi	unreviewed	18					
-icons/obj/hydroponics/breadfruit.dmi	unreviewed	7					
-icons/obj/hydroponics/cabbage.dmi	unreviewed	5					
-icons/obj/hydroponics/cabbageplasma.dmi	unreviewed	5					
-icons/obj/hydroponics/carrot.dmi	unreviewed	12					
-icons/obj/hydroponics/cashtree.dmi	unreviewed	9					
-icons/obj/hydroponics/chanter.dmi	unreviewed	7					
-icons/obj/hydroponics/cherry.dmi	unreviewed	9					
-icons/obj/hydroponics/chickenshroom.dmi	unreviewed	7					
-icons/obj/hydroponics/chili.dmi	unreviewed	10					
-icons/obj/hydroponics/chilighost.dmi	unreviewed	10					
-icons/obj/hydroponics/chiliice.dmi	unreviewed	10					
-icons/obj/hydroponics/cinnamomum.dmi	unreviewed	8					
-icons/obj/hydroponics/clover.dmi	unreviewed	13					
-icons/obj/hydroponics/cocoapod.dmi	unreviewed	9					
-icons/obj/hydroponics/corn.dmi	unreviewed	9					
-icons/obj/hydroponics/crabapple.dmi	unreviewed	10					
-icons/obj/hydroponics/dandelions.dmi	unreviewed	19					
-icons/obj/hydroponics/dandelions_old.dmi	unreviewed	10					
-icons/obj/hydroponics/deathberry.dmi	unreviewed	10					
-icons/obj/hydroponics/deathnettle.dmi	unreviewed	16					
-icons/obj/hydroponics/diamondcarrot.dmi	unreviewed	7					
-icons/obj/hydroponics/dionanode.dmi	unreviewed	18					
-icons/obj/hydroponics/eggplant.dmi	unreviewed	18					
-icons/obj/hydroponics/eggy.dmi	unreviewed	18					
-icons/obj/hydroponics/flax.dmi	unreviewed	18					
-icons/obj/hydroponics/garlic.dmi	unreviewed	7					
-icons/obj/hydroponics/gelthi.dmi	unreviewed	7					
-icons/obj/hydroponics/glowberry.dmi	unreviewed	18					
-icons/obj/hydroponics/glowshroom.dmi	unreviewed	14					
-icons/obj/hydroponics/goldapple.dmi	unreviewed	10					
-icons/obj/hydroponics/grape.dmi	unreviewed	7					
-icons/obj/hydroponics/grass.dmi	unreviewed	6					
-icons/obj/hydroponics/greengrape.dmi	unreviewed	7					
-icons/obj/hydroponics/harebell.dmi	unreviewed	14					
-icons/obj/hydroponics/hydro_tools.dmi	unreviewed	99					
-icons/obj/hydroponics/jurlmah.dmi	unreviewed	15					
-icons/obj/hydroponics/killertomato.dmi	unreviewed	6					
-icons/obj/hydroponics/koibean.dmi	unreviewed	10					
-icons/obj/hydroponics/kudzu.dmi	unreviewed	14					
-icons/obj/hydroponics/lemon.dmi	unreviewed	10					
-icons/obj/hydroponics/liberty.dmi	unreviewed	7					
-icons/obj/hydroponics/lime.dmi	unreviewed	10					
-icons/obj/hydroponics/mint.dmi	unreviewed	6					
-icons/obj/hydroponics/mold.dmi	unreviewed	7					
-icons/obj/hydroponics/moonflower.dmi	unreviewed	12					
-icons/obj/hydroponics/mtear.dmi	unreviewed	9					
-icons/obj/hydroponics/mustardplant.dmi	unreviewed	7					
-icons/obj/hydroponics/nettle.dmi	unreviewed	16					
-icons/obj/hydroponics/nofruit.dmi	unreviewed	8					
-icons/obj/hydroponics/novaflower.dmi	unreviewed	13					
-icons/obj/hydroponics/orange.dmi	unreviewed	10					
-icons/obj/hydroponics/peanut.dmi	unreviewed	10					
-icons/obj/hydroponics/pear.dmi	unreviewed	10					
-icons/obj/hydroponics/pitcher.dmi	unreviewed	12					
-icons/obj/hydroponics/plastellium.dmi	unreviewed	7					
-icons/obj/hydroponics/plump.dmi	unreviewed	12					
-icons/obj/hydroponics/poisonberry.dmi	unreviewed	10					
-icons/obj/hydroponics/poppy.dmi	unreviewed	7					
-icons/obj/hydroponics/potato.dmi	unreviewed	8					
-icons/obj/hydroponics/pumpkin.dmi	unreviewed	12					
-icons/obj/hydroponics/purpleshardlime.dmi	unreviewed	18					
-icons/obj/hydroponics/reishi.dmi	unreviewed	8					
-icons/obj/hydroponics/replicapod.dmi	unreviewed	18					
-icons/obj/hydroponics/rice.dmi	unreviewed	8					
-icons/obj/hydroponics/rocknut.dmi	unreviewed	10					
-icons/obj/hydroponics/rose.dmi	unreviewed	7					
-icons/obj/hydroponics/seeds.dmi	unreviewed	8					
-icons/obj/hydroponics/shand.dmi	unreviewed	7					
-icons/obj/hydroponics/shardlime.dmi	unreviewed	18					
-icons/obj/hydroponics/silicatecitrus.dmi	unreviewed	10					
-icons/obj/hydroponics/silverpear.dmi	unreviewed	10					
-icons/obj/hydroponics/soybean.dmi	unreviewed	10					
-icons/obj/hydroponics/spacevine.dmi	unreviewed	5					
-icons/obj/hydroponics/squash.dmi	unreviewed	12					
-icons/obj/hydroponics/sugarcane.dmi	unreviewed	7					
-icons/obj/hydroponics/sunflower.dmi	unreviewed	8					
-icons/obj/hydroponics/surik.dmi	unreviewed	8					
-icons/obj/hydroponics/synthbrain.dmi	unreviewed	6					
-icons/obj/hydroponics/synthbutt.dmi	unreviewed	6					
-icons/obj/hydroponics/synthmeat.dmi	unreviewed	6					
-icons/obj/hydroponics/telriis.dmi	unreviewed	8					
-icons/obj/hydroponics/thaadra.dmi	unreviewed	8					
-icons/obj/hydroponics/tomato.dmi	unreviewed	18					
-icons/obj/hydroponics/towercap.dmi	unreviewed	7					
-icons/obj/hydroponics/vale.dmi	unreviewed	8					
-icons/obj/hydroponics/vaporsac.dmi	unreviewed	7					
-icons/obj/hydroponics/walkingmushroom.dmi	unreviewed	12					
-icons/obj/hydroponics/watermelon.dmi	unreviewed	10					
-icons/obj/hydroponics/wheat.dmi	unreviewed	10					
-icons/obj/hydroponics/whitebeet.dmi	unreviewed	10					
-icons/obj/hydroponics/woodapple.dmi	unreviewed	7					
-icons/obj/incense.dmi	unreviewed	21					
-icons/obj/inflatable.dmi	unreviewed	13					
-icons/obj/inhaler.dmi	unreviewed	1					
-icons/obj/items.dmi	unreviewed	286					
-icons/obj/items_weird.dmi	unreviewed	19					
-icons/obj/iv_drip.dmi	unreviewed	12					
-icons/obj/janitor.dmi	unreviewed	41					
-icons/obj/jukebox.dmi	unreviewed	22					
-icons/obj/kinetic_accel.dmi	unreviewed	3					
+icons/obj/gun.dmi	reviewed	529	1	0	528	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/gun_experimental.dmi	reviewed	87	0	0	87	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/gun_part.dmi	reviewed	12	0	0	12	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/gun_temperature.dmi	reviewed	18	0	0	18	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/guncabinet.dmi	reviewed	28	0	0	28	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hacktool.dmi	reviewed	2	0	0	2	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/halloween.dmi	reviewed	5	0	0	5	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/holosign.dmi	reviewed	10	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hrrrrm.dmi	reviewed	1	0	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hrrrrm2.dmi	reviewed	1	0	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/aloe.dmi	reviewed	7	6	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/amanita.dmi	reviewed	7	6	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/amauri.dmi	reviewed	12	0	0	12	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/ambrosiadeus.dmi	reviewed	34	2	8	24	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/ambrosiavulgaris.dmi	reviewed	18	2	8	8	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/angel.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/apple.dmi	reviewed	10	9	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 1 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/appleold.dmi	reviewed	10	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/avocado.dmi	reviewed	13	0	0	13	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/banana.dmi	reviewed	11	11	0	0	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/berry.dmi	reviewed	11	3	0	8	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 7 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/bloodtomato.dmi	reviewed	18	7	0	11	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 3 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/bluespacebanana.dmi	reviewed	11	0	0	11	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/bluespacetomato.dmi	reviewed	18	0	0	18	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/bluetomato.dmi	reviewed	18	7	0	11	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 3 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/breadfruit.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/cabbage.dmi	reviewed	5	4	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/cabbageplasma.dmi	reviewed	5	0	0	5	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/carrot.dmi	reviewed	12	1	6	5	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/cashtree.dmi	reviewed	9	0	0	9	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/chanter.dmi	reviewed	7	6	1	0	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/cherry.dmi	reviewed	9	6	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 3 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/chickenshroom.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/chili.dmi	reviewed	10	2	0	8	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 8 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/chilighost.dmi	reviewed	10	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/chiliice.dmi	reviewed	10	2	0	8	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 8 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/cinnamomum.dmi	reviewed	8	0	0	8	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/clover.dmi	reviewed	13	0	0	13	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/cocoapod.dmi	reviewed	9	1	8	0	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/corn.dmi	reviewed	9	4	2	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 3 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/crabapple.dmi	reviewed	10	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/dandelions.dmi	reviewed	19	0	0	19	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/dandelions_old.dmi	reviewed	10	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/deathberry.dmi	reviewed	10	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/deathnettle.dmi	reviewed	16	0	0	16	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/diamondcarrot.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/dionanode.dmi	reviewed	18	0	0	18	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/eggplant.dmi	reviewed	18	4	0	14	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 3 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/eggy.dmi	reviewed	18	0	1	17	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 7 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/flax.dmi	reviewed	18	0	0	18	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/garlic.dmi	reviewed	7	6	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 1 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/gelthi.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/glowberry.dmi	reviewed	18	0	0	18	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/glowshroom.dmi	reviewed	14	0	0	14	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/goldapple.dmi	reviewed	10	7	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 3 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/grape.dmi	reviewed	7	2	0	5	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 4 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/grass.dmi	reviewed	6	0	0	6	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/greengrape.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/harebell.dmi	reviewed	14	0	0	14	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/hydro_tools.dmi	reviewed	99	5	10	84	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 6 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/jurlmah.dmi	reviewed	15	0	0	15	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/killertomato.dmi	reviewed	6	0	3	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/koibean.dmi	reviewed	10	8	0	2	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/kudzu.dmi	reviewed	14	0	0	14	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/lemon.dmi	reviewed	10	9	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 1 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/liberty.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/lime.dmi	reviewed	10	9	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 1 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/mint.dmi	reviewed	6	0	0	6	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/mold.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/moonflower.dmi	reviewed	12	0	0	12	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/mtear.dmi	reviewed	9	0	0	9	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/mustardplant.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/nettle.dmi	reviewed	16	0	0	16	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/nofruit.dmi	reviewed	8	0	0	8	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/novaflower.dmi	reviewed	13	0	0	13	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/orange.dmi	reviewed	10	9	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 1 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/peanut.dmi	reviewed	10	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/pear.dmi	reviewed	10	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/pitcher.dmi	reviewed	12	0	0	12	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/plastellium.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/plump.dmi	reviewed	12	0	0	12	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/poisonberry.dmi	reviewed	10	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/poppy.dmi	reviewed	7	4	3	0	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/potato.dmi	reviewed	8	6	0	2	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 2 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/pumpkin.dmi	reviewed	12	6	0	6	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 1 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/purpleshardlime.dmi	reviewed	18	0	0	18	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/reishi.dmi	reviewed	8	0	0	8	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/replicapod.dmi	reviewed	18	0	0	18	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/rice.dmi	reviewed	8	6	0	2	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 2 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/rocknut.dmi	reviewed	10	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/rose.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/seeds.dmi	reviewed	8	6	2	0	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/shand.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/shardlime.dmi	reviewed	18	0	0	18	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/silicatecitrus.dmi	reviewed	10	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/silverpear.dmi	reviewed	10	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/soybean.dmi	reviewed	10	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/spacevine.dmi	reviewed	5	0	0	5	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/squash.dmi	reviewed	12	0	0	12	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/sugarcane.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/sunflower.dmi	reviewed	8	0	0	8	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/surik.dmi	reviewed	8	0	0	8	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/synthbrain.dmi	reviewed	6	0	0	6	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/synthbutt.dmi	reviewed	6	0	0	6	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/synthmeat.dmi	reviewed	6	0	0	6	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/telriis.dmi	reviewed	8	0	0	8	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/thaadra.dmi	reviewed	8	0	0	8	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/tomato.dmi	reviewed	18	0	0	18	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/towercap.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/vale.dmi	reviewed	8	0	0	8	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/vaporsac.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/walkingmushroom.dmi	reviewed	12	0	0	12	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/watermelon.dmi	reviewed	10	9	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 1 mismatch(overlay/ratio) skipped
+icons/obj/hydroponics/wheat.dmi	reviewed	10	10	0	0	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/whitebeet.dmi	reviewed	10	0	0	10	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/hydroponics/woodapple.dmi	reviewed	7	0	0	7	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/incense.dmi	reviewed	21	0	0	21	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/inflatable.dmi	reviewed	13	2	3	8	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 2 mismatch(overlay/ratio) skipped
+icons/obj/inhaler.dmi	reviewed	1	0	0	1	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/items.dmi	reviewed	286	32	6	248	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 10 mismatch(overlay/ratio) skipped
+icons/obj/items_weird.dmi	reviewed	19	0	0	19	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/iv_drip.dmi	reviewed	12	0	4	8	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/janitor.dmi	reviewed	41	0	0	41	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/jukebox.dmi	reviewed	22	0	0	22	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/kinetic_accel.dmi	reviewed	3	0	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
 icons/obj/kitchen.dmi	in_progress	107	11	6	89	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave2: microwave/utensils/knife/rolling_pin ports; mwo frame-mismatch deferred; color-tint/overlay states skipped
-icons/obj/lavaland/artefacts.dmi	unreviewed	55					
-icons/obj/lavaland/ash_flora.dmi	unreviewed	85					
-icons/obj/lavaland/terrain.dmi	unreviewed	3					
-icons/obj/lavaland/tumor.dmi	unreviewed	3					
-icons/obj/library.dmi	unreviewed	117					
-icons/obj/lighting.dmi	unreviewed	88					
-icons/obj/lightning.dmi	unreviewed	9					
-icons/obj/lockwall.dmi	unreviewed	3					
-icons/obj/machines/96x96particles.dmi	unreviewed	4					
-icons/obj/machines/artillery.dmi	unreviewed	35					
-icons/obj/machines/broadcast.dmi	unreviewed	6					
+icons/obj/lavaland/artefacts.dmi	reviewed	55	0	0	55	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/lavaland/ash_flora.dmi	reviewed	85	0	0	85	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/lavaland/terrain.dmi	reviewed	3	0	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/lavaland/tumor.dmi	reviewed	3	0	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/library.dmi	reviewed	117	0	0	117	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/lighting.dmi	reviewed	88	10	3	75	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 1 mismatch(overlay/ratio) skipped
+icons/obj/lightning.dmi	reviewed	9	0	0	9	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/lockwall.dmi	reviewed	3	0	0	3	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/machines/96x96particles.dmi	reviewed	4	0	0	4	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3; 4 mismatch(overlay/ratio) skipped
+icons/obj/machines/artillery.dmi	reviewed	35	0	0	35	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
+icons/obj/machines/broadcast.dmi	reviewed	6	0	0	6	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave3
 icons/obj/machines/constructable.dmi	unreviewed	14					
 icons/obj/machines/constructable_small.dmi	unreviewed	3					
 icons/obj/machines/crate_weigher.dmi	unreviewed	2					

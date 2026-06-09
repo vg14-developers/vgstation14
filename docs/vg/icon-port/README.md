@@ -9,9 +9,9 @@ Replacing vg14 (SS14/RSI) sprites with their vg13 (BYOND/DMI) counterparts.
 ## Status
 
 <!--SUMMARY-->
-- **DMIs:** 1178 total | **reviewed 113** (9.6%) | in_progress 21 | unreviewed 1044
-- **Progress:** `[#-------------------]`
-- **States in reviewed DMIs:** ported 376 | no-op 275 | skipped 4814
+- **DMIs:** 1178 total | **reviewed 303** (25.7%) | in_progress 21 | unreviewed 854
+- **Progress:** `[#####---------------]`
+- **States in reviewed DMIs:** ported 814 | no-op 440 | skipped 9439
 <!--/SUMMARY-->
 
 ## The tracker (`tracker.tsv`)

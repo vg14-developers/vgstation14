@@ -660,7 +660,7 @@ icons/obj/decal_warning_stripes.dmi	unreviewed	21
 icons/obj/decals.dmi	unreviewed	85					
 icons/obj/detector.dmi	unreviewed	3					
 icons/obj/device.dmi	unreviewed	188					
-icons/obj/dice.dmi	unreviewed	89					
+icons/obj/dice.dmi	reviewed	89	0	0	89	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave2: vg13 dice faces are number/pip OVERLAYS over a base body; vg14 bakes them -> all skipped (decomposition mismatch)
 icons/obj/dimma.dmi	unreviewed	1					
 icons/obj/doors/1x2blast_hor.dmi	unreviewed	5					
 icons/obj/doors/1x2blast_vert.dmi	unreviewed	5					
@@ -727,7 +727,7 @@ icons/obj/doors/tabledoor.dmi	unreviewed	14
 icons/obj/doors/vault.dmi	unreviewed	25					
 icons/obj/doors/windoor.dmi	unreviewed	41					
 icons/obj/drinks.dmi	unreviewed	343					
-icons/obj/dropper.dmi	unreviewed	18					
+icons/obj/dropper.dmi	reviewed	18	0	0	18	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave2: orphan DMI (live dropper uses chemical.dmi); no atom binds these states
 icons/obj/engine.dmi	unreviewed	11					
 icons/obj/eyes.dmi	reviewed	4	0	0	4	8f05182163946c4133aa829e5e4ea96c1abc3d37	dead legacy eye states, unreferenced in vg14
 icons/obj/fakegun.dmi	unreviewed	1					
@@ -761,7 +761,7 @@ icons/obj/flora/universal_spawner.dmi	unreviewed	4
 icons/obj/food.dmi	unreviewed	565					
 icons/obj/food2.dmi	unreviewed	8					
 icons/obj/food_condiment.dmi	unreviewed	67					
-icons/obj/food_container.dmi	unreviewed	42					
+icons/obj/food_container.dmi	reviewed	42	6	0	36	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave2: egg/donut/pizza closed-box ports; per-count egg/donut/pizza states are vg14 overlays -> skipped
 icons/obj/food_custom.dmi	unreviewed	67					
 icons/obj/food_huge.dmi	unreviewed	6					
 icons/obj/food_ingredients.dmi	unreviewed	13					
@@ -769,7 +769,7 @@ icons/obj/food_seasonal.dmi	unreviewed	36
 icons/obj/gashapon.dmi	unreviewed	14					
 icons/obj/gate.dmi	unreviewed	0					
 icons/obj/ghost_spells.dmi	unreviewed	9					
-icons/obj/grenade.dmi	unreviewed	64					
+icons/obj/grenade.dmi	reviewed	64	0	0	64	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave2: vg14 grenades are tg/ss14 art; primed/overlay frames no atom
 icons/obj/gun.dmi	unreviewed	529					
 icons/obj/gun_experimental.dmi	unreviewed	87					
 icons/obj/gun_part.dmi	unreviewed	12					
@@ -895,7 +895,7 @@ icons/obj/iv_drip.dmi	unreviewed	12
 icons/obj/janitor.dmi	unreviewed	41					
 icons/obj/jukebox.dmi	unreviewed	22					
 icons/obj/kinetic_accel.dmi	unreviewed	3					
-icons/obj/kitchen.dmi	unreviewed	107					
+icons/obj/kitchen.dmi	in_progress	107	11	6	89	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave2: microwave/utensils/knife/rolling_pin ports; mwo frame-mismatch deferred; color-tint/overlay states skipped
 icons/obj/lavaland/artefacts.dmi	unreviewed	55					
 icons/obj/lavaland/ash_flora.dmi	unreviewed	85					
 icons/obj/lavaland/terrain.dmi	unreviewed	3					
@@ -959,14 +959,14 @@ icons/obj/mining.dmi	unreviewed	67
 icons/obj/misc_components.dmi	unreviewed	9					
 icons/obj/mobcap.dmi	unreviewed	6					
 icons/obj/module.dmi	unreviewed	16					
-icons/obj/money.dmi	unreviewed	18					
+icons/obj/money.dmi	reviewed	18	4	0	14	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave2: cash bills ported into cash.rsi (NC kept); spacecash/stack/vault states absent
 icons/obj/monitors.dmi	unreviewed	51					
 icons/obj/mrclean.dmi	unreviewed	2					
 icons/obj/musician.dmi	unreviewed	23					
 icons/obj/nanopaste.dmi	unreviewed	1					
 icons/obj/narsie.dmi	unreviewed	9					
 icons/obj/narsie_spawn_anim.dmi	unreviewed	1					
-icons/obj/objects.dmi	unreviewed	100					
+icons/obj/objects.dmi	in_progress	100	6	11	79	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave2: tanks/barrels/rack/dispenser ports; borgcharger layered-overlay + barrier/immrod/flamingbarrel frame-mismatch -> deferred/skipped
 icons/obj/objects_64x64.dmi	unreviewed	4					
 icons/obj/objects_96x96.dmi	unreviewed	3					
 icons/obj/paint_radial.dmi	unreviewed	11					
@@ -989,7 +989,7 @@ icons/obj/pipes/transit_tube_pod.dmi	unreviewed	2
 icons/obj/pipes/transit_tube_station.dmi	unreviewed	4					
 icons/obj/pipes2.dmi	unreviewed	12					
 icons/obj/plants.dmi	unreviewed	30					
-icons/obj/plushie.dmi	unreviewed	57					
+icons/obj/plushie.dmi	reviewed	57	3	2	52	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave2: carp/bumbler/penguin ported into NC RSIs (license kept CC-BY-NC-SA); fumos/touhou/other plushies absent
 icons/obj/podwindows.dmi	unreviewed	17					
 icons/obj/pontiac.dmi	unreviewed	1					
 icons/obj/posters.dmi	unreviewed	64					
@@ -1048,9 +1048,9 @@ icons/obj/suitstorage.dmi	unreviewed	27
 icons/obj/surgery.dmi	unreviewed	81					
 icons/obj/switchtool.dmi	unreviewed	66					
 icons/obj/syndieweapons.dmi	unreviewed	16					
-icons/obj/syringe.dmi	unreviewed	42					
+icons/obj/syringe.dmi	reviewed	42	3	1	38	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave2: hypospray bodies ported (vg13-derived); fill-level/overlay/autoinjector states absent
 icons/obj/syringefilling.dmi	unreviewed	3					
-icons/obj/tank.dmi	unreviewed	25					
+icons/obj/tank.dmi	reviewed	25	0	0	25	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave2: vg14 tanks are tg-derived (diff lineage); conservatively not ported
 icons/obj/teardrop_ornaments.dmi	unreviewed	18					
 icons/obj/telescience.dmi	unreviewed	22					
 icons/obj/terminals.dmi	unreviewed	34					
@@ -1069,14 +1069,14 @@ icons/obj/vending_pack.dmi	unreviewed	40
 icons/obj/vialbox.dmi	unreviewed	10					
 icons/obj/virology.dmi	unreviewed	115					
 icons/obj/vouchers.dmi	unreviewed	5					
-icons/obj/wallet.dmi	unreviewed	37					
+icons/obj/wallet.dmi	reviewed	37	0	0	37	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave2: no wallet entity/RSI in vg14
 icons/obj/walllocker.dmi	unreviewed	8					
 icons/obj/watches/goldwatch.dmi	unreviewed	25					
 icons/obj/watches/pocketwatch.dmi	unreviewed	25					
 icons/obj/watches/wristwatch.dmi	unreviewed	49					
 icons/obj/watches/wristwatch_black.dmi	unreviewed	49					
 icons/obj/watercloset.dmi	unreviewed	19					
-icons/obj/weapons.dmi	unreviewed	198					
+icons/obj/weapons.dmi	in_progress	198	13	8	173	8f05182163946c4133aa829e5e4ea96c1abc3d37	wave2: vg13 melee ports incl NC-target (baseball_bat/fireaxe, license kept CC-BY-NC-SA); color-tint/wielded/diff-weapon skipped; cultblade+stunbaton_active mismatch, cutlass1+stunprod_active deferred
 icons/obj/weaponsmithing.dmi	unreviewed	77					
 icons/obj/wind_up.dmi	unreviewed	7					
 icons/obj/window_grille_spawner.dmi	unreviewed	8					

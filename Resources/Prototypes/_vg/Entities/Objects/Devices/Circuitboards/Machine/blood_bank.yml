@@ -1,0 +1,22 @@
+# vg13 parity: /obj/item/weapon/circuitboard/smartfridge/bloodbank
+# (code/game/machinery/constructable_frame.dm:906), build_path
+# /obj/machinery/smartfridge/bloodbank. Mirrors the upstream SmartFridge board
+# part profile; the vg13 bloodbank board uses the same stock parts as the base
+# smartfridge board (smartfridge.dm:307).
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: BloodBankCircuitboard
+  name: refrigerated blood bank machine board
+  description: A machine printed circuit board for a refrigerated blood bank.
+  components:
+  - type: Sprite
+    state: service
+  - type: MachineBoard
+    prototype: SmartFridgeBlood
+    stackRequirements:
+      Glass: 5
+      Manipulator: 2
+    tagRequirements:
+        GlassBeaker:
+          amount: 2
+          defaultPrototype: Beaker

@@ -1,0 +1,8 @@
+# Lathe recipe for the refrigerated blood bank machine board.
+# vg13 parity: the bloodbank board is a constructable smartfridge board
+# (code/game/machinery/constructable_frame.dm:906); printing it keeps the
+# machine player-constructable, mirroring vg13 reachability.
+- type: latheRecipe
+  parent: [BaseCircuitboardRecipe]
+  id: BloodBankCircuitboard
+  result: BloodBankCircuitboard

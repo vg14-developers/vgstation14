@@ -1,0 +1,46 @@
+# vg13 parity: /obj/machinery/smartfridge/bloodbank (code/game/machinery/kitchen/smartfridge.dm:295)
+# A wall-sized refrigerated storage unit that holds only blood packs. Like its
+# vg13 parent /obj/machinery/smartfridge it is dense (density=1, smartfridge.dm:8),
+# opaque (opacity=1, smartfridge.dm:9) and blocks air (update_nearby_tiles, smartfridge.dm:128).
+# Density and air blocking are inherited from the upstream SmartFridge base; the
+# Occluder added here reproduces the vg13 opacity=1 vision block. vg13 sets no
+# req_access on the bloodbank subtype, so the inherited public AccessReader
+# (no access list) lets any crew deposit and withdraw.
+- type: entity
+  parent: SmartFridge
+  id: SmartFridgeBlood
+  name: refrigerated blood bank
+  description: A refrigerated storage unit for blood packs.
+  components:
+  - type: Machine
+    board: BloodBankCircuitboard
+  - type: SmartFridge
+    whitelist:
+      tags:
+      - Bloodpack
+  - type: Occluder
+
+# Pre-filled variant for mapping. Mirrors vg13
+# /obj/machinery/smartfridge/bloodbank/filled (smartfridge.dm:328), which stocks
+# blood packs of every type plus a run of empty packs. The per-blood-type packs
+# (APlus/AMinus/.../OMinus) are not yet ported to vg14, so this stocks the ported
+# O+ BloodPack and BloodPackEmpty until they are.
+- type: entity
+  parent: SmartFridgeBlood
+  id: SmartFridgeBloodFilled
+  suffix: Filled
+  components:
+  - type: ContainerFill
+    containers:
+      smart_fridge_inventory:
+      - BloodPack
+      - BloodPack
+      - BloodPack
+      - BloodPack
+      - BloodPack
+      - BloodPack
+      - BloodPackEmpty
+      - BloodPackEmpty
+      - BloodPackEmpty
+      - BloodPackEmpty
+      - BloodPackEmpty

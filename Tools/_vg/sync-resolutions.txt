@@ -58,6 +58,10 @@ path Resources/Prototypes/Species/vox.yml                           # selectable
 path Resources/Prototypes/Recipes/Lathes/Packs/engineering.yml      # vg air pump board recipe
 path Resources/Prototypes/Research/industrial.yml                   # vg air pump research unlock
 
+# vg refrigerated blood bank — board recipe wired into the service board pack so the
+# machine stays player-constructable; keep our additive list entry on sync.
+path Resources/Prototypes/Recipes/Lathes/Packs/service.yml          # vg blood bank board recipe
+
 # Curated job role gates — /vg/station13 leaves most jobs open and gates a small
 # set by account age (days), not playtime. We strip upstream's playtime gates and,
 # on the gated roles, attach a !type:AccountAgeRequirement. Upstream's playtime

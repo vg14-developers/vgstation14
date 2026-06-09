@@ -142,12 +142,17 @@
   parent: [ OrganBaseBrain, OrganSpriteHumanInternal, OrganMushroomInternal ]
   id: OrganMushroomBrain
 
-# vg13's r_mushman.dmi has no dedicated eye sprite, so the mushroom eyes use the
-# shared base eye visual (Mobs/Customization/eyes.rsi) rather than a species RSI
-# state, unlike the Grey/Insectoid eyes.
+# vg13's r_mushman.dmi has no dedicated eye sprite (unlike Grey/Insectoid), so the
+# mushroom eyes keep the species markings group (from OrganMushroomVisual) but
+# point the visual layer back at the shared base eye sprite
+# (Mobs/Customization/eyes.rsi), as OrganHumanEyes does.
 - type: entity
-  parent: [ OrganBaseEyes, OrganMushroomInternal ]
+  parent: [ OrganMushroomVisual, OrganBaseEyes, OrganMushroomInternal ]
   id: OrganMushroomEyes
+  components:
+  - type: VisualOrgan
+    data:
+      sprite: Mobs/Customization/eyes.rsi
 
 - type: entity
   parent: [ OrganBaseTongue, OrganMushroomInternal ]

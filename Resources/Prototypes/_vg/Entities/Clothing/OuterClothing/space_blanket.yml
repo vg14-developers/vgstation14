@@ -23,6 +23,10 @@
   - type: ClothingSpeedModifier
     walkModifier: 0.7
     sprintModifier: 0.7
+  # vg13 extinguishingProb = 70 (miscellaneous.dm:899): per fire-tick chance to
+  # extinguish the wearer while worn and on fire.
+  - type: WornExtinguish
+    probability: 0.70
 
 # Advanced space blanket, ported from
 # /obj/item/clothing/suit/spaceblanket/advanced

@@ -1,8 +1,12 @@
+using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Shared._vg.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
 using Content.Shared.FixedPoint;
+using Content.Shared.Interaction.Events;
 using Content.Shared.Sprite;
 using Robust.Shared.GameObjects;
 
@@ -100,6 +104,72 @@ public sealed class BreweryKegTest : GameTest
                 Assert.That(colorLayer.State, Is.EqualTo($"{baseLayer.State}_colorbase"),
                     $"Overlay '{colorLayer.State}' should match base '{baseLayer.State}'.");
             }
+        });
+    }
+
+    /// <summary>
+    /// Committing suicide on the keg drinks its contents and kills the victim with toxin loss,
+    /// mirroring vg13 <c>brewerybeerkeg/suicide_act</c> (<c>reagent_dispenser.dm:509-512</c>,
+    /// returns <c>SUICIDE_ACT_TOXLOSS</c>).
+    /// </summary>
+    [Test]
+    public async Task BreweryKegSuicideAppliesToxin()
+    {
+        EntityUid keg = default;
+        EntityUid victim = default;
+
+        await Server.WaitPost(() =>
+        {
+            keg = SSpawn("BreweryBeerKeg");
+            victim = SSpawn("MobHuman");
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.HasComponent<BreweryKegSuicideComponent>(keg), Is.True,
+                "Brewery keg should have a BreweryKegSuicide component.");
+
+            var damageable = SEntMan.System<DamageableSystem>();
+            Assert.That(SEntMan.TryGetComponent<DamageableComponent>(victim, out var damageComp), Is.True);
+            var damageBefore = damageable.GetTotalDamage((victim, damageComp));
+
+            // Raise the same event the suicide command raises on nearby static entities.
+            var ev = new SuicideByEnvironmentEvent(victim);
+            SEntMan.EventBus.RaiseLocalEvent(keg, ev);
+
+            Assert.That(ev.Handled, Is.True, "The keg should handle the environmental suicide.");
+
+            // vg13 returns SUICIDE_ACT_TOXLOSS -> the victim should have taken Poison (toxin) damage.
+            var allDamage = damageable.GetAllDamage((victim, damageComp));
+            Assert.That(allDamage.DamageDict.TryGetValue("Poison", out var poison) && poison > FixedPoint2.Zero,
+                "The keg suicide should apply toxin (Poison) damage.");
+            Assert.That(damageable.GetTotalDamage((victim, damageComp)), Is.GreaterThan(damageBefore),
+                "The keg suicide should increase the victim's total damage.");
+        });
+    }
+
+    /// <summary>
+    /// The HONK variant wires the clown-name dataset, mirroring vg13's
+    /// <c>selectedfirstname = "[pick(clown_names)]'s"</c> (<c>reagent_dispenser.dm:410-411</c>).
+    /// </summary>
+    [Test]
+    public async Task HonkVariantUsesClownDataset()
+    {
+        EntityUid uid = default;
+
+        await Server.WaitPost(() =>
+        {
+            uid = SSpawn("BreweryBeerKeg");
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.TryGetComponent<BreweryKegComponent>(uid, out var keg), Is.True);
+
+            var honk = keg!.Variants.FirstOrDefault(v => v.FirstNameFromDataset == "NamesClown");
+            Assert.That(honk, Is.Not.Null, "The keg should carry a HONK variant wired to the NamesClown dataset.");
+            Assert.That(honk!.FirstNameFromDatasetChance, Is.EqualTo(0.5f),
+                "vg13 HONK bucket uses prob(50) for the clown first name.");
         });
     }
 

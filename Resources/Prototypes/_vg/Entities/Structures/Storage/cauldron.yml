@@ -110,22 +110,22 @@
 
 # Laundromat (drug-lab) cauldron — the vault drug-lab base cauldron. In vg13 it
 # reuses the base cauldron icon and behaviour; its meth/spessdrugs children are
-# map flavour pre-fills. This one ships full of space drugs (the meth pre-fill is
-# a scope candidate: vg14 has no Methamphetamine reagent yet).
-# vg13: /obj/structure/reagent_dispensers/cauldron/laundromat/spessdrugs
-# (maps/randomvaults/laundromat.dm:33).
+# map flavour pre-fills. This ships the meth pre-fill: New() adds 1000u of
+# Methamphetamine (laundromat.dm:31).
+# vg13: /obj/structure/reagent_dispensers/cauldron/laundromat/meth
+# (maps/randomvaults/laundromat.dm:25).
 - type: entity
   parent: Cauldron
   id: CauldronLaundromat
-  name: space drugs cauldron
-  description: HE CAN'T KEEP GETTING AWAY WITH IT!
+  name: meth cauldron
+  description: Yeah Mr. Petrov... Yeah, SCIENCE!
   components:
   - type: Solution
     id: tank
     solution:
       maxVol: 1000
       reagents:
-      - ReagentId: SpaceDrugs
+      - ReagentId: Methamphetamine
         Quantity: 1000
 
 # Metal barrel — same base vessel, different name/icon, no dyeing in vg13.

@@ -1,6 +1,5 @@
 # vg13 parity: code/modules/reagents/Chemistry-Reagents/narcotics.dm
-# Reagent prototype only; metabolism effects are deferred to sub-issue 13-S2.
-# issue #34
+# Reagent prototypes; Hyperzine metabolism effects not yet ported.
 
 - type: reagent
   id: Hyperzine
@@ -12,3 +11,53 @@
   color: "#DCDCDC"
   boilingPoint: 100.0
   meltingPoint: 0.0
+
+# vg13 parity: /datum/reagent/hyperzine/methamphetamine
+# (code/modules/reagents/reagents/reagents_drug.dm:257), a /datum/reagent/hyperzine
+# subtype (reagents_drug.dm:192). "Slightly better than 'zine."
+#
+# Ported behaviour (each cited below):
+# - Speed / ignore-slowdown: meth is in HYPERZINES (__DEFINES/reagents.dm:625), so it
+#   makes the mob ignore movement slowdown (carbon.dm:674 returns early for HYPERZINES;
+#   carbon.dm:666 caps a >1 tally at *0.4). Modelled as a movement buff plus the
+#   Adrenaline / IgnoreSlowOnDamage status (the SS14 representation upstream's meth
+#   analogues Stimulants / Desoxyephedrine use).
+# - Twitch/jitter: 5%/tick emote pick("twitch","blink_r","shiver") (reagents_drug.dm:271
+#   own + reagents_drug.dm:209 inherited) -> Jitter.
+# - Overdose toxin damage: overdose_am = 30 (reagents_drug.dm:263); on_overdose ->
+#   adjustToxLoss(1) (Chemistry-Reagents.dm:280) -> Poison HealthChange gated at >=30u.
+# - color #89CBF0 baby blue (reagents_drug.dm:261).
+# - custom_metabolism 0.01/2s-tick (reagents_drug.dm:262) -> 0.005 u/s.
+- type: reagent
+  id: Methamphetamine
+  name: reagent-name-methamphetamine
+  group: Narcotics
+  desc: reagent-desc-methamphetamine
+  physicalDesc: reagent-physical-desc-crystalline
+  contrabandSeverity: Minor
+  flavor: bitter
+  color: "#89CBF0"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.005 # vg13 custom_metabolism 0.01/2s-tick (reagents_drug.dm:262)
+      effects:
+      # Speed / ignore-slowdown (HYPERZINES, __DEFINES/reagents.dm:625; carbon.dm:674)
+      - !type:MovementSpeedModifier
+        walkSpeedModifier: 1.2
+        sprintSpeedModifier: 1.2
+      - !type:GenericStatusEffect
+        key: Adrenaline
+        component: IgnoreSlowOnDamage
+        time: 3
+      # Twitch/jitter: 5%/tick twitch/blink_r/shiver (reagents_drug.dm:271, :209)
+      - !type:Jitter
+      # Overdose: overdose_am 30 (reagents_drug.dm:263); on_overdose adjustToxLoss(1)
+      # (Chemistry-Reagents.dm:280)
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentCondition
+          reagent: Methamphetamine
+          min: 30
+        damage:
+          types:
+            Poison: 1

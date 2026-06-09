@@ -1,5 +1,6 @@
 using Content.Shared.Access;
 using Content.Shared.Access.Systems;
+using Content.Shared.Emag.Components;
 using JetBrains.Annotations;
 using Robust.Shared.Prototypes;
 
@@ -119,6 +120,14 @@ public sealed partial class TurretTargetSettingsSystem : EntitySystem
     [PublicAPI]
     public bool EntityIsTargetForTurret(Entity<TurretTargetSettingsComponent> ent, EntityUid target)
     {
+        // _vg: an emagged turret has its threat-assessment circuits shorted out and
+        // targets everyone, ignoring all access exemptions. Parity with vgstation13's
+        // /obj/machinery/turret/portable/emag_act + assess_perp
+        // (code/game/machinery/portable_turret.dm:226, :452), vg13_sha
+        // 8f05182163946c4133aa829e5e4ea96c1abc3d37.
+        if (HasComp<EmaggedComponent>(ent))
+            return true;
+
         var accessLevels = _accessReader.FindAccessTags(target);
 
         if (accessLevels.Contains(_accessLevelBorg))

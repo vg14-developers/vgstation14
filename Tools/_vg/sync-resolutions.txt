@@ -505,6 +505,14 @@ path Resources/Prototypes/Entities/Stations/nanotrasen.yml                      
 path Resources/Prototypes/Entities/Mobs/Player/silicon.yml                            # Asimov AI-core default lawset
 path Resources/Prototypes/Entities/Mobs/Cyborgs/base_borg_chassis.yml                 # Asimov borg-chassis default lawset
 
+# /vg/ automated-turret emag (#401) — the fork adds vgstation13's portable-turret
+# emag behaviour: an emagged turret ignores all access exemptions and targets
+# everyone (parity with /obj/machinery/turret/portable/emag_act + assess_perp,
+# code/game/machinery/portable_turret.dm:226/:452). The bypass is a one-line
+# HasComp<EmaggedComponent> short-circuit at the top of EntityIsTargetForTurret;
+# upstream's exemption-only targeting must not clobber it on sync. Always keep ours.
+path Content.Shared/Turrets/TurretTargetSettingsSystem.cs       # /vg/ turret emag targeting bypass
+
 # /vg/ Plasmaman species (#225) — plasmamen breathe plasma and are plasma-immune
 # (vg13 /datum/species/plasmaman breath_type = GAS_PLASMA, PLASMA_IMMUNE). The
 # fork gates the Plasma reagent's poison/Inaprovaline metabolism and the Oxygen

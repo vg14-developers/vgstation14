@@ -1,0 +1,28 @@
+# Corn Oil Vat
+# Port of /obj/structure/reagent_dispensers/corn_oil_tank from vgstation13
+# (code/modules/reagents/reagent_dispenser.dm:556).
+# A movable, dense reagent tank that holds 1000u of corn oil and dispenses 50u
+# per click (amount_per_transfer_from_this = 50, reagent_dispenser.dm:561).
+# vg13 add_reagent(CORNOIL, 1000) at reagent_dispenser.dm:565.
+# The vg14 corn-oil reagent prototype id is "Cornoil"
+# (Resources/Prototypes/Reagents/Consumable/Food/condiments.yml:31).
+
+- type: entity
+  id: CornOilVat
+  parent: StorageTank
+  name: oil vat
+  description: The greasiest place on the station, outside the captain's backroom.
+  components:
+  - type: Sprite
+    sprite: _vg/Structures/Storage/cornoiltank.rsi
+    noRot: true
+    layers:
+    - state: cornoiltank
+  - type: ReagentTank
+    transferAmount: 50
+  - type: Solution
+    solution:
+      maxVol: 1000
+      reagents:
+      - ReagentId: Cornoil
+        Quantity: 1000

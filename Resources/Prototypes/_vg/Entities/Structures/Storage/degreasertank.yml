@@ -1,0 +1,31 @@
+# Ethanol Degreaser Tank
+# Port of /obj/structure/reagent_dispensers/degreaser from vgstation13
+# (code/modules/reagents/reagent_dispenser.dm:637).
+# A movable, dense reagent tank that holds 1000u of ethanol, used in the
+# degreasing of engines, and dispenses 5u per click
+# (amount_per_transfer_from_this = 5, reagent_dispenser.dm:641).
+# vg13 add_reagent(ETHANOL, 1000) at reagent_dispenser.dm:645.
+#
+# NOTE: vg13's degreaser tank has a suicide_act (drink the contents for TOXLOSS,
+# reagent_dispenser.dm:647-650). vg14 has no reagent-tank suicide_act and the
+# merged sibling sacidtank does not port it either; see the PR's Scope candidates.
+
+- type: entity
+  id: EthanolDegreaserTank
+  parent: StorageTank
+  name: ethanol tank
+  description: A tank filled with ethanol, used in the degreasing of engines.
+  components:
+  - type: Sprite
+    sprite: _vg/Structures/Storage/degreasertank.rsi
+    noRot: true
+    layers:
+    - state: degreasertank
+  - type: ReagentTank
+    transferAmount: 5
+  - type: Solution
+    solution:
+      maxVol: 1000
+      reagents:
+      - ReagentId: Ethanol
+        Quantity: 1000

@@ -19,7 +19,7 @@ namespace Content.Server._vg.Clothing.EntitySystems;
 /// wearer is on fire. On each relay we roll <c>Probability</c> and, on success,
 /// extinguish the wearer.
 /// </remarks>
-public sealed class WornExtinguishSystem : EntitySystem
+public sealed partial class WornExtinguishSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private FlammableSystem _flammable = default!;

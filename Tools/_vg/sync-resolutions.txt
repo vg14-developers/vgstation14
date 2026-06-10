@@ -449,6 +449,14 @@ path Content.Server/Atmos/EntitySystems/HeatExchangerSystem.cs                # 
 path Content.Server/Atmos/Components/HeatExchangerComponent.cs                # vg HE-pipe single pipe node
 path Resources/Prototypes/Entities/Structures/Piping/Atmospherics/binary.yml  # vg radiator single-port proto
 
+# Gas mixer / filter visual refresh on (un)anchor (#208, follow-up to #40/#206).
+# The fork subscribes both systems to AtmosDeviceEnabledEvent (not just Disabled) and drives
+# FilterVisuals.Enabled from operating state (on-grid + Enabled) so an unanchored device shows
+# its idle sprite while preserving the user/map Enabled preset. Keep ours on upstream conflict.
+path Content.Server/Atmos/Piping/Trinary/EntitySystems/GasMixerSystem.cs       # vg mixer visual refresh on (un)anchor
+path Content.Server/Atmos/Piping/Trinary/EntitySystems/GasFilterSystem.cs      # vg filter visual refresh on (un)anchor
+path Content.IntegrationTests/Tests/Atmos/GridJoinTest.cs                       # vg mixer/filter visual-refresh regression test
+
 # /vg/ lobby branding — the fork ships only /vg/ lobby screens (vg13 icons/splashworks)
 # and title music (vg13 sound/music/login). Upstream's lobby screens, tracks, and their
 # wiring stay out; the _vg/ assets are the only lobby art and the playlist is title2/title3.

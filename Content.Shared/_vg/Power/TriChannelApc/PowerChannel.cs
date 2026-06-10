@@ -1,3 +1,5 @@
+using Robust.Shared.Serialization;
+
 namespace Content.Shared._vg.Power.TriChannelApc;
 
 /// <summary>
@@ -11,6 +13,7 @@ namespace Content.Shared._vg.Power.TriChannelApc;
 /// (<c>EQUIP 1</c>, <c>LIGHT 2</c>, <c>ENVIRON 3</c>, <c>TOTAL 4</c>,
 /// <c>STATIC_EQUIP 5</c>, <c>STATIC_LIGHT 6</c>, <c>STATIC_ENVIRON 7</c>).
 /// </remarks>
+[Serializable, NetSerializable]
 public enum PowerChannel : byte
 {
     Equip = 1,
@@ -36,6 +39,7 @@ public enum PowerChannel : byte
 /// area-drive expression <c>this_area.power_equip = (equipment > 1)</c> at
 /// <c>apc.dm:907-909</c>.
 /// </remarks>
+[Serializable, NetSerializable]
 public enum ApcChannelStatus : byte
 {
     Off = 0,

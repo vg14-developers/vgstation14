@@ -94,4 +94,24 @@ public sealed partial class TriChannelApcComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)]
     public bool AlwaysUnpowered;
+
+    // --- Player-set per-channel mode (vg13 APC equipment/lighting/environ status,
+    // apc.dm:36-39 OFF/AUTO_OFF/ON/AUTO_ON). The player's choice and the source of
+    // truth the driver applies: AUTO channels follow the charge ladder, manual On/Off
+    // are sticky. These ARE authored config (a mapper may pre-set them), so unlike the
+    // live power_* booleans they stay [DataField]. The driver only READS them (it writes
+    // the non-datafield PowerEquip/Light/Environ outputs), so a freshly-mapped APC keeps
+    // its authored setting through MapInit and the map-save test stays clean. ---
+
+    /// <summary>vg13 APC <c>equipment</c> channel status (apc.dm:36-39). Default AUTO_ON.</summary>
+    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)]
+    public ApcChannelStatus EquipSetting = ApcChannelStatus.AutoOn;
+
+    /// <summary>vg13 APC <c>lighting</c> channel status (apc.dm:36-39). Default AUTO_ON.</summary>
+    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)]
+    public ApcChannelStatus LightSetting = ApcChannelStatus.AutoOn;
+
+    /// <summary>vg13 APC <c>environ</c> channel status (apc.dm:36-39). Default AUTO_ON.</summary>
+    [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadWrite)]
+    public ApcChannelStatus EnvironSetting = ApcChannelStatus.AutoOn;
 }

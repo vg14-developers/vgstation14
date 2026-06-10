@@ -70,43 +70,61 @@ public sealed partial class TriChannelApcDriverSystem : EntitySystem
 
         var percent = percentOverride ?? GetChargeFraction(ent);
 
-        // vg13 process_autoset (apc.dm:1294-1321): the cell-charge ladder.
-        // autoset() maps a target level onto each channel's status; the area
-        // only powers a channel when its status is > 1 (On/AutoOn), so the three
-        // ladder rungs below resolve to the same On/Off pattern vg13 produces.
-        ApcChannelStatus equip, light, environ;
+        // vg13 process_autoset (apc.dm:1294-1321): the cell-charge ladder decides each
+        // channel's AUTO target (on/off). Manual On/Off settings ignore the ladder —
+        // vg13 autoset only adjusts AUTO channels — while AUTO settings follow it.
+        bool autoEquipOn, autoLightOn, autoEnvironOn;
         if (percent <= 0f)
         {
-            // <=0 charge: turn all off (apc.dm:1295-1299).
-            equip = ApcChannelStatus.Off;
-            light = ApcChannelStatus.Off;
-            environ = ApcChannelStatus.Off;
+            // <=0 charge: all auto channels off (apc.dm:1295-1299).
+            autoEquipOn = false;
+            autoLightOn = false;
+            autoEnvironOn = false;
         }
         else if (percent < 0.15f)
         {
             // <15%: equipment + lighting off, environ on (apc.dm:1301-1306).
-            equip = ApcChannelStatus.AutoOff;
-            light = ApcChannelStatus.AutoOff;
-            environ = ApcChannelStatus.AutoOn;
+            autoEquipOn = false;
+            autoLightOn = false;
+            autoEnvironOn = true;
         }
         else if (percent < 0.30f)
         {
             // <30%: equipment off, lighting + environ on (apc.dm:1308-1313).
-            equip = ApcChannelStatus.AutoOff;
-            light = ApcChannelStatus.AutoOn;
-            environ = ApcChannelStatus.AutoOn;
+            autoEquipOn = false;
+            autoLightOn = true;
+            autoEnvironOn = true;
         }
         else
         {
             // >=30%: everything can be on (apc.dm:1315-1319).
-            equip = ApcChannelStatus.AutoOn;
-            light = ApcChannelStatus.AutoOn;
-            environ = ApcChannelStatus.AutoOn;
+            autoEquipOn = true;
+            autoLightOn = true;
+            autoEnvironOn = true;
         }
+
+        var equip = ResolveStatus(ent.Comp.EquipSetting, autoEquipOn);
+        var light = ResolveStatus(ent.Comp.LightSetting, autoLightOn);
+        var environ = ResolveStatus(ent.Comp.EnvironSetting, autoEnvironOn);
 
         // vg13 update() (apc.dm:902-916): push channel statuses onto the area and
         // fire power_change() when anything flipped. shorted has no SS14 analog.
         _triApc.SetChannelStatuses(ent, equip, light, environ, operating: operating, shorted: false);
+    }
+
+    /// <summary>
+    /// Resolves a player setting against the charge-ladder auto target: manual On/Off
+    /// pass through unchanged; an AUTO setting becomes AutoOn/AutoOff per the ladder.
+    /// Mirrors vg13 process_autoset only adjusting AUTO channels (apc.dm:1287-1331).
+    /// </summary>
+    private static ApcChannelStatus ResolveStatus(ApcChannelStatus setting, bool autoOn)
+    {
+        return setting switch
+        {
+            ApcChannelStatus.On => ApcChannelStatus.On,
+            ApcChannelStatus.Off => ApcChannelStatus.Off,
+            _ => autoOn ? ApcChannelStatus.AutoOn : ApcChannelStatus.AutoOff,
+        };
     }
 
     private float GetChargeFraction(EntityUid uid)

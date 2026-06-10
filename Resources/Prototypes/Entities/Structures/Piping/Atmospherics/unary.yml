@@ -29,6 +29,8 @@
     mode: SnapgridCenter
   components:
     - type: ApcPowerReceiver
+    - type: TriChannelPowerResponder
+      channel: Environ
     - type: ExtensionCableReceiver
     - type: DeviceNetwork
       prefix: device-address-prefix-vent
@@ -118,6 +120,8 @@
     mode: SnapgridCenter
   components:
     - type: ApcPowerReceiver
+    - type: TriChannelPowerResponder
+      channel: Environ
     - type: ExtensionCableReceiver
     - type: DeviceNetwork
       prefix: device-address-prefix-scrubber

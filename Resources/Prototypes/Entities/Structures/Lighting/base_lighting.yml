@@ -100,6 +100,8 @@
     containers:
       light_bulb: !type:ContainerSlot
   - type: ApcPowerReceiver
+  - type: TriChannelPowerResponder
+    channel: Light
   - type: ExtensionCableReceiver
   - type: DeviceNetwork
     deviceNetId: Wireless
@@ -315,6 +317,8 @@
   - type: PoweredLight
     bulb: Bulb
   - type: ApcPowerReceiver
+  - type: TriChannelPowerResponder
+    channel: Light
   - type: ExtensionCableReceiver
   - type: DeviceNetwork
     deviceNetId: Wireless

@@ -1,0 +1,13 @@
+# vg13's mop_sound pool: the wet-mop squish played by /obj/item/weapon/mop on a
+# successful floor clean. vg13 plays `playsound(src, get_sfx("mop"), 25, 1)` in
+# /obj/item/weapon/mop/clean() (code/game/objects/items/weapons/mop.dm:47), where
+# get_sfx("mop") resolves to pick(mop_sound) = one of five squish .ogg files
+# (code/game/sound.dm:33,246). All five are ported under Audio/_vg/Effects/Janitor/.
+- type: soundCollection
+  id: MopSquish
+  files:
+  - /Audio/_vg/Effects/Janitor/mop1.ogg
+  - /Audio/_vg/Effects/Janitor/mop2.ogg
+  - /Audio/_vg/Effects/Janitor/mop3.ogg
+  - /Audio/_vg/Effects/Janitor/mop4.ogg
+  - /Audio/_vg/Effects/Janitor/mop5.ogg

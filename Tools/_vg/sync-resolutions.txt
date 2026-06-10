@@ -473,3 +473,19 @@ path Resources/Locale/en-US/holiday/greet/holiday-greet.ftl                  # /
 # APC charge ladder (apc.dm:1287-1331). Upstream's BaseAPC has no such component;
 # if an upstream edit to apc.yml conflicts, keep our component line on sync.
 path Resources/Prototypes/Entities/Structures/Power/apc.yml                   # vg tri-channel APC component on BaseAPC
+
+# vg13 tri-channel APC interface + functional gating — surfaces the equip/light/environ
+# model in the APC window (Off/Auto/On rows + live per-channel draw) and makes those
+# channels gate real device power via a server-only ChannelSuppressed gate on
+# ApcPowerReceiver. These upstream files carry additive vg edits (per-channel BUI state +
+# ApcSetChannelMessage, the composable load gate, the channel rows, the channel tags on
+# base lights / atmos vents); keep ours on conflict. See PR #285.
+path Content.Server/Power/Components/ApcPowerReceiverComponent.cs             # vg composable ChannelSuppressed gate
+path Content.Shared/APC/SharedApc.cs                                          # vg per-channel BUI state + set-channel msg
+path Content.Server/Power/EntitySystems/ApcSystem.cs                          # vg per-channel UI state + handler
+path Content.Client/Power/APC/UI/ApcMenu.xaml                                 # vg channel rows
+path Content.Client/Power/APC/UI/ApcMenu.xaml.cs                              # vg channel rows
+path Content.Client/Power/APC/ApcBoundUserInterface.cs                        # vg set-channel message wiring
+path Resources/Locale/en-US/ui/power-apc.ftl                                  # vg channel labels
+path Resources/Prototypes/Entities/Structures/Lighting/base_lighting.yml      # vg Light-channel tag on base lights
+path Resources/Prototypes/Entities/Structures/Piping/Atmospherics/unary.yml   # vg Environ-channel tag on vents/scrubbers

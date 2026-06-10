@@ -155,6 +155,36 @@ def visible_diff(a, b):
     return n
 
 
+def opaque_count(im):
+    """Number of non-transparent (alpha > 0) pixels in an image — the "ink" of a
+    sprite. Used by the symmetric opaque-ratio guard to detect overlay/
+    decomposition mismatches (issue #380)."""
+    return sum(1 for px in im.convert("RGBA").getdata() if px[3] > 0)
+
+
+def rsi_license(rsi_rel):
+    """The `license` string of a target RSI's meta.json ("" if unreadable). Used to
+    refuse porting vg13 (CC-BY-SA) art into a NonCommercial (CC-BY-NC*) RSI, whose
+    ShareAlike-incompatible terms a vg13 sprite would silently violate (issue #380)."""
+    meta = os.path.join(VG14T, rsi_rel.replace("/", os.sep), "meta.json")
+    if not os.path.exists(meta):
+        return ""
+    try:
+        m = re.search(r'"license"\s*:\s*"((?:[^"\\]|\\.)*)"', open(meta, encoding="utf-8").read())
+        return m.group(1) if m else ""
+    except Exception:
+        return ""
+
+
+def is_noncommercial(lic):
+    """True when a license string is NonCommercial (CC-BY-NC / CC-BY-NC-SA / ...).
+    vg13 art is CC-BY-SA-3.0, which is ShareAlike-INCOMPATIBLE with NC — a wave-2
+    bug wrongly "upgraded" three NC RSIs to CC-BY-SA. We never port into / relicense
+    these (issue #380)."""
+    u = (lic or "").upper()
+    return "-NC" in u or "NONCOMMERCIAL" in u
+
+
 def norm_rsi(p):
     p = p.replace("\\", "/")
     for pre in ("Resources/Textures/", "Resources\\Textures\\"):
@@ -177,9 +207,13 @@ def update_attribution(rsi_rel, sha, dry):
         m = re.search(r'("copyright"\s*:\s*")((?:[^"\\]|\\.)*)(")', t)
         if m:
             t = t[:m.end(2)] + note + t[m.end(2):]; changed = True
-    # 2) license: vg13 art is CC-BY-SA-3.0 -> upgrade anything that isn't CC-BY-SA
+    # 2) license: vg13 art is CC-BY-SA-3.0 -> upgrade a genuinely MORE-permissive
+    #    target (CC0, CC-BY, MIT, ...) to CC-BY-SA-3.0. Leave CC-BY-SA* as-is, and
+    #    NEVER touch a NonCommercial (CC-BY-NC*) license: NC is ShareAlike-
+    #    INCOMPATIBLE, not more permissive, so relabelling it CC-BY-SA would be
+    #    false (the wave-2 bug). NC targets are refused upstream in main() anyway.
     lm = re.search(r'("license"\s*:\s*")((?:[^"\\]|\\.)*)(")', t)
-    if lm and not lm.group(2).startswith("CC-BY-SA"):
+    if lm and not lm.group(2).startswith("CC-BY-SA") and not is_noncommercial(lm.group(2)):
         t = t[:lm.start(2)] + "CC-BY-SA-3.0" + t[lm.end(2):]; changed = True
     if changed and not dry:
         open(meta, "w", encoding="utf-8", newline="").write(t)
@@ -227,6 +261,16 @@ def main():
     mapping = json.load(open(sys.argv[1], encoding="utf-8"))
     dry = "--dry" in sys.argv
     sha = (sys.argv[sys.argv.index("--sha") + 1] if "--sha" in sys.argv else "HEAD")
+    # Symmetric opaque-pixel ratio guard (issue #380): a faithful 1:1 sprite swap
+    # keeps roughly the same "ink"; a ratio far from 1 in EITHER direction signals
+    # an overlay/decomposition mismatch (sparse vg13 overlay -> baked vg14 sprite,
+    # or a full vg13 box -> a vg14 per-count overlay). Defaults bracket the wave-1/2
+    # real ports; out-of-band ports are reclassified `mismatch` (surfaced, not written).
+    ratio_lo = float(sys.argv[sys.argv.index("--ratio-lo") + 1]) if "--ratio-lo" in sys.argv else 0.55
+    ratio_hi = float(sys.argv[sys.argv.index("--ratio-hi") + 1]) if "--ratio-hi" in sys.argv else 1.80
+    # --no-delay-only: confine animated-timing syncs to states that ALSO change
+    # pixels; never retime a pixel-identical sprite (the deferred sub-case).
+    no_delay_only = "--no-delay-only" in sys.argv
 
     results, touched = [], {}
     for entry in mapping:
@@ -272,14 +316,38 @@ def main():
                 counts["mismatch"] += 1; detail.append((name, "skip", f"frame size mismatch vs {rsi}/{dstate}")); continue
             total = sum(diffs)
 
-            # Animated states (frames>1) also need their per-frame timing synced:
-            # vg13 DMI `delay` (deciseconds) -> RSI `delays` (seconds), /10. We do
-            # this whenever the source carries a delay and the target meta differs,
-            # independently of pixel diffs (timing can drift even when pixels match
-            # — e.g. convert_dmi's 10x-too-slow passthrough), so it runs in the
-            # noop pixel path too.
+            # --- Guardrails (issue #380) run BEFORE any write (pixels OR delays) ---
+            # so a guard-rejected state is never mutated in any way.
+            # (1) NonCommercial target: CC-BY-NC* is ShareAlike-INCOMPATIBLE with
+            #     vg13's CC-BY-SA — never paint vg13 art into it / relicense it /
+            #     touch its timing.
+            lic = rsi_license(rsi)
+            if is_noncommercial(lic):
+                counts["skipped"] += 1
+                detail.append((name, "skip", f"NC-target license {lic!r} (incompatible w/ CC-BY-SA) -> {rsi}/{dstate}"))
+                continue
+            # (2) Symmetric opaque-pixel ratio: an overlay/decomposition mismatch
+            #     shows as src/tgt ink diverging in EITHER direction. Only meaningful
+            #     for a real pixel port (total>0) — a pixel-identical state can't be
+            #     a decomposition mismatch. Reclassify as `mismatch` (never written).
+            if total > 0:
+                so = sum(opaque_count(f) for f in new_frames)
+                to = sum(opaque_count(f) for f in tgt_frames)
+                ratio = (so / to) if to else float("inf")
+                if not (ratio_lo <= ratio <= ratio_hi):
+                    counts["mismatch"] += 1
+                    detail.append((name, "skip", f"opaque-ratio {ratio:.2f} (src={so} tgt={to}) outside [{ratio_lo},{ratio_hi}] -> {rsi}/{dstate}"))
+                    continue
+
+            # State is APPROVED. Sync animated timing (frames>1): vg13 DMI `delay`
+            # (deciseconds) -> RSI `delays` (seconds), /10. With --no-delay-only, do
+            # this ONLY alongside a real pixel port (total>0): replacing the frames
+            # carries their timing along. A delays-only change on a pixel-identical
+            # state is the deferred animated-timing sub-case and is left for its own
+            # focused pass, so a pixel-reskin wave never silently retimes existing art.
             per_frame_secs = dmi_delays_to_rsi(sinfo.get("delay", "")) if frames > 1 else []
-            delays_changed = update_state_delays(rsi, dstate, dirs, per_frame_secs, dry)
+            do_delays = bool(per_frame_secs) and (total > 0 or not no_delay_only)
+            delays_changed = update_state_delays(rsi, dstate, dirs, per_frame_secs, dry) if do_delays else False
 
             if total == 0:
                 if delays_changed:

@@ -470,6 +470,12 @@ path Resources/Audio/Lobby/flip-flap.txt                                     # d
 path Resources/Prototypes/holidays.yml                                       # /vg/ holiday calendar
 path Resources/Locale/en-US/holiday/greet/holiday-greet.ftl                  # /vg/ holiday greeting names
 
+# /vg/ server rules default (#100) — the fork flips the server.rules_file CVar
+# default from upstream's DefaultRuleset placeholder stub to vgStationRuleset so
+# vgstation14 ships with the /vg/-authored ruleset active out of the box.
+# Upstream's default would silently revert the flip on sync; always keep ours.
+path Content.Shared/CCVar/CCVars.Server.cs                                    # /vg/ ruleset shipped default
+
 # /vg/ medkit round-start icon randomisation — the fork randomises the fire and toxin
 # first-aid kits' world icon at round start from the vg13 icon-state sets
 # (firstaid.dm:38 / firstaid.dm:72), via a RandomSprite layer over the additive

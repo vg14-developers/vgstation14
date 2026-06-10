@@ -440,6 +440,8 @@
     color: "#7CFC00"
     mask: /Textures/Effects/LightMasks/double_cone.png
   - type: ApcPowerReceiver
+  - type: TriChannelPowerResponder
+    channel: Light
   - type: ExtensionCableReceiver
   - type: Battery
     # Very important:

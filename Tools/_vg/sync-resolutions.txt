@@ -478,8 +478,9 @@ path Resources/Prototypes/Entities/Structures/Power/apc.yml                   # 
 # model in the APC window (Off/Auto/On rows + live per-channel draw) and makes those
 # channels gate real device power via a server-only ChannelSuppressed gate on
 # ApcPowerReceiver. These upstream files carry additive vg edits (per-channel BUI state +
-# ApcSetChannelMessage, the composable load gate, the channel rows, the channel tags on
-# base lights / atmos vents); keep ours on conflict. See PR #285.
+# ApcSetChannelMessage, the composable load gate, the channel rows, and the
+# TriChannelPowerResponder channel tags on the lights and atmospherics devices an APC
+# powers); keep ours on conflict. See PR #285.
 path Content.Server/Power/Components/ApcPowerReceiverComponent.cs             # vg composable ChannelSuppressed gate
 path Content.Shared/APC/SharedApc.cs                                          # vg per-channel BUI state + set-channel msg
 path Content.Server/Power/EntitySystems/ApcSystem.cs                          # vg per-channel UI state + handler
@@ -487,5 +488,12 @@ path Content.Client/Power/APC/UI/ApcMenu.xaml                                 # 
 path Content.Client/Power/APC/UI/ApcMenu.xaml.cs                              # vg channel rows
 path Content.Client/Power/APC/ApcBoundUserInterface.cs                        # vg set-channel message wiring
 path Resources/Locale/en-US/ui/power-apc.ftl                                  # vg channel labels
-path Resources/Prototypes/Entities/Structures/Lighting/base_lighting.yml      # vg Light-channel tag on base lights
-path Resources/Prototypes/Entities/Structures/Piping/Atmospherics/unary.yml   # vg Environ-channel tag on vents/scrubbers
+path Resources/Prototypes/Entities/Structures/Lighting/base_lighting.yml      # vg Light-channel tag on base lights + emergency light
+path Resources/Prototypes/Entities/Structures/Lighting/ground_lighting.yml    # vg Light-channel tag on post lights
+path Resources/Prototypes/Entities/Structures/Lighting/strobe_lighting.yml    # vg Light-channel tag on strobe lights
+path Resources/Prototypes/Entities/Structures/Piping/Atmospherics/unary.yml   # vg Environ-channel tag on vents/scrubbers/thermomachines/condenser
+path Resources/Prototypes/Entities/Structures/Piping/Atmospherics/gas_pipe_sensor.yml # vg Environ-channel tag on gas pipe sensors
+path Resources/Prototypes/Entities/Structures/Piping/Atmospherics/portable.yml # vg Environ-channel tag on portable scrubber/space heater
+path Resources/Prototypes/Entities/Structures/Specific/Atmospherics/sensor.yml # vg Environ-channel tag on air sensor
+# (binary.yml carries Environ-channel tags on the gas pumps too; it is already
+# listed above under the /vg/ radiator HE-pipe rule, so it needs no second entry.)

@@ -299,6 +299,8 @@
       coefficientOfPerformance: -3.9
     - type: ApcPowerReceiver
       powerDisabled: true #starts off
+    - type: TriChannelPowerResponder
+      channel: Environ
     - type: Machine
       board: ThermomachineFreezerMachineCircuitBoard
     - type: DeviceNetwork
@@ -344,6 +346,8 @@
       coefficientOfPerformance: 0.95
     - type: ApcPowerReceiver
       powerDisabled: true #starts off
+    - type: TriChannelPowerResponder
+      channel: Environ
     - type: Machine
       board: ThermomachineHeaterMachineCircuitBoard
     - type: DeviceNetwork
@@ -438,6 +442,8 @@
   - type: PipeRestrictOverlap
   - type: ApcPowerReceiver
     powerLoad: 10000
+  - type: TriChannelPowerResponder
+    channel: Environ
   - type: Machine
     board: CondenserMachineCircuitBoard
   - type: WiresPanel

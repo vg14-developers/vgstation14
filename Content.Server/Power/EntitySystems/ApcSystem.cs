@@ -141,7 +141,7 @@ public sealed partial class ApcSystem : EntitySystem
         SetChannelSetting(uid, args.Channel, args.Setting);
 
         _adminLogger.Add(LogType.ItemConfigure, LogImpact.Low,
-            $"{ToPrettyString(args.Actor):user} set the {args.Channel:channel} channel of {ToPrettyString(uid):entity} to {args.Setting:setting}.");
+            $"{ToPrettyString(args.Actor):user} set the {args.Channel} channel of {ToPrettyString(uid):entity} to {args.Setting}.");
     }
 
     /// <summary>

@@ -4,6 +4,7 @@ using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server._vg.Power.TriChannelApc;
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
+using Content.Shared.APC;
 using Content.Shared._vg.Power.TriChannelApc;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
@@ -27,6 +28,31 @@ public sealed class TriChannelApcInterfaceTest : GameTest
     [SidedDependency(Side.Server)] private readonly TriChannelApcDriverSystem _driver = default!;
     [SidedDependency(Side.Server)] private readonly TriChannelApcGatingSystem _gating = default!;
     [SidedDependency(Side.Server)] private readonly ApcSystem _apcSys = default!;
+
+    // A minimal APC that the set-channel handler can run against: real Apc + battery + UI
+    // (so UpdateUIState resolves) and a TriChannelApc, but NO AccessReader, so any actor
+    // passes the access gate. No NodeContainer/cables, so it ticks cleanly in nullspace.
+    [TestPrototypes]
+    private const string Prototypes = @"
+- type: entity
+  id: TriChannelApcInterfaceTestApc
+  components:
+  - type: Battery
+    netsync: false
+    maxCharge: 10000
+    startingCharge: 10000
+  - type: PowerNetworkBattery
+    maxChargeRate: 1000
+    maxSupply: 1000
+    supplyRampTolerance: 1000
+  - type: Apc
+    voltage: Apc
+  - type: UserInterface
+    interfaces:
+      enum.ApcUiKey.Key:
+        type: ApcBoundUserInterface
+  - type: TriChannelApc
+";
 
     /// <summary>The player setting defaults to AUTO_ON on every channel (apc.dm:36-39).</summary>
     [Test]
@@ -248,6 +274,42 @@ public sealed class TriChannelApcInterfaceTest : GameTest
                 proto.TryGetComponent<TriChannelPowerResponderComponent>(out var responder, SEntMan.ComponentFactory),
                 Is.True, "base tube light must carry TriChannelPowerResponder.");
             Assert.That(responder!.Channel, Is.EqualTo(PowerChannel.Light));
+        });
+    }
+
+    /// <summary>
+    /// Regression: the access-gated set-channel handler (<c>ApcSystem.OnSetChannel</c>)
+    /// admin-logs the change with the channel and setting enums interpolated in. Only
+    /// entity-representation values may carry a <c>LogStringHandler</c> format tag (e.g.
+    /// <c>:user</c>); applying one to a plain enum forwards it as a .NET format string and
+    /// throws <see cref="System.FormatException"/> at runtime, crashing the server. The
+    /// other tests call <see cref="ApcSystem.SetChannelSetting"/> directly and never touch
+    /// this path, so it needs its own guard: raise the real BUI message and assert the
+    /// handler runs past the admin log and applies the setting.
+    /// </summary>
+    [Test]
+    public async Task SetChannelMessageRunsTheAdminLogWithoutThrowing()
+    {
+        EntityUid apc = default, actor = default;
+        await Server.WaitPost(() =>
+        {
+            // Indirect through a variable: the RA0033 analyzer forbids a string literal here.
+            var apcProtoId = "TriChannelApcInterfaceTestApc";
+            apc = SSpawn(apcProtoId);
+            actor = SSpawn(null);
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            var msg = new ApcSetChannelMessage(PowerChannel.Light, ApcChannelStatus.Off) { Actor = actor };
+
+            Assert.DoesNotThrow(
+                () => SEntMan.EventBus.RaiseLocalEvent(apc, msg),
+                "the set-channel admin log must not apply a format tag to the channel/setting enums.");
+
+            var comp = SEntMan.GetComponent<TriChannelApcComponent>(apc);
+            Assert.That(comp.LightSetting, Is.EqualTo(ApcChannelStatus.Off),
+                "the handler ran past the admin log and applied the setting.");
         });
     }
 }

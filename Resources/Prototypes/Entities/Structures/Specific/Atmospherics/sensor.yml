@@ -68,6 +68,8 @@
   - type: Clickable
   - type: InteractionOutline
   - type: ApcPowerReceiver
+  - type: TriChannelPowerResponder
+    channel: Environ
   - type: ExtensionCableReceiver
   - type: AccessReader
     access: [ [ "Atmospherics" ] ]

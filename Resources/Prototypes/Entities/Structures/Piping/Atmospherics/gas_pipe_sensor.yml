@@ -40,6 +40,8 @@
   - type: AtmosMonitoringConsoleDevice
     navMapBlip: GasPipeSensor
   - type: ApcPowerReceiver
+  - type: TriChannelPowerResponder
+    channel: Environ
   - type: ExtensionCableReceiver
   - type: Construction
     graph: GasPipeSensor

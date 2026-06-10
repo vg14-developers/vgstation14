@@ -86,6 +86,9 @@
     voltage: Apc
   - type: Apc
     voltage: Apc
+  # vg13 parity: per-area tri-channel power model. Driven in-round by
+  # TriChannelApcDriverSystem off the APC charge ladder (apc.dm:1287-1331).
+  - type: TriChannelApc
   - type: ExtensionCableProvider
   - type: UserInterface
     interfaces:

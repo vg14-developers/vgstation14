@@ -1,6 +1,8 @@
+using Content.Server._vg.Power.TriChannelApc;
 using Content.Server.Popups;
 using Content.Server.Power.Components;
 using Content.Server.Power.Pow3r;
+using Content.Shared._vg.Power.TriChannelApc;
 using Content.Shared.Access.Systems;
 using Content.Shared.Administration.Logs;
 using Content.Shared.APC;
@@ -26,6 +28,8 @@ public sealed partial class ApcSystem : EntitySystem
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private TriChannelApcDriverSystem _triDriver = default!;
+    [Dependency] private TriChannelApcGatingSystem _triGating = default!;
 
     public override void Initialize()
     {
@@ -37,6 +41,7 @@ public sealed partial class ApcSystem : EntitySystem
         SubscribeLocalEvent<ApcComponent, ComponentStartup>(OnApcStartup);
         SubscribeLocalEvent<ApcComponent, ChargeChangedEvent>(OnBatteryChargeChanged);
         SubscribeLocalEvent<ApcComponent, ApcToggleMainBreakerMessage>(OnToggleMainBreaker);
+        SubscribeLocalEvent<ApcComponent, ApcSetChannelMessage>(OnSetChannel);
         SubscribeLocalEvent<ApcComponent, GotEmaggedEvent>(OnEmagged);
 
         SubscribeLocalEvent<ApcComponent, EmpPulseEvent>(OnEmpPulse);
@@ -124,6 +129,47 @@ public sealed partial class ApcSystem : EntitySystem
         }
     }
 
+    private void OnSetChannel(EntityUid uid, ApcComponent component, ApcSetChannelMessage args)
+    {
+        if (!_accessReader.IsAllowed(args.Actor, uid))
+        {
+            _popup.PopupCursor(Loc.GetString("apc-component-insufficient-access"),
+                args.Actor, PopupType.Medium);
+            return;
+        }
+
+        SetChannelSetting(uid, args.Channel, args.Setting);
+
+        _adminLogger.Add(LogType.ItemConfigure, LogImpact.Low,
+            $"{ToPrettyString(args.Actor):user} set the {args.Channel:channel} channel of {ToPrettyString(uid):entity} to {args.Setting:setting}.");
+    }
+
+    /// <summary>
+    /// Applies a tri-channel setting and immediately re-drives the model so the channel
+    /// (and its real-device gating) takes effect, then refreshes the UI.
+    /// </summary>
+    public void SetChannelSetting(EntityUid uid, PowerChannel channel, ApcChannelStatus setting)
+    {
+        if (!TryComp(uid, out TriChannelApcComponent? tri))
+            return;
+
+        switch (channel)
+        {
+            case PowerChannel.Equip: tri.EquipSetting = setting; break;
+            case PowerChannel.Light: tri.LightSetting = setting; break;
+            case PowerChannel.Environ: tri.EnvironSetting = setting; break;
+            default: return;
+        }
+
+        Dirty(uid, tri);
+        _triDriver.Drive((uid, tri));
+
+        // Refresh an open UI so the new setting/draw shows immediately. Guard so this is
+        // safe to call on a bare TriChannelApc entity (tests) that lacks the APC UI comps.
+        if (HasComp<ApcComponent>(uid))
+            UpdateUIState(uid);
+    }
+
     /// <summary>Toggles the enabled state of the APC's main breaker.</summary>
     public void ApcToggleBreaker(
         EntityUid uid,
@@ -206,11 +252,31 @@ public sealed partial class ApcSystem : EntitySystem
 
         var charge = battery.Capacity > 0 ? battery.CurrentStorage / battery.Capacity : 0f;
 
+        var equipSet = ApcChannelStatus.AutoOn;
+        var lightSet = ApcChannelStatus.AutoOn;
+        var environSet = ApcChannelStatus.AutoOn;
+        float equipDraw = 0f, lightDraw = 0f, environDraw = 0f;
+        if (TryComp(uid, out TriChannelApcComponent? tri))
+        {
+            equipSet = tri.EquipSetting;
+            lightSet = tri.LightSetting;
+            environSet = tri.EnvironSetting;
+
+            if (TryComp(uid, out ApcPowerProviderComponent? provider))
+            {
+                equipDraw = _triGating.GetChannelDraw(provider, PowerChannel.Equip);
+                lightDraw = _triGating.GetChannelDraw(provider, PowerChannel.Light);
+                environDraw = _triGating.GetChannelDraw(provider, PowerChannel.Environ);
+            }
+        }
+
         var state = new ApcBoundInterfaceState(apc.MainBreakerEnabled,
             (int) MathF.Ceiling(battery.CurrentSupply), apc.LastExternalState,
             charge,
             apc.MaxLoad,
-            apc.TripFlag);
+            apc.TripFlag,
+            equipSet, lightSet, environSet,
+            equipDraw, lightDraw, environDraw);
 
         _ui.SetUiState((uid, ui), ApcUiKey.Key, state);
     }

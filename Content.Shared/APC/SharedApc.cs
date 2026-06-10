@@ -1,3 +1,4 @@
+using Content.Shared._vg.Power.TriChannelApc;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.APC
@@ -184,7 +185,20 @@ namespace Content.Shared.APC
         public readonly float MaxLoad;
         public readonly bool Tripped;
 
-        public ApcBoundInterfaceState(bool mainBreaker, int power, ApcExternalPowerState apcExternalPower, float charge, float maxLoad, bool tripped)
+        // vg13 per-area tri-channel power (equip/light/environ): each channel's player
+        // setting (Off/AutoOff/On/AutoOn) and live draw in watts. Defaults keep a plain
+        // APC (no TriChannelApc component) showing all-Auto / zero draw harmlessly.
+        public readonly ApcChannelStatus EquipSetting;
+        public readonly ApcChannelStatus LightSetting;
+        public readonly ApcChannelStatus EnvironSetting;
+        public readonly float EquipDraw;
+        public readonly float LightDraw;
+        public readonly float EnvironDraw;
+
+        public ApcBoundInterfaceState(bool mainBreaker, int power, ApcExternalPowerState apcExternalPower,
+            float charge, float maxLoad, bool tripped,
+            ApcChannelStatus equipSetting, ApcChannelStatus lightSetting, ApcChannelStatus environSetting,
+            float equipDraw, float lightDraw, float environDraw)
         {
             MainBreaker = mainBreaker;
             Power = power;
@@ -192,6 +206,12 @@ namespace Content.Shared.APC
             Charge = charge;
             MaxLoad = maxLoad;
             Tripped = tripped;
+            EquipSetting = equipSetting;
+            LightSetting = lightSetting;
+            EnvironSetting = environSetting;
+            EquipDraw = equipDraw;
+            LightDraw = lightDraw;
+            EnvironDraw = environDraw;
         }
 
         public bool Equals(ApcBoundInterfaceState? other)
@@ -203,7 +223,13 @@ namespace Content.Shared.APC
                    ApcExternalPower == other.ApcExternalPower &&
                    MathHelper.CloseTo(Charge, other.Charge) &&
                    MathHelper.CloseTo(MaxLoad, other.MaxLoad) &&
-                   Tripped == other.Tripped;
+                   Tripped == other.Tripped &&
+                   EquipSetting == other.EquipSetting &&
+                   LightSetting == other.LightSetting &&
+                   EnvironSetting == other.EnvironSetting &&
+                   MathHelper.CloseTo(EquipDraw, other.EquipDraw) &&
+                   MathHelper.CloseTo(LightDraw, other.LightDraw) &&
+                   MathHelper.CloseTo(EnvironDraw, other.EnvironDraw);
         }
 
         public override bool Equals(object? obj)
@@ -213,13 +239,31 @@ namespace Content.Shared.APC
 
         public override int GetHashCode()
         {
-            return HashCode.Combine(MainBreaker, Power, (int) ApcExternalPower, Charge, MaxLoad, Tripped);
+            var a = HashCode.Combine(MainBreaker, Power, (int) ApcExternalPower, Charge, MaxLoad, Tripped);
+            return HashCode.Combine(a, EquipSetting, LightSetting, EnvironSetting, EquipDraw, LightDraw, EnvironDraw);
         }
     }
 
     [Serializable, NetSerializable]
     public sealed class ApcToggleMainBreakerMessage : BoundUserInterfaceMessage
     {
+    }
+
+    /// <summary>
+    /// Player set one of the APC's tri-channel power channels to a new mode
+    /// (Off/Auto/On). vg13 APC UI channel buttons (apc.dm channel status set).
+    /// </summary>
+    [Serializable, NetSerializable]
+    public sealed class ApcSetChannelMessage : BoundUserInterfaceMessage
+    {
+        public readonly PowerChannel Channel;
+        public readonly ApcChannelStatus Setting;
+
+        public ApcSetChannelMessage(PowerChannel channel, ApcChannelStatus setting)
+        {
+            Channel = channel;
+            Setting = setting;
+        }
     }
 
     public enum ApcExternalPowerState : byte

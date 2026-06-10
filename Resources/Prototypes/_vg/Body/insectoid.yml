@@ -9,6 +9,13 @@
     enum.HumanoidVisualLayers.FacialHair:
       limit: 0
       required: false
+    # vg13 insectoid head accessories (antennae/crests/carapaces) are
+    # /datum/sprite_accessory/hair entries — single-select, optional ("Bald" in
+    # vg13 means no accessory). Prototypes live in
+    # _vg/Entities/Mobs/Customization/Markings/insectoid_accessories.yml.
+    enum.HumanoidVisualLayers.HeadTop:
+      limit: 1
+      required: false
 
 - type: entity
   parent: BaseSpeciesAppearance
@@ -116,6 +123,12 @@
 - type: entity
   parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganInsectoidExternal ]
   id: OrganInsectoidHead
+  components:
+  # Hide the head accessory under helmets/hats, mirroring vg13's HIDEHEADHAIR on
+  # /datum/sprite_accessory/hair (update_icons.dm:336) and the Moth head pattern.
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.HeadTop
 
 - type: entity
   parent: [ OrganBaseArmLeft, OrganInsectoidExternal ]

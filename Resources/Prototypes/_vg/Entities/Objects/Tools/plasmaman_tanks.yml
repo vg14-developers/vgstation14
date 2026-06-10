@@ -1,0 +1,36 @@
+# vg13 /obj/item/weapon/tank/emergency_plasma — the small emergency plasma
+# breather a plasmaman carries in its survival box (boxes.dm:96, items_to_spawn).
+# SS14 has no emergency plasma tank, so mirror EmergencyOxygenTank's small
+# survival-rated form but fill it with plasma so a plasmaman can breathe from it.
+- type: entity
+  parent: EmergencyOxygenTank
+  id: EmergencyPlasmaTank
+  name: emergency plasma tank
+  description: An easily portable tank for emergencies. Contains very little plasma, rated for survival use only. Do not inhale unless you are a plasmaman. It can hold 1.5 L of gas.
+  components:
+  - type: Sprite
+    sprite: Objects/Tanks/plasma.rsi
+  - type: Item
+    size: Small
+    sprite: Objects/Tanks/plasma.rsi
+  - type: Clothing
+    sprite: Objects/Tanks/plasma.rsi
+    slots:
+    - Pocket
+    - Belt
+    - suitStorage
+
+- type: entity
+  parent: EmergencyPlasmaTank
+  id: EmergencyPlasmaTankFilled
+  suffix: Filled
+  components:
+  - type: GasTank
+    releasePressure: 21.3
+    air:
+      # Mirror EmergencyOxygenTankFilled's molar fill so a plasmaman gets the
+      # same survival-grade breathing duration from its emergency plasma tank.
+      volume: 1.5
+      moles:
+        Plasma: 0.615413715
+      temperature: 293.15

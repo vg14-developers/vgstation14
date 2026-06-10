@@ -247,6 +247,13 @@
       reagents:
       - ReagentId: AmmoniaBlood
         Quantity: 600
+  # vg13 parity: Vox are cold-adapted. In vg13 /datum/species/vox sets
+  # cold_level_1 = 80 (the Kelvin temperature below which cold damage begins),
+  # vs. the 220 K human default. The in-game Vox inherited the generic 260 K
+  # cold threshold from BaseSpeciesMobOrganic, so it took cold damage like a
+  # human. Override the threshold (not the per-tick damage) to match vg13.
+  - type: TemperatureDamage
+    coldDamageThreshold: 80 # vg13 species/vox.dm:14 cold_level_1 = 80 K
   - type: MeleeWeapon
     soundHit:
       collection: AlienClaw
@@ -258,7 +265,7 @@
   - type: Wagging
 
 - type: entity
-  parent: OrganBase
+  parent: OrganBaseOrganic
   id: OrganVox
   abstract: true
   suffix: Vox

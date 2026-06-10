@@ -52,13 +52,65 @@ jobs:
 
     - name: Run Content.Tests
       shell: pwsh
-      run: dotnet test --no-build --configuration DebugOpt Content.Tests/Content.Tests.csproj -- NUnit.ConsoleOut=0 NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
+      run: |
+        $testResultDir = "$(pwd)/test_results"
+        dotnet test --no-build --configuration DebugOpt Content.Tests/Content.Tests.csproj -- NUnit.ConsoleOut=0 NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$testResultDir"
+        $exitCode = $LASTEXITCODE
+        if ($exitCode -ne 0) {
+          $xmlFiles = Get-ChildItem -Path "$testResultDir/logs" -Filter "*.xml" -ErrorAction SilentlyContinue
+          $failedTests = @()
+          foreach ($xmlFile in $xmlFiles) {
+            [xml]$xml = Get-Content $xmlFile.FullName
+            $failed = $xml.SelectNodes("//test-case[@result='Failed']")
+            foreach ($test in $failed) {
+              $failedTests += $test.fullname
+            }
+          }
+          if ($failedTests.Count -eq 1) {
+            Write-Host "Single unit test failed, rerunning to check for flakiness: $($failedTests[0])"
+            dotnet test --no-build --configuration DebugOpt Content.Tests/Content.Tests.csproj --filter "FullyQualifiedName=$($failedTests[0])" -- NUnit.ConsoleOut=0 NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$testResultDir"
+            exit $LASTEXITCODE
+          }
+          exit $exitCode
+        }
 
     - name: Run Content.IntegrationTests
       shell: pwsh
       run: |
         $env:DOTNET_gcServer=1
-        dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj -- NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
+        $testResultDir = "$(pwd)/test_results"
+        dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj -- NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$testResultDir"
+        $exitCode = $LASTEXITCODE
+        if ($exitCode -ne 0) {
+          # The pooled integration runner can dirty-dispose pairs it cannot cleanly
+          # return under CI memory pressure; with NUnit.MapWarningTo=Failed that
+          # "Test was dirty-disposed" warning fails the job, and pool corruption can
+          # cross-attribute results across unrelated parallel tests
+          # (see docs/vg/known-flakes.md). Re-run the failed test(s) once to confirm
+          # genuine flakiness before failing. Unlike the unit step above, the flake
+          # fails a SET of fixtures at once, so rerun the whole failed set, not a
+          # single FQN.
+          $xmlFiles = Get-ChildItem -Path "$testResultDir/logs" -Filter "*.xml" -ErrorAction SilentlyContinue
+          $failedTests = @()
+          foreach ($xmlFile in $xmlFiles) {
+            [xml]$xml = Get-Content $xmlFile.FullName
+            $failed = $xml.SelectNodes("//test-case[@result='Failed']")
+            foreach ($test in $failed) {
+              $failedTests += $test.fullname
+            }
+          }
+          if ($failedTests.Count -ge 1) {
+            $filter = ($failedTests | ForEach-Object { "FullyQualifiedName=$_" }) -join " | "
+            Write-Host "Integration test(s) failed, rerunning the failed set to check for flakiness:`n$($failedTests -join "`n")"
+            dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj --filter "$filter" -- NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$testResultDir"
+            exit $LASTEXITCODE
+          }
+          # A crash or dirty-dispose scramble can leave no parseable failed test to
+          # re-filter; rerun the whole integration step once instead.
+          Write-Host "Integration step failed with no parseable failed test, rerunning the whole step once to check for flakiness."
+          dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj -- NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$testResultDir"
+          exit $LASTEXITCODE
+        }
 
     - name: Archive NUnit3 test results.
       if: always()

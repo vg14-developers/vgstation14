@@ -17,6 +17,7 @@ is genuinely fixed (and say so in the PR that fixes it).
 | `TestAntagGhostRoles`, `TestAllGamemodesCanStart("Dynamic")`, anything triggering `ParadoxCloneSpawn` | antag-spawner "no valid positions" | RNG spawn placement occasionally finds no valid tile | Re-run the job. |
 | `SpawnAndDeleteEntityCountTest` on `FoolboxFilled` | spawn/delete entity-count mismatch | the random clown-box loot table can overflow storage on some seeds | Re-run the job. |
 | `TestAdminLogsWindow` | search asserts `Expected 1 But was 0` | async admin-log DB write races `RunTicks(5)` | Re-run the job. |
+| `OnDirtyDispose` / "Test was dirty-disposed" (hits whatever pair is evicted — e.g. `EvacShuttleTest`, `StationJobsTest`, `ZombieMarkingTests`, plus whatever test ran at eviction time) | integration job fails on the dirty-dispose warning, or an unrelated test fails with an engine race (`Child entity ... was added to the parent's child set prior to being initialized`) or a mis-attributed assertion (a result-scramble across parallel tests) | the pooled `TestPair` runner dirty-disposes pairs it cannot cleanly return under CI memory pressure (`DOTNET_gcServer=1`); `NUnit.MapWarningTo=Failed` (`build-test-debug.yml`) turns that warning into a job failure, and pool corruption can cross-attribute results across unrelated parallel tests | Re-run the job. The integration CI step now auto-reruns the failed set once (and the whole step if no clean FQN was left to re-filter). |
 
 ## Not a flake — resolved
 

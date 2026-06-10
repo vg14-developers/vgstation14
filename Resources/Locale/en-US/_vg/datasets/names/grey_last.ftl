@@ -1,0 +1,51 @@
+# vg13 grey surnames — the alien pool from config/names/grey_last.txt at sha
+# 8f05182, used by /datum/species/grey/makeName
+# (code/modules/mob/living/carbon/species.dm:626).
+
+names-grey-last-dataset-1 = Addrokop
+names-grey-last-dataset-2 = Akzarglop
+names-grey-last-dataset-3 = Alaxaklot
+names-grey-last-dataset-4 = Beeblebrox
+names-grey-last-dataset-5 = Blibettkop
+names-grey-last-dataset-6 = Blarcotkro
+names-grey-last-dataset-7 = Batunirzo
+names-grey-last-dataset-8 = Bulbronbip
+names-grey-last-dataset-9 = Deezoklorm
+names-grey-last-dataset-10 = Dluquepzok
+names-grey-last-dataset-11 = Garnaljiin
+names-grey-last-dataset-12 = Glokopzod
+names-grey-last-dataset-13 = Gorropjed
+names-grey-last-dataset-14 = Grelronalg
+names-grey-last-dataset-15 = Guxkropzar
+names-grey-last-dataset-16 = Jadopjis
+names-grey-last-dataset-17 = Jolkopnaik
+names-grey-last-dataset-18 = Juqaloxekki
+names-grey-last-dataset-19 = Jurzonklet
+names-grey-last-dataset-20 = Kacklormnir
+names-grey-last-dataset-21 = Klupkopley
+names-grey-last-dataset-22 = Klupettzop
+names-grey-last-dataset-23 = Klupettjid
+names-grey-last-dataset-24 = Krenglvak
+names-grey-last-dataset-25 = Malbamynegi
+names-grey-last-dataset-26 = Mergonglop
+names-grey-last-dataset-27 = Merkloprax
+names-grey-last-dataset-28 = Neelanklet
+names-grey-last-dataset-29 = Neequoibon
+names-grey-last-dataset-30 = Neetetgan
+names-grey-last-dataset-31 = Nirklengen
+names-grey-last-dataset-32 = Olklanzon
+names-grey-last-dataset-33 = Oloneptepp
+names-grey-last-dataset-34 = Querelron
+names-grey-last-dataset-35 = Strazoik
+names-grey-last-dataset-36 = Strakozop
+names-grey-last-dataset-37 = Taloroflax
+names-grey-last-dataset-38 = Tammektcot
+names-grey-last-dataset-39 = Terrablektok
+names-grey-last-dataset-40 = Threpalorox
+names-grey-last-dataset-41 = Ustruzukola
+names-grey-last-dataset-42 = Valurkron
+names-grey-last-dataset-43 = Volkopflom
+names-grey-last-dataset-44 = Wozerzula
+names-grey-last-dataset-45 = Zarzonbort
+names-grey-last-dataset-46 = Zeyillon
+names-grey-last-dataset-47 = Zopaxgorn

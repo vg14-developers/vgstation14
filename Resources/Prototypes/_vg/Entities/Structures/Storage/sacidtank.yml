@@ -1,0 +1,30 @@
+# Sulphuric Acid Dispenser
+# Port of /obj/structure/reagent_dispensers/sacid from vgstation13
+# (code/modules/reagents/reagent_dispenser.dm:600).
+# A movable, dense reagent tank that holds 1000u of sulphuric acid and dispenses
+# 50u per click (amount_per_transfer_from_this = 50, reagent_dispenser.dm:608).
+# vg13 add_reagent(SACID, 1000) at reagent_dispenser.dm:611.
+#
+# NOTE: vg13's sacid dispenser also refills a soldering iron via attackby
+# (reagent_dispenser.dm:613-626). No soldering-iron tool exists in vg14 yet, so
+# the solder-refill path is not shipped here; see the PR's Scope candidates.
+
+- type: entity
+  id: SulfuricAcidDispenser
+  parent: StorageTank
+  name: sulphuric acid dispenser
+  description: A dispenser of sulphuric acid.
+  components:
+  - type: Sprite
+    sprite: _vg/Structures/Storage/sacidtank.rsi
+    noRot: true
+    layers:
+    - state: sacidtank
+  - type: ReagentTank
+    transferAmount: 50
+  - type: Solution
+    solution:
+      maxVol: 1000
+      reagents:
+      - ReagentId: SulfuricAcid
+        Quantity: 1000

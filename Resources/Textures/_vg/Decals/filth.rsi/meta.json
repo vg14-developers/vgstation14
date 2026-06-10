@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Ported from vgstation13 (https://github.com/vgstation-coders/vgstation13) at commit 8f05182163946c4133aa829e5e4ea96c1abc3d37, icons/turf/floors.dmi, under CC-BY-SA-3.0",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "scorched1"
+    },
+    {
+      "name": "scorched2"
+    },
+    {
+      "name": "damaged1"
+    },
+    {
+      "name": "damaged2"
+    },
+    {
+      "name": "damaged3"
+    },
+    {
+      "name": "damaged4"
+    },
+    {
+      "name": "damaged5"
+    }
+  ]
+}

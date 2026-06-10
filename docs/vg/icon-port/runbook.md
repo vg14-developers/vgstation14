@@ -31,7 +31,7 @@ breathalyzer) on 2026-06-02.
 
 | Fact | Value |
 |---|---|
-| vg13 checkout | `C:\Users\tsear\Desktop\Coding\vgstation13`, also via ss13 MCP |
+| vg13 checkout | sibling dir `../vgstation13` (override with `VG13_PATH`), also via ss13 MCP |
 | vg13 sha (snapshot) | `8f05182163946c4133aa829e5e4ea96c1abc3d37` (`snapshot_info`) |
 | vg13 DMI count | **1,178** files, ~44,246 states, mostly 32×32 |
 | vg14 RSI count | **3,020** dirs under `Resources/Textures`, ~24,381 states |
@@ -276,6 +276,27 @@ paths, compare-before-write). Scratch validation scripts: `_iconport_scratch/`
     and if you must re-run (e.g. after a code fix), set tracker counts from
     net-vs-`git HEAD`, not the clobbered results file. Fix already-written metas
     directly.
+12. **Guardrails are now in `transfer.py` (issue #380, promoted wave 3).** Two
+    automatic regression filters, plus an ordering rule:
+    - **Symmetric opaque-pixel ratio** (`--ratio-lo`/`--ratio-hi`, default
+      `[0.55, 1.80]`): a faithful 1:1 swap keeps roughly the same "ink"; a ratio
+      far from 1 in EITHER direction flags an overlay/decomposition mismatch
+      (sparse vg13 overlay → baked vg14 sprite, OR full vg13 box → vg14 per-count
+      overlay). Out-of-band ports are reclassified `mismatch` (surfaced, never
+      written). Catches both directions the one-sided wave-2 check missed.
+    - **NonCommercial target skip**: a vg13 (CC-BY-SA) sprite is never painted
+      into a `CC-BY-NC*` RSI (ShareAlike-incompatible) and `update_attribution`
+      never relicenses one — fixes the wave-2 bug that wrongly relaxed 3 NC RSIs.
+    - **Guards run BEFORE any write** (pixels OR delays), so a guard-rejected state
+      is left completely untouched. (Earlier the delay sync ran first and mutated a
+      ratio-rejected state's `delays` even though its pixels were skipped.)
+    - **`--no-delay-only`**: confine animated-timing syncs to states that ALSO
+      change pixels — never silently retime a pixel-identical sprite (that is the
+      deferred animated-timing sub-case, for its own focused pass). Use it on a
+      pixel-reskin wave.
+    These are locked by `test_transfer.py` (`TestGuardrails`). Pixel review is still
+    the safety net for same-ratio-but-wrong cases (different object, color-tint
+    base, redesign).
 
 ## 5. Repeat-it checklist (TL;DR)
 

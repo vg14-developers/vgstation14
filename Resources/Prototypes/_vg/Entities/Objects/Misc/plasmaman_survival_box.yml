@@ -1,0 +1,28 @@
+# vg13 /obj/item/weapon/storage/box/survival/plasmaman
+# (code/game/objects/items/weapons/storage/boxes.dm:96): the plasmaman
+# survival box, which carries a breath mask, an emergency PLASMA tank, and a
+# bruise pack. vg13 wires it onto the species as survival_gear (plasmaman.dm:40);
+# the SS14 port hands it out via the PlasmamanLoadout system + the species'
+# pre-equip so a roundstart plasmaman always has plasma to breathe.
+# Mirrors the SS14 BoxSurvival fill but swaps the oxygen tank for a plasma one.
+- type: entity
+  parent: BoxSurvival
+  id: BoxSurvivalPlasmaman
+  suffix: Plasmaman
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskBreath
+        - id: EmergencyPlasmaTankFilled
+        - id: EmergencyMedipen
+        - id: Flare
+        - id: FoodSnackNutribrick
+        - id: DrinkWaterBottleFull
+  - type: Sprite
+    layers:
+    - state: internals
+    - state: emergencytank
+  - type: Label
+    currentLabel: reagent-name-plasma

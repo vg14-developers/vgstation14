@@ -1,0 +1,275 @@
+# Species-monkey DNA mutagens. One reagent per variant; metabolizing a dose in a
+# humanoid bloodstream polymorphs them into the matching species monkey.
+#
+# vg13 reachability note: vg13 has no per-species injector reagent. There a
+# humanoid is monkeyized into the monkey form of their OWN species by the Monkey
+# DNA gene (code/modules/dna/genes/monkey.dm; monkeyize() picks
+# species.primitive in code/modules/mob/transform_procs.dm:41). The species
+# DNA system is not ported, so these per-species mutagens substitute for that
+# reachability: choosing a target species explicitly instead of reading the
+# subject's own. The reagent gate excludes Animal metabolizers so it only
+# transforms humanoids, matching the gene's istype(human) guard.
+
+- type: reagent
+  id: MonkeyMutagenTajaran
+  name: reagent-name-monkey-mutagen-tajaran
+  group: Toxins
+  desc: reagent-desc-monkey-mutagen
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: bitter
+  color: "#b5651d"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      effects:
+      - !type:Polymorph
+        prototype: MonkeyTajaran
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [Animal]
+          inverted: true
+        - !type:ReagentCondition
+          reagent: MonkeyMutagenTajaran
+          min: 10
+
+- type: reagent
+  id: MonkeyMutagenSkrell
+  name: reagent-name-monkey-mutagen-skrell
+  group: Toxins
+  desc: reagent-desc-monkey-mutagen
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: bitter
+  color: "#1cc92e"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      effects:
+      - !type:Polymorph
+        prototype: MonkeySkrell
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [Animal]
+          inverted: true
+        - !type:ReagentCondition
+          reagent: MonkeyMutagenSkrell
+          min: 10
+
+- type: reagent
+  id: MonkeyMutagenUnathi
+  name: reagent-name-monkey-mutagen-unathi
+  group: Toxins
+  desc: reagent-desc-monkey-mutagen
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: bitter
+  color: "#44c95d"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      effects:
+      - !type:Polymorph
+        prototype: MonkeyUnathi
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [Animal]
+          inverted: true
+        - !type:ReagentCondition
+          reagent: MonkeyMutagenUnathi
+          min: 10
+
+- type: reagent
+  id: MonkeyMutagenGrey
+  name: reagent-name-monkey-mutagen-grey
+  group: Toxins
+  desc: reagent-desc-monkey-mutagen
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: bitter
+  color: "#9aa3a8"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      effects:
+      - !type:Polymorph
+        prototype: MonkeyGrey
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [Animal]
+          inverted: true
+        - !type:ReagentCondition
+          reagent: MonkeyMutagenGrey
+          min: 10
+
+- type: reagent
+  id: MonkeyMutagenDiona
+  name: reagent-name-monkey-mutagen-diona
+  group: Toxins
+  desc: reagent-desc-monkey-mutagen
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: bitter
+  color: "#5b7c3a"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      effects:
+      - !type:Polymorph
+        prototype: MonkeyDiona
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [Animal]
+          inverted: true
+        - !type:ReagentCondition
+          reagent: MonkeyMutagenDiona
+          min: 10
+
+- type: reagent
+  id: MonkeyMutagenMushroom
+  name: reagent-name-monkey-mutagen-mushroom
+  group: Toxins
+  desc: reagent-desc-monkey-mutagen
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: bitter
+  color: "#9c5fa6"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      effects:
+      - !type:Polymorph
+        prototype: MonkeyMushroom
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [Animal]
+          inverted: true
+        - !type:ReagentCondition
+          reagent: MonkeyMutagenMushroom
+          min: 10
+
+- type: reagent
+  id: MonkeyMutagenRock
+  name: reagent-name-monkey-mutagen-rock
+  group: Toxins
+  desc: reagent-desc-monkey-mutagen
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: bitter
+  color: "#74c7c7"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      effects:
+      - !type:Polymorph
+        prototype: MonkeyRock
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [Animal]
+          inverted: true
+        - !type:ReagentCondition
+          reagent: MonkeyMutagenRock
+          min: 10
+
+- type: reagent
+  id: MonkeyMutagenRoach
+  name: reagent-name-monkey-mutagen-roach
+  group: Toxins
+  desc: reagent-desc-monkey-mutagen
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: bitter
+  color: "#6b4a2b"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      effects:
+      - !type:Polymorph
+        prototype: MonkeyRoach
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [Animal]
+          inverted: true
+        - !type:ReagentCondition
+          reagent: MonkeyMutagenRoach
+          min: 10
+
+- type: reagent
+  id: MonkeyMutagenVox
+  name: reagent-name-monkey-mutagen-vox
+  group: Toxins
+  desc: reagent-desc-monkey-mutagen
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: bitter
+  color: "#4a8c3a"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      effects:
+      - !type:Polymorph
+        prototype: MonkeyVox
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [Animal]
+          inverted: true
+        - !type:ReagentCondition
+          reagent: MonkeyMutagenVox
+          min: 10
+
+- type: reagent
+  id: MonkeyMutagenVoxSkeletal
+  name: reagent-name-monkey-mutagen-vox-skeletal
+  group: Toxins
+  desc: reagent-desc-monkey-mutagen
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: bitter
+  color: "#e0e0e0"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      effects:
+      - !type:Polymorph
+        prototype: MonkeyVoxSkeletal
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [Animal]
+          inverted: true
+        - !type:ReagentCondition
+          reagent: MonkeyMutagenVoxSkeletal
+          min: 10
+
+- type: reagent
+  id: MonkeyMutagenSkellington
+  name: reagent-name-monkey-mutagen-skellington
+  group: Toxins
+  desc: reagent-desc-monkey-mutagen
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: bitter
+  color: "#d8d8d8"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      effects:
+      - !type:Polymorph
+        prototype: MonkeySkellington
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [Animal]
+          inverted: true
+        - !type:ReagentCondition
+          reagent: MonkeyMutagenSkellington
+          min: 10
+
+- type: reagent
+  id: MonkeyMutagenSkellingtonPlasma
+  name: reagent-name-monkey-mutagen-skellington-plasma
+  group: Toxins
+  desc: reagent-desc-monkey-mutagen
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: bitter
+  color: "#faa019"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      effects:
+      - !type:Polymorph
+        prototype: MonkeySkellingtonPlasma
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [Animal]
+          inverted: true
+        - !type:ReagentCondition
+          reagent: MonkeyMutagenSkellingtonPlasma
+          min: 10

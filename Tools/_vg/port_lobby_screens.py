@@ -13,7 +13,7 @@ Run from repo root.  python Tools/_vg/port_lobby_screens.py
 import os, collections, statistics
 from PIL import Image, ImageSequence
 
-SRC13 = "C:/Users/tsear/Desktop/Coding/vgstation13/icons"
+SRC13 = os.path.join(os.environ.get("VG13_PATH", os.path.join(os.pardir, "vgstation13")), "icons")
 OUT = "Resources/Textures/_vg/LobbyScreens"
 TILE = 480
 CW, CH = 854, 480           # 16:9 canvas (matches existing screens' 1.778 ratio)

@@ -25,6 +25,15 @@
 - type: entity
   id: AsimovCircuitBoard
   parent: BaseSiliconLawboard
+  name: law board (Asimov)
+  description: An electronics board containing the Asimov lawset.
+  components:
+  - type: SiliconLawProvider
+    laws: Asimov
+
+- type: entity
+  id: CrewsimovCircuitBoard
+  parent: BaseSiliconLawboard
   name: law board (Crewsimov)
   description: An electronics board containing the Crewsimov lawset.
   components:

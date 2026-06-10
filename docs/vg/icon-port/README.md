@@ -9,9 +9,9 @@ Replacing vg14 (SS14/RSI) sprites with their vg13 (BYOND/DMI) counterparts.
 ## Status
 
 <!--SUMMARY-->
-- **DMIs:** 1178 total | **reviewed 104** (8.8%) | in_progress 18 | unreviewed 1056
-- **Progress:** `[#-------------------]`
-- **States in reviewed DMIs:** ported 330 | no-op 247 | skipped 4100
+- **DMIs:** 1178 total | **reviewed 303** (25.7%) | in_progress 21 | unreviewed 854
+- **Progress:** `[#####---------------]`
+- **States in reviewed DMIs:** ported 814 | no-op 440 | skipped 9439
 <!--/SUMMARY-->
 
 ## The tracker (`tracker.tsv`)
@@ -55,7 +55,7 @@ Phase 0/1/2.
 ## Maintenance
 
 - **Seed / top up:** `python Tools/_vg/icon_port/tracker.py seed` walks the vg13
-  checkout (`VG13_PATH` env, default `C:\Users\tsear\Desktop\Coding\vgstation13`),
+  checkout (`VG13_PATH` env, default sibling `../vgstation13`),
   adds any new DMI as `unreviewed`, and **preserves** existing reviewed rows.
   Safe to re-run after a vg13 sync.
 - The TSV is sorted by `dmi` and one-row-per-line, so concurrent edits and

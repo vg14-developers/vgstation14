@@ -8,9 +8,15 @@ Act as the **icon-port review orchestrator** for vgstation14.
 Your role definition is `docs/vg/agents/icon-review.md`. Read it now and follow
 it exactly for PR #$ARGUMENTS in `vg14-developers/vgstation14`. This runs at the
 **end of an icon-port session** (`/implement`-style waves under
-`Tools/_vg/icon_port/`): the PR is open and its branch is checked out locally.
+`Tools/_vg/icon_port/`).
 
-In one run: `python Tools/_vg/icon_port/review/build_review.py --pr $ARGUMENTS`
+In one run: **preflight first — `git stash push -u` any local changes (leave the
+stash for the human, don't auto-pop), then get a clean tree on the PR's branch:
+check it out directly if it's already local (`git checkout <headRef>`), otherwise
+switch to latest master (`git checkout master && git pull origin master`) and
+`gh pr checkout $ARGUMENTS --repo vg14-developers/vgstation14`. Confirm
+`git status` is clean before building.** Then run
+`python Tools/_vg/icon_port/review/build_review.py --pr $ARGUMENTS`
 to extract the before (merge-base) and after (head) PNGs + manifest, start
 `serve_review.py` in the background, and give the human the
 `http://localhost:8753/` link. **Then stop and wait** — the human ticks the

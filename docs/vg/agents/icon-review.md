@@ -24,8 +24,9 @@ The tool it drives is `Tools/_vg/icon_port/review/`:
 Local, contributor-invoked via `/icon-review`. It needs a **browser** (the human
 opens `http://localhost:8753/` and clicks) and the local git checkout of the PR
 branch (to revert and push). It **cannot run in CI** — it is interactive by
-design. Run it from the icon-port worktree with the PR branch checked out and a
-clean tree.
+design. Run it from the icon-port worktree; the preflight (step 0) stashes any
+local changes and lands you on the PR's branch, so you need not check it out
+first.
 
 ## The human gate
 
@@ -78,17 +79,50 @@ always drive it by `--pr`, never hand-pick refs unless you have verified them.
 
 ## Process
 
-### 0. Preflight
+### 0. Preflight — stash, then get a clean tree on the PR branch
 
-1. Confirm the working tree is clean and the PR's branch is checked out:
+The point of this run is to compare and revert against the PR's own commits, so
+**always start on the PR's branch with a clean tree** — never review whatever
+happened to be checked out.
+
+1. **Stash any local changes first** (including untracked) so the switch is safe
+   and nothing is lost:
+   ```
+   git stash push -u -m "icon-review-<pr#> preflight"
+   ```
+   Note whether anything was actually stashed (`git stash list`). **Do not auto-pop
+   it** — leave the stash for the human and tell them it exists; popping it onto the
+   PR branch could mix unrelated edits into the review/revert.
+
+2. Resolve the PR's head branch:
    ```
    gh pr view <pr#> --repo vg14-developers/vgstation14 \
-     --json number,title,headRefName,isDraft,state
-   git rev-parse --abbrev-ref HEAD     # should equal headRefName
-   git status --porcelain              # should be empty
+     --json number,title,headRefName,headRepositoryOwner,isDraft,state
    ```
-   If the branch isn't checked out, `gh pr checkout <pr#> --repo
-   vg14-developers/vgstation14` first.
+
+3. **Get onto that branch — two routes:**
+   - **Branch already available locally** (the common end-of-session case — you
+     just produced it). Check it out directly and fast-forward to the remote:
+     ```
+     git checkout <headRefName>
+     git pull --ff-only        # if it tracks a remote; skip/ignore if it doesn't
+     ```
+   - **Branch not present locally.** Refresh master, then fetch the PR:
+     ```
+     git checkout master
+     git pull origin master
+     gh pr checkout <pr#> --repo vg14-developers/vgstation14
+     ```
+   `gh pr checkout` handles fork-sourced PRs too; prefer it whenever the branch
+   isn't already local.
+
+4. Confirm you landed cleanly:
+   ```
+   git rev-parse --abbrev-ref HEAD     # == headRefName
+   git status --porcelain              # empty
+   ```
+   If the tree still isn't clean, stop and surface it — do not build the gallery on
+   a dirty tree.
 
 ### 1. Build the gallery
 

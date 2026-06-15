@@ -242,5 +242,61 @@ class TestDelayMetaWriter(unittest.TestCase):
                 t.VG14T = orig
 
 
+class TestGuardrails(unittest.TestCase):
+    """Issue #380: the two regression-prevention guardrails promoted out of the
+    wave-2 scratch review into transfer.py."""
+
+    def test_is_noncommercial(self):
+        for nc in ("CC-BY-NC-SA-3.0", "CC-BY-NC-3.0", "cc-by-nc-sa-4.0",
+                   "CC BY NonCommercial"):
+            self.assertTrue(t.is_noncommercial(nc), nc)
+        for ok in ("CC-BY-SA-3.0", "CC0-1.0", "CC-BY-3.0", "MIT", ""):
+            self.assertFalse(t.is_noncommercial(ok), ok)
+
+    def test_opaque_count(self):
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        self.assertEqual(t.opaque_count(im), 0)
+        im.putpixel((0, 0), (255, 0, 0, 255))
+        im.putpixel((1, 1), (0, 255, 0, 128))  # semi-transparent still counts
+        self.assertEqual(t.opaque_count(im), 2)
+
+    def test_attribution_upgrades_permissive_but_not_nc(self):
+        # CC0 target -> upgraded to CC-BY-SA-3.0; CC-BY-NC-SA target left untouched.
+        with tempfile.TemporaryDirectory() as tmp:
+            orig = t.VG14T
+            t.VG14T = tmp
+            try:
+                for rel, lic, want in [
+                    ("perm.rsi", "CC0-1.0", "CC-BY-SA-3.0"),
+                    ("by.rsi", "CC-BY-3.0", "CC-BY-SA-3.0"),
+                    ("sa.rsi", "CC-BY-SA-4.0", "CC-BY-SA-4.0"),
+                    ("nc.rsi", "CC-BY-NC-SA-3.0", "CC-BY-NC-SA-3.0"),
+                ]:
+                    d = os.path.join(tmp, rel)
+                    os.makedirs(d, exist_ok=True)
+                    with open(os.path.join(d, "meta.json"), "w", encoding="utf-8") as f:
+                        f.write('{"license":"%s","copyright":"orig","states":[]}' % lic)
+                    t.update_attribution(rel, "deadbeef", dry=False)
+                    txt = open(os.path.join(d, "meta.json"), encoding="utf-8").read()
+                    m = __import__("re").search(r'"license"\s*:\s*"([^"]*)"', txt)
+                    self.assertEqual(m.group(1), want, rel)
+            finally:
+                t.VG14T = orig
+
+    def test_rsi_license_reads_meta(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            orig = t.VG14T
+            t.VG14T = tmp
+            try:
+                d = os.path.join(tmp, "x.rsi")
+                os.makedirs(d, exist_ok=True)
+                with open(os.path.join(d, "meta.json"), "w", encoding="utf-8") as f:
+                    f.write('{"license":"CC-BY-NC-SA-3.0","states":[]}')
+                self.assertEqual(t.rsi_license("x.rsi"), "CC-BY-NC-SA-3.0")
+                self.assertEqual(t.rsi_license("missing.rsi"), "")
+            finally:
+                t.VG14T = orig
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,76 +1,69 @@
 {
-    "version": 1,
-    "size":
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "license": "CC-BY-SA-3.0",
+  "copyright": "drawn by verslebas. Fills levels by Tayrtahn. Some icons taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/tree/8f05182163946c4133aa829e5e4ea96c1abc3d37/icons.",
+  "states": [
     {
-        "x": 32,
-        "y": 32
+      "name": "icon",
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
     },
-    "license": "CC-BY-SA-3.0",
-    "copyright": "drawn by verslebas. Fills levels by Tayrtahn.",
-    "states":
-    [
-        {
-            "name": "icon",
-            "delays":
-            [
-                [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            ]
-        },
-        {
-            "name": "icon_empty"
-        },
-        {
-            "name": "fill-1",
-            "delays":
-            [
-                [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            ]
-        },
-        {
-            "name": "fill-2",
-            "delays":
-            [
-                [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            ]
-        },
-        {
-            "name": "fill-3",
-            "delays":
-            [
-                [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            ]
-        },
-        {
-            "name": "fill-4",
-            "delays":
-            [
-                [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            ]
-        }
-    ]
+    {
+      "name": "icon_empty"
+    },
+    {
+      "name": "fill-1",
+      "delays": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "fill-2",
+      "delays": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "fill-3",
+      "delays": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "fill-4",
+      "delays": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    }
+  ]
 }

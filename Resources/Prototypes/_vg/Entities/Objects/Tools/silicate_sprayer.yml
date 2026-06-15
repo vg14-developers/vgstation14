@@ -1,0 +1,111 @@
+# vg13 parity: /obj/item/device/silicate_sprayer
+# (code/game/objects/items/devices/silicate sprayer.dm:10)
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: SilicateSprayerBase
+  name: silicate sprayer
+  description: Used to repair damaged windows with silicate.
+  components:
+  - type: Sprite
+    sprite: _vg/Objects/Tools/silicate_sprayer.rsi
+    layers:
+    - state: sprayer
+      map: ["enum.SolutionContainerLayers.Base"]
+    - map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: Item
+    sprite: _vg/Objects/Tools/silicate_sprayer.rsi
+    size: Small
+  - type: SilicateSprayer
+  - type: Solution
+    id: silicate
+    solution:
+      maxVol: 50 # vg13: max_silicate = 50
+  - type: RefillableSolution
+    solution: silicate
+    maxRefill: 50 # tank refills the sprayer to max in one click (vg13 attackby trans_to S.max_silicate)
+  - type: DrainableSolution
+    solution: silicate
+  - type: SolutionTransfer
+    transferAmount: 50
+    maxTransferAmount: 50
+    minTransferAmount: 50
+    canSend: false # vg13 only refills the sprayer from the tank; the sprayer doesn't pour out
+  - type: ExaminableSolution
+    solution: silicate
+  - type: Appearance
+  - type: SolutionContainerVisuals
+    maxFillLevels: 10 # vg13: 10 meter states ("silicate sprayer 1" .. "silicate sprayer 10")
+    fillBaseName: silicate-fill-
+    solutionName: silicate
+    changeColor: false # vg13 meter sprites are pre-colored
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: SilicateSprayerBase
+  id: SilicateSprayer
+  suffix: Filled
+  components:
+  - type: Solution
+    id: silicate
+    solution:
+      maxVol: 50
+      reagents:
+      - ReagentId: Silicate
+        Quantity: 50 # vg13: start_filled adds max_silicate
+
+- type: entity
+  parent: SilicateSprayerBase
+  id: SilicateSprayerEmpty
+  suffix: Empty # vg13: /obj/item/device/silicate_sprayer/empty, "Empty for in the autolathe."
+
+- type: entity
+  abstract: true
+  parent: SilicateSprayerBase
+  id: SilicateSprayerAdvancedBase
+  name: advanced silicate sprayer
+  description: An advanced tool used to repair and reinforce windows.
+  components:
+  - type: Sprite
+    sprite: _vg/Objects/Tools/silicate_sprayer.rsi
+    layers:
+    - state: advanced
+      map: ["enum.SolutionContainerLayers.Base"]
+    - map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: Item
+    sprite: _vg/Objects/Tools/silicate_sprayer.rsi
+    size: Small
+  - type: Solution
+    id: silicate
+    solution:
+      maxVol: 100 # vg13 advanced: max_silicate = 100
+  - type: RefillableSolution
+    solution: silicate
+    maxRefill: 100
+  - type: SolutionTransfer
+    transferAmount: 100
+    maxTransferAmount: 100
+    minTransferAmount: 100
+    canSend: false
+
+- type: entity
+  parent: SilicateSprayerAdvancedBase
+  id: SilicateSprayerAdvanced
+  suffix: Filled
+  components:
+  - type: Solution
+    id: silicate
+    solution:
+      maxVol: 100
+      reagents:
+      - ReagentId: Silicate
+        Quantity: 100
+
+- type: entity
+  parent: SilicateSprayerAdvancedBase
+  id: SilicateSprayerAdvancedEmpty
+  suffix: Empty

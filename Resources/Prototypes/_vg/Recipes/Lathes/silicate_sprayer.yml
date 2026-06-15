@@ -1,0 +1,17 @@
+# Autolathe recipe for the silicate sprayer. vg13 produces the empty sprayer in
+# the autolathe ("Empty for in the autolathe.", silicate sprayer.dm) with
+# origin_tech engineering=2, so it prints empty and is refilled at a silicate tank.
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: SilicateSprayer
+  result: SilicateSprayerEmpty
+  categories:
+  - Tools
+  completetime: 2
+  materials:
+    Steel: 400
+    Glass: 100
+  icon:
+    sprite: _vg/Objects/Tools/silicate_sprayer.rsi
+    state: sprayer

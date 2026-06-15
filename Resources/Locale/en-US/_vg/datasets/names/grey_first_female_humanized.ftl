@@ -1,0 +1,46 @@
+# vg13 grey female humanized first names — the humanized pool from
+# config/names/grey_first_female(h).txt at sha 8f05182, used by the 10% "humanized" branch of
+# /datum/species/grey/makeName (code/modules/mob/living/carbon/species.dm:626).
+
+names-grey-first-female-humanized-dataset-1 = Abigail
+names-grey-first-female-humanized-dataset-2 = Aglaia
+names-grey-first-female-humanized-dataset-3 = Alejandra
+names-grey-first-female-humanized-dataset-4 = Alexia
+names-grey-first-female-humanized-dataset-5 = Andrea
+names-grey-first-female-humanized-dataset-6 = Anna
+names-grey-first-female-humanized-dataset-7 = Antonia
+names-grey-first-female-humanized-dataset-8 = Anya
+names-grey-first-female-humanized-dataset-9 = Audrey
+names-grey-first-female-humanized-dataset-10 = Brunhilda
+names-grey-first-female-humanized-dataset-11 = Celine
+names-grey-first-female-humanized-dataset-12 = Charlotte
+names-grey-first-female-humanized-dataset-13 = Claire
+names-grey-first-female-humanized-dataset-14 = Cleotilde
+names-grey-first-female-humanized-dataset-15 = Eleanor
+names-grey-first-female-humanized-dataset-16 = Elise
+names-grey-first-female-humanized-dataset-17 = Elizabeth
+names-grey-first-female-humanized-dataset-18 = Emily
+names-grey-first-female-humanized-dataset-19 = Emma
+names-grey-first-female-humanized-dataset-20 = Felicity
+names-grey-first-female-humanized-dataset-21 = Genevieve
+names-grey-first-female-humanized-dataset-22 = Guadalupe
+names-grey-first-female-humanized-dataset-23 = Grace
+names-grey-first-female-humanized-dataset-24 = Harper
+names-grey-first-female-humanized-dataset-25 = Hyun
+names-grey-first-female-humanized-dataset-26 = Hortencia
+names-grey-first-female-humanized-dataset-27 = Isabella
+names-grey-first-female-humanized-dataset-28 = Ivanna
+names-grey-first-female-humanized-dataset-29 = Jane
+names-grey-first-female-humanized-dataset-30 = Lucy
+names-grey-first-female-humanized-dataset-31 = Luna
+names-grey-first-female-humanized-dataset-32 = Maria
+names-grey-first-female-humanized-dataset-33 = Maya
+names-grey-first-female-humanized-dataset-34 = Mia
+names-grey-first-female-humanized-dataset-35 = Myung
+names-grey-first-female-humanized-dataset-36 = Olivia
+names-grey-first-female-humanized-dataset-37 = Paola
+names-grey-first-female-humanized-dataset-38 = Roanna
+names-grey-first-female-humanized-dataset-39 = Sarah
+names-grey-first-female-humanized-dataset-40 = Soo
+names-grey-first-female-humanized-dataset-41 = Sophia
+names-grey-first-female-humanized-dataset-42 = Victoria

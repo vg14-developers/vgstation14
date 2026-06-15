@@ -7,12 +7,13 @@
   defaultSkinTone: "#B5B5B5"
   dollPrototype: AppearanceGrey
   skinColoration: Hues
-  # vg13 grey names come from dedicated grey name pools and may carry a surname
-  # (`/datum/species/grey/makeName` in code/modules/mob/living/carbon/species.dm:626).
-  # SS14 has no proc-driven name generation, so we model the common alien-name
-  # case: a first name plus an optional surname slot. The 90/10 alien/humanized
-  # split and the probabilistic surname are surfaced as scope candidates.
-  naming: FirstLast
+  # vg13 grey names are generated probabilistically by
+  # `/datum/species/grey/makeName` (code/modules/mob/living/carbon/species.dm:626):
+  # 90% an alien-sounding name (50/50 with or without a surname) and 10% a
+  # humanized first+last. The `Grey` naming mode reproduces that split exactly
+  # (Content.Shared/_vg/Humanoid/NamingSystem.Grey.cs). The fields below feed the
+  # 90% alien branch; the 10% humanized branch draws from the *Humanized datasets.
+  naming: Grey
   maleFirstNames: NamesGreyFirstMale
   femaleFirstNames: NamesGreyFirstFemale
   lastNames: NamesGreyLast

@@ -113,4 +113,8 @@ public enum SpeciesNaming : byte
     FirstLast,
     FirstDashFirst,
     TheFirstofLast,
+
+    // _vg: probabilistic Grey naming (90/10 alien-vs-humanized split + optional
+    // surname). Dispatches to NamingSystem.GetGreyName in Content.Shared/_vg.
+    Grey,
 }

@@ -41,6 +41,8 @@
     priority: 1
   - type: ApcPowerReceiver
     powerLoad: 200
+  - type: TriChannelPowerResponder
+    channel: Environ
   - type: Transform
     noRot: false
   - type: SubFloorHide
@@ -104,6 +106,8 @@
       priority: 1
     - type: ApcPowerReceiver
       powerLoad: 200
+    - type: TriChannelPowerResponder
+      channel: Environ
     - type: Transform
       noRot: false
     - type: SubFloorHide

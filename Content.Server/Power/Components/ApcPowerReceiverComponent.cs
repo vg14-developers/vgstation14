@@ -40,13 +40,48 @@ namespace Content.Server.Power.Components
         private bool _needsPower = true;
 
         /// <summary>
-        ///     When true, causes this to never appear powered.
+        ///     When true, the device's own power switch (or e.g. cut power wires) holds
+        ///     it off. Composes with <see cref="ChannelSuppressed"/>: the load is enabled
+        ///     only when neither holds it off.
         /// </summary>
         [DataField("powerDisabled")]
         public override bool PowerDisabled
         {
-            get => !NetworkLoad.Enabled;
-            set => NetworkLoad.Enabled = !value;
+            get => _powerDisabled;
+            set
+            {
+                _powerDisabled = value;
+                UpdateNetworkEnabled();
+            }
+        }
+
+        private bool _powerDisabled;
+
+        /// <summary>
+        ///     vg13 per-area channel gate: when true, the area APC has cut this device's
+        ///     power channel (<c>area.powered(power_channel)</c> false, areas.dm:363-379).
+        ///     Server-only; composes with <see cref="PowerDisabled"/> so a channel cut and
+        ///     the device's own off-switch never clobber each other. The resulting
+        ///     <see cref="Content.Shared.Power.Components.SharedApcPowerReceiverComponent.Powered"/>
+        ///     is recomputed by the power net and networked to clients, so no client state
+        ///     is needed here.
+        /// </summary>
+        [ViewVariables(VVAccess.ReadWrite)]
+        public bool ChannelSuppressed
+        {
+            get => _channelSuppressed;
+            set
+            {
+                _channelSuppressed = value;
+                UpdateNetworkEnabled();
+            }
+        }
+
+        private bool _channelSuppressed;
+
+        private void UpdateNetworkEnabled()
+        {
+            NetworkLoad.Enabled = !_powerDisabled && !_channelSuppressed;
         }
 
         [ViewVariables]

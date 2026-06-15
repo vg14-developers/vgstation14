@@ -1,4 +1,10 @@
 #Entities found at entities/objects/specific/medical
+# Kit fills aligned to /vg/ first-aid kits.
+# vg13 parity: code/game/objects/items/weapons/storage/firstaid.dm
+
+# vg13: /obj/item/weapon/storage/firstaid/regular (firstaid.dm:41) carries
+# 2 bruise packs, a space blanket, 2 ointments, a health analyzer and a
+# doctor's-delight autoinjector.
 - type: entity
   id: MedkitFilled
   suffix: Filled
@@ -9,11 +15,14 @@
       storagebase: !type:AllSelector
         children:
         - id: Brutepack
+          amount: 2
         - id: Ointment
-        - id: Gauze
-        - id: PillCanisterTricordrazine
-      # see https://github.com/tgstation/blob/master/code/game/objects/items/storage/firstaid.dm for example contents
+          amount: 2
+        - id: HandheldHealthAnalyzer
+        - id: DoctorsDelightAutoInjector
 
+# vg13: /obj/item/weapon/storage/firstaid/fire (firstaid.dm:21) carries a health
+# analyzer, a doctor's-delight autoinjector, 2 ointments and 3 kelotane pills.
 - type: entity
   id: MedkitBurnFilled
   suffix: Filled
@@ -23,10 +32,11 @@
     containers:
       storagebase: !type:AllSelector
         children:
+        - id: HandheldHealthAnalyzer
+        - id: DoctorsDelightAutoInjector
         - id: Ointment
           amount: 2
         - id: PillCanisterKelotane
-        - id: PillCanisterDermaline
 
 - type: entity
   id: MedkitBruteFilled
@@ -42,6 +52,9 @@
         - id: PillCanisterIron
         - id: PillCanisterCopper
 
+# vg13: /obj/item/weapon/storage/firstaid/toxin (firstaid.dm:55) carries a
+# spaceacillin syringe, 2 anti-toxin (dylovene) syringes, 3 anti-toxin pills
+# and a health analyzer.
 - type: entity
   id: MedkitToxinFilled
   suffix: Filled
@@ -51,12 +64,15 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: SyringeIpecac
-        - id: SyringeEthylredoxrazine
-        - id: AntiPoisonMedipen
+        - id: SyringeSpaceacillin
+        - id: SyringeDylovene
+          amount: 2
         - id: PillCanisterDylovene
-        - id: PillCanisterCharcoal
+        - id: HandheldHealthAnalyzer
 
+# vg13: /obj/item/weapon/storage/firstaid/o2 (firstaid.dm:75) carries 4 dexalin
+# pills, a doctor's-delight autoinjector, an inaprovaline syringe and a health
+# analyzer.
 - type: entity
   id: MedkitOxygenFilled
   suffix: Filled
@@ -66,11 +82,10 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: ClothingMaskBreathMedical
-        - id: EmergencyOxygenTankFilled
-        - id: EmergencyMedipen
-        - id: SyringeInaprovaline
         - id: PillCanisterDexalin
+        - id: DoctorsDelightAutoInjector
+        - id: SyringeInaprovaline
+        - id: HandheldHealthAnalyzer
 
 - type: entity
   id: MedkitRadiationFilled
@@ -86,6 +101,10 @@
         - id: PillCanisterPotassiumIodide
         - id: PillCanisterHyronalin
 
+# vg13: /obj/item/weapon/storage/firstaid/adv (firstaid.dm:90) carries a
+# doctor's-delight autoinjector, 3 advanced bruise packs, 2 advanced ointments
+# and a splint. Advanced bruise packs map to medicated suture and advanced
+# ointments to regenerative mesh; SS14 has no splint stack.
 - type: entity
   id: MedkitAdvancedFilled
   suffix: Filled
@@ -95,11 +114,14 @@
     containers:
       storagebase: !type:AllSelector
         children:
+        - id: DoctorsDelightAutoInjector
         - id: MedicatedSuture
+          amount: 3
         - id: RegenerativeMesh
-        - id: BloodPack
           amount: 2
 
+# vg13: /obj/item/weapon/storage/firstaid/internalbleed (firstaid.dm:102) carries
+# 4 biofoam injectors, used to stabilize internal bleeding.
 - type: entity
   id: MedkitCombatFilled
   suffix: Filled
@@ -109,12 +131,8 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: MedicatedSuture
-        - id: RegenerativeMesh
-        - id: SyringeEphedrine
-        - id: SyringeSaline
-        - id: BruteAutoInjector
-        - id: BurnAutoInjector
+        - id: BiofoamInjector
+          amount: 4
 
 - type: entity
   id: StimkitFilled

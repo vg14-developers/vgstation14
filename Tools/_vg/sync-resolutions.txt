@@ -585,6 +585,14 @@ path Resources/Prototypes/Reagents/gases.yml                                  # 
 path Resources/Prototypes/Loadouts/Miscellaneous/survival.yml                 # /vg/ Plasmaman survival loadouts
 path Resources/Prototypes/Loadouts/LoadoutGroups/loadout_groups.yml           # /vg/ Plasmaman survival loadout-group entries
 
+# /vg/ chem dispenser loadout + ordering (#192) — the fork stocks the default
+# chem dispenser with /vg/station13's dispensable_reagents set and in that order
+# (code/modules/reagents/machinery/chem_dispenser.dm:38), and drops the client's
+# alphabetical re-sort so the stocked order shows through. Upstream's jug list /
+# alphabetical sort would revert both on conflict; always keep ours.
+path Resources/Prototypes/Entities/Structures/Dispensers/chem.yml            # /vg/ dispenser loadout + order
+path Content.Client/Chemistry/UI/ReagentDispenserWindow.xaml.cs              # /vg/ dispenser order (no alpha re-sort)
+
 # /vg/ round-end jingle pool — the fork prunes the tg "disappointed" and
 # "notevenpaidforthis" round-end lines (not in any /vg/ jingle list,
 # code/modules/credits/credits.dm:39-57) and keeps only apc_destroyed, which

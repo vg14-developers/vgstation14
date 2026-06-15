@@ -7,3 +7,13 @@
   physicalDesc: reagent-physical-desc-sweet
   flavor: sweet
   color: "#808080"
+
+# vg13 parity: code/modules/reagents/reagents/reagents_xenoarch.dm:3
+- type: reagent
+  id: Tungsten
+  name: reagent-name-tungsten
+  group: Elements
+  desc: reagent-desc-tungsten
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: metallic
+  color: "#DCDCDC"

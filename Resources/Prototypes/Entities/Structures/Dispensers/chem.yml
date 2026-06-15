@@ -56,27 +56,31 @@
   parent: ChemDispenserEmpty
   components:
   - type: ReagentDispenser
+  # Stock and display order mirror /vg/station13's chem_dispenser
+  # dispensable_reagents list (code/modules/reagents/machinery/chem_dispenser.dm:38).
   - type: EntityTableContainerFill
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: JugAluminium
-        - id: JugCarbon
-        - id: JugChlorine
-        - id: JugCopper
-        - id: JugEthanol
-        - id: JugFluorine
-        - id: JugSugar
         - id: JugHydrogen
-        - id: JugIodine
-        - id: JugIron
         - id: JugLithium
-        - id: JugMercury
+        - id: JugCarbon
         - id: JugNitrogen
         - id: JugOxygen
-        - id: JugPhosphorus
-        - id: JugPotassium
-        - id: JugRadium
-        - id: JugSilicon
+        - id: JugFluorine
         - id: JugSodium
+        - id: JugAluminium
+        - id: JugSilicon
+        - id: JugPhosphorus
         - id: JugSulfur
+        - id: JugChlorine
+        - id: JugPotassium
+        - id: JugIron
+        - id: JugCopper
+        - id: JugMercury
+        - id: JugRadium
+        - id: JugWater
+        - id: JugEthanol
+        - id: JugSugar
+        - id: JugSulfuricAcid
+        - id: JugTungsten

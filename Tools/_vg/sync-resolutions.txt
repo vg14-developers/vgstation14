@@ -561,6 +561,14 @@ path Resources/Prototypes/Entities/Stations/nanotrasen.yml                      
 path Resources/Prototypes/Entities/Mobs/Player/silicon.yml                            # Asimov AI-core default lawset
 path Resources/Prototypes/Entities/Mobs/Cyborgs/base_borg_chassis.yml                 # Asimov borg-chassis default lawset
 
+# /vg/ butchered-meat naming — the fork names meat cut from a named mob
+# "[victim] meat" (vg13 base-meat New, meat.dm:15-22), with an UNKNOWN-name
+# fallback and a Meat-tag gate, replacing upstream's "[name] ([victim])" format.
+# Upstream's format string and unconditional rename would clobber this on sync;
+# always keep ours.
+path Content.Shared/Kitchen/SharedKitchenSpikeSystem.cs                       # /vg/ butchered-meat victim naming
+path Resources/Locale/en-US/kitchen/components/kitchen-spike-component.ftl    # /vg/ butchered-meat name format
+
 # /vg/ automated-turret emag (#401) — the fork adds vgstation13's portable-turret
 # emag behaviour: an emagged turret ignores all access exemptions and targets
 # everyone (parity with /obj/machinery/turret/portable/emag_act + assess_perp,

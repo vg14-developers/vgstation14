@@ -28,7 +28,6 @@ using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
 using Content.Shared.Tools.Systems;
 using Content.Shared.Tools.Components;
-using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Kitchen;
 

@@ -1,0 +1,23 @@
+vg13_type_path	kind	vg14_kind	vg14_id	confidence	source	notes
+/obj/effect/decal/cleanable/cobweb2	obj	entity	Cobweb2	medium	heuristic	
+/obj/item/clothing/mask/cigarette/cigar	obj	entity	Cigar	medium	heuristic	
+/obj/item/clothing/mask/gas	obj	entity	ClothingMaskGas	high	heuristic	
+/obj/item/device/multitool	obj	entity	Multitool	high	heuristic	
+/obj/item/weapon/bedsheet/brown	obj	entity	BedsheetBrown	high	heuristic	
+/obj/item/weapon/bedsheet/rd	obj	entity	BedsheetRD	high	heuristic	
+/obj/item/weapon/paper_bin	obj	entity	PaperBin	high	heuristic	
+/obj/item/weapon/pen	obj	entity	Pen	high	heuristic	
+/obj/item/weapon/pickaxe	obj	entity	Pickaxe	high	heuristic	
+/obj/item/weapon/pickaxe/shovel	obj	entity	Shovel	medium	heuristic	
+/obj/item/weapon/soap	obj	entity	Soap	high	heuristic	
+/obj/item/weapon/storage/fancy/matchbox	obj	entity	Matchbox	medium	heuristic	
+/obj/machinery/door/airlock/hatch	obj	entity	AirlockHatch	medium	heuristic	
+/obj/machinery/sleeper	obj	entity	Sleeper	high	heuristic	
+/obj/structure/bed	obj	entity	Bed	high	heuristic	
+/obj/structure/computerframe	obj	entity	ComputerFrame	high	heuristic	
+/obj/structure/fireaxecabinet	obj	entity	FireAxeCabinet	high	heuristic	
+/obj/structure/rack	obj	entity	Rack	high	heuristic	
+/obj/structure/table	obj	entity	Table	high	heuristic	
+/obj/structure/wc/sink	obj	entity	Sink	medium	heuristic	
+/turf/simulated/floor/plating	turf	tile	Plating	medium	heuristic	floor turf
+/turf/space	turf	tile	Space	high	heuristic	space turf

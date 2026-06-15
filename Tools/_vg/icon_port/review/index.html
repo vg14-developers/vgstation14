@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>icon port · before/after review</title>
+<style>
+  :root { --bg:#16181d; --panel:#1f232b; --line:#30353f; --txt:#e6e8ec; --mut:#9aa3b2;
+          --accent:#5b9dff; --drop:#ff5d5d; --ok:#46c98b; --chk:#2a2f38; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt);
+         font:14px/1.4 ui-sans-serif,system-ui,Segoe UI,Roboto,sans-serif; }
+  header { position:sticky; top:0; z-index:10; background:var(--panel);
+           border-bottom:1px solid var(--line); padding:10px 16px;
+           display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:15px; margin:0; font-weight:600; }
+  header .sub { color:var(--mut); font-size:12px; }
+  .spacer { flex:1; }
+  input[type=search] { background:var(--bg); border:1px solid var(--line); color:var(--txt);
+                       border-radius:6px; padding:6px 10px; width:240px; font-size:13px; }
+  button { background:var(--chk); border:1px solid var(--line); color:var(--txt);
+           border-radius:6px; padding:7px 12px; cursor:pointer; font-size:13px; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#0b1220; font-weight:600; }
+  button.danger { color:var(--drop); }
+  .counts b { color:var(--drop); }
+  #status { padding:8px 16px; font-size:13px; display:none; }
+  #status.ok  { display:block; background:#13301f; color:var(--ok);   border-bottom:1px solid #1d4d31; }
+  #status.warn{ display:block; background:#332512; color:#f0b85a; border-bottom:1px solid #5a431d; }
+  #status.err { display:block; background:#3a1515; color:#ff8d8d; border-bottom:1px solid #5a2020; }
+  main { padding:8px 12px 120px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:10px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+          padding:10px; display:flex; flex-direction:column; gap:8px; }
+  .card.cancelled { border-color:var(--drop); background:#2a1c1f; }
+  .card .top { display:flex; align-items:flex-start; gap:8px; }
+  .card .meta { min-width:0; }
+  .card .rsi { color:var(--mut); font-size:11px; word-break:break-all; }
+  .card .state { font-weight:600; font-size:14px; word-break:break-all; }
+  .card label.cancel { margin-left:auto; display:flex; align-items:center; gap:6px;
+                       font-size:12px; color:var(--mut); cursor:pointer; white-space:nowrap; }
+  .card label.cancel input { width:18px; height:18px; accent-color:var(--drop); cursor:pointer; }
+  .imgs { display:flex; align-items:flex-end; justify-content:center; gap:14px;
+          background:repeating-conic-gradient(#2a2f38 0% 25%, #23272f 0% 50%) 50%/16px 16px;
+          border:1px solid var(--line); border-radius:6px; padding:12px; }
+  .imgs figure { margin:0; text-align:center; }
+  .imgs figcaption { color:var(--mut); font-size:10px; margin-top:4px; letter-spacing:.04em; }
+  .imgs img { image-rendering:pixelated; height:64px; width:auto; display:block; background:transparent; }
+  .arrow { color:var(--mut); font-size:20px; padding-bottom:18px; }
+  .flag { font-size:10px; padding:1px 6px; border-radius:99px; margin-left:6px; }
+  .flag.size { background:#3a2c12; color:#f0b85a; }
+  .flag.ident{ background:#3a1515; color:#ff8d8d; }
+  .flag.miss { background:#222; color:var(--mut); }
+  .empty { color:var(--mut); padding:40px; text-align:center; }
+  footer { position:fixed; bottom:0; left:0; right:0; background:var(--panel);
+           border-top:1px solid var(--line); padding:10px 16px; display:flex;
+           align-items:center; gap:14px; z-index:10; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">icon port · before/after review</h1>
+  <span class="sub" id="baseline"></span>
+  <div class="spacer"></div>
+  <input type="search" id="filter" placeholder="filter by rsi / state…" autocomplete="off">
+  <button id="checkAll" class="danger">Cancel all shown</button>
+  <button id="clearAll">Clear shown</button>
+</header>
+<div id="status"></div>
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">No icons match the filter.</div>
+</main>
+<footer>
+  <span class="counts"><span id="total"></span> icons · <b><span id="cancelCount">0</span> marked to cancel</b></span>
+  <div class="spacer"></div>
+  <span class="sub" id="hint" style="color:var(--mut)">Tick the icons you DON'T want, then submit.</span>
+  <button class="primary" id="submit">Submit cancellations</button>
+</footer>
+
+<script>
+let MAN = null;
+const cancelled = new Set();   // ids
+const $ = s => document.querySelector(s);
+
+function imgTag(kind, e) {
+  if (kind === "before" && !e.before)
+    return `<div style="height:64px;display:flex;align-items:center;color:var(--mut);font-size:11px">(no prior — new file)</div>`;
+  return `<img loading="lazy" src="${kind}/${e.id}.png" alt="${kind} ${e.state}" title="${e.path}">`;
+}
+function dims(e, kind) {
+  const w = kind === "before" ? e.bw : e.aw, h = kind === "before" ? e.bh : e.ah;
+  return (w && h) ? `${w}×${h}` : "";
+}
+function flags(e) {
+  let s = "";
+  if (e.size_changed) s += `<span class="flag size" title="dimensions differ">resized</span>`;
+  if (e.identical)    s += `<span class="flag ident" title="no visible pixel difference?!">identical?</span>`;
+  if (!e.before)      s += `<span class="flag miss">new</span>`;
+  return s;
+}
+function card(e) {
+  const c = document.createElement("div");
+  c.className = "card" + (cancelled.has(e.id) ? " cancelled" : "");
+  c.innerHTML = `
+    <div class="top">
+      <div class="meta">
+        <div class="state">${e.state}${flags(e)}</div>
+        <div class="rsi">${e.rsi}</div>
+      </div>
+      <label class="cancel"><input type="checkbox" ${cancelled.has(e.id) ? "checked" : ""}
+        data-id="${e.id}"> cancel</label>
+    </div>
+    <div class="imgs">
+      <figure>${imgTag("before", e)}<figcaption>BEFORE ${dims(e,"before")}</figcaption></figure>
+      <div class="arrow">→</div>
+      <figure>${imgTag("after", e)}<figcaption>AFTER ${dims(e,"after")}</figcaption></figure>
+    </div>`;
+  c.querySelector("input").addEventListener("change", ev => {
+    ev.target.checked ? cancelled.add(e.id) : cancelled.delete(e.id);
+    c.classList.toggle("cancelled", ev.target.checked);
+    updateCounts();
+  });
+  return c;
+}
+function visibleEntries() {
+  const q = $("#filter").value.trim().toLowerCase();
+  if (!q) return MAN.entries;
+  return MAN.entries.filter(e => (e.rsi + " " + e.state + " " + e.path).toLowerCase().includes(q));
+}
+function render() {
+  const grid = $("#grid");
+  grid.innerHTML = "";
+  const vis = visibleEntries();
+  $("#empty").style.display = vis.length ? "none" : "block";
+  const frag = document.createDocumentFragment();
+  vis.forEach(e => frag.appendChild(card(e)));
+  grid.appendChild(frag);
+}
+function updateCounts() { $("#cancelCount").textContent = cancelled.size; }
+
+async function submit() {
+  const cancel = MAN.entries.filter(e => cancelled.has(e.id)).map(e => e.path);
+  const payload = { pr: MAN.pr, repo: MAN.repo, baseline: MAN.baseline, head: MAN.head,
+                    count: cancel.length, total: MAN.count, cancel };
+  const st = $("#status");
+  try {
+    const r = await fetch("/submit", { method: "POST",
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    st.className = "ok";
+    st.textContent = `✓ Saved ${j.count} cancellation(s) to ${j.path}. Tell the agent "done" and it will revert those icons.`;
+  } catch (err) {
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "cancellations.json"; a.click();
+    st.className = "warn";
+    st.textContent = `⚠ Server not reachable (${err.message}) — downloaded cancellations.json to your Downloads folder instead. Tell the agent where it landed.`;
+  }
+  window.scrollTo(0, 0);
+}
+
+(async function init() {
+  try {
+    MAN = await (await fetch("manifest.json")).json();
+  } catch (e) {
+    $("#status").className = "err";
+    $("#status").textContent = "Could not load manifest.json — serve this folder with serve_review.py.";
+    return;
+  }
+  const prTag = MAN.pr ? `PR #${MAN.pr}` : (MAN.title || "icon port");
+  $("#title").textContent = `icon port · ${prTag} · before/after review`;
+  document.title = `${prTag} · icon review`;
+  $("#baseline").textContent =
+    `${MAN.count} icons · before=${MAN.baseline.slice(0,9)} · after=${MAN.head.slice(0,9)}`;
+  $("#total").textContent = MAN.count;
+  render(); updateCounts();
+  $("#filter").addEventListener("input", render);
+  $("#submit").addEventListener("click", submit);
+  $("#checkAll").addEventListener("click", () => {
+    visibleEntries().forEach(e => cancelled.add(e.id)); render(); updateCounts();
+  });
+  $("#clearAll").addEventListener("click", () => {
+    visibleEntries().forEach(e => cancelled.delete(e.id)); render(); updateCounts();
+  });
+})();
+</script>
+</body>
+</html>

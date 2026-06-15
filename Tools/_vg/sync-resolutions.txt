@@ -58,6 +58,10 @@ path Resources/Prototypes/Species/vox.yml                           # selectable
 path Resources/Prototypes/Recipes/Lathes/Packs/engineering.yml      # vg air pump board recipe
 path Resources/Prototypes/Research/industrial.yml                   # vg air pump research unlock
 
+# vg photocopier — board added to the static service-board pack so it prints at the
+# circuit imprinter; keep our additive list entry on sync.
+path Resources/Prototypes/Recipes/Lathes/Packs/service.yml          # vg photocopier board recipe
+
 # Curated job role gates — /vg/station13 leaves most jobs open and gates a small
 # set by account age (days), not playtime. We strip upstream's playtime gates and,
 # on the gated roles, attach a !type:AccountAgeRequirement. Upstream's playtime
@@ -176,6 +180,7 @@ path Resources/Textures/Clothing/Head/Hoods/cult.rsi/icon.png                   
 path Resources/Textures/Clothing/Head/Hoods/rad.rsi/icon.png                                    # vg13 icon port (wave 1)
 path Resources/Textures/Clothing/Head/Misc/cake.rsi/icon.png                                    # vg13 icon port (wave 1)
 path Resources/Textures/Clothing/Head/Misc/hairflower.rsi/icon.png                              # vg13 icon port (wave 1)
+path Resources/Textures/Clothing/Head/Misc/hairflower.rsi/meta.json                             # vg13 icon port (wave 1) attribution
 path Resources/Textures/Clothing/Head/Soft/blacksoft.rsi/icon.png                               # vg13 icon port (wave 1)
 path Resources/Textures/Clothing/Head/Soft/blacksoft.rsi/icon_flipped.png                       # vg13 icon port (wave 1)
 path Resources/Textures/Clothing/Head/Soft/cargosoft.rsi/icon.png                               # vg13 icon port (wave 1)
@@ -448,6 +453,14 @@ path Content.Server/Atmos/EntitySystems/HeatExchangerSystem.cs                # 
 path Content.Server/Atmos/Components/HeatExchangerComponent.cs                # vg HE-pipe single pipe node
 path Resources/Prototypes/Entities/Structures/Piping/Atmospherics/binary.yml  # vg radiator single-port proto
 
+# Gas mixer / filter visual refresh on (un)anchor (#208, follow-up to #40/#206).
+# The fork subscribes both systems to AtmosDeviceEnabledEvent (not just Disabled) and drives
+# FilterVisuals.Enabled from operating state (on-grid + Enabled) so an unanchored device shows
+# its idle sprite while preserving the user/map Enabled preset. Keep ours on upstream conflict.
+path Content.Server/Atmos/Piping/Trinary/EntitySystems/GasMixerSystem.cs       # vg mixer visual refresh on (un)anchor
+path Content.Server/Atmos/Piping/Trinary/EntitySystems/GasFilterSystem.cs      # vg filter visual refresh on (un)anchor
+path Content.IntegrationTests/Tests/Atmos/GridJoinTest.cs                       # vg mixer/filter visual-refresh regression test
+
 # /vg/ lobby branding — the fork ships only /vg/ lobby screens (vg13 icons/splashworks)
 # and title music (vg13 sound/music/login). Upstream's lobby screens, tracks, and their
 # wiring stay out; the _vg/ assets are the only lobby art and the playlist is title2/title3.
@@ -468,6 +481,57 @@ path Resources/Audio/Lobby/flip-flap.txt                                     # d
 # on sync; always keep ours.
 path Resources/Prototypes/holidays.yml                                       # /vg/ holiday calendar
 path Resources/Locale/en-US/holiday/greet/holiday-greet.ftl                  # /vg/ holiday greeting names
+
+# vg13 tri-channel APC power model — BaseAPC carries an additive TriChannelApc
+# component so the per-area equip/light/environ model is driven in-round off the
+# APC charge ladder (apc.dm:1287-1331). Upstream's BaseAPC has no such component;
+# if an upstream edit to apc.yml conflicts, keep our component line on sync.
+path Resources/Prototypes/Entities/Structures/Power/apc.yml                   # vg tri-channel APC component on BaseAPC
+
+# vg13 tri-channel APC interface + functional gating — surfaces the equip/light/environ
+# model in the APC window (Off/Auto/On rows + live per-channel draw) and makes those
+# channels gate real device power via a server-only ChannelSuppressed gate on
+# ApcPowerReceiver. These upstream files carry additive vg edits (per-channel BUI state +
+# ApcSetChannelMessage, the composable load gate, the channel rows, and the
+# TriChannelPowerResponder channel tags on the lights and atmospherics devices an APC
+# powers); keep ours on conflict. See PR #285.
+path Content.Server/Power/Components/ApcPowerReceiverComponent.cs             # vg composable ChannelSuppressed gate
+path Content.Shared/APC/SharedApc.cs                                          # vg per-channel BUI state + set-channel msg
+path Content.Server/Power/EntitySystems/ApcSystem.cs                          # vg per-channel UI state + handler
+path Content.Client/Power/APC/UI/ApcMenu.xaml                                 # vg channel rows
+path Content.Client/Power/APC/UI/ApcMenu.xaml.cs                              # vg channel rows
+path Content.Client/Power/APC/ApcBoundUserInterface.cs                        # vg set-channel message wiring
+path Resources/Locale/en-US/ui/power-apc.ftl                                  # vg channel labels
+path Resources/Prototypes/Entities/Structures/Lighting/base_lighting.yml      # vg Light-channel tag on base lights + emergency light
+path Resources/Prototypes/Entities/Structures/Lighting/ground_lighting.yml    # vg Light-channel tag on post lights
+path Resources/Prototypes/Entities/Structures/Lighting/strobe_lighting.yml    # vg Light-channel tag on strobe lights
+path Resources/Prototypes/Entities/Structures/Piping/Atmospherics/unary.yml   # vg Environ-channel tag on vents/scrubbers/thermomachines/condenser
+path Resources/Prototypes/Entities/Structures/Piping/Atmospherics/gas_pipe_sensor.yml # vg Environ-channel tag on gas pipe sensors
+path Resources/Prototypes/Entities/Structures/Piping/Atmospherics/portable.yml # vg Environ-channel tag on portable scrubber/space heater
+path Resources/Prototypes/Entities/Structures/Specific/Atmospherics/sensor.yml # vg Environ-channel tag on air sensor
+# (binary.yml carries Environ-channel tags on the gas pumps too; it is already
+# listed above under the /vg/ radiator HE-pipe rule, so it needs no second entry.)
+
+# Mop clean SFX (#241) — the fork adds a nullable CleanSound to AbsorbentComponent and plays
+# it on a successful puddle clean, then sets the mop to vg13's MopSquish pool (get_sfx("mop"),
+# mop.dm:47). The field defaults null so other absorbents are unchanged. Keep ours on conflict
+# so an upstream edit to these files does not drop the field/play-call or the mop's cleanSound.
+path Content.Shared/Fluids/AbsorbentComponent.cs                             # #241 mop clean SFX field
+path Content.Shared/Fluids/SharedAbsorbentSystem.cs                          # #241 plays clean SFX
+path Resources/Prototypes/Entities/Objects/Specific/Janitorial/janitor.yml  # #241 mop cleanSound
+
+# /vg/ server rules default (#100) — the fork flips the server.rules_file CVar
+# default from upstream's DefaultRuleset placeholder stub to vgStationRuleset so
+# vgstation14 ships with the /vg/-authored ruleset active out of the box.
+# Upstream's default would silently revert the flip on sync; always keep ours.
+path Content.Shared/CCVar/CCVars.Server.cs                                    # /vg/ ruleset shipped default
+
+# /vg/ medkit round-start icon randomisation — the fork randomises the fire and toxin
+# first-aid kits' world icon at round start from the vg13 icon-state sets
+# (firstaid.dm:38 / firstaid.dm:72), via a RandomSprite layer over the additive
+# _vg/Objects/Specific/Medical/firstaidkits.rsi. Upstream's static Sprite state on
+# MedkitBurn/MedkitToxin would revert the randomisation on sync; always keep ours.
+path Resources/Prototypes/Entities/Objects/Specific/Medical/medkits.yml       # /vg/ medkit icon randomisation
 
 # /vg/ Vox cold adaptation — the fork lowers MobVox's coldDamageThreshold to 80 K to
 # match vg13 /datum/species/vox cold_level_1 = 80 (species/vox.dm). Upstream's generic
@@ -497,6 +561,30 @@ path Resources/Prototypes/Entities/Stations/nanotrasen.yml                      
 path Resources/Prototypes/Entities/Mobs/Player/silicon.yml                            # Asimov AI-core default lawset
 path Resources/Prototypes/Entities/Mobs/Cyborgs/base_borg_chassis.yml                 # Asimov borg-chassis default lawset
 
+# /vg/ automated-turret emag (#401) — the fork adds vgstation13's portable-turret
+# emag behaviour: an emagged turret ignores all access exemptions and targets
+# everyone (parity with /obj/machinery/turret/portable/emag_act + assess_perp,
+# code/game/machinery/portable_turret.dm:226/:452). The bypass is a one-line
+# HasComp<EmaggedComponent> short-circuit at the top of EntityIsTargetForTurret;
+# upstream's exemption-only targeting must not clobber it on sync. Always keep ours.
+path Content.Shared/Turrets/TurretTargetSettingsSystem.cs       # /vg/ turret emag targeting bypass
+
+# /vg/ Plasmaman species (#225) — plasmamen breathe plasma and are plasma-immune
+# (vg13 /datum/species/plasmaman breath_type = GAS_PLASMA, PLASMA_IMMUNE). The
+# fork gates the Plasma reagent's poison/Inaprovaline metabolism and the Oxygen
+# reagent's oxygenate/poison paths on a Plasmaman MetabolizerTypeCondition (the
+# same mechanism upstream already uses for Vox). Upstream's plain reagent
+# metabolisms would drop the plasmaman branches on conflict; always keep ours.
+path Resources/Prototypes/Reagents/gases.yml                                  # /vg/ Plasmaman plasma-breathing metabolism
+# /vg/ Plasmaman survival loadouts (#225) — the fork adds a PlasmaBreather effect
+# group, the BoxSurvivalPlasmaman loadout (EmergencyPlasma), and a plasma tank
+# loadout (LoadoutSpeciesPlasmamanPlasma) so a plasmaman gets plasma internals at
+# roundstart (vg13 final_equip/survival_gear, plasmaman.dm:40,50-52), and wires
+# them into the Survival + EVA-tank loadout groups. Upstream's survival loadouts
+# omit the plasmaman branch; always keep our additive entries on conflict.
+path Resources/Prototypes/Loadouts/Miscellaneous/survival.yml                 # /vg/ Plasmaman survival loadouts
+path Resources/Prototypes/Loadouts/LoadoutGroups/loadout_groups.yml           # /vg/ Plasmaman survival loadout-group entries
+
 # /vg/ round-end jingle pool — the fork prunes the tg "disappointed" and
 # "notevenpaidforthis" round-end lines (not in any /vg/ jingle list,
 # code/modules/credits/credits.dm:39-57) and keeps only apc_destroyed, which
@@ -507,6 +595,495 @@ path Resources/Prototypes/SoundCollections/announcements.yml                  # 
 path Resources/Audio/Announcements/RoundEnd/attributions.yml                  # /vg/ round-end credits
 path Resources/Audio/Announcements/RoundEnd/disappointed.ogg                  # deleted: tg round-end line
 path Resources/Audio/Announcements/RoundEnd/notevenpaidforthis.ogg            # deleted: tg round-end line
+
+# vg13 icon port wave2 (icons/obj item sheets) — keep fork art on sync.
+path Resources/Textures/Objects/Consumable/Food/Baked/donut.rsi/box.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pizza.rsi/box-open.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pizza.rsi/box-tag-overlay.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pizza.rsi/box.png
+path Resources/Textures/Objects/Consumable/Food/egg.rsi/box-closed.png
+path Resources/Textures/Objects/Misc/utensils.rsi/fork.png
+path Resources/Textures/Objects/Misc/utensils.rsi/plastic_fork.png
+path Resources/Textures/Objects/Misc/utensils.rsi/plastic_knife.png
+path Resources/Textures/Objects/Misc/utensils.rsi/plastic_spoon.png
+path Resources/Textures/Objects/Misc/utensils.rsi/spoon.png
+path Resources/Textures/Objects/Specific/Medical/hypospray.rsi/borghypo.png
+path Resources/Textures/Objects/Specific/Medical/hypospray.rsi/borghypo_s.png
+path Resources/Textures/Objects/Specific/Medical/hypospray.rsi/hypo.png
+path Resources/Textures/Objects/Tools/Hydroponics/hoe.rsi/icon.png
+path Resources/Textures/Objects/Tools/Hydroponics/scythe.rsi/icon.png
+path Resources/Textures/Objects/Tools/rolling_pin.rsi/icon.png
+path Resources/Textures/Objects/Weapons/Melee/cane.rsi/cane.png
+path Resources/Textures/Objects/Weapons/Melee/claymore.rsi/icon.png
+path Resources/Textures/Objects/Weapons/Melee/e_shield.rsi/eshield-on.png
+path Resources/Textures/Objects/Weapons/Melee/e_sword.rsi/e_sword.png
+path Resources/Textures/Objects/Weapons/Melee/katana.rsi/icon.png
+path Resources/Textures/Objects/Weapons/Melee/kitchen_knife.rsi/icon.png
+path Resources/Textures/Objects/Weapons/Melee/shields.rsi/riot-icon.png
+path Resources/Textures/Objects/Weapons/Melee/stunprod.rsi/stunprod_nocell.png
+path Resources/Textures/Objects/Weapons/Melee/stunprod.rsi/stunprod_off.png
+path Resources/Textures/Objects/Weapons/Throwable/bola.rsi/icon.png
+path Resources/Textures/Structures/Furniture/furniture.rsi/rack.png
+path Resources/Textures/Structures/Machines/VendingMachines/tankdispenser.rsi/dispenser.png
+path Resources/Textures/Structures/Machines/microwave.rsi/mw.png
+path Resources/Textures/Structures/Machines/microwave.rsi/mw0.png
+path Resources/Textures/Structures/Machines/microwave.rsi/mwb.png
+path Resources/Textures/Structures/Machines/microwave.rsi/mwbloody.png
+path Resources/Textures/Structures/Storage/barrels.rsi/metalbarrel.png
+path Resources/Textures/Structures/Storage/barrels.rsi/silicatebarrel.png
+path Resources/Textures/Structures/Storage/tanks.rsi/fueltank.png
+path Resources/Textures/Structures/Storage/tanks.rsi/watertank.png
+
+# vg13 icon port wave2 (icons/obj item sheets) — keep fork art on sync.
+path Resources/Textures/Objects/Economy/cash.rsi/cash.png
+path Resources/Textures/Objects/Economy/cash.rsi/cash_10.png
+path Resources/Textures/Objects/Economy/cash.rsi/cash_100.png
+path Resources/Textures/Objects/Economy/cash.rsi/cash_1000.png
+path Resources/Textures/Objects/Fun/Plushies/bee.rsi/icon.png
+path Resources/Textures/Objects/Fun/Plushies/carp.rsi/carpplush.png
+path Resources/Textures/Objects/Fun/Plushies/penguin.rsi/icon.png
+path Resources/Textures/Objects/Weapons/Melee/baseball_bat.rsi/icon.png
+path Resources/Textures/Objects/Weapons/Melee/fireaxe.rsi/icon.png
+
+# vg13->vg14 icon port wave 3 (icons/obj item sheets: drinks/food/produce/tools/devices) — fork art wins on sync.
+path Resources/Textures/Objects/Consumable/Drinks/absinthebottle.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/absintheglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/alco-bottle.rsi/icon_blue.png
+path Resources/Textures/Objects/Consumable/Drinks/alco-bottle.rsi/icon_empty.png
+path Resources/Textures/Objects/Consumable/Drinks/alco-bottle.rsi/icon_green.png
+path Resources/Textures/Objects/Consumable/Drinks/alco-bottle.rsi/icon_red.png
+path Resources/Textures/Objects/Consumable/Drinks/alco-bottle.rsi/icon_white.png
+path Resources/Textures/Objects/Consumable/Drinks/aloe.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/amasecglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/arnoldpalmer.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/atomicbombglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/bahama_mama.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/bananahonkglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/bloodymaryglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/booger.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/bravebullglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/cafe_latte.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/champagnebottle.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/champagneglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/coffeeliqueurbottle.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/cognacbottle.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/cola.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/colabottle.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/cosmopolitan.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/cream.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/cubalibreglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/curacaoglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/dr_gibb.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/dr_gibb_glass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/gildlagerbottle.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/ginbottle.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/grenadinebottle.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/grogglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/hippiesdelightglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/ice_tea_can.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/icedteaglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/iceglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/irishcoffeeglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/irishcreamglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/irishslammer.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/jar.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/lemon-lime.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/lemonadeglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/manlydorfglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/margaritaglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/meadglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/milk.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/milkshake.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/moscowmule.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/neurotoxinglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/orangejuice.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/patronbottle.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/proj_manhattanglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/purple_can.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/pwinebottle.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/red_meadglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/rewriter.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/rumbottle.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/sakebottle.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/screwdriverglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/shake-blue.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/shake-empty.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/shake-robo.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/shake-white.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/shaker.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/shotglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/silencerglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/sodawater-bottle.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/sodawater.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/soymilk.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/space-up.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/space_mountain_wind.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/space_mountain_wind_glass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/starkist.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/tonic.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/vacuumflask.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/vacuumflask.rsi/icon_open.png
+path Resources/Textures/Objects/Consumable/Drinks/vermouthbottle.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/vodkabottle.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/vodkatonicglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/water.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/waterbottle.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/whiskeybottle.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/whiskeycolaglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/whiskeyglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/whiskeysodaglass.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Drinks/winebottle.rsi/icon.png
+path Resources/Textures/Objects/Consumable/Food/Baked/bagel.rsi/bagel.png
+path Resources/Textures/Objects/Consumable/Food/Baked/bread.rsi/baguette.png
+path Resources/Textures/Objects/Consumable/Food/Baked/bread.rsi/banana-slice.png
+path Resources/Textures/Objects/Consumable/Food/Baked/bread.rsi/banana.png
+path Resources/Textures/Objects/Consumable/Food/Baked/bread.rsi/creamcheese.png
+path Resources/Textures/Objects/Consumable/Food/Baked/bread.rsi/jelly-toast.png
+path Resources/Textures/Objects/Consumable/Food/Baked/bread.rsi/meat-slice.png
+path Resources/Textures/Objects/Consumable/Food/Baked/bread.rsi/meat.png
+path Resources/Textures/Objects/Consumable/Food/Baked/bread.rsi/plain-slice.png
+path Resources/Textures/Objects/Consumable/Food/Baked/bread.rsi/plain.png
+path Resources/Textures/Objects/Consumable/Food/Baked/bread.rsi/spidermeat.png
+path Resources/Textures/Objects/Consumable/Food/Baked/bread.rsi/tofu-slice.png
+path Resources/Textures/Objects/Consumable/Food/Baked/bread.rsi/tofu.png
+path Resources/Textures/Objects/Consumable/Food/Baked/bread.rsi/xenomeat-slice.png
+path Resources/Textures/Objects/Consumable/Food/Baked/bread.rsi/xenomeat.png
+path Resources/Textures/Objects/Consumable/Food/Baked/cake.rsi/birthday-slice.png
+path Resources/Textures/Objects/Consumable/Food/Baked/cake.rsi/birthday.png
+path Resources/Textures/Objects/Consumable/Food/Baked/cake.rsi/brain-slice.png
+path Resources/Textures/Objects/Consumable/Food/Baked/cake.rsi/brain.png
+path Resources/Textures/Objects/Consumable/Food/Baked/cake.rsi/carrot-slice.png
+path Resources/Textures/Objects/Consumable/Food/Baked/cake.rsi/carrot.png
+path Resources/Textures/Objects/Consumable/Food/Baked/cake.rsi/cheese-slice.png
+path Resources/Textures/Objects/Consumable/Food/Baked/cake.rsi/cheese.png
+path Resources/Textures/Objects/Consumable/Food/Baked/cake.rsi/christmas-slice.png
+path Resources/Textures/Objects/Consumable/Food/Baked/cake.rsi/christmas.png
+path Resources/Textures/Objects/Consumable/Food/Baked/cake.rsi/vanilla-slice.png
+path Resources/Textures/Objects/Consumable/Food/Baked/cake.rsi/vanilla.png
+path Resources/Textures/Objects/Consumable/Food/Baked/donkpocket.rsi/box.png
+path Resources/Textures/Objects/Consumable/Food/Baked/donut.rsi/jelly-plain.png
+path Resources/Textures/Objects/Consumable/Food/Baked/donut.rsi/plain.png
+path Resources/Textures/Objects/Consumable/Food/Baked/misc.rsi/croissant.png
+path Resources/Textures/Objects/Consumable/Food/Baked/misc.rsi/muffin-berry.png
+path Resources/Textures/Objects/Consumable/Food/Baked/misc.rsi/waffles-roffle.png
+path Resources/Textures/Objects/Consumable/Food/Baked/misc.rsi/waffles.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pie.rsi/apple.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pie.rsi/berryclafoutis.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pie.rsi/cherry.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pie.rsi/meat.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pie.rsi/plain.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pie.rsi/pumpkin-slice.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pie.rsi/xeno.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pizza.rsi/margherita-slice.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pizza.rsi/margherita.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pizza.rsi/meat-slice.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pizza.rsi/meat.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pizza.rsi/mushroom-slice.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pizza.rsi/mushroom.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pizza.rsi/vegetable-slice.png
+path Resources/Textures/Objects/Consumable/Food/Baked/pizza.rsi/vegetable.png
+path Resources/Textures/Objects/Consumable/Food/Tins/beans.rsi/icon-open.png
+path Resources/Textures/Objects/Consumable/Food/bowl.rsi/vegetable.png
+path Resources/Textures/Objects/Consumable/Food/bowl.rsi/wingfangchu.png
+path Resources/Textures/Objects/Consumable/Food/burger.rsi/bearger.png
+path Resources/Textures/Objects/Consumable/Food/burger.rsi/bigbite.png
+path Resources/Textures/Objects/Consumable/Food/burger.rsi/brain.png
+path Resources/Textures/Objects/Consumable/Food/burger.rsi/bun.png
+path Resources/Textures/Objects/Consumable/Food/burger.rsi/chicken.png
+path Resources/Textures/Objects/Consumable/Food/burger.rsi/clown.png
+path Resources/Textures/Objects/Consumable/Food/burger.rsi/custburg-bottom.png
+path Resources/Textures/Objects/Consumable/Food/burger.rsi/fish.png
+path Resources/Textures/Objects/Consumable/Food/burger.rsi/mime.png
+path Resources/Textures/Objects/Consumable/Food/burger.rsi/plain.png
+path Resources/Textures/Objects/Consumable/Food/burger.rsi/spell.png
+path Resources/Textures/Objects/Consumable/Food/burger.rsi/superbite.png
+path Resources/Textures/Objects/Consumable/Food/burger.rsi/tofu.png
+path Resources/Textures/Objects/Consumable/Food/burger.rsi/x.png
+path Resources/Textures/Objects/Consumable/Food/candy.rsi/apple.png
+path Resources/Textures/Objects/Consumable/Food/candy.rsi/corn.png
+path Resources/Textures/Objects/Consumable/Food/condiments.rsi/bottle-enzyme.png
+path Resources/Textures/Objects/Consumable/Food/condiments.rsi/bottle-hotsauce.png
+path Resources/Textures/Objects/Consumable/Food/condiments.rsi/packet-hotsauce.png
+path Resources/Textures/Objects/Consumable/Food/condiments.rsi/packet-ketchup.png
+path Resources/Textures/Objects/Consumable/Food/condiments.rsi/packet-soysauce.png
+path Resources/Textures/Objects/Consumable/Food/condiments.rsi/shaker-pepper.png
+path Resources/Textures/Objects/Consumable/Food/egg.rsi/white.png
+path Resources/Textures/Objects/Consumable/Food/ingredients.rsi/dough-flat.png
+path Resources/Textures/Objects/Consumable/Food/ingredients.rsi/dough-slice.png
+path Resources/Textures/Objects/Consumable/Food/ingredients.rsi/dough.png
+path Resources/Textures/Objects/Consumable/Food/meals.rsi/benedict.png
+path Resources/Textures/Objects/Consumable/Food/meals.rsi/cubancarp.png
+path Resources/Textures/Objects/Consumable/Food/meals.rsi/eggplantparm.png
+path Resources/Textures/Objects/Consumable/Food/meals.rsi/friedegg.png
+path Resources/Textures/Objects/Consumable/Food/meals.rsi/fries-carrot.png
+path Resources/Textures/Objects/Consumable/Food/meals.rsi/fries-cheesy.png
+path Resources/Textures/Objects/Consumable/Food/meals.rsi/fries.png
+path Resources/Textures/Objects/Consumable/Food/meals.rsi/hotdog.png
+path Resources/Textures/Objects/Consumable/Food/meals.rsi/loadedbakedpotato.png
+path Resources/Textures/Objects/Consumable/Food/meals.rsi/omelette.png
+path Resources/Textures/Objects/Consumable/Food/meals.rsi/poutine.png
+path Resources/Textures/Objects/Consumable/Food/meals.rsi/soydope.png
+path Resources/Textures/Objects/Consumable/Food/meals.rsi/stewedsoymeat.png
+path Resources/Textures/Objects/Consumable/Food/meat.rsi/bacon.png
+path Resources/Textures/Objects/Consumable/Food/meat.rsi/bear.png
+path Resources/Textures/Objects/Consumable/Food/meat.rsi/fish.png
+path Resources/Textures/Objects/Consumable/Food/meat.rsi/plain.png
+path Resources/Textures/Objects/Consumable/Food/meat.rsi/plant.png
+path Resources/Textures/Objects/Consumable/Food/meat.rsi/sausage.png
+path Resources/Textures/Objects/Consumable/Food/meat.rsi/spider.png
+path Resources/Textures/Objects/Consumable/Food/meat.rsi/spiderleg-cooked.png
+path Resources/Textures/Objects/Consumable/Food/meat.rsi/xeno.png
+path Resources/Textures/Objects/Consumable/Food/noodles.rsi/copypasta.png
+path Resources/Textures/Objects/Consumable/Food/noodles.rsi/spesslaw.png
+path Resources/Textures/Objects/Consumable/Food/sandwich.rsi/nota.png
+path Resources/Textures/Objects/Consumable/Food/sandwich.rsi/plain.png
+path Resources/Textures/Objects/Consumable/Food/sandwich.rsi/toasted.png
+path Resources/Textures/Objects/Consumable/Food/snacks.rsi/boritos.png
+path Resources/Textures/Objects/Consumable/Food/snacks.rsi/cheesiehonkers.png
+path Resources/Textures/Objects/Consumable/Food/snacks.rsi/chips.png
+path Resources/Textures/Objects/Consumable/Food/snacks.rsi/chocolatebar-open.png
+path Resources/Textures/Objects/Consumable/Food/snacks.rsi/raisins.png
+path Resources/Textures/Objects/Consumable/Food/snacks.rsi/ramen.png
+path Resources/Textures/Objects/Consumable/Food/snacks.rsi/susjerky.png
+path Resources/Textures/Objects/Consumable/Food/snacks.rsi/syndicakes.png
+path Resources/Textures/Objects/Devices/chameleon_projector.rsi/icon.png
+path Resources/Textures/Objects/Devices/pinpointer.rsi/pinpointer.png
+path Resources/Textures/Objects/Fun/Instruments/otherinstruments.rsi/red_phone.png
+path Resources/Textures/Objects/Fun/bikehorn.rsi/icon.png
+path Resources/Textures/Objects/Misc/bedsheets.rsi/sheetblack.png
+path Resources/Textures/Objects/Misc/bedsheets.rsi/sheetblue.png
+path Resources/Textures/Objects/Misc/bedsheets.rsi/sheetbrown.png
+path Resources/Textures/Objects/Misc/bedsheets.rsi/sheetcaptain.png
+path Resources/Textures/Objects/Misc/bedsheets.rsi/sheetce.png
+path Resources/Textures/Objects/Misc/bedsheets.rsi/sheetclown.png
+path Resources/Textures/Objects/Misc/bedsheets.rsi/sheetgreen.png
+path Resources/Textures/Objects/Misc/bedsheets.rsi/sheethop.png
+path Resources/Textures/Objects/Misc/bedsheets.rsi/sheethos.png
+path Resources/Textures/Objects/Misc/bedsheets.rsi/sheetmedical.png
+path Resources/Textures/Objects/Misc/bedsheets.rsi/sheetmime.png
+path Resources/Textures/Objects/Misc/bedsheets.rsi/sheetorange.png
+path Resources/Textures/Objects/Misc/bedsheets.rsi/sheetpurple.png
+path Resources/Textures/Objects/Misc/bedsheets.rsi/sheetrainbow.png
+path Resources/Textures/Objects/Misc/bedsheets.rsi/sheetrd.png
+path Resources/Textures/Objects/Misc/bedsheets.rsi/sheetred.png
+path Resources/Textures/Objects/Misc/bedsheets.rsi/sheetwhite.png
+path Resources/Textures/Objects/Misc/bedsheets.rsi/sheetyellow.png
+path Resources/Textures/Objects/Misc/cablecuffs.rsi/cuff.png
+path Resources/Textures/Objects/Misc/fire_extinguisher.rsi/fire_extinguisher_closed.png
+path Resources/Textures/Objects/Misc/fire_extinguisher.rsi/fire_extinguisher_open.png
+path Resources/Textures/Objects/Misc/fire_extinguisher_mini.rsi/fire_extinguisher_closed.png
+path Resources/Textures/Objects/Misc/fire_extinguisher_mini.rsi/fire_extinguisher_open.png
+path Resources/Textures/Objects/Misc/inflatable_door.rsi/closing.png
+path Resources/Textures/Objects/Misc/inflatable_door.rsi/opening.png
+path Resources/Textures/Objects/Misc/photograph.rsi/black.png
+path Resources/Textures/Objects/Power/light_tube.rsi/broken.png
+path Resources/Textures/Objects/Power/light_tube.rsi/burned.png
+path Resources/Textures/Objects/Power/light_tube.rsi/normal.png
+path Resources/Textures/Objects/Specific/Hydroponics/aloe.rsi/dead.png
+path Resources/Textures/Objects/Specific/Hydroponics/aloe.rsi/harvest.png
+path Resources/Textures/Objects/Specific/Hydroponics/aloe.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/aloe.rsi/stage-1.png
+path Resources/Textures/Objects/Specific/Hydroponics/aloe.rsi/stage-2.png
+path Resources/Textures/Objects/Specific/Hydroponics/aloe.rsi/stage-3.png
+path Resources/Textures/Objects/Specific/Hydroponics/ambrosia_deus.rsi/dead.png
+path Resources/Textures/Objects/Specific/Hydroponics/ambrosia_deus.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/ambrosia_vulgaris.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/ambrosia_vulgaris.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/apple.rsi/dead.png
+path Resources/Textures/Objects/Specific/Hydroponics/apple.rsi/harvest.png
+path Resources/Textures/Objects/Specific/Hydroponics/apple.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/apple.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/apple.rsi/stage-1.png
+path Resources/Textures/Objects/Specific/Hydroponics/apple.rsi/stage-2.png
+path Resources/Textures/Objects/Specific/Hydroponics/apple.rsi/stage-4.png
+path Resources/Textures/Objects/Specific/Hydroponics/apple.rsi/stage-5.png
+path Resources/Textures/Objects/Specific/Hydroponics/apple.rsi/stage-6.png
+path Resources/Textures/Objects/Specific/Hydroponics/banana.rsi/dead.png
+path Resources/Textures/Objects/Specific/Hydroponics/banana.rsi/harvest.png
+path Resources/Textures/Objects/Specific/Hydroponics/banana.rsi/peel.png
+path Resources/Textures/Objects/Specific/Hydroponics/banana.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/banana.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/banana.rsi/stage-1.png
+path Resources/Textures/Objects/Specific/Hydroponics/banana.rsi/stage-2.png
+path Resources/Textures/Objects/Specific/Hydroponics/banana.rsi/stage-3.png
+path Resources/Textures/Objects/Specific/Hydroponics/banana.rsi/stage-4.png
+path Resources/Textures/Objects/Specific/Hydroponics/banana.rsi/stage-5.png
+path Resources/Textures/Objects/Specific/Hydroponics/banana.rsi/stage-6.png
+path Resources/Textures/Objects/Specific/Hydroponics/berries.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/berries.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/berries.rsi/stage-2.png
+path Resources/Textures/Objects/Specific/Hydroponics/blood_tomato.rsi/dead.png
+path Resources/Textures/Objects/Specific/Hydroponics/blood_tomato.rsi/harvest.png
+path Resources/Textures/Objects/Specific/Hydroponics/blood_tomato.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/blood_tomato.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/blood_tomato.rsi/stage-1.png
+path Resources/Textures/Objects/Specific/Hydroponics/blood_tomato.rsi/stage-3.png
+path Resources/Textures/Objects/Specific/Hydroponics/blood_tomato.rsi/stage-4.png
+path Resources/Textures/Objects/Specific/Hydroponics/blue_tomato.rsi/dead.png
+path Resources/Textures/Objects/Specific/Hydroponics/blue_tomato.rsi/harvest.png
+path Resources/Textures/Objects/Specific/Hydroponics/blue_tomato.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/blue_tomato.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/blue_tomato.rsi/stage-1.png
+path Resources/Textures/Objects/Specific/Hydroponics/blue_tomato.rsi/stage-3.png
+path Resources/Textures/Objects/Specific/Hydroponics/blue_tomato.rsi/stage-4.png
+path Resources/Textures/Objects/Specific/Hydroponics/cabbage.rsi/harvest.png
+path Resources/Textures/Objects/Specific/Hydroponics/cabbage.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/cabbage.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/cabbage.rsi/stage-1.png
+path Resources/Textures/Objects/Specific/Hydroponics/carrot.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/chanterelle.rsi/dead.png
+path Resources/Textures/Objects/Specific/Hydroponics/chanterelle.rsi/harvest.png
+path Resources/Textures/Objects/Specific/Hydroponics/chanterelle.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/chanterelle.rsi/stage-1.png
+path Resources/Textures/Objects/Specific/Hydroponics/chanterelle.rsi/stage-2.png
+path Resources/Textures/Objects/Specific/Hydroponics/chanterelle.rsi/stage-3.png
+path Resources/Textures/Objects/Specific/Hydroponics/cherry.rsi/harvest.png
+path Resources/Textures/Objects/Specific/Hydroponics/cherry.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/cherry.rsi/stage-1.png
+path Resources/Textures/Objects/Specific/Hydroponics/cherry.rsi/stage-3.png
+path Resources/Textures/Objects/Specific/Hydroponics/cherry.rsi/stage-4.png
+path Resources/Textures/Objects/Specific/Hydroponics/cherry.rsi/stage-5.png
+path Resources/Textures/Objects/Specific/Hydroponics/chili.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/chili.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/chilly.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/chilly.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/cocoa.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/corn.rsi/dead.png
+path Resources/Textures/Objects/Specific/Hydroponics/corn.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/corn.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/corn.rsi/stage-1.png
+path Resources/Textures/Objects/Specific/Hydroponics/eggplant.rsi/dead.png
+path Resources/Textures/Objects/Specific/Hydroponics/eggplant.rsi/harvest.png
+path Resources/Textures/Objects/Specific/Hydroponics/eggplant.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/eggplant.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/fly_amanita.rsi/dead.png
+path Resources/Textures/Objects/Specific/Hydroponics/fly_amanita.rsi/harvest.png
+path Resources/Textures/Objects/Specific/Hydroponics/fly_amanita.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/fly_amanita.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/fly_amanita.rsi/stage-1.png
+path Resources/Textures/Objects/Specific/Hydroponics/fly_amanita.rsi/stage-2.png
+path Resources/Textures/Objects/Specific/Hydroponics/garlic.rsi/dead.png
+path Resources/Textures/Objects/Specific/Hydroponics/garlic.rsi/harvest.png
+path Resources/Textures/Objects/Specific/Hydroponics/garlic.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/garlic.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/garlic.rsi/stage-1.png
+path Resources/Textures/Objects/Specific/Hydroponics/garlic.rsi/stage-3.png
+path Resources/Textures/Objects/Specific/Hydroponics/golden_apple.rsi/dead.png
+path Resources/Textures/Objects/Specific/Hydroponics/golden_apple.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/golden_apple.rsi/stage-1.png
+path Resources/Textures/Objects/Specific/Hydroponics/golden_apple.rsi/stage-2.png
+path Resources/Textures/Objects/Specific/Hydroponics/golden_apple.rsi/stage-4.png
+path Resources/Textures/Objects/Specific/Hydroponics/golden_apple.rsi/stage-5.png
+path Resources/Textures/Objects/Specific/Hydroponics/golden_apple.rsi/stage-6.png
+path Resources/Textures/Objects/Specific/Hydroponics/grape.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/grape.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/koibean.rsi/dead.png
+path Resources/Textures/Objects/Specific/Hydroponics/koibean.rsi/harvest.png
+path Resources/Textures/Objects/Specific/Hydroponics/koibean.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/koibean.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/koibean.rsi/stage-1.png
+path Resources/Textures/Objects/Specific/Hydroponics/koibean.rsi/stage-2.png
+path Resources/Textures/Objects/Specific/Hydroponics/koibean.rsi/stage-3.png
+path Resources/Textures/Objects/Specific/Hydroponics/koibean.rsi/stage-4.png
+path Resources/Textures/Objects/Specific/Hydroponics/lemon.rsi/dead.png
+path Resources/Textures/Objects/Specific/Hydroponics/lemon.rsi/harvest.png
+path Resources/Textures/Objects/Specific/Hydroponics/lemon.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/lemon.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/lemon.rsi/stage-1.png
+path Resources/Textures/Objects/Specific/Hydroponics/lemon.rsi/stage-2.png
+path Resources/Textures/Objects/Specific/Hydroponics/lemon.rsi/stage-4.png
+path Resources/Textures/Objects/Specific/Hydroponics/lemon.rsi/stage-5.png
+path Resources/Textures/Objects/Specific/Hydroponics/lemon.rsi/stage-6.png
+path Resources/Textures/Objects/Specific/Hydroponics/lime.rsi/dead.png
+path Resources/Textures/Objects/Specific/Hydroponics/lime.rsi/harvest.png
+path Resources/Textures/Objects/Specific/Hydroponics/lime.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/lime.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/lime.rsi/stage-1.png
+path Resources/Textures/Objects/Specific/Hydroponics/lime.rsi/stage-2.png
+path Resources/Textures/Objects/Specific/Hydroponics/lime.rsi/stage-4.png
+path Resources/Textures/Objects/Specific/Hydroponics/lime.rsi/stage-5.png
+path Resources/Textures/Objects/Specific/Hydroponics/lime.rsi/stage-6.png
+path Resources/Textures/Objects/Specific/Hydroponics/orange.rsi/dead.png
+path Resources/Textures/Objects/Specific/Hydroponics/orange.rsi/harvest.png
+path Resources/Textures/Objects/Specific/Hydroponics/orange.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/orange.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/orange.rsi/stage-1.png
+path Resources/Textures/Objects/Specific/Hydroponics/orange.rsi/stage-2.png
+path Resources/Textures/Objects/Specific/Hydroponics/orange.rsi/stage-4.png
+path Resources/Textures/Objects/Specific/Hydroponics/orange.rsi/stage-5.png
+path Resources/Textures/Objects/Specific/Hydroponics/orange.rsi/stage-6.png
+path Resources/Textures/Objects/Specific/Hydroponics/poppy.rsi/harvest.png
+path Resources/Textures/Objects/Specific/Hydroponics/poppy.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/poppy.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/poppy.rsi/stage-3.png
+path Resources/Textures/Objects/Specific/Hydroponics/potato.rsi/harvest.png
+path Resources/Textures/Objects/Specific/Hydroponics/potato.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/potato.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/potato.rsi/stage-2.png
+path Resources/Textures/Objects/Specific/Hydroponics/potato.rsi/stage-3.png
+path Resources/Textures/Objects/Specific/Hydroponics/potato.rsi/stage-4.png
+path Resources/Textures/Objects/Specific/Hydroponics/pumpkin.rsi/dead.png
+path Resources/Textures/Objects/Specific/Hydroponics/pumpkin.rsi/harvest.png
+path Resources/Textures/Objects/Specific/Hydroponics/pumpkin.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/pumpkin.rsi/stage-1.png
+path Resources/Textures/Objects/Specific/Hydroponics/pumpkin.rsi/stage-2.png
+path Resources/Textures/Objects/Specific/Hydroponics/pumpkin.rsi/stage-3.png
+path Resources/Textures/Objects/Specific/Hydroponics/rice.rsi/dead.png
+path Resources/Textures/Objects/Specific/Hydroponics/rice.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/rice.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/rice.rsi/stage-1.png
+path Resources/Textures/Objects/Specific/Hydroponics/rice.rsi/stage-2.png
+path Resources/Textures/Objects/Specific/Hydroponics/rice.rsi/stage-3.png
+path Resources/Textures/Objects/Specific/Hydroponics/seeds.rsi/seed-alien1.png
+path Resources/Textures/Objects/Specific/Hydroponics/seeds.rsi/seed-alien2.png
+path Resources/Textures/Objects/Specific/Hydroponics/seeds.rsi/seed-alien3.png
+path Resources/Textures/Objects/Specific/Hydroponics/seeds.rsi/seed-alien4.png
+path Resources/Textures/Objects/Specific/Hydroponics/seeds.rsi/seed-synthbrain.png
+path Resources/Textures/Objects/Specific/Hydroponics/seeds.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/watermelon.rsi/dead.png
+path Resources/Textures/Objects/Specific/Hydroponics/watermelon.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/watermelon.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/watermelon.rsi/stage-1.png
+path Resources/Textures/Objects/Specific/Hydroponics/watermelon.rsi/stage-2.png
+path Resources/Textures/Objects/Specific/Hydroponics/watermelon.rsi/stage-3.png
+path Resources/Textures/Objects/Specific/Hydroponics/watermelon.rsi/stage-4.png
+path Resources/Textures/Objects/Specific/Hydroponics/watermelon.rsi/stage-5.png
+path Resources/Textures/Objects/Specific/Hydroponics/watermelon.rsi/stage-6.png
+path Resources/Textures/Objects/Specific/Hydroponics/wheat.rsi/dead.png
+path Resources/Textures/Objects/Specific/Hydroponics/wheat.rsi/harvest.png
+path Resources/Textures/Objects/Specific/Hydroponics/wheat.rsi/produce.png
+path Resources/Textures/Objects/Specific/Hydroponics/wheat.rsi/seed.png
+path Resources/Textures/Objects/Specific/Hydroponics/wheat.rsi/stage-1.png
+path Resources/Textures/Objects/Specific/Hydroponics/wheat.rsi/stage-2.png
+path Resources/Textures/Objects/Specific/Hydroponics/wheat.rsi/stage-3.png
+path Resources/Textures/Objects/Specific/Hydroponics/wheat.rsi/stage-4.png
+path Resources/Textures/Objects/Specific/Hydroponics/wheat.rsi/stage-5.png
+path Resources/Textures/Objects/Specific/Hydroponics/wheat.rsi/stage-6.png
+path Resources/Textures/Objects/Tools/Hydroponics/clippers.rsi/icon.png
+path Resources/Textures/Objects/Tools/Hydroponics/sprays.rsi/deathspray.png
+path Resources/Textures/Objects/Tools/Hydroponics/sprays.rsi/nolabelspray.png
+path Resources/Textures/Objects/Tools/Hydroponics/sprays.rsi/pestspray.png
+path Resources/Textures/Objects/Tools/Hydroponics/sprays.rsi/sprayparts.png
+path Resources/Textures/Objects/Tools/Hydroponics/sprays.rsi/weedspray.png
+path Resources/Textures/Objects/Tools/binoculars.rsi/icon.png
+path Resources/Textures/Objects/Tools/blueprint.rsi/icon.png
+path Resources/Textures/Objects/Tools/flashlight.rsi/flashlight-on.png
+path Resources/Textures/Objects/Tools/flashlight.rsi/flashlight.png
+path Resources/Textures/Objects/Tools/multitool.rsi/icon.png
+path Resources/Textures/Objects/Tools/screwdriver.rsi/screwdriver.png
+path Resources/Textures/Objects/Tools/shovel.rsi/icon.png
+path Resources/Textures/Objects/Tools/t-ray.rsi/tray-off.png
+path Resources/Textures/Objects/Tools/t-ray.rsi/tray-on.png
+path Resources/Textures/Objects/Weapons/Guns/Cannons/syringe_gun.rsi/syringe_gun.png
+path Resources/Textures/Objects/Weapons/Melee/flash.rsi/burnt.png
+path Resources/Textures/Objects/Weapons/Melee/flash.rsi/flash.png
+path Resources/Textures/Objects/Weapons/Melee/pickaxe.rsi/pickaxe.png
+path Resources/Textures/Structures/Decoration/fireplace.rsi/fireplace.png
+path Resources/Textures/Structures/Wallmounts/Lighting/light_small.rsi/broken.png
+path Resources/Textures/Structures/Wallmounts/Lighting/light_small.rsi/burned.png
+path Resources/Textures/Structures/Wallmounts/Lighting/light_small.rsi/empty.png
+path Resources/Textures/Structures/Wallmounts/Lighting/light_tube.rsi/burned.png
+path Resources/Textures/Structures/Wallmounts/Lighting/light_tube.rsi/empty.png
 
 # /vg/ first-aid kit fills (#191) — the fork aligns each medkit's contents to the
 # /vg/ first-aid kits (code/game/objects/items/weapons/storage/firstaid.dm) and

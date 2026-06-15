@@ -1,0 +1,10 @@
+# /vg/-authored server ruleset.
+# Point the `server.rules_file` CVar at this prototype's id (vgStationRuleset)
+# to use it as the in-client server rules. See docs/vg/server-rules.md.
+
+- type: guideEntry
+  id: vgStationRuleset
+  name: guide-entry-rules-vgstation
+  ruleEntry: true
+  priority: 10
+  text: "/ServerInfo/Guidebook/ServerRules/_vg/Rules.xml"

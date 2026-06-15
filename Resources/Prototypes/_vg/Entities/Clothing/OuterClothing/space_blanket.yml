@@ -1,0 +1,45 @@
+# Space blanket, ported from vg13's /obj/item/clothing/suit/spaceblanket
+# (code/modules/clothing/suits/miscellaneous.dm:888, vg13_sha
+# 8f05182163946c4133aa829e5e4ea96c1abc3d37). Worn over the body to retain
+# heat: vg13 sets heat_conductivity = 0 ("Good luck losing heat in this!"),
+# mapped to TemperatureProtection coefficients of 0 (no heat transfer in or
+# out). vg13 slowdown HARDSUIT_SLOWDOWN_BULKY (2, __DEFINES/game.dm:14) is a
+# heavy mover penalty, mapped to the bulky-hardsuit SS14 speed multiplier 0.7.
+- type: entity
+  parent: ClothingOuterBaseLarge
+  id: ClothingOuterSpaceBlanket
+  name: space blanket
+  description: First developed by NASA in 1964 for the US space program!
+  components:
+  - type: Sprite
+    sprite: _vg/Clothing/OuterClothing/space_blanket.rsi
+  - type: Clothing
+    sprite: _vg/Clothing/OuterClothing/space_blanket.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 0.0
+    coolingCoefficient: 0.0
+  - type: Item
+    size: Small
+  - type: ClothingSpeedModifier
+    walkModifier: 0.7
+    sprintModifier: 0.7
+
+# Advanced space blanket, ported from
+# /obj/item/clothing/suit/spaceblanket/advanced
+# (code/modules/clothing/suits/miscellaneous.dm:912). Same insulation as the
+# regular blanket, but a lighter mover penalty: vg13 slowdown
+# HARDSUIT_SLOWDOWN_MED (1.6, __DEFINES/game.dm:12), mapped to the
+# medium-hardsuit SS14 speed multiplier 0.8.
+- type: entity
+  parent: ClothingOuterSpaceBlanket
+  id: ClothingOuterSpaceBlanketAdvanced
+  name: advanced space blanket
+  description: Using an Advanced Space Blanket requires Advanced Power Blanket Training.
+  components:
+  - type: Sprite
+    sprite: _vg/Clothing/OuterClothing/space_blanket_advanced.rsi
+  - type: Clothing
+    sprite: _vg/Clothing/OuterClothing/space_blanket_advanced.rsi
+  - type: ClothingSpeedModifier
+    walkModifier: 0.8
+    sprintModifier: 0.8

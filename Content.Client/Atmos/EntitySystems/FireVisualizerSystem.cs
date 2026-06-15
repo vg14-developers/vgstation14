@@ -18,6 +18,7 @@ public sealed partial class FireVisualizerSystem : VisualizerSystem<FireVisualsC
         base.Initialize();
 
         SubscribeLocalEvent<FireVisualsComponent, ComponentInit>(OnComponentInit);
+        SubscribeLocalEvent<FireVisualsComponent, ComponentStartup>(OnComponentStartup);
         SubscribeLocalEvent<FireVisualsComponent, ComponentShutdown>(OnShutdown);
     }
 
@@ -52,6 +53,17 @@ public sealed partial class FireVisualizerSystem : VisualizerSystem<FireVisualsC
         UpdateAppearance(uid, component, sprite, appearance);
     }
 
+    private void OnComponentStartup(EntityUid uid, FireVisualsComponent component, ComponentStartup args)
+    {
+        // The fire light is spawned as a child of `uid`, which is only safe once
+        // `uid` itself has finished initializing. When an entity first enters PVS
+        // already on fire (e.g. an ignited plasmaman), OnComponentInit runs while
+        // `uid` is still in the Initializing stage, so UpdateAppearance defers the
+        // light there; it gets created here once `uid` has reached Initialized.
+        if (TryComp<SpriteComponent>(uid, out var sprite) && TryComp(uid, out AppearanceComponent? appearance))
+            UpdateAppearance(uid, component, sprite, appearance);
+    }
+
     protected override void OnAppearanceChange(EntityUid uid, FireVisualsComponent component, ref AppearanceChangeEvent args)
     {
         if (args.Sprite != null)
@@ -83,7 +95,21 @@ public sealed partial class FireVisualizerSystem : VisualizerSystem<FireVisualsC
         else
             SpriteSystem.LayerSetRsiState((uid, sprite), index, component.NormalState);
 
-        component.LightEntity ??= Spawn(null, new EntityCoordinates(uid, default));
+        // Spawning the fire light parents a fresh entity to `uid`. If `uid` is
+        // still initializing — which happens when an entity is networked to the
+        // client already on fire and this runs from ComponentInit — attaching a
+        // child to the uninitialized parent trips a lifecycle debug assert and
+        // crashes client entity creation. Defer the light until `uid` is
+        // initialized; OnComponentStartup re-runs this once it is. The fire sprite
+        // layer above is still shown immediately, so the flames appear at once.
+        if (component.LightEntity == null)
+        {
+            if (MetaData(uid).EntityLifeStage < EntityLifeStage.Initialized)
+                return;
+
+            component.LightEntity = Spawn(null, new EntityCoordinates(uid, default));
+        }
+
         var light = EnsureComp<PointLightComponent>(component.LightEntity.Value);
 
         _lights.SetColor(component.LightEntity.Value, component.LightColor, light);

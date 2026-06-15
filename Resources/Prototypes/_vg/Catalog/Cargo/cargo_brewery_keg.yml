@@ -1,0 +1,26 @@
+# vg13 parity: cargo loot placement for the randomized brewery beer keg.
+# vg13 ships these as Hospitality-group cargo supply packs:
+#   /datum/supply_packs/brewerybeer (code/datums/supply_packs/hospitality.dm:173)
+#   /datum/supply_packs/brewerybeercontraband (code/datums/supply_packs/hospitality.dm:182)
+# vg13 costs (60 / 40 cargo points) do not map 1:1 to vg14's economy; the costs below are
+# vg14-balance values, not a ported constant.
+
+- type: cargoProduct
+  id: BreweryBeerKeg
+  icon:
+    sprite: _vg/Structures/Storage/brewery_keg.rsi
+    state: beertank
+  product: CrateBreweryBeerKeg
+  cost: 1500
+  category: cargoproduct-category-name-service
+  group: market
+
+- type: cargoProduct
+  id: BreweryBeerKegContraband
+  icon:
+    sprite: _vg/Structures/Storage/brewery_keg.rsi
+    state: liquidtank
+  product: CrateBreweryBeerKegContraband
+  cost: 1000
+  category: cargoproduct-category-name-service
+  group: market

@@ -1,0 +1,54 @@
+# Photocopier — duplicates an inserted piece of paper, consuming toner per copy.
+# Port of vg13 /obj/machinery/photocopier
+# (code/modules/paperwork/photocopier.dm:3, vg13_sha 8f05182163946c4133aa829e5e4ea96c1abc3d37).
+#
+# Built the vg13 way, from a machine board (constructable_frame.dm:711) via the
+# standard SS14 Machine construction graph. Sprite ported from vg13
+# icons/obj/library.dmi "bigscanner" + the 14-frame "bigscanner1" scan animation
+# (attribution in the .rsi meta.json).
+- type: entity
+  id: Photocopier
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  name: photocopier
+  description: A bulky office photocopier. Loads a single sheet of paper and prints duplicates.
+  components:
+  - type: Photocopier
+    paperSlot:
+      name: photocopier-paper-slot
+      whitelist:
+        components:
+        - Paper
+  - type: ItemSlots
+  - type: ActivatableUI
+    key: enum.PhotocopierUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.PhotocopierUiKey.Key:
+        type: PhotocopierBoundUserInterface
+  - type: ApcPowerReceiver
+    # vg13 idle_power_usage = 30 W (photocopier.dm:9).
+    powerLoad: 30
+  - type: PowerState
+    # vg13 idle_power_usage = 30 W / active_power_usage = 200 W (photocopier.dm:9-10).
+    idlePowerDraw: 30
+    workingPowerDraw: 200
+  - type: Sprite
+    sprite: _vg/Structures/Machines/photocopier.rsi
+    snapCardinals: true
+    layers:
+    - state: bigscanner
+      map: ["base"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PhotocopierVisuals.Copying:
+        base:
+          True: { state: bigscanner1 }
+          False: { state: bigscanner }
+  - type: Machine
+    board: PhotocopierMachineCircuitboard
+  - type: ContainerContainer
+    containers:
+      paperSlot: !type:ContainerSlot {}
+      machine_board: !type:Container
+      machine_parts: !type:Container

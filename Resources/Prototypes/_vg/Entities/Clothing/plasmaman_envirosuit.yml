@@ -1,0 +1,39 @@
+# Plasmaman containment envirosuit + helmet. vg13
+# /obj/item/clothing/suit/space/plasmaman and
+# /obj/item/clothing/head/helmet/space/plasmaman
+# (code/modules/clothing/spacesuits/plasmamen.dm:3,38) are sealed containment
+# clothing carrying the CONTAINPLASMAMAN flag (__DEFINES/clothing.dm:16). A
+# plasmaman only avoids igniting in oxygen while BOTH a suit and a helmet with
+# this flag are worn (handle_environment, plasmaman.dm:61). While sealed, the
+# suit also auto-extinguishes the wearer and regulates their body temperature
+# (Extinguish / regulate_temp_of_wearer, plasmamen.dm:23-36) — see
+# PlasmamanIgniteSystem, which runs the sealed branch of handle_environment.
+#
+# PlasmamanContainmentComponent is the SS14 analogue of the CONTAINPLASMAMAN
+# clothing flag; PlasmamanIgniteSystem checks for it on the outerClothing and
+# head slots. The dedicated vg13 plasmaman suit/helmet art is ported into
+# _vg/Clothing RSIs (icons/mob/species/plasmaman/suit.dmi + head.dmi,
+# CC-BY-SA-3.0); pressure/temperature protection reuses the sealed-EVA base.
+- type: entity
+  parent: [ ClothingOuterEVASuitBase, AllowSuitStorageClothing ]
+  id: ClothingOuterSuitPlasmaman
+  name: plasmaman envirosuit
+  description: A special containment suit designed to protect a plasmaman's volatile body from outside exposure and quickly extinguish it in emergencies.
+  components:
+  - type: Sprite
+    sprite: _vg/Clothing/OuterClothing/Suits/plasmaman.rsi
+  - type: Clothing
+    sprite: _vg/Clothing/OuterClothing/Suits/plasmaman.rsi
+  - type: PlasmamanContainment
+
+- type: entity
+  parent: ClothingHeadEVAHelmetBase
+  id: ClothingHeadHelmetPlasmaman
+  name: plasmaman helmet
+  description: A special containment helmet designed to protect a plasmaman's volatile body from outside exposure and quickly extinguish it in emergencies.
+  components:
+  - type: Sprite
+    sprite: _vg/Clothing/Head/Helmets/plasmaman.rsi
+  - type: Clothing
+    sprite: _vg/Clothing/Head/Helmets/plasmaman.rsi
+  - type: PlasmamanContainment

@@ -1,0 +1,4 @@
+- files: ["mop1.ogg", "mop2.ogg", "mop3.ogg", "mop4.ogg", "mop5.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Ported from vgstation13 (sound/effects/mop1.ogg through mop5.ogg) under CC-BY-SA-3.0. vg13's mop_sound pool, played by /obj/item/weapon/mop on a successful floor clean (get_sfx(\"mop\"))."
+  source: "https://github.com/vgstation-coders/vgstation13/blob/8f05182163946c4133aa829e5e4ea96c1abc3d37/sound/effects/mop1.ogg"

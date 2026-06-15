@@ -1,0 +1,196 @@
+# vg: Cauldron — an open-container reagent vessel distinct from kegs/tanks.
+# Ports vg13 /obj/structure/reagent_dispensers/cauldron and its barrel/witch
+# subvariants (code/modules/reagents/reagent_dispenser.dm:663).
+#
+# vg13 disambiguates pour-in vs drain-out by a_intent (help pours in via
+# can_transfer, other intents drain out). SS14 has no intent system, so the
+# vessel carries both RefillableSolution (pour a held container in) and
+# DrainableSolution (fill a held container from it); the held container's
+# SolutionTransfer drives the direction (held-into-target takes priority, then
+# fill-from-target), matching the upstream open-container convention.
+
+- type: entity
+  parent: [SolutionTank, BaseStructureDynamic]
+  id: Cauldron
+  name: cauldron
+  description: Double, double, toil and trouble. Fire burn, and cauldron bubble.
+  components:
+  - type: Sprite
+    sprite: _vg/Structures/cauldron.rsi
+    noRot: true
+    layers:
+    - state: cauldron
+    - state: cauldron-fill-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: Appearance
+  # Per-reagent alpha-blended fill overlay. vg13's cauldron/update_icon() draws a
+  # single fill image tinted by mix_color_from_reagents() and made translucent by
+  # mix_alpha_from_reagents() (reagent_dispenser.dm:679; Chemistry-Colours.dm:5,36).
+  # SS14's SolutionContainerVisuals reproduces this: Solution.GetColor() returns the
+  # volume-weighted RGBA blend of the reagents' SubstanceColor (which carries each
+  # reagent's alpha), and the fill layer is multiply-tinted by that RGBA — so the
+  # overlay's colour AND translucency both track the contained reagents. The fill
+  # sprite (cauldron-fill-) is white so the multiply tint shows the reagent colour
+  # (vg13 adds colour onto a dark base via icon += colour; SS14 multiplies).
+  # vg13 shows the single fill image whenever reagents > 0. SS14 picks the visible
+  # level via RoundToLevels(fraction, 1, maxFillLevels + 1), which only yields a
+  # non-zero (visible) level at partial fill when maxFillLevels >= 2 — with
+  # maxFillLevels: 1 the single sprite shows ONLY at exactly maxVol. So we use
+  # maxFillLevels: 2 with two identical frames (cauldron-fill-1 for any partial
+  # fill, cauldron-fill-2 at full) to reproduce vg13's non-level-scaled overlay
+  # that appears for any non-empty cauldron.
+  - type: SolutionContainerVisuals
+    maxFillLevels: 2
+    fillBaseName: cauldron-fill-
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 1000
+  - type: RefillableSolution
+    solution: tank
+  - type: DrainableSolution
+    solution: tank
+  - type: ReagentTank
+    transferAmount: 10
+  # A normal click pours a held container IN (RefillableSolution wins in
+  # SolutionTransferSystem when the vessel is both refillable and drainable), so
+  # drawing OUT is otherwise unreachable with a non-empty container. This adds an
+  # alt-click "Draw" verb that drains the vessel into the held container —
+  # restoring vg13's non-help-intent drain path now that SS14 has no intents.
+  - type: DrawableReagentVessel
+  - type: ExaminableSolution
+    solution: tank
+  # Marks the built entity as sitting at its construction graph's target node so the
+  # build recipe round-trips (ConstructionPrototypeTest requires the target-node entity
+  # to carry a Construction component). Deconstruction is the on-entity tool path
+  # (WelderDeconstructible), not a graph reverse-step, matching vg13's attackby weld.
+  - type: Construction
+    graph: Cauldron
+    node: cauldron
+  - type: WelderDeconstructible
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:SpillBehavior
+        solution: tank
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+# Witch's cauldron — same vessel, but its contents are hidden on examine
+# (vg13 hide_own_reagents() returns TRUE) and it starts full of mutagen.
+# vg13: /obj/structure/reagent_dispensers/cauldron/witch
+# (code/modules/procedural mapping/planetGenerator/ruins/snow_vault_definitions.dm:69).
+- type: entity
+  parent: Cauldron
+  id: CauldronWitch
+  name: witch's cauldron
+  components:
+  # No real ExaminableSolution: examine must not reveal the contents
+  # (hide_own_reagents). Pointed at a non-existent solution so nothing is shown.
+  - type: ExaminableSolution
+    solution: hidden
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 1000
+      reagents:
+      - ReagentId: UnstableMutagen
+        Quantity: 100
+
+# Laundromat (drug-lab) cauldron — the vault drug-lab base cauldron. In vg13 it
+# reuses the base cauldron icon and behaviour; its meth/spessdrugs children are
+# map flavour pre-fills. This one ships full of space drugs (the meth pre-fill is
+# a scope candidate: vg14 has no Methamphetamine reagent yet).
+# vg13: /obj/structure/reagent_dispensers/cauldron/laundromat/spessdrugs
+# (maps/randomvaults/laundromat.dm:33).
+- type: entity
+  parent: Cauldron
+  id: CauldronLaundromat
+  name: space drugs cauldron
+  description: HE CAN'T KEEP GETTING AWAY WITH IT!
+  components:
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 1000
+      reagents:
+      - ReagentId: SpaceDrugs
+        Quantity: 1000
+
+# Metal barrel — same base vessel, different name/icon, no dyeing in vg13.
+# vg13: /obj/structure/reagent_dispensers/cauldron/barrel
+# (code/modules/reagents/reagent_dispenser.dm:726).
+# vg13's barrels override update_icon() WITHOUT a reagent fill overlay
+# (reagent_dispenser.dm:786 only swaps the barrel/flaming icon_state) — only the
+# cauldron has the alpha-blended fill image. So the barrel drops the Fill layer and
+# neutralises the inherited SolutionContainerVisuals (no fill base / 0 levels).
+- type: entity
+  parent: Cauldron
+  id: BarrelMetal
+  name: metal barrel
+  description: Originally used to store liquids & powder. It is now used as a source of comfort. This one is made of metal.
+  components:
+  - type: Sprite
+    sprite: _vg/Structures/cauldron.rsi
+    noRot: true
+    layers:
+    - state: metalbarrel
+  - type: SolutionContainerVisuals
+    maxFillLevels: 0
+    fillBaseName: null
+  - type: Construction
+    graph: BarrelMetal
+    node: barrel
+
+# Wooden barrel — barrel variant. vg13's /cauldron/barrel/wood/attackby deconstructs
+# with a CROWBAR (do_after(user, src, 50) → new /obj/item/stack/sheet/wood(loc, 20))
+# then ..() falls through to the inherited /cauldron/attackby welder path
+# (new /obj/item/stack/sheet/metal(loc, 20)). So the wood barrel offers BOTH paths:
+# a crowbar yields 20 wood planks, a welder yields 20 steel sheets.
+# vg13: /obj/structure/reagent_dispensers/cauldron/barrel/wood
+# (code/modules/reagents/reagent_dispenser.dm:744 crowbar; :691 inherited welder).
+- type: entity
+  parent: Cauldron
+  id: BarrelWood
+  name: wooden barrel
+  description: Originally used to store liquids & powder. It is now used as a source of comfort. This one is made of wood.
+  components:
+  - type: Sprite
+    sprite: _vg/Structures/cauldron.rsi
+    noRot: true
+    layers:
+    - state: woodenbarrel
+  # Barrels have no reagent fill overlay in vg13; neutralise the inherited visuals.
+  - type: SolutionContainerVisuals
+    maxFillLevels: 0
+    fillBaseName: null
+  - type: Construction
+    graph: BarrelWood
+    node: barrel
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: WelderDeconstructible
+    entries:
+    # Crowbar pry → 20 wood planks (reagent_dispenser.dm:744; do_after 50 ds ÷10 = 5 s, no fuel).
+    - quality: Prying
+      time: 5
+      fuel: 0
+      spawn: MaterialWoodPlank1
+      amount: 20
+    # Welder weld → 20 steel sheets, inherited via ..() (reagent_dispenser.dm:691; 50 ds ÷10 = 5 s, 1 fuel).
+    - quality: Welding
+      time: 5
+      fuel: 1
+      spawn: SheetSteel1
+      amount: 20

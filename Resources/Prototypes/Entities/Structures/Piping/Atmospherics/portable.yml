@@ -47,6 +47,8 @@
         volume: 1
   - type: ApcPowerReceiver
     powerLoad: 2000
+  - type: TriChannelPowerResponder
+    channel: Environ
   - type: Appearance
   - type: GenericVisualizer
     visuals:
@@ -121,6 +123,8 @@
         - MachineLayer
   - type: ApcPowerReceiver
     powerDisabled: true #starts off
+  - type: TriChannelPowerResponder
+    channel: Environ
   - type: Sprite
     sprite: Structures/Piping/Atmospherics/Portable/portable_sheater.rsi
     noRot: true

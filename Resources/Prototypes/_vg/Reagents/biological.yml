@@ -11,3 +11,35 @@
   color: "#EBECE6"
   recognizable: true
   physicalDesc: reagent-physical-desc-slimy
+
+# vg13 plasmamen are skeletal solid plasma with anatomy_flags = NO_BLOOD; they
+# never actually bleed, but the species keeps blood_color = "#743474"
+# (code/modules/mob/living/carbon/human/species/plasmaman.dm:9-10) to tint the
+# plasma they're made of. Give them a dedicated plasma-purple blood reagent so
+# their internal "blood" solution and any spill/gib decal show that hue rather
+# than human red. (They bleed nothing in practice — MobPlasmaman zeroes
+# maxBleedAmount and the bloodloss damage.)
+- type: reagent
+  parent: Blood
+  id: PlasmamanBlood
+  name: reagent-name-plasmaman-blood
+  group: Biological
+  desc: reagent-desc-plasmaman-blood
+  flavor: bitter
+  color: "#743474"
+  recognizable: true
+  physicalDesc: reagent-physical-desc-gaseous
+
+# vg13 greys bleed a desaturated grey-pink (blood_color #CFAAAA,
+# code/modules/mob/living/carbon/species.dm:589). A dedicated reagent keeps the
+# tint off other mobs, mirroring InsectoidBlood above.
+- type: reagent
+  parent: Blood
+  id: GreyBlood
+  name: reagent-name-grey-blood
+  group: Biological
+  desc: reagent-desc-grey-blood
+  flavor: horrible
+  color: "#CFAAAA"
+  recognizable: true
+  physicalDesc: reagent-physical-desc-metallic

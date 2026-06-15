@@ -1,0 +1,5 @@
+# Plasmamen run on plasma internals: their lungs treat plasma as breathable and
+# they take no toxin damage from plasma (vg13 /datum/species/plasmaman PLASMA_IMMUNE).
+- type: metabolizerType
+  id: Plasmaman
+  name: metabolizer-type-plasmaman

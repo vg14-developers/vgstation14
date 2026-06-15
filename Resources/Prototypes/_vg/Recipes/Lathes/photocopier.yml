@@ -1,0 +1,10 @@
+# Lathe recipe for the photocopier's machine board. Additive (_vg) — the recipe
+# prototype lives here; it is wired into the upstream ServiceBoardsStatic pack
+# (Recipes/Lathes/Packs/service.yml, pinned in Tools/_vg/sync-resolutions.txt) so it
+# prints at the circuit imprinter the same way the upstream microwave board does.
+# vg13 builds the photocopier board at the circuit imprinter from the
+# /datum/design/photocopier research design (code/modules/research/designs/boards/machine_misc.dm:24).
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
+  id: PhotocopierMachineCircuitboard
+  result: PhotocopierMachineCircuitboard

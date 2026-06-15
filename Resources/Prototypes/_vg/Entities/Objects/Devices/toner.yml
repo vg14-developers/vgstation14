@@ -1,0 +1,16 @@
+# Toner cartridge — refills an empty photocopier. Port of vg13
+# /obj/item/device/toner (code/modules/paperwork/photocopier.dm:465,
+# vg13_sha 8f05182163946c4133aa829e5e4ea96c1abc3d37). Sprite ported from
+# vg13 icons/obj/device.dmi "tonercartridge" (attribution in meta.json).
+- type: entity
+  id: TonerCartridge
+  parent: BaseItem
+  name: toner cartridge
+  description: A cartridge of toner for a photocopier.
+  components:
+  - type: TonerCartridge
+  - type: Sprite
+    sprite: _vg/Objects/Devices/toner.rsi
+    state: tonercartridge
+  - type: Item
+    size: Small

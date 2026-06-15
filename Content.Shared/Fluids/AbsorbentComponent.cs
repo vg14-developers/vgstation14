@@ -51,6 +51,18 @@ public sealed partial class AbsorbentComponent : Component
             AudioParams.Default.WithVariation(SharedContentAudioSystem.DefaultVariation).WithVolume(-3f));
 
     /// <summary>
+    /// Played when this absorbent successfully cleans/absorbs a puddle (vgstation13 parity).
+    /// Defaults to null so absorbents without a dedicated clean cue keep only their
+    /// <see cref="PickupSound"/>. vg13's mop plays a squish on a successful floor clean —
+    /// <c>playsound(src, get_sfx("mop"), 25, 1)</c> in <c>/obj/item/weapon/mop/clean()</c>
+    /// (code/game/objects/items/weapons/mop.dm:47) — and the mop prototype sets this to the
+    /// ported MopSquish collection. Volume -6 dB matches vg13 volume 25 (gain 0.25 ->
+    /// 10*log10(0.25) ≈ -6 dB).
+    /// </summary>
+    [DataField]
+    public SoundSpecifier? CleanSound;
+
+    /// <summary>
     /// Marker that absorbent component owner should try to use 'absorber solution' to replace solution to be absorbed.
     /// Target solution will be simply consumed into container if set to false.
     /// </summary>

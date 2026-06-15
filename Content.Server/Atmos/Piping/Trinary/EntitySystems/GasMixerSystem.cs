@@ -43,6 +43,7 @@ namespace Content.Server.Atmos.Piping.Trinary.EntitySystems
             SubscribeLocalEvent<GasMixerComponent, GasMixerToggleStatusMessage>(OnToggleStatusMessage);
 
             SubscribeLocalEvent<GasMixerComponent, AtmosDeviceDisabledEvent>(OnMixerLeaveAtmosphere);
+            SubscribeLocalEvent<GasMixerComponent, AtmosDeviceEnabledEvent>(OnMixerEnterAtmosphere);
         }
 
         private void OnInit(EntityUid uid, GasMixerComponent mixer, ComponentInit args)
@@ -134,8 +135,19 @@ namespace Content.Server.Atmos.Piping.Trinary.EntitySystems
             // with off-grid state and gets stomped at roundstart when devices initialize
             // before the grid atmosphere and are later rejoined by AtmosDeviceSystem.
             _ambientSoundSystem.SetAmbience(uid, false);
+            // Refresh the sprite: an off-grid device is not operating, so it must show its idle sprite
+            // even though mixer.Enabled is preserved.
+            UpdateAppearance(uid, mixer);
             DirtyUI(uid, mixer);
             _userInterfaceSystem.CloseUi(uid, GasMixerUiKey.Key);
+        }
+
+        private void OnMixerEnterAtmosphere(EntityUid uid, GasMixerComponent mixer, ref AtmosDeviceEnabledEvent args)
+        {
+            // Rejoining atmosphere (re-anchor / roundstart rejoin): refresh the sprite to reflect the
+            // preserved mixer.Enabled state now that the device is operating again.
+            UpdateAppearance(uid, mixer);
+            DirtyUI(uid, mixer);
         }
 
         private void OnMixerActivate(EntityUid uid, GasMixerComponent mixer, ActivateInWorldEvent args)
@@ -173,7 +185,12 @@ namespace Content.Server.Atmos.Piping.Trinary.EntitySystems
             if (!Resolve(uid, ref mixer, ref appearance, false))
                 return;
 
-            _appearance.SetData(uid, FilterVisuals.Enabled, mixer.Enabled, appearance);
+            // Drive the sprite from operating state (on-grid + Enabled), not just Enabled, so an
+            // unanchored (off-grid) device drops to its idle sprite while preserving mixer.Enabled.
+            var operating = mixer.Enabled
+                && TryComp(uid, out AtmosDeviceComponent? device)
+                && device.JoinedGrid != null;
+            _appearance.SetData(uid, FilterVisuals.Enabled, operating, appearance);
         }
 
         private void OnToggleStatusMessage(EntityUid uid, GasMixerComponent mixer, GasMixerToggleStatusMessage args)

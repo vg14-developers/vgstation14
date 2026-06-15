@@ -296,6 +296,21 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
                 _popups.PopupClient(Loc.GetString("mopping-system-puddle-already-mopped", ("target", target)),
                     target,
                     user);
+
+                // vgstation13 parity: a wet mop squishes on every swipe over a wet floor, even a
+                // puddle that's already been mopped clean. vg13's clean() always plays
+                // get_sfx("mop") as long as the mop isn't dry — there is no "already clean" check
+                // (code/game/objects/items/weapons/mop.dm:47,72). Only the dry/no-water path below
+                // stays silent, matching vg13's "Your mop is dry!". The use-delay reset rate-limits
+                // the squish to vg13's per-swipe cadence (delayNextAttack(10) == 1s). Gated on
+                // CleanSound so non-mop absorbents keep their existing already-mopped behaviour.
+                if (absorber.CleanSound != null)
+                {
+                    _audio.PlayPredicted(absorber.CleanSound, target, user);
+                    if (useDelay != null)
+                        _useDelay.TryResetDelay((absorbEnt, useDelay));
+                }
+
                 return true;
             }
 
@@ -346,6 +361,12 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
         SolutionContainer.AddSolution(absorberSoln, puddleSplit);
 
         _audio.PlayPredicted(absorber.PickupSound, isRemoved ? absorbEnt : target, user);
+
+        // vgstation13 parity: play the wet-mop squish on a successful floor clean.
+        // vg13's mop does playsound(src, get_sfx("mop"), 25, 1) in clean()
+        // (code/game/objects/items/weapons/mop.dm:47). Null for absorbents without a clean cue.
+        if (absorber.CleanSound != null)
+            _audio.PlayPredicted(absorber.CleanSound, isRemoved ? absorbEnt : target, user);
 
         if (useDelay != null)
             _useDelay.TryResetDelay((absorbEnt, useDelay));

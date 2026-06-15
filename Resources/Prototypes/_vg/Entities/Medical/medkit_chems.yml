@@ -1,0 +1,98 @@
+# Delivery containers for /vg/ medkit reagents that upstream lacks.
+# vg13 parity: code/game/objects/items/weapons/storage/firstaid.dm kit contents.
+
+# Single-use autoinjectors. vg13 firstaid autoinjectors are single-dose
+# /obj/item/weapon/reagent_containers/hypospray/autoinjector subtypes, mapped
+# onto the upstream single-dose ChemicalMedipen.
+
+# vg13: /obj/item/weapon/reagent_containers/hypospray/autoinjector holds 5u of
+# doctorsdelight: refill_reagent_list = list(DOCTORSDELIGHT = 30) inherited from
+# /hypospray (hypospray.dm:16), capped to the autoinjector's volume = 5
+# (hypospray.dm:88). Type def at hypospray.dm:82.
+- type: entity
+  parent: ChemicalMedipen
+  id: DoctorsDelightAutoInjector
+  name: autoinjector
+  description: A rapid and safe way to administer small amounts of drugs by untrained or trained personnel.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: DoctorsDelight
+        Quantity: 5
+
+# vg13: /obj/item/weapon/reagent_containers/hypospray/autoinjector/biofoam_injector
+# holds 15u of biofoam. hypospray.dm:112.
+- type: entity
+  parent: ChemicalMedipen
+  id: BiofoamInjector
+  name: biofoam injector
+  description: A small, single-use device used to administer biofoam in the field.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Biofoam
+        Quantity: 15
+
+# vg13: /obj/item/weapon/reagent_containers/hypospray/autoinjector/priaxate
+# holds 5u of priaxate. hypospray.dm:142.
+- type: entity
+  parent: ChemicalMedipen
+  id: PriaxateInjector
+  name: priaxate injector
+  description: A rapid and safe way to administer small amounts of drugs by untrained or trained personnel. More effective on vox.
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Priaxate
+        Quantity: 5
+
+# Prefilled syringes. vg13 firstaid syringes are single-fill
+# /obj/item/weapon/reagent_containers/syringe subtypes that add 15u on New().
+
+# vg13: /obj/item/weapon/reagent_containers/syringe/antiviral adds 15u
+# spaceacillin. syringes.dm:398.
+- type: entity
+  suffix: spaceacillin
+  parent: PrefilledSyringe
+  id: SyringeSpaceacillin
+  components:
+  - type: Label
+    currentLabel: reagent-name-spaceacillin
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Spaceacillin
+        Quantity: 15
+
+# vg13: /obj/item/weapon/reagent_containers/syringe/antitoxin adds 15u anti-toxin
+# (ANTI_TOXIN = dylovene). syringes.dm:389.
+- type: entity
+  suffix: dylovene
+  parent: PrefilledSyringe
+  id: SyringeDylovene
+  components:
+  - type: Label
+    currentLabel: reagent-name-dylovene
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Dylovene
+        Quantity: 15
+
+# vg13: /obj/item/weapon/reagent_containers/syringe/nitrogen adds 15u nitrogen,
+# used to stabilize vox. syringes.dm:445.
+- type: entity
+  suffix: nitrogen
+  parent: PrefilledSyringe
+  id: SyringeNitrogen
+  components:
+  - type: Label
+    currentLabel: reagent-name-nitrogen
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nitrogen
+        Quantity: 15

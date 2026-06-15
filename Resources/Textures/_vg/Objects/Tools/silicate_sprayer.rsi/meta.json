@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at https://github.com/vgstation-coders/vgstation13/blob/8f05182163946c4133aa829e5e4ea96c1abc3d37/icons/obj/device.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "advanced",
+      "directions": 1
+    },
+    {
+      "name": "reinforce",
+      "directions": 1
+    },
+    {
+      "name": "silicate-fill-1",
+      "directions": 1
+    },
+    {
+      "name": "silicate-fill-10",
+      "directions": 1
+    },
+    {
+      "name": "silicate-fill-2",
+      "directions": 1
+    },
+    {
+      "name": "silicate-fill-3",
+      "directions": 1
+    },
+    {
+      "name": "silicate-fill-4",
+      "directions": 1
+    },
+    {
+      "name": "silicate-fill-5",
+      "directions": 1
+    },
+    {
+      "name": "silicate-fill-6",
+      "directions": 1
+    },
+    {
+      "name": "silicate-fill-7",
+      "directions": 1
+    },
+    {
+      "name": "silicate-fill-8",
+      "directions": 1
+    },
+    {
+      "name": "silicate-fill-9",
+      "directions": 1
+    },
+    {
+      "name": "sprayer",
+      "directions": 1
+    }
+  ]
+}

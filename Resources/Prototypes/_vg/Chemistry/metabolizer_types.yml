@@ -1,0 +1,9 @@
+# vg13 parity: the grey species carries the ACID4WATER anatomy flag
+# (code/modules/mob/living/carbon/species.dm:592), which makes sulphuric acid
+# harmless to drink. SS14 models species-specific reagent metabolism with a
+# metabolizer type tagged onto the species' organs (see the upstream
+# Copper/Arachnid pattern in Reagents/elements.yml). The Grey type lets the
+# SulfuricAcid metabolism skip its damage and hydrate greys instead.
+- type: metabolizerType
+  id: Grey
+  name: metabolizer-type-grey

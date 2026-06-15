@@ -39,6 +39,35 @@
                         Value="0.5">
                 <Label Name="ChargePercentage" Margin="4 0" Text="0 %" />
             </ProgressBar>
+
+            <!-- Tri-channel power (vg13 parity): compact one-line rows -->
+            <Label Text="{Loc 'apc-menu-channels-label'}" StyleClasses="highlight" Margin="0 8 0 2"/>
+            <GridContainer Columns="3">
+                <!-- Equipment -->
+                <Label Text="{Loc 'apc-menu-channel-equipment'}" HorizontalExpand="True" MinWidth="110"/>
+                <Label Name="EquipDrawLabel" MinWidth="80" HorizontalAlignment="Right" Margin="0 0 8 0"/>
+                <BoxContainer Orientation="Horizontal">
+                    <Button Name="EquipOff" Text="{Loc 'apc-menu-channel-off'}" ToggleMode="True" StyleClasses="OpenRight"/>
+                    <Button Name="EquipAuto" Text="{Loc 'apc-menu-channel-auto'}" ToggleMode="True" StyleClasses="OpenBoth"/>
+                    <Button Name="EquipOn" Text="{Loc 'apc-menu-channel-on'}" ToggleMode="True" StyleClasses="OpenLeft"/>
+                </BoxContainer>
+                <!-- Lighting -->
+                <Label Text="{Loc 'apc-menu-channel-lighting'}" HorizontalExpand="True" MinWidth="110"/>
+                <Label Name="LightDrawLabel" MinWidth="80" HorizontalAlignment="Right" Margin="0 0 8 0"/>
+                <BoxContainer Orientation="Horizontal">
+                    <Button Name="LightOff" Text="{Loc 'apc-menu-channel-off'}" ToggleMode="True" StyleClasses="OpenRight"/>
+                    <Button Name="LightAuto" Text="{Loc 'apc-menu-channel-auto'}" ToggleMode="True" StyleClasses="OpenBoth"/>
+                    <Button Name="LightOn" Text="{Loc 'apc-menu-channel-on'}" ToggleMode="True" StyleClasses="OpenLeft"/>
+                </BoxContainer>
+                <!-- Environment -->
+                <Label Text="{Loc 'apc-menu-channel-environment'}" HorizontalExpand="True" MinWidth="110"/>
+                <Label Name="EnvironDrawLabel" MinWidth="80" HorizontalAlignment="Right" Margin="0 0 8 0"/>
+                <BoxContainer Orientation="Horizontal">
+                    <Button Name="EnvironOff" Text="{Loc 'apc-menu-channel-off'}" ToggleMode="True" StyleClasses="OpenRight"/>
+                    <Button Name="EnvironAuto" Text="{Loc 'apc-menu-channel-auto'}" ToggleMode="True" StyleClasses="OpenBoth"/>
+                    <Button Name="EnvironOn" Text="{Loc 'apc-menu-channel-on'}" ToggleMode="True" StyleClasses="OpenLeft"/>
+                </BoxContainer>
+            </GridContainer>
         </BoxContainer>
 
         <!-- Footer -->

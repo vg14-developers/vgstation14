@@ -263,18 +263,41 @@
     Bloodstream:
       metabolismRate: 3.00 # Okay damage, high metabolism rate. You need a lot of units to crit. Simulates acid burning through you fast.
       effects:
+      # _vg: vg13 greys have the ACID4WATER anatomy flag (species.dm:592), so
+      # sulphuric acid does not harm them and hydrates them instead. The acid
+      # damage, burning-insides popup, and scream are gated to non-Grey
+      # metabolizers; greys get SatiateThirst, mirroring water (factor 4,
+      # drinks.yml Water). This follows the upstream Copper/Arachnid pattern in
+      # elements.yml.
       - !type:HealthChange
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Grey ]
+          inverted: true
         damage:
           types:
             Caustic: 5
       - !type:PopupMessage
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Grey ]
+          inverted: true
         type: Local
         visualType: Large
         messages: [ "generic-reagent-effect-burning-insides" ]
         probability: 0.33
       - !type:Emote
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Grey ]
+          inverted: true
         emote: Scream
         probability: 0.2
+      - !type:SatiateThirst # _vg: greys drink acid as water (ACID4WATER)
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Grey ]
+        factor: 4
 
 - type: reagent
   id: UnstableMutagen

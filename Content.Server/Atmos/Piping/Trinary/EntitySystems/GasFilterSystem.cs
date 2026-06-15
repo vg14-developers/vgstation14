@@ -36,6 +36,7 @@ namespace Content.Server.Atmos.Piping.Trinary.EntitySystems
             SubscribeLocalEvent<GasFilterComponent, ComponentInit>(OnInit);
             SubscribeLocalEvent<GasFilterComponent, AtmosDeviceUpdateEvent>(OnFilterUpdated);
             SubscribeLocalEvent<GasFilterComponent, AtmosDeviceDisabledEvent>(OnFilterLeaveAtmosphere);
+            SubscribeLocalEvent<GasFilterComponent, AtmosDeviceEnabledEvent>(OnFilterEnterAtmosphere);
             SubscribeLocalEvent<GasFilterComponent, ActivateInWorldEvent>(OnFilterActivate);
             SubscribeLocalEvent<GasFilterComponent, GasAnalyzerScanEvent>(OnFilterAnalyzed);
             // Bound UI subscriptions
@@ -106,8 +107,19 @@ namespace Content.Server.Atmos.Piping.Trinary.EntitySystems
             // with off-grid state and gets stomped at roundstart when devices initialize
             // before the grid atmosphere and are later rejoined by AtmosDeviceSystem.
             _ambientSoundSystem.SetAmbience(uid, false);
+            // Refresh the sprite: an off-grid device is not operating, so it must show its idle sprite
+            // even though filter.Enabled is preserved.
+            UpdateAppearance(uid, filter);
             DirtyUI(uid, filter);
             _userInterfaceSystem.CloseUi(uid, GasFilterUiKey.Key);
+        }
+
+        private void OnFilterEnterAtmosphere(EntityUid uid, GasFilterComponent filter, ref AtmosDeviceEnabledEvent args)
+        {
+            // Rejoining atmosphere (re-anchor / roundstart rejoin): refresh the sprite to reflect the
+            // preserved filter.Enabled state now that the device is operating again.
+            UpdateAppearance(uid, filter);
+            DirtyUI(uid, filter);
         }
 
         private void OnFilterActivate(EntityUid uid, GasFilterComponent filter, ActivateInWorldEvent args)
@@ -145,7 +157,12 @@ namespace Content.Server.Atmos.Piping.Trinary.EntitySystems
             if (!Resolve(uid, ref filter, false))
                 return;
 
-            _appearanceSystem.SetData(uid, FilterVisuals.Enabled, filter.Enabled);
+            // Drive the sprite from operating state (on-grid + Enabled), not just Enabled, so an
+            // unanchored (off-grid) device drops to its idle sprite while preserving filter.Enabled.
+            var operating = filter.Enabled
+                && TryComp(uid, out AtmosDeviceComponent? device)
+                && device.JoinedGrid != null;
+            _appearanceSystem.SetData(uid, FilterVisuals.Enabled, operating);
         }
 
         private void OnToggleStatusMessage(EntityUid uid, GasFilterComponent filter, GasFilterToggleStatusMessage args)

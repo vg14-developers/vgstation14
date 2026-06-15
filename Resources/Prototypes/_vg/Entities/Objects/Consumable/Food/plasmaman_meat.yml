@@ -1,0 +1,36 @@
+# vg13 /obj/item/weapon/reagent_containers/food/snacks/meat/plasmaman
+# (code/modules/reagents/reagent_containers/food/snacks/meat.dm:480-489).
+# The species' butcher product: a charred, dry slab that is mostly solid plasma.
+# vg13 starts from the base meat (NUTRIMENT 3, meat.dm:18) then strips 2.5
+# nutriment and adds 5u PLASMA (meat.dm:486-488), leaving a near-pure-plasma
+# food. Eating it dumps plasma into the consumer's bloodstream — sustenance for
+# a plasmaman, poison for everyone else. Wired as the Plasmaman species' butcher
+# product on MobPlasmaman (vg13 /datum/species/plasmaman meat_type, plasmaman.dm:38).
+- type: entity
+  parent: FoodMeatBase
+  id: FoodMeatPlasmaman
+  name: plasmaman meat
+  description: A charred, dry piece of what you think is meant to be meat. It smells burnt.
+  components:
+  - type: Sprite
+    sprite: _vg/Objects/Consumable/Food/plasmaman_meat.rsi
+    state: meat
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - smokey
+  # vg13 plasmaman meat is ~pure plasma with a trace of nutriment (meat.dm:486-488:
+  # base NUTRIMENT 3 minus 2.5 -> 0.5, plus PLASMA 5). Scale the SS14 base meat
+  # solution (Nutriment 5) down to a trace and make plasma the dominant reagent.
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 0.5
+      - ReagentId: Plasma
+        Quantity: 5
+      - ReagentId: Fat
+        Quantity: 1
+  - type: Item
+    shape:
+    - 0,0,1,0

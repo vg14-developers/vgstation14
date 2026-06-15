@@ -1,0 +1,24 @@
+# Machine board for the photocopier. Port of vg13
+# /obj/item/weapon/circuitboard/photocopier (code/game/machinery/constructable_frame.dm:711,
+# vg13_sha 8f05182163946c4133aa829e5e4ea96c1abc3d37).
+#
+# vg13 req_components were 2 manipulator + 2 scanning module + 1 micro laser +
+# 2 console screen. SS14 does not model scanning-module / console-screen / micro-laser
+# as separate machine parts, so the requirement is mapped to the SS14 stack model
+# (Manipulator + Glass + Cable), the same way the upstream microwave board is. See the
+# DIVERGENCES section in the PR. The lathe recipe lives additively in
+# _vg/Recipes/Lathes/photocopier.yml.
+- type: entity
+  id: PhotocopierMachineCircuitboard
+  parent: BaseMachineCircuitboard
+  name: photocopier machine board
+  description: A machine printed circuit board for a photocopier.
+  components:
+  - type: Sprite
+    state: service
+  - type: MachineBoard
+    prototype: Photocopier
+    stackRequirements:
+      Manipulator: 2
+      Glass: 2
+      Cable: 2

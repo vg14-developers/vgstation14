@@ -56,8 +56,9 @@ namespace Content.Client.Chemistry.UI
                 return;
 
             ReagentList.Children.Clear();
-            //Sort inventory by reagentLabel
-            inventory.Sort((x, y) => x.ReagentLabel.CompareTo(y.ReagentLabel));
+            // Preserve the dispenser's stocked order (server emits jugs in
+            // storage-fill order) rather than re-sorting alphabetically, so the
+            // grid mirrors /vg/station13's dispensable_reagents layout.
 
             // _vg: when the dispenser has an energy pool, per-jug reserves are
             // infinite and ejecting them is disabled — hide the corresponding

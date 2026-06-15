@@ -1,4 +1,5 @@
 using Content.Client.Power.APC.UI;
+using Content.Shared._vg.Power.TriChannelApc;
 using Content.Shared.Access.Systems;
 using Content.Shared.APC;
 using JetBrains.Annotations;
@@ -23,6 +24,7 @@ namespace Content.Client.Power.APC
             _menu = this.CreateWindow<ApcMenu>();
             _menu.SetEntity(Owner);
             _menu.OnBreaker += BreakerPressed;
+            _menu.OnSetChannel += SetChannelPressed;
 
             var hasAccess = false;
             if (PlayerManager.LocalEntity != null)
@@ -44,6 +46,11 @@ namespace Content.Client.Power.APC
         public void BreakerPressed()
         {
             SendMessage(new ApcToggleMainBreakerMessage());
+        }
+
+        public void SetChannelPressed(PowerChannel channel, ApcChannelStatus setting)
+        {
+            SendMessage(new ApcSetChannelMessage(channel, setting));
         }
     }
 }

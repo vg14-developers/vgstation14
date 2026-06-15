@@ -18,10 +18,12 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Popups;
 using Content.Shared.Random.Helpers;
+using Content.Shared.Tag;
 using Content.Shared.Throwing;
 using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
 using Content.Shared.Tools.Systems;
@@ -34,8 +36,16 @@ namespace Content.Shared.Kitchen;
 /// </summary>
 public sealed partial class SharedKitchenSpikeSystem : EntitySystem
 {
+    // vg13 base-meat New(M) only renames /meat objects; SS14 tags butcher meat
+    // with the Meat tag, so we gate the victim-rename to that tag.
+    private static readonly ProtoId<TagPrototype> MeatTag = "Meat";
+
+    // vg13 skips the victim-rename when uppertext(M.name) == "UNKNOWN" (meat.dm:19).
+    private const string UnknownNameSentinel = "UNKNOWN";
+
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private ISharedAdminLogManager _logger = default!;
+    [Dependency] private IPrototypeManager _protoManager = default!;
     [Dependency] private DamageableSystem _damageableSystem = default!;
     [Dependency] private ExamineSystemShared _examineSystem = default!;
     [Dependency] private MetaDataSystem _metaDataSystem = default!;
@@ -48,6 +58,7 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedPopupSystem _popupSystem = default!;
     [Dependency] private SharedToolSystem _toolSystem = default!;
+    [Dependency] private TagSystem _tagSystem = default!;
 
     public override void Initialize()
     {
@@ -130,8 +141,10 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
         if (args.Handled || !victim.HasValue)
             return;
 
-        _popupSystem.PopupClient(Loc.GetString("butcherable-need-knife",
-            ("target", Identity.Entity(victim.Value, EntityManager))),
+        var quality = _protoManager.Index(ent.Comp.RequiredToolQuality);
+        _popupSystem.PopupClient(Loc.GetString("comp-kitchen-spike-need-tool-quality",
+            ("target", Identity.Entity(victim.Value, EntityManager)),
+            ("quality", Loc.GetString(quality.Name))),
             ent,
             args.User,
             PopupType.Medium);
@@ -150,11 +163,13 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
 
         if (!TryComp<ToolComponent>(args.Used, out var tool) || !_toolSystem.HasQuality(args.Used, ent.Comp.RequiredToolQuality, tool))
         {
-            _popupSystem.PopupClient(Loc.GetString("butcherable-need-knife",
-                    ("target", Identity.Entity(victim.Value, EntityManager))),
-                    ent,
-                    args.User,
-                    PopupType.Medium);
+            var quality = _protoManager.Index(ent.Comp.RequiredToolQuality);
+            _popupSystem.PopupClient(Loc.GetString("comp-kitchen-spike-need-tool-quality",
+                ("target", Identity.Entity(victim.Value, EntityManager)),
+                ("quality", Loc.GetString(quality.Name))),
+                ent,
+                args.User,
+                PopupType.Medium);
 
             return;
         }
@@ -297,10 +312,8 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
         var entry = butcherable.SpawnedEntities[index];
 
         var uid = PredictedSpawnNextToOrDrop(entry.PrototypeId, ent);
-        _metaDataSystem.SetEntityName(uid,
-            Loc.GetString("comp-kitchen-spike-meat-name",
-                ("name", Name(uid)),
-                ("victim", args.Target)));
+
+        NameButcherProduct(uid, args.Target.Value);
 
         // Decrease the amount since we spawned an entity from that entry.
         entry.Amount--;
@@ -337,13 +350,6 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
         }
 
         _audioSystem.PlayPredicted(ent.Comp.ButcherSound, ent, args.User);
-
-        _popupSystem.PopupClient(Loc.GetString("butcherable-knife-butchered-success",
-            ("target", Identity.Entity(args.Target.Value, EntityManager)),
-            ("knife", args.Used.Value)),
-            ent,
-            args.User,
-            PopupType.Medium);
 
         args.Handled = true;
     }
@@ -460,6 +466,26 @@ public sealed partial class SharedKitchenSpikeSystem : EntitySystem
         }
 
         _popupSystem.PopupPredicted(messageSelf, messageOthers, hook, user, PopupType.MediumCaution);
+    }
+
+    /// <summary>
+    /// Names a butcher product after the mob it was cut from, mirroring vg13's
+    /// base-meat <c>New(M)</c> (meat.dm:15-22): meat becomes "[M.name] [meatword]"
+    /// (e.g. "Urist meat"). The rename is skipped — leaving the product's default
+    /// species name — when the victim's name is "UNKNOWN" (meat.dm:19), and only
+    /// applies to meat products (vg13 renames in <c>/meat</c>'s New, so non-meat
+    /// butcher spawns such as ore or drinks keep their own name).
+    /// </summary>
+    public void NameButcherProduct(EntityUid product, EntityUid victim)
+    {
+        if (!_tagSystem.HasTag(product, MeatTag))
+            return;
+
+        if (Name(victim).ToUpperInvariant() == UnknownNameSentinel)
+            return;
+
+        _metaDataSystem.SetEntityName(product,
+            Loc.GetString("comp-kitchen-spike-meat-name", ("victim", victim)));
     }
 
     /// <summary>

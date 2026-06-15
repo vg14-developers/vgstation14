@@ -38,6 +38,9 @@ namespace Content.Shared.Humanoid
                 case SpeciesNaming.FirstDashFirst:
                     return Loc.GetString("namepreset-firstdashfirst",
                         ("first1", GetFirstName(speciesProto, gender)), ("first2", GetFirstName(speciesProto, gender)));
+                // _vg: Grey probabilistic naming lives in Content.Shared/_vg/Humanoid/NamingSystem.Grey.cs.
+                case SpeciesNaming.Grey:
+                    return GetGreyName(speciesProto, gender);
                 case SpeciesNaming.FirstLast:
                 default:
                     return Loc.GetString("namepreset-firstlast",

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from vgstation13 at commit 8f05182163946c4133aa829e5e4ea96c1abc3d37, icons/obj/structures.dmi (states linenbin-empty, linenbin-half, linenbin-full).",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "linenbin-0"
+    },
+    {
+      "name": "linenbin-1"
+    },
+    {
+      "name": "linenbin-2"
+    }
+  ]
+}

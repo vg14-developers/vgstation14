@@ -1,0 +1,1467 @@
+# Missing atoms — tgstation.dmm (z=1)
+
+1288 unique atom types have no vg14 equivalent. 150 areas/skipped (no SS14 atom model) are listed at the end.
+
+Review workflow: confirm a mapping by adding a row to `Tools/_vg/map_port/mapping.tsv` (`vg13_type_path<TAB>kind<TAB>vg14_kind<TAB>vg14_id<TAB>confidence<TAB>human<TAB>notes`); re-run `--phase analyze` and it moves to resolved.
+
+## mob (17)
+
+- `/mob/living/carbon/monkey`
+- `/mob/living/carbon/monkey/punpun`
+- `/mob/living/carbon/slime`
+- `/mob/living/simple_animal/cat/Runtime`
+- `/mob/living/simple_animal/cat/salem`
+- `/mob/living/simple_animal/cat/snek/corpus`
+- `/mob/living/simple_animal/chick`
+- `/mob/living/simple_animal/cockroach`
+- `/mob/living/simple_animal/corgi/Ian`
+- `/mob/living/simple_animal/corgi/sasha`
+- `/mob/living/simple_animal/crab/norris`
+- `/mob/living/simple_animal/mouse/Tom`
+- `/mob/living/simple_animal/mouse/common`
+- `/mob/living/simple_animal/mouse/common/black`
+- `/mob/living/simple_animal/mouse/common/gray`
+- `/mob/living/simple_animal/mouse/dessert`
+- `/mob/living/simple_animal/parrot/Poly`
+
+## obj (1255)
+
+### /obj/abstract (18)
+- `/obj/abstract/map/paint_coat`
+- `/obj/abstract/map/paint_coat/paint_stroke`
+- `/obj/abstract/map/spawner/floorpill`
+- `/obj/abstract/map/spawner/floorpill/guaranteed`
+- `/obj/abstract/map/spawner/highrisk`
+- `/obj/abstract/map/spawner/library`
+- `/obj/abstract/map/spawner/maint`
+- `/obj/abstract/map/spawner/maint/lowchance`
+- `/obj/abstract/map/spawner/misc/seeds`
+- `/obj/abstract/map/spawner/mobs/mouse`
+- `/obj/abstract/map/spawner/pick_spawner/yellowgloves/cyborgcharger`
+- `/obj/abstract/map/spawner/pick_spawner/yellowgloves/tcomms_storage`
+- `/obj/abstract/map/spawner/pick_spawner/yellowgloves/technicalstorage`
+- `/obj/abstract/map/spawner/safe/any`
+- `/obj/abstract/map/spawner/safe/food`
+- `/obj/abstract/map/spawner/safe/medal`
+- `/obj/abstract/map/spawner/safe/medical`
+- `/obj/abstract/map/spawner/safe/weapon`
+
+### /obj/docking_port (37)
+- `/obj/docking_port/destination/arrival/station`
+- `/obj/docking_port/destination/deathsquad/in_station`
+- `/obj/docking_port/destination/deathsquad/near_station`
+- `/obj/docking_port/destination/elite_syndie/in_station`
+- `/obj/docking_port/destination/elite_syndie/near_station`
+- `/obj/docking_port/destination/ert/station`
+- `/obj/docking_port/destination/escape/shuttle/station`
+- `/obj/docking_port/destination/exploration/station`
+- `/obj/docking_port/destination/mining/station`
+- `/obj/docking_port/destination/pod1/station`
+- `/obj/docking_port/destination/pod2/station`
+- `/obj/docking_port/destination/pod3/station`
+- `/obj/docking_port/destination/pod5/station`
+- `/obj/docking_port/destination/research/station`
+- `/obj/docking_port/destination/salvage/arrivals`
+- `/obj/docking_port/destination/salvage/east`
+- `/obj/docking_port/destination/salvage/north`
+- `/obj/docking_port/destination/salvage/south`
+- `/obj/docking_port/destination/supply/station`
+- `/obj/docking_port/destination/syndicate/east`
+- `/obj/docking_port/destination/syndicate/north`
+- `/obj/docking_port/destination/syndicate/northeast`
+- `/obj/docking_port/destination/syndicate/northwest`
+- `/obj/docking_port/destination/syndicate/south`
+- `/obj/docking_port/destination/syndicate/southeast`
+- `/obj/docking_port/destination/syndicate/southwest`
+- `/obj/docking_port/destination/syndicate/west`
+- `/obj/docking_port/destination/trade/station`
+- `/obj/docking_port/destination/transport/station`
+- `/obj/docking_port/destination/vox/east_station`
+- `/obj/docking_port/destination/vox/north_station`
+- `/obj/docking_port/destination/vox/northwest_station`
+- `/obj/docking_port/destination/vox/south_station`
+- `/obj/docking_port/destination/vox/southeast_station`
+- `/obj/docking_port/destination/vox/southwest_station`
+- `/obj/docking_port/destination/vox/west_station`
+- `/obj/docking_port/shuttle`
+
+### /obj/effect (25)
+- `/obj/effect/alien/resin/membrane`
+- `/obj/effect/decal/cleanable/blood`
+- `/obj/effect/decal/cleanable/blood/oil`
+- `/obj/effect/decal/cleanable/cobweb`
+- `/obj/effect/decal/cleanable/cockroach_remains`
+- `/obj/effect/decal/cleanable/crayon/fuckyou`
+- `/obj/effect/decal/cleanable/dirt`
+- `/obj/effect/decal/cleanable/egg_smudge`
+- `/obj/effect/decal/cleanable/generic`
+- `/obj/effect/decal/cleanable/greenglow`
+- `/obj/effect/decal/cleanable/mucus`
+- `/obj/effect/decal/cleanable/pie_smudge`
+- `/obj/effect/decal/cleanable/smashed_butter`
+- `/obj/effect/decal/cleanable/soot`
+- `/obj/effect/decal/cleanable/spiderling_remains`
+- `/obj/effect/decal/cleanable/vomit`
+- `/obj/effect/decal/remains/human`
+- `/obj/effect/decal/warning_stripes`
+- `/obj/effect/decal/warning_stripes/pathmarkers/blue`
+- `/obj/effect/decal/warning_stripes/pathmarkers/red`
+- `/obj/effect/decal/warning_stripes/pathmarkers/yellow`
+- `/obj/effect/landmark`
+- `/obj/effect/landmark/grinchstart`
+- `/obj/effect/landmark/start`
+- `/obj/effect/landmark/xtra_cleanergrenades`
+
+### /obj/item (544)
+- `/obj/item/airbag`
+- `/obj/item/alien_embryo`
+- `/obj/item/ammo_storage/box/b380auto/practice`
+- `/obj/item/ammo_storage/box/b380auto/rubber`
+- `/obj/item/ammo_storage/magazine/m380auto`
+- `/obj/item/ammo_storage/magazine/m380auto/practice`
+- `/obj/item/ammo_storage/magazine/m380auto/rubber`
+- `/obj/item/ashtray/bronze`
+- `/obj/item/ashtray/plastic`
+- `/obj/item/beacon`
+- `/obj/item/clothing/accessory/holster/handgun/waist`
+- `/obj/item/clothing/accessory/stethoscope`
+- `/obj/item/clothing/accessory/storage/bandolier`
+- `/obj/item/clothing/accessory/storage/webbing/paramed`
+- `/obj/item/clothing/accessory/tie/blue`
+- `/obj/item/clothing/accessory/tie/red`
+- `/obj/item/clothing/accessory/waterflower`
+- `/obj/item/clothing/ears/earmuffs`
+- `/obj/item/clothing/glasses/hud/health`
+- `/obj/item/clothing/glasses/kaminaglasses`
+- `/obj/item/clothing/glasses/scanner/meson`
+- `/obj/item/clothing/glasses/scanner/science`
+- `/obj/item/clothing/glasses/simonglasses`
+- `/obj/item/clothing/glasses/sunglasses`
+- `/obj/item/clothing/glasses/sunglasses/big`
+- `/obj/item/clothing/glasses/sunglasses/blindfold`
+- `/obj/item/clothing/glasses/welding`
+- `/obj/item/clothing/glasses/welding/superior`
+- `/obj/item/clothing/gloves/black`
+- `/obj/item/clothing/gloves/fyellow`
+- `/obj/item/clothing/gloves/knuckles`
+- `/obj/item/clothing/gloves/latex`
+- `/obj/item/clothing/gloves/swat`
+- `/obj/item/clothing/head/bowlerhat`
+- `/obj/item/clothing/head/cakehat`
+- `/obj/item/clothing/head/chefhat`
+- `/obj/item/clothing/head/christmas/santahat/red`
+- `/obj/item/clothing/head/det_hat`
+- `/obj/item/clothing/head/flatcap`
+- `/obj/item/clothing/head/hardhat`
+- `/obj/item/clothing/head/hardhat/red`
+- `/obj/item/clothing/head/helmet/tactical/riot`
+- `/obj/item/clothing/head/helmet/tactical/sec`
+- `/obj/item/clothing/head/mailman`
+- `/obj/item/clothing/head/powdered_wig`
+- `/obj/item/clothing/head/soft`
+- `/obj/item/clothing/head/soft/grey`
+- `/obj/item/clothing/head/that`
+- `/obj/item/clothing/head/ushanka`
+- `/obj/item/clothing/head/welding`
+- `/obj/item/clothing/mask/balaclava`
+- `/obj/item/clothing/mask/cigarette/pipe`
+- `/obj/item/clothing/mask/gas/clown_hat`
+- `/obj/item/clothing/mask/gas/owl_mask`
+- `/obj/item/clothing/monkeyclothes/cultrobes`
+- `/obj/item/clothing/shoes/brown`
+- `/obj/item/clothing/shoes/magboots`
+- `/obj/item/clothing/shoes/simonshoes`
+- `/obj/item/clothing/suit/armor/bulletproof`
+- `/obj/item/clothing/suit/armor/hos`
+- `/obj/item/clothing/suit/armor/laserproof`
+- `/obj/item/clothing/suit/armor/riot`
+- `/obj/item/clothing/suit/armor/vest/security`
+- `/obj/item/clothing/suit/armor/xcomarmor`
+- `/obj/item/clothing/suit/fire/firefighter`
+- `/obj/item/clothing/suit/ianshirt`
+- `/obj/item/clothing/suit/judgerobe`
+- `/obj/item/clothing/suit/kaminacape`
+- `/obj/item/clothing/suit/simonjacket`
+- `/obj/item/clothing/suit/storage/hazardvest`
+- `/obj/item/clothing/suit/storage/lawyer/bluejacket`
+- `/obj/item/clothing/suit/strait_jacket`
+- `/obj/item/clothing/suit/wizrobe/magician/fake`
+- `/obj/item/clothing/under/greaser`
+- `/obj/item/clothing/under/lawyer/oldman`
+- `/obj/item/clothing/under/owl`
+- `/obj/item/clothing/under/rank/chef`
+- `/obj/item/clothing/under/rank/mailman`
+- `/obj/item/clothing/under/simonpants`
+- `/obj/item/clothing/under/suit_jacket/female`
+- `/obj/item/clothing/under/suit_jacket/really_black`
+- `/obj/item/clothing/under/suit_jacket/red`
+- `/obj/item/clothing/under/sundress`
+- `/obj/item/clothing/under/waiter`
+- `/obj/item/critter_cage/with_mouse`
+- `/obj/item/device/aicard`
+- `/obj/item/device/am_shielding_container`
+- `/obj/item/device/analyzer`
+- `/obj/item/device/analyzer/plant_analyzer`
+- `/obj/item/device/antibody_scanner`
+- `/obj/item/device/assembly/infra`
+- `/obj/item/device/assembly/light_tile_control`
+- `/obj/item/device/assembly/prox_sensor`
+- `/obj/item/device/assembly/signaler`
+- `/obj/item/device/assembly/speaker`
+- `/obj/item/device/assembly/timer`
+- `/obj/item/device/assembly/voice`
+- `/obj/item/device/breathalyzer`
+- `/obj/item/device/camera`
+- `/obj/item/device/camera_film`
+- `/obj/item/device/deskbell/signaler/brig`
+- `/obj/item/device/deskbell/signaler/cargo`
+- `/obj/item/device/deskbell/signaler/hop`
+- `/obj/item/device/deskbell/signaler/medbay`
+- `/obj/item/device/deskbell/signaler/rnd`
+- `/obj/item/device/deskbell_assembly`
+- `/obj/item/device/destTagger`
+- `/obj/item/device/device_analyser`
+- `/obj/item/device/eftpos`
+- `/obj/item/device/flash/synthetic`
+- `/obj/item/device/flashlight`
+- `/obj/item/device/flashlight/lamp/green`
+- `/obj/item/device/flashlight/lantern`
+- `/obj/item/device/gps/planetary`
+- `/obj/item/device/gps/science`
+- `/obj/item/device/healthanalyzer`
+- `/obj/item/device/instrument/violin`
+- `/obj/item/device/megaphone`
+- `/obj/item/device/mining_scanner`
+- `/obj/item/device/mmi/posibrain`
+- `/obj/item/device/modkit/gold_rig`
+- `/obj/item/device/paicard`
+- `/obj/item/device/pipe_painter`
+- `/obj/item/device/radio`
+- `/obj/item/device/radio/electropack`
+- `/obj/item/device/radio/headset/headset_eng`
+- `/obj/item/device/radio/headset/headset_med`
+- `/obj/item/device/radio/headset/headset_medsci`
+- `/obj/item/device/radio/headset/headset_sci`
+- `/obj/item/device/radio/headset/headset_service`
+- `/obj/item/device/radio/intercom/aiprivate`
+- `/obj/item/device/radio/intercom/medbay`
+- `/obj/item/device/radio/intercom/medbay/broadcast_nospeaker`
+- `/obj/item/device/rcd/matter/engineering/pre_loaded/adv`
+- `/obj/item/device/rcd/matter/rsf`
+- `/obj/item/device/rcd/rpd`
+- `/obj/item/device/rcd/tile_painter`
+- `/obj/item/device/robotanalyzer`
+- `/obj/item/device/silicate_sprayer`
+- `/obj/item/device/silicate_sprayer/empty`
+- `/obj/item/device/soundsynth`
+- `/obj/item/device/t_scanner`
+- `/obj/item/device/taperecorder`
+- `/obj/item/folding_chair`
+- `/obj/item/inflatable/shelter`
+- `/obj/item/mounted/frame/painting/custom/landscape`
+- `/obj/item/mounted/frame/soundsystem`
+- `/obj/item/mounted/poster`
+- `/obj/item/paint_roller`
+- `/obj/item/painting_brush`
+- `/obj/item/pod_parts/armor/civ`
+- `/obj/item/pod_parts/core`
+- `/obj/item/robot_parts/l_arm`
+- `/obj/item/stack/cable_coil`
+- `/obj/item/stack/cable_coil/random`
+- `/obj/item/stack/medical/bruise_pack`
+- `/obj/item/stack/ore/iron`
+- `/obj/item/stack/ore/silver`
+- `/obj/item/stack/package_wrap`
+- `/obj/item/stack/package_wrap/gift`
+- `/obj/item/stack/rcd_ammo/ce`
+- `/obj/item/stack/rods`
+- `/obj/item/stack/sheet/cardboard`
+- `/obj/item/stack/sheet/glass/glass`
+- `/obj/item/stack/sheet/glass/rglass`
+- `/obj/item/stack/sheet/metal`
+- `/obj/item/stack/sheet/mineral/gold`
+- `/obj/item/stack/sheet/mineral/plasma`
+- `/obj/item/stack/sheet/mineral/plastic`
+- `/obj/item/stack/sheet/wood`
+- `/obj/item/stack/sheet/wood/bigstack`
+- `/obj/item/tape/engineering`
+- `/obj/item/taperoll/atmos`
+- `/obj/item/taperoll/viro`
+- `/obj/item/target`
+- `/obj/item/target/alien`
+- `/obj/item/tool/FixOVein`
+- `/obj/item/tool/bonegel`
+- `/obj/item/tool/bonesetter`
+- `/obj/item/tool/circular_saw`
+- `/obj/item/tool/surgicaldrill`
+- `/obj/item/tool/weldingtool`
+- `/obj/item/tool/weldingtool/hugetank/empty`
+- `/obj/item/tool/wirecutters`
+- `/obj/item/tool/wirecutters/clippers`
+- `/obj/item/tool/wirecutters/scissors`
+- `/obj/item/toy/balloon/glove`
+- `/obj/item/toy/cards`
+- `/obj/item/toy/gasha/AI`
+- `/obj/item/toy/gasha/AI/malf`
+- `/obj/item/toy/gasha/alium`
+- `/obj/item/toy/gasha/atmos`
+- `/obj/item/toy/gasha/bangerboy`
+- `/obj/item/toy/gasha/borertoy`
+- `/obj/item/toy/gasha/comdom`
+- `/obj/item/toy/gasha/doctor`
+- `/obj/item/toy/gasha/engi`
+- `/obj/item/toy/gasha/femsec`
+- `/obj/item/toy/gasha/fingerbox`
+- `/obj/item/toy/gasha/goliath`
+- `/obj/item/toy/gasha/greyshirt`
+- `/obj/item/toy/gasha/greytide`
+- `/obj/item/toy/gasha/hoptard`
+- `/obj/item/toy/gasha/huggertoy`
+- `/obj/item/toy/gasha/maniac`
+- `/obj/item/toy/gasha/mime`
+- `/obj/item/toy/gasha/miner`
+- `/obj/item/toy/gasha/minibutt`
+- `/obj/item/toy/gasha/mommi`
+- `/obj/item/toy/gasha/plasman`
+- `/obj/item/toy/gasha/sec`
+- `/obj/item/toy/gasha/shard`
+- `/obj/item/toy/plushie/cat`
+- `/obj/item/toy/plushie/corgi`
+- `/obj/item/toy/plushie/parrot`
+- `/obj/item/toy/plushie/spacebear`
+- `/obj/item/trash/cigbutt`
+- `/obj/item/trash/cigbutt/bluntbutt`
+- `/obj/item/trash/tray`
+- `/obj/item/weapon/aiModule/core/antimov`
+- `/obj/item/weapon/aiModule/core/asimov`
+- `/obj/item/weapon/aiModule/core/corp`
+- `/obj/item/weapon/aiModule/core/nanotrasen`
+- `/obj/item/weapon/aiModule/core/paladin`
+- `/obj/item/weapon/aiModule/core/robocop`
+- `/obj/item/weapon/aiModule/freeform`
+- `/obj/item/weapon/aiModule/freeform/core`
+- `/obj/item/weapon/aiModule/purge`
+- `/obj/item/weapon/aiModule/reset`
+- `/obj/item/weapon/aiModule/standard/oxygen`
+- `/obj/item/weapon/aiModule/standard/protectStation`
+- `/obj/item/weapon/aiModule/standard/teleporterOffline`
+- `/obj/item/weapon/aiModule/targetted/oneHuman`
+- `/obj/item/weapon/am_containment`
+- `/obj/item/weapon/autopsy_scanner`
+- `/obj/item/weapon/barricade_kit`
+- `/obj/item/weapon/beach_ball/holoball`
+- `/obj/item/weapon/beartrap`
+- `/obj/item/weapon/bedsheet`
+- `/obj/item/weapon/bikehorn/rubberducky`
+- `/obj/item/weapon/book/manual/barman_recipes`
+- `/obj/item/weapon/book/manual/chef_recipes`
+- `/obj/item/weapon/book/manual/detective`
+- `/obj/item/weapon/book/manual/engineering_construction`
+- `/obj/item/weapon/book/manual/engineering_guide`
+- `/obj/item/weapon/book/manual/engineering_hacking`
+- `/obj/item/weapon/book/manual/engineering_particle_accelerator`
+- `/obj/item/weapon/book/manual/engineering_singularity_safety`
+- `/obj/item/weapon/book/manual/engineering_supermatter_guide`
+- `/obj/item/weapon/book/manual/hydroponics_beekeeping`
+- `/obj/item/weapon/book/manual/hydroponics_pod_people`
+- `/obj/item/weapon/book/manual/mailing_guide`
+- `/obj/item/weapon/book/manual/medical_cloning`
+- `/obj/item/weapon/book/manual/robotics_cyborgs`
+- `/obj/item/weapon/book/manual/security_antag_guide`
+- `/obj/item/weapon/book/manual/security_space_law`
+- `/obj/item/weapon/book/manual/virology_encyclopedia`
+- `/obj/item/weapon/book/manual/virology_guide`
+- `/obj/item/weapon/bucket_sensor`
+- `/obj/item/weapon/c_tube`
+- `/obj/item/weapon/camera_assembly`
+- `/obj/item/weapon/card/id/captains_spare`
+- `/obj/item/weapon/cartridge/atmos`
+- `/obj/item/weapon/cartridge/chemistry`
+- `/obj/item/weapon/cartridge/clown`
+- `/obj/item/weapon/cartridge/detective`
+- `/obj/item/weapon/cartridge/engineering`
+- `/obj/item/weapon/cartridge/medical`
+- `/obj/item/weapon/cartridge/quartermaster`
+- `/obj/item/weapon/cartridge/signal/toxins`
+- `/obj/item/weapon/cell`
+- `/obj/item/weapon/cell/crap`
+- `/obj/item/weapon/cell/high`
+- `/obj/item/weapon/chisel`
+- `/obj/item/weapon/circuitboard/aicore`
+- `/obj/item/weapon/circuitboard/airlock`
+- `/obj/item/weapon/circuitboard/aiupload`
+- `/obj/item/weapon/circuitboard/arcade`
+- `/obj/item/weapon/circuitboard/atmos_alert`
+- `/obj/item/weapon/circuitboard/borgupload`
+- `/obj/item/weapon/circuitboard/card`
+- `/obj/item/weapon/circuitboard/centrifuge`
+- `/obj/item/weapon/circuitboard/clonepod`
+- `/obj/item/weapon/circuitboard/clonescanner`
+- `/obj/item/weapon/circuitboard/cloning`
+- `/obj/item/weapon/circuitboard/communications`
+- `/obj/item/weapon/circuitboard/crew`
+- `/obj/item/weapon/circuitboard/destructive_analyzer`
+- `/obj/item/weapon/circuitboard/diseaseanalyser`
+- `/obj/item/weapon/circuitboard/incubator`
+- `/obj/item/weapon/circuitboard/mecha/pod`
+- `/obj/item/weapon/circuitboard/mecha_control`
+- `/obj/item/weapon/circuitboard/med_data`
+- `/obj/item/weapon/circuitboard/message_monitor`
+- `/obj/item/weapon/circuitboard/mining`
+- `/obj/item/weapon/circuitboard/power_control`
+- `/obj/item/weapon/circuitboard/powermonitor`
+- `/obj/item/weapon/circuitboard/rdconsole`
+- `/obj/item/weapon/circuitboard/rdserver`
+- `/obj/item/weapon/circuitboard/robotics`
+- `/obj/item/weapon/circuitboard/scan_consolenew`
+- `/obj/item/weapon/circuitboard/secure_data`
+- `/obj/item/weapon/circuitboard/security`
+- `/obj/item/weapon/circuitboard/solar_control`
+- `/obj/item/weapon/circuitboard/splicer`
+- `/obj/item/weapon/circuitboard/stationalert`
+- `/obj/item/weapon/circuitboard/supermatter`
+- `/obj/item/weapon/circuitboard/telecomms/broadcaster`
+- `/obj/item/weapon/circuitboard/telecomms/bus`
+- `/obj/item/weapon/circuitboard/telecomms/processor`
+- `/obj/item/weapon/circuitboard/telecomms/receiver`
+- `/obj/item/weapon/circuitboard/telecomms/server`
+- `/obj/item/weapon/circuitboard/teleporter`
+- `/obj/item/weapon/coin/silver`
+- `/obj/item/weapon/dice`
+- `/obj/item/weapon/dice/d20`
+- `/obj/item/weapon/disk/design_disk/ammolathe`
+- `/obj/item/weapon/disk/nuclear`
+- `/obj/item/weapon/extinguisher`
+- `/obj/item/weapon/folder`
+- `/obj/item/weapon/folder/black`
+- `/obj/item/weapon/folder/blue`
+- `/obj/item/weapon/folder/green`
+- `/obj/item/weapon/folder/orange`
+- `/obj/item/weapon/folder/purple`
+- `/obj/item/weapon/folder/red`
+- `/obj/item/weapon/folder/white`
+- `/obj/item/weapon/folder/yellow`
+- `/obj/item/weapon/gavelblock`
+- `/obj/item/weapon/gavelhammer`
+- `/obj/item/weapon/grenade/chem_grenade`
+- `/obj/item/weapon/grenade/chem_grenade/cleaner`
+- `/obj/item/weapon/gun/energy/gun`
+- `/obj/item/weapon/gun/energy/ionrifle`
+- `/obj/item/weapon/gun/energy/laser`
+- `/obj/item/weapon/gun/energy/laser/practice`
+- `/obj/item/weapon/gun/energy/laser/rifle`
+- `/obj/item/weapon/gun/projectile/automatic/vector`
+- `/obj/item/weapon/gun/projectile/glock`
+- `/obj/item/weapon/gun/projectile/shotgun/doublebarrel`
+- `/obj/item/weapon/gun/projectile/shotgun/pump/sc_pump`
+- `/obj/item/weapon/hair_dye`
+- `/obj/item/weapon/hand_tele`
+- `/obj/item/weapon/hatchet`
+- `/obj/item/weapon/kitchen/utensil/knife`
+- `/obj/item/weapon/kitchen/utensil/knife/large`
+- `/obj/item/weapon/kitchen/utensil/knife/large/butch`
+- `/obj/item/weapon/kitchen/utensil/knife/large/ritual`
+- `/obj/item/weapon/lazarus_injector`
+- `/obj/item/weapon/lighter/random`
+- `/obj/item/weapon/lighter/zippo`
+- `/obj/item/weapon/lipstick`
+- `/obj/item/weapon/lipstick/random`
+- `/obj/item/weapon/melee/baton/loaded`
+- `/obj/item/weapon/melee/chainofcommand`
+- `/obj/item/weapon/minihoe`
+- `/obj/item/weapon/mop`
+- `/obj/item/weapon/newspaper`
+- `/obj/item/weapon/nullrod`
+- `/obj/item/weapon/paper/Gaschamber`
+- `/obj/item/weapon/paper/courtroom`
+- `/obj/item/weapon/paper/hydroponics`
+- `/obj/item/weapon/paper/intercoms`
+- `/obj/item/weapon/paper/inventory/armory`
+- `/obj/item/weapon/paper/monitorkey`
+- `/obj/item/weapon/paper/pamphlet`
+- `/obj/item/weapon/paper/solar`
+- `/obj/item/weapon/paper_bin/black`
+- `/obj/item/weapon/paper_bin/blue`
+- `/obj/item/weapon/paper_bin/green`
+- `/obj/item/weapon/paper_bin/nano`
+- `/obj/item/weapon/paper_bin/orange`
+- `/obj/item/weapon/paper_bin/purple`
+- `/obj/item/weapon/paper_bin/red`
+- `/obj/item/weapon/paper_bin/white`
+- `/obj/item/weapon/paper_bin/yellow`
+- `/obj/item/weapon/paper_pack`
+- `/obj/item/weapon/paper_pack/nano`
+- `/obj/item/weapon/pen/blue`
+- `/obj/item/weapon/pen/fountain`
+- `/obj/item/weapon/pen/fountain/cap`
+- `/obj/item/weapon/pen/multi`
+- `/obj/item/weapon/pen/red`
+- `/obj/item/weapon/phone`
+- `/obj/item/weapon/pickaxe/shovel/spade`
+- `/obj/item/weapon/pinpointer`
+- `/obj/item/weapon/planning_frame`
+- `/obj/item/weapon/pocket_mirror/comb`
+- `/obj/item/weapon/pocket_mirror/scissors`
+- `/obj/item/weapon/reagent_containers/blood/chemo`
+- `/obj/item/weapon/reagent_containers/food/condiment/enzyme`
+- `/obj/item/weapon/reagent_containers/food/condiment/peppermill`
+- `/obj/item/weapon/reagent_containers/food/condiment/saltshaker`
+- `/obj/item/weapon/reagent_containers/food/drinks/bottle/holywater`
+- `/obj/item/weapon/reagent_containers/food/drinks/bottle/whiskey`
+- `/obj/item/weapon/reagent_containers/food/drinks/coffee`
+- `/obj/item/weapon/reagent_containers/food/drinks/drinkingglass`
+- `/obj/item/weapon/reagent_containers/food/drinks/flagmug/britcup`
+- `/obj/item/weapon/reagent_containers/food/drinks/flask`
+- `/obj/item/weapon/reagent_containers/food/drinks/flask/barflask`
+- `/obj/item/weapon/reagent_containers/food/drinks/flask/detflask`
+- `/obj/item/weapon/reagent_containers/food/drinks/gromitmug`
+- `/obj/item/weapon/reagent_containers/food/drinks/mug`
+- `/obj/item/weapon/reagent_containers/food/drinks/shaker`
+- `/obj/item/weapon/reagent_containers/food/drinks/soda_cans/cola`
+- `/obj/item/weapon/reagent_containers/food/snacks/bananabreadslice`
+- `/obj/item/weapon/reagent_containers/food/snacks/borer_egg`
+- `/obj/item/weapon/reagent_containers/food/snacks/chips`
+- `/obj/item/weapon/reagent_containers/food/snacks/grown/harebell`
+- `/obj/item/weapon/reagent_containers/food/snacks/pie`
+- `/obj/item/weapon/reagent_containers/food/snacks/sliceable/pizza/margherita`
+- `/obj/item/weapon/reagent_containers/food/snacks/snackbar/nutriment`
+- `/obj/item/weapon/reagent_containers/glass/beaker/cryoxadone`
+- `/obj/item/weapon/reagent_containers/glass/beaker/large`
+- `/obj/item/weapon/reagent_containers/glass/beaker/sulphuric`
+- `/obj/item/weapon/reagent_containers/glass/bottle`
+- `/obj/item/weapon/reagent_containers/glass/bottle/acetone`
+- `/obj/item/weapon/reagent_containers/glass/bottle/antitoxin`
+- `/obj/item/weapon/reagent_containers/glass/bottle/bleach`
+- `/obj/item/weapon/reagent_containers/glass/bottle/inaprovaline`
+- `/obj/item/weapon/reagent_containers/glass/bottle/mutagen`
+- `/obj/item/weapon/reagent_containers/glass/bottle/stoxin`
+- `/obj/item/weapon/reagent_containers/glass/bottle/toxin`
+- `/obj/item/weapon/reagent_containers/glass/kettle/full`
+- `/obj/item/weapon/reagent_containers/glass/metal_bucket/paint`
+- `/obj/item/weapon/reagent_containers/glass/metal_bucket/paint/filled/random`
+- `/obj/item/weapon/reagent_containers/glass/rag`
+- `/obj/item/weapon/reagent_containers/pan`
+- `/obj/item/weapon/reagent_containers/spray`
+- `/obj/item/weapon/reagent_containers/spray/cleaner`
+- `/obj/item/weapon/reagent_containers/spray/plantbgone`
+- `/obj/item/weapon/reagent_containers/syringe/antitoxin`
+- `/obj/item/weapon/reagent_containers/syringe/antiviral`
+- `/obj/item/weapon/reagent_containers/syringe/charcoal`
+- `/obj/item/weapon/reagent_containers/syringe/giant/chloral`
+- `/obj/item/weapon/secbot_assembly`
+- `/obj/item/weapon/shard`
+- `/obj/item/weapon/shield/riot`
+- `/obj/item/weapon/soap/nanotrasen`
+- `/obj/item/weapon/stamp`
+- `/obj/item/weapon/stamp/captain`
+- `/obj/item/weapon/stamp/ce`
+- `/obj/item/weapon/stamp/chaplain`
+- `/obj/item/weapon/stamp/cmo`
+- `/obj/item/weapon/stamp/denied`
+- `/obj/item/weapon/stamp/hop`
+- `/obj/item/weapon/stamp/hos`
+- `/obj/item/weapon/stamp/iaa`
+- `/obj/item/weapon/stamp/judge`
+- `/obj/item/weapon/stamp/rd`
+- `/obj/item/weapon/stamp/warden`
+- `/obj/item/weapon/stock_parts/capacitor`
+- `/obj/item/weapon/stock_parts/console_screen`
+- `/obj/item/weapon/stock_parts/manipulator`
+- `/obj/item/weapon/stock_parts/matter_bin`
+- `/obj/item/weapon/stock_parts/micro_laser`
+- `/obj/item/weapon/stock_parts/micro_laser/high`
+- `/obj/item/weapon/stock_parts/scanning_module`
+- `/obj/item/weapon/stock_parts/subspace/amplifier`
+- `/obj/item/weapon/stock_parts/subspace/analyzer`
+- `/obj/item/weapon/stock_parts/subspace/ansible`
+- `/obj/item/weapon/stock_parts/subspace/crystal`
+- `/obj/item/weapon/stock_parts/subspace/filter`
+- `/obj/item/weapon/stock_parts/subspace/transmitter`
+- `/obj/item/weapon/stock_parts/subspace/treatment`
+- `/obj/item/weapon/stool/cushion`
+- `/obj/item/weapon/stool/piano`
+- `/obj/item/weapon/storage/bag/chem`
+- `/obj/item/weapon/storage/bag/clipboard`
+- `/obj/item/weapon/storage/bag/gadgets`
+- `/obj/item/weapon/storage/bag/plants`
+- `/obj/item/weapon/storage/bag/plasticbag`
+- `/obj/item/weapon/storage/bag/trash`
+- `/obj/item/weapon/storage/bag/trash/bio`
+- `/obj/item/weapon/storage/belt/champion`
+- `/obj/item/weapon/storage/belt/medical`
+- `/obj/item/weapon/storage/belt/slim`
+- `/obj/item/weapon/storage/belt/utility`
+- `/obj/item/weapon/storage/box`
+- `/obj/item/weapon/storage/box/PDAs`
+- `/obj/item/weapon/storage/box/beakers`
+- `/obj/item/weapon/storage/box/beanbagshells`
+- `/obj/item/weapon/storage/box/bodybags`
+- `/obj/item/weapon/storage/box/buckshotshells`
+- `/obj/item/weapon/storage/box/chemimp`
+- `/obj/item/weapon/storage/box/dartshells`
+- `/obj/item/weapon/storage/box/donkpockets`
+- `/obj/item/weapon/storage/box/evidence`
+- `/obj/item/weapon/storage/box/flashbangs`
+- `/obj/item/weapon/storage/box/gloves`
+- `/obj/item/weapon/storage/box/holobadge`
+- `/obj/item/weapon/storage/box/ids`
+- `/obj/item/weapon/storage/box/inflatables`
+- `/obj/item/weapon/storage/box/labels`
+- `/obj/item/weapon/storage/box/lethalshells`
+- `/obj/item/weapon/storage/box/lights/mixed`
+- `/obj/item/weapon/storage/box/masks`
+- `/obj/item/weapon/storage/box/monkeycubes`
+- `/obj/item/weapon/storage/box/mousetraps`
+- `/obj/item/weapon/storage/box/rxglasses`
+- `/obj/item/weapon/storage/box/seccarts`
+- `/obj/item/weapon/storage/box/smokebombs`
+- `/obj/item/weapon/storage/box/stunshells`
+- `/obj/item/weapon/storage/box/syringes`
+- `/obj/item/weapon/storage/box/trackimp`
+- `/obj/item/weapon/storage/briefcase`
+- `/obj/item/weapon/storage/fancy/cigarettes`
+- `/obj/item/weapon/storage/fancy/cigarettes/dromedaryco`
+- `/obj/item/weapon/storage/fancy/crayons`
+- `/obj/item/weapon/storage/fancy/donut_box`
+- `/obj/item/weapon/storage/fancy/vials`
+- `/obj/item/weapon/storage/firstaid/fire`
+- `/obj/item/weapon/storage/firstaid/o2`
+- `/obj/item/weapon/storage/firstaid/regular`
+- `/obj/item/weapon/storage/firstaid/regular/empty`
+- `/obj/item/weapon/storage/firstaid/toxin`
+- `/obj/item/weapon/storage/lockbox/diskettebox`
+- `/obj/item/weapon/storage/lockbox/diskettebox/large/full`
+- `/obj/item/weapon/storage/lockbox/diskettebox/open/botanydisk`
+- `/obj/item/weapon/storage/lockbox/diskettebox/open/cloning`
+- `/obj/item/weapon/storage/lockbox/diskettebox/open/research`
+- `/obj/item/weapon/storage/lockbox/exile`
+- `/obj/item/weapon/storage/lockbox/holy`
+- `/obj/item/weapon/storage/lockbox/loyalty`
+- `/obj/item/weapon/storage/lockbox/secway`
+- `/obj/item/weapon/storage/lockbox/vials`
+- `/obj/item/weapon/storage/photo_album`
+- `/obj/item/weapon/storage/pill_bottle/dice`
+- `/obj/item/weapon/storage/pill_bottle/happy`
+- `/obj/item/weapon/storage/pill_bottle/inaprovaline`
+- `/obj/item/weapon/storage/secure/briefcase`
+- `/obj/item/weapon/storage/secure/safe`
+- `/obj/item/weapon/storage/toolbox/paint`
+- `/obj/item/weapon/table_parts/wood`
+- `/obj/item/weapon/table_parts/wood/poker`
+- `/obj/item/weapon/tank/emergency_oxygen`
+- `/obj/item/weapon/tank/emergency_oxygen/engi`
+- `/obj/item/weapon/tank/jetpack`
+- `/obj/item/weapon/tank/jetpack/carbondioxide`
+- `/obj/item/weapon/tank/jetpack/oxygen`
+- `/obj/item/weapon/tank/oxygen`
+- `/obj/item/weapon/tank/plasma`
+- `/obj/item/weapon/tracker_electronics`
+- `/obj/item/weapon/virusdish/random`
+
+### /obj/machinery (413)
+- `/obj/machinery/access_button`
+- `/obj/machinery/account_database`
+- `/obj/machinery/ai_slipper`
+- `/obj/machinery/ai_status_display`
+- `/obj/machinery/airlock_sensor`
+- `/obj/machinery/alarm`
+- `/obj/machinery/alarm/server`
+- `/obj/machinery/alarm/vacuum`
+- `/obj/machinery/alarm/xenobio`
+- `/obj/machinery/atm`
+- `/obj/machinery/atmospherics/binary/circulator`
+- `/obj/machinery/atmospherics/binary/dp_vent_pump/high_volume`
+- `/obj/machinery/atmospherics/binary/pump`
+- `/obj/machinery/atmospherics/binary/valve`
+- `/obj/machinery/atmospherics/binary/valve/digital`
+- `/obj/machinery/atmospherics/binary/volume_pump`
+- `/obj/machinery/atmospherics/miner/carbon_dioxide`
+- `/obj/machinery/atmospherics/miner/nitrogen`
+- `/obj/machinery/atmospherics/miner/oxygen`
+- `/obj/machinery/atmospherics/miner/sleeping_agent`
+- `/obj/machinery/atmospherics/miner/toxins`
+- `/obj/machinery/atmospherics/pipe/layer_adapter/scrubbers/hidden`
+- `/obj/machinery/atmospherics/pipe/layer_adapter/scrubbers/visible`
+- `/obj/machinery/atmospherics/pipe/layer_adapter/supply/visible`
+- `/obj/machinery/atmospherics/pipe/manifold/cyan/visible`
+- `/obj/machinery/atmospherics/pipe/manifold/filtering/visible`
+- `/obj/machinery/atmospherics/pipe/manifold/general/visible`
+- `/obj/machinery/atmospherics/pipe/manifold/insulated/hidden`
+- `/obj/machinery/atmospherics/pipe/manifold/insulated/hidden/blue`
+- `/obj/machinery/atmospherics/pipe/manifold/insulated/visible/blue`
+- `/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden`
+- `/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layered`
+- `/obj/machinery/atmospherics/pipe/manifold/scrubbers/visible`
+- `/obj/machinery/atmospherics/pipe/manifold/supply/hidden`
+- `/obj/machinery/atmospherics/pipe/manifold/supply/visible`
+- `/obj/machinery/atmospherics/pipe/manifold/yellow/hidden`
+- `/obj/machinery/atmospherics/pipe/manifold/yellow/visible`
+- `/obj/machinery/atmospherics/pipe/manifold4w/filtering/hidden`
+- `/obj/machinery/atmospherics/pipe/manifold4w/insulated/hidden/blue`
+- `/obj/machinery/atmospherics/pipe/manifold4w/scrubbers/hidden`
+- `/obj/machinery/atmospherics/pipe/manifold4w/scrubbers/visible`
+- `/obj/machinery/atmospherics/pipe/manifold4w/supply/hidden`
+- `/obj/machinery/atmospherics/pipe/manifold4w/supply/visible`
+- `/obj/machinery/atmospherics/pipe/simple/cyan/visible`
+- `/obj/machinery/atmospherics/pipe/simple/filtering/hidden`
+- `/obj/machinery/atmospherics/pipe/simple/filtering/visible`
+- `/obj/machinery/atmospherics/pipe/simple/general/hidden`
+- `/obj/machinery/atmospherics/pipe/simple/general/visible`
+- `/obj/machinery/atmospherics/pipe/simple/heat_exchanging`
+- `/obj/machinery/atmospherics/pipe/simple/heat_exchanging/he_manifold`
+- `/obj/machinery/atmospherics/pipe/simple/heat_exchanging/junction`
+- `/obj/machinery/atmospherics/pipe/simple/insulated/hidden`
+- `/obj/machinery/atmospherics/pipe/simple/insulated/hidden/blue`
+- `/obj/machinery/atmospherics/pipe/simple/insulated/visible`
+- `/obj/machinery/atmospherics/pipe/simple/insulated/visible/blue`
+- `/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden`
+- `/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layered`
+- `/obj/machinery/atmospherics/pipe/simple/scrubbers/visible`
+- `/obj/machinery/atmospherics/pipe/simple/scrubbers/visible/layered`
+- `/obj/machinery/atmospherics/pipe/simple/supply/hidden`
+- `/obj/machinery/atmospherics/pipe/simple/supply/visible`
+- `/obj/machinery/atmospherics/pipe/simple/supply/visible/layered`
+- `/obj/machinery/atmospherics/pipe/simple/yellow/hidden`
+- `/obj/machinery/atmospherics/pipe/simple/yellow/visible`
+- `/obj/machinery/atmospherics/trinary/filter`
+- `/obj/machinery/atmospherics/trinary/mixer`
+- `/obj/machinery/atmospherics/trinary/tvalve/digital/mirrored`
+- `/obj/machinery/atmospherics/unary/cap/heat`
+- `/obj/machinery/atmospherics/unary/cold_sink/freezer`
+- `/obj/machinery/atmospherics/unary/cryo_cell`
+- `/obj/machinery/atmospherics/unary/heat_reservoir/heater`
+- `/obj/machinery/atmospherics/unary/outlet_injector`
+- `/obj/machinery/atmospherics/unary/outlet_injector/acid_proof`
+- `/obj/machinery/atmospherics/unary/portables_connector`
+- `/obj/machinery/atmospherics/unary/tank/air`
+- `/obj/machinery/atmospherics/unary/tank/nitrogen/coldroom`
+- `/obj/machinery/atmospherics/unary/tank/oxygen`
+- `/obj/machinery/atmospherics/unary/tank/toxins`
+- `/obj/machinery/atmospherics/unary/tank/toxins/coldroom`
+- `/obj/machinery/atmospherics/unary/vent`
+- `/obj/machinery/atmospherics/unary/vent/high_volume`
+- `/obj/machinery/atmospherics/unary/vent_pump`
+- `/obj/machinery/atmospherics/unary/vent_pump/high_volume`
+- `/obj/machinery/atmospherics/unary/vent_scrubber`
+- `/obj/machinery/atmospherics/unary/vent_scrubber/on`
+- `/obj/machinery/atmospherics/unary/vent_scrubber/on/burn_chamber`
+- `/obj/machinery/atmospherics/unary/vent_scrubber/on/layered`
+- `/obj/machinery/bioprinter`
+- `/obj/machinery/bioprinter/prosthetics`
+- `/obj/machinery/blackbox_recorder`
+- `/obj/machinery/bodyscanner`
+- `/obj/machinery/bookbinder`
+- `/obj/machinery/bot/farmbot`
+- `/obj/machinery/bot/mulebot`
+- `/obj/machinery/bot/secbot`
+- `/obj/machinery/bot/secbot/beepsky`
+- `/obj/machinery/botany/editor`
+- `/obj/machinery/botany/extractor`
+- `/obj/machinery/bunsen_burner`
+- `/obj/machinery/bunsen_burner/mapped`
+- `/obj/machinery/camera`
+- `/obj/machinery/camera/all`
+- `/obj/machinery/camera/arena`
+- `/obj/machinery/camera/emp_proof`
+- `/obj/machinery/camera/flawless`
+- `/obj/machinery/camera/motion`
+- `/obj/machinery/camera/xray`
+- `/obj/machinery/cell_charger`
+- `/obj/machinery/chem_dispenser/booze_dispenser/mapping`
+- `/obj/machinery/chem_dispenser/brewer/mapping`
+- `/obj/machinery/chem_dispenser/mapping`
+- `/obj/machinery/chem_dispenser/soda_dispenser/mapping`
+- `/obj/machinery/chem_master/snackbar_machine`
+- `/obj/machinery/claw_machine`
+- `/obj/machinery/cloning/clonepod/full`
+- `/obj/machinery/computer/HolodeckControl`
+- `/obj/machinery/computer/accounting`
+- `/obj/machinery/computer/aifixer`
+- `/obj/machinery/computer/aiupload/longrange`
+- `/obj/machinery/computer/arcade`
+- `/obj/machinery/computer/area_atmos`
+- `/obj/machinery/computer/atmos_alert`
+- `/obj/machinery/computer/atmoscontrol`
+- `/obj/machinery/computer/atmoscontrol/gas_chamber`
+- `/obj/machinery/computer/bhangmeter`
+- `/obj/machinery/computer/borgupload`
+- `/obj/machinery/computer/card`
+- `/obj/machinery/computer/cloning`
+- `/obj/machinery/computer/communications`
+- `/obj/machinery/computer/crew`
+- `/obj/machinery/computer/diseasesplicer`
+- `/obj/machinery/computer/fluff/shuttle_control`
+- `/obj/machinery/computer/fluff/shuttle_engines`
+- `/obj/machinery/computer/fluff/starmap`
+- `/obj/machinery/computer/forensic_scanning`
+- `/obj/machinery/computer/general_air_control`
+- `/obj/machinery/computer/general_air_control/atmos_automation`
+- `/obj/machinery/computer/general_air_control/atmos_automation/burnchamber`
+- `/obj/machinery/computer/general_air_control/large_tank_control`
+- `/obj/machinery/computer/labor`
+- `/obj/machinery/computer/library/checkout`
+- `/obj/machinery/computer/library/checkout/remote_gallery`
+- `/obj/machinery/computer/mech_bay_power_console/autolink_west`
+- `/obj/machinery/computer/mecha`
+- `/obj/machinery/computer/med_data`
+- `/obj/machinery/computer/med_data/laptop`
+- `/obj/machinery/computer/merch`
+- `/obj/machinery/computer/message_monitor`
+- `/obj/machinery/computer/operating`
+- `/obj/machinery/computer/ordercomp`
+- `/obj/machinery/computer/pda_terminal`
+- `/obj/machinery/computer/powermonitor`
+- `/obj/machinery/computer/prisoner`
+- `/obj/machinery/computer/rdconsole/core`
+- `/obj/machinery/computer/rdconsole/mechanic`
+- `/obj/machinery/computer/rdconsole/mommi`
+- `/obj/machinery/computer/rdconsole/pod`
+- `/obj/machinery/computer/rdconsole/robotics`
+- `/obj/machinery/computer/rdservercontrol`
+- `/obj/machinery/computer/robotics`
+- `/obj/machinery/computer/scan_consolenew`
+- `/obj/machinery/computer/secure_data`
+- `/obj/machinery/computer/secure_data/detective_computer`
+- `/obj/machinery/computer/security`
+- `/obj/machinery/computer/security/engineering`
+- `/obj/machinery/computer/security/mining`
+- `/obj/machinery/computer/security/telescreen`
+- `/obj/machinery/computer/security/telescreen/entertainment`
+- `/obj/machinery/computer/security/wooden_tv`
+- `/obj/machinery/computer/security_alerts`
+- `/obj/machinery/computer/shuttle_control/exploration`
+- `/obj/machinery/computer/shuttle_control/mining`
+- `/obj/machinery/computer/shuttle_control/research`
+- `/obj/machinery/computer/slot_machine`
+- `/obj/machinery/computer/smelting/recycling`
+- `/obj/machinery/computer/stacking_unit`
+- `/obj/machinery/computer/station_alert`
+- `/obj/machinery/computer/supermatter`
+- `/obj/machinery/computer/supplycomp`
+- `/obj/machinery/computer/telecomms/monitor`
+- `/obj/machinery/computer/telecomms/server`
+- `/obj/machinery/computer/telecomms/traffic`
+- `/obj/machinery/computer/teleporter`
+- `/obj/machinery/computer/telescience`
+- `/obj/machinery/computer/tetris`
+- `/obj/machinery/conveyor`
+- `/obj/machinery/conveyor_switch/oneway`
+- `/obj/machinery/cooking/deepfryer`
+- `/obj/machinery/cooking/foodpress`
+- `/obj/machinery/cooking/grill`
+- `/obj/machinery/cooking/icemachine`
+- `/obj/machinery/cooking/still`
+- `/obj/machinery/crate_weigher`
+- `/obj/machinery/crema_switch`
+- `/obj/machinery/detector`
+- `/obj/machinery/disease2/centrifuge`
+- `/obj/machinery/disease2/diseaseanalyser`
+- `/obj/machinery/disease2/incubator`
+- `/obj/machinery/disk_duplicator`
+- `/obj/machinery/disposal`
+- `/obj/machinery/disposal/deliveryChute`
+- `/obj/machinery/dna_scannernew`
+- `/obj/machinery/door/airlock`
+- `/obj/machinery/door/airlock/atmos`
+- `/obj/machinery/door/airlock/glass_atmos`
+- `/obj/machinery/door/airlock/glass_command`
+- `/obj/machinery/door/airlock/glass_engineering`
+- `/obj/machinery/door/airlock/glass_medical`
+- `/obj/machinery/door/airlock/glass_mining`
+- `/obj/machinery/door/airlock/glass_research`
+- `/obj/machinery/door/airlock/glass_science`
+- `/obj/machinery/door/airlock/glass_security`
+- `/obj/machinery/door/airlock/highsecurity`
+- `/obj/machinery/door/airlock/maintenance`
+- `/obj/machinery/door/airlock/maintenance_hatch`
+- `/obj/machinery/door/airlock/multi_tile/glass`
+- `/obj/machinery/door/airlock/research`
+- `/obj/machinery/door/airlock/vault`
+- `/obj/machinery/door/firedoor/border_only`
+- `/obj/machinery/door/poddoor`
+- `/obj/machinery/door/poddoor/glass`
+- `/obj/machinery/door/poddoor/shutters`
+- `/obj/machinery/door/unpowered/shuttle`
+- `/obj/machinery/door/window/brigdoor`
+- `/obj/machinery/door_control`
+- `/obj/machinery/door_control/mapped/box_armoury`
+- `/obj/machinery/door_timer/cell_1`
+- `/obj/machinery/door_timer/cell_2`
+- `/obj/machinery/door_timer/cell_3`
+- `/obj/machinery/door_timer/cell_4`
+- `/obj/machinery/driver_button`
+- `/obj/machinery/embedded_controller/radio/access_controller`
+- `/obj/machinery/embedded_controller/radio/advanced_airlock_controller`
+- `/obj/machinery/embedded_controller/radio/airlock_controller`
+- `/obj/machinery/faxmachine`
+- `/obj/machinery/field_generator`
+- `/obj/machinery/flasher`
+- `/obj/machinery/flasher/portable`
+- `/obj/machinery/gashapon`
+- `/obj/machinery/gateway/center`
+- `/obj/machinery/gibber`
+- `/obj/machinery/holosign/surgery`
+- `/obj/machinery/holosign/virology`
+- `/obj/machinery/holosign_switch`
+- `/obj/machinery/ignition_switch`
+- `/obj/machinery/keycard_auth`
+- `/obj/machinery/libraryscanner`
+- `/obj/machinery/light`
+- `/obj/machinery/light/burnt`
+- `/obj/machinery/light/he`
+- `/obj/machinery/light/small`
+- `/obj/machinery/light_construct/small`
+- `/obj/machinery/light_switch`
+- `/obj/machinery/magnetic_controller`
+- `/obj/machinery/magnetic_module`
+- `/obj/machinery/mass_driver`
+- `/obj/machinery/mech_bay_recharge_floor`
+- `/obj/machinery/mech_bay_recharge_port`
+- `/obj/machinery/media/jukebox/bar`
+- `/obj/machinery/media/jukebox/holyjuke`
+- `/obj/machinery/media/receiver/boombox`
+- `/obj/machinery/media/receiver/boombox/wallmount`
+- `/obj/machinery/media/receiver/boombox/wallmount/muzak`
+- `/obj/machinery/media/receiver/boombox/wallmount/shuttle`
+- `/obj/machinery/media/transmitter/broadcast`
+- `/obj/machinery/message_server`
+- `/obj/machinery/meter`
+- `/obj/machinery/meter/turf`
+- `/obj/machinery/microwave`
+- `/obj/machinery/mineral/processing_unit/recycle`
+- `/obj/machinery/mineral/stacking_machine`
+- `/obj/machinery/monkey_recycler`
+- `/obj/machinery/navbeacon`
+- `/obj/machinery/newscaster`
+- `/obj/machinery/newscaster/security_unit`
+- `/obj/machinery/optable`
+- `/obj/machinery/pda_multicaster/prebuilt`
+- `/obj/machinery/pdapainter`
+- `/obj/machinery/photobooth`
+- `/obj/machinery/photobooth/security`
+- `/obj/machinery/photocopier`
+- `/obj/machinery/pipedispenser`
+- `/obj/machinery/pipedispenser/disposal`
+- `/obj/machinery/planet_scanner`
+- `/obj/machinery/podcomputer`
+- `/obj/machinery/portable_atmospherics/canister`
+- `/obj/machinery/portable_atmospherics/canister/air`
+- `/obj/machinery/portable_atmospherics/canister/carbon_dioxide`
+- `/obj/machinery/portable_atmospherics/canister/nitrogen`
+- `/obj/machinery/portable_atmospherics/canister/oxygen`
+- `/obj/machinery/portable_atmospherics/canister/plasma`
+- `/obj/machinery/portable_atmospherics/canister/sleeping_agent`
+- `/obj/machinery/portable_atmospherics/hydroponics`
+- `/obj/machinery/portable_atmospherics/pump`
+- `/obj/machinery/portable_atmospherics/scrubber`
+- `/obj/machinery/portable_atmospherics/scrubber/huge`
+- `/obj/machinery/portable_atmospherics/scrubber/huge/stationary`
+- `/obj/machinery/pos`
+- `/obj/machinery/power/am_control_unit`
+- `/obj/machinery/power/apc`
+- `/obj/machinery/power/battery/smes`
+- `/obj/machinery/power/generator`
+- `/obj/machinery/power/port_gen/pacman`
+- `/obj/machinery/power/rad_collector`
+- `/obj/machinery/power/solar/control`
+- `/obj/machinery/power/solar/panel/tracker`
+- `/obj/machinery/power/terminal`
+- `/obj/machinery/power/treadmill`
+- `/obj/machinery/prism`
+- `/obj/machinery/processor`
+- `/obj/machinery/r_n_d/blueprinter`
+- `/obj/machinery/r_n_d/destructive_analyzer`
+- `/obj/machinery/r_n_d/fabricator/mech`
+- `/obj/machinery/r_n_d/fabricator/mechanic_fab`
+- `/obj/machinery/r_n_d/fabricator/mechanic_fab/autolathe/ammolathe`
+- `/obj/machinery/r_n_d/fabricator/mechanic_fab/flatpacker`
+- `/obj/machinery/r_n_d/fabricator/pod`
+- `/obj/machinery/r_n_d/reverse_engine`
+- `/obj/machinery/r_n_d/server/core`
+- `/obj/machinery/r_n_d/server/robotics`
+- `/obj/machinery/reagentgrinder`
+- `/obj/machinery/recharge_station`
+- `/obj/machinery/recharger`
+- `/obj/machinery/recharger/defibcharger/wallcharger`
+- `/obj/machinery/requests_console`
+- `/obj/machinery/requests_console/mechanic`
+- `/obj/machinery/researcharchive`
+- `/obj/machinery/seed_extractor`
+- `/obj/machinery/sewing_machine`
+- `/obj/machinery/shield_capacitor`
+- `/obj/machinery/shield_gen`
+- `/obj/machinery/shieldgen`
+- `/obj/machinery/shieldwallgen`
+- `/obj/machinery/shower`
+- `/obj/machinery/sleeper/mancrowave`
+- `/obj/machinery/smartfridge`
+- `/obj/machinery/smartfridge/bloodbank/filled`
+- `/obj/machinery/smartfridge/chemistry`
+- `/obj/machinery/smartfridge/extract`
+- `/obj/machinery/sorting_machine/recycling`
+- `/obj/machinery/space_heater/air_conditioner`
+- `/obj/machinery/sparker`
+- `/obj/machinery/station_map/strategic`
+- `/obj/machinery/status_display`
+- `/obj/machinery/status_display/supply`
+- `/obj/machinery/suit_modifier`
+- `/obj/machinery/suit_storage_unit/atmos`
+- `/obj/machinery/suit_storage_unit/captain`
+- `/obj/machinery/suit_storage_unit/elite`
+- `/obj/machinery/suit_storage_unit/engie`
+- `/obj/machinery/suit_storage_unit/medical`
+- `/obj/machinery/suit_storage_unit/security`
+- `/obj/machinery/suit_storage_unit/standard_unit`
+- `/obj/machinery/sweet`
+- `/obj/machinery/telecomms/broadcaster/preset_left`
+- `/obj/machinery/telecomms/broadcaster/preset_right`
+- `/obj/machinery/telecomms/bus/preset_four`
+- `/obj/machinery/telecomms/bus/preset_one`
+- `/obj/machinery/telecomms/bus/preset_three`
+- `/obj/machinery/telecomms/bus/preset_two`
+- `/obj/machinery/telecomms/hub/preset`
+- `/obj/machinery/telecomms/processor/preset_four`
+- `/obj/machinery/telecomms/processor/preset_one`
+- `/obj/machinery/telecomms/processor/preset_three`
+- `/obj/machinery/telecomms/processor/preset_two`
+- `/obj/machinery/telecomms/receiver/preset_left`
+- `/obj/machinery/telecomms/receiver/preset_right`
+- `/obj/machinery/telecomms/relay/preset/station`
+- `/obj/machinery/telecomms/relay/preset/telecomms`
+- `/obj/machinery/telecomms/server/presets/command`
+- `/obj/machinery/telecomms/server/presets/common`
+- `/obj/machinery/telecomms/server/presets/engineering`
+- `/obj/machinery/telecomms/server/presets/medical`
+- `/obj/machinery/telecomms/server/presets/science`
+- `/obj/machinery/telecomms/server/presets/security`
+- `/obj/machinery/telecomms/server/presets/service`
+- `/obj/machinery/telecomms/server/presets/supply`
+- `/obj/machinery/telepad`
+- `/obj/machinery/teleport/hub`
+- `/obj/machinery/teleport/station`
+- `/obj/machinery/the_singularitygen`
+- `/obj/machinery/turret`
+- `/obj/machinery/turretid`
+- `/obj/machinery/vending`
+- `/obj/machinery/vending/art`
+- `/obj/machinery/vending/assist`
+- `/obj/machinery/vending/autodrobe`
+- `/obj/machinery/vending/barber`
+- `/obj/machinery/vending/boozeomat`
+- `/obj/machinery/vending/chapel`
+- `/obj/machinery/vending/coffee`
+- `/obj/machinery/vending/cola`
+- `/obj/machinery/vending/dinnerware`
+- `/obj/machinery/vending/discount`
+- `/obj/machinery/vending/engivend`
+- `/obj/machinery/vending/games`
+- `/obj/machinery/vending/groans`
+- `/obj/machinery/vending/hatdispenser`
+- `/obj/machinery/vending/hydronutrients`
+- `/obj/machinery/vending/hydroseeds`
+- `/obj/machinery/vending/lotto`
+- `/obj/machinery/vending/makeup`
+- `/obj/machinery/vending/medical`
+- `/obj/machinery/vending/mining`
+- `/obj/machinery/vending/sale`
+- `/obj/machinery/vending/security`
+- `/obj/machinery/vending/shoedispenser`
+- `/obj/machinery/vending/snack`
+- `/obj/machinery/vending/suitdispenser`
+- `/obj/machinery/vending/tool`
+- `/obj/machinery/vending/wallmed1`
+- `/obj/machinery/vending/wallmed2`
+- `/obj/machinery/washing_machine`
+
+### /obj/structure (218)
+- `/obj/structure/bed/chair/comfy`
+- `/obj/structure/bed/chair/comfy/beige`
+- `/obj/structure/bed/chair/comfy/black`
+- `/obj/structure/bed/chair/comfy/brown`
+- `/obj/structure/bed/chair/comfy/couch/left/teal`
+- `/obj/structure/bed/chair/comfy/couch/right/teal`
+- `/obj/structure/bed/chair/comfy/teal`
+- `/obj/structure/bed/chair/office`
+- `/obj/structure/bed/chair/shuttle`
+- `/obj/structure/bed/chair/shuttle/blue`
+- `/obj/structure/bed/chair/shuttle/red`
+- `/obj/structure/bed/chair/shuttle/yellow`
+- `/obj/structure/bed/chair/vehicle/clowncart`
+- `/obj/structure/bed/chair/vehicle/janicart`
+- `/obj/structure/bed/chair/vehicle/wheelchair`
+- `/obj/structure/bed/chair/wood/pew/left`
+- `/obj/structure/bed/chair/wood/pew/right`
+- `/obj/structure/bed/chair/wood/wings`
+- `/obj/structure/bed/roller`
+- `/obj/structure/bedsheetbin`
+- `/obj/structure/block`
+- `/obj/structure/bookcase`
+- `/obj/structure/bookcase/manuals/medical`
+- `/obj/structure/cable`
+- `/obj/structure/cable/white`
+- `/obj/structure/cable/yellow`
+- `/obj/structure/clock`
+- `/obj/structure/closet`
+- `/obj/structure/closet/athletic_mixed`
+- `/obj/structure/closet/bombcloset`
+- `/obj/structure/closet/boxinggloves`
+- `/obj/structure/closet/coffin`
+- `/obj/structure/closet/crate`
+- `/obj/structure/closet/crate/bin`
+- `/obj/structure/closet/crate/freezer/surgery`
+- `/obj/structure/closet/crate/secure/large/reinforced/shard`
+- `/obj/structure/closet/emcloset`
+- `/obj/structure/closet/emcloset/vox`
+- `/obj/structure/closet/firecloset`
+- `/obj/structure/closet/firecloset/full`
+- `/obj/structure/closet/gmcloset`
+- `/obj/structure/closet/hydrant`
+- `/obj/structure/closet/jcloset`
+- `/obj/structure/closet/l3closet/general`
+- `/obj/structure/closet/l3closet/janitor`
+- `/obj/structure/closet/l3closet/scientist`
+- `/obj/structure/closet/l3closet/security`
+- `/obj/structure/closet/l3closet/virology`
+- `/obj/structure/closet/lasertag/blue`
+- `/obj/structure/closet/lasertag/red`
+- `/obj/structure/closet/lawcloset`
+- `/obj/structure/closet/malf/suits`
+- `/obj/structure/closet/masks`
+- `/obj/structure/closet/medical_wall`
+- `/obj/structure/closet/paramedic`
+- `/obj/structure/closet/radiation`
+- `/obj/structure/closet/secure_closet/CMO`
+- `/obj/structure/closet/secure_closet/RD`
+- `/obj/structure/closet/secure_closet/bar`
+- `/obj/structure/closet/secure_closet/brig`
+- `/obj/structure/closet/secure_closet/captains`
+- `/obj/structure/closet/secure_closet/cargotech`
+- `/obj/structure/closet/secure_closet/chemical`
+- `/obj/structure/closet/secure_closet/courtroom`
+- `/obj/structure/closet/secure_closet/detective`
+- `/obj/structure/closet/secure_closet/engineering_atmos`
+- `/obj/structure/closet/secure_closet/engineering_chief`
+- `/obj/structure/closet/secure_closet/engineering_electrical`
+- `/obj/structure/closet/secure_closet/engineering_general`
+- `/obj/structure/closet/secure_closet/engineering_mechanic`
+- `/obj/structure/closet/secure_closet/engineering_personal`
+- `/obj/structure/closet/secure_closet/engineering_welding`
+- `/obj/structure/closet/secure_closet/exile`
+- `/obj/structure/closet/secure_closet/freezer/fridge`
+- `/obj/structure/closet/secure_closet/freezer/kitchen`
+- `/obj/structure/closet/secure_closet/freezer/meat`
+- `/obj/structure/closet/secure_closet/freezer/money`
+- `/obj/structure/closet/secure_closet/hop`
+- `/obj/structure/closet/secure_closet/hop2`
+- `/obj/structure/closet/secure_closet/hos`
+- `/obj/structure/closet/secure_closet/hydroponics`
+- `/obj/structure/closet/secure_closet/medical1`
+- `/obj/structure/closet/secure_closet/medical2`
+- `/obj/structure/closet/secure_closet/medical3`
+- `/obj/structure/closet/secure_closet/miner`
+- `/obj/structure/closet/secure_closet/paramedic`
+- `/obj/structure/closet/secure_closet/personal`
+- `/obj/structure/closet/secure_closet/personal/patient`
+- `/obj/structure/closet/secure_closet/quartermaster`
+- `/obj/structure/closet/secure_closet/scientist`
+- `/obj/structure/closet/secure_closet/security`
+- `/obj/structure/closet/secure_closet/vault/armory`
+- `/obj/structure/closet/secure_closet/warden`
+- `/obj/structure/closet/toolcloset`
+- `/obj/structure/closet/walllocker/defiblocker`
+- `/obj/structure/closet/walllocker/defiblocker/north`
+- `/obj/structure/closet/walllocker/emerglocker/north`
+- `/obj/structure/closet/wardrobe/chemistry_white`
+- `/obj/structure/closet/wardrobe/engineering_yellow`
+- `/obj/structure/closet/wardrobe/genetics_white`
+- `/obj/structure/closet/wardrobe/orange`
+- `/obj/structure/closet/wardrobe/pjs`
+- `/obj/structure/closet/wardrobe/red`
+- `/obj/structure/closet/wardrobe/robotics_black`
+- `/obj/structure/closet/wardrobe/virology_white`
+- `/obj/structure/closet/wardrobe/xenos`
+- `/obj/structure/coatrack`
+- `/obj/structure/cult_legacy/tome`
+- `/obj/structure/curtain/black`
+- `/obj/structure/curtain/open`
+- `/obj/structure/curtain/open/privacy`
+- `/obj/structure/curtain/open/shower`
+- `/obj/structure/curtain/open/shower/left`
+- `/obj/structure/dispenser`
+- `/obj/structure/dispenser/oxygen`
+- `/obj/structure/displaycase/captains_laser`
+- `/obj/structure/displaycase/lamarr`
+- `/obj/structure/disposalpipe/junction`
+- `/obj/structure/disposalpipe/segment`
+- `/obj/structure/disposalpipe/sortjunction/Atmos`
+- `/obj/structure/disposalpipe/sortjunction/Bar`
+- `/obj/structure/disposalpipe/sortjunction/CE`
+- `/obj/structure/disposalpipe/sortjunction/CMO`
+- `/obj/structure/disposalpipe/sortjunction/Cargo`
+- `/obj/structure/disposalpipe/sortjunction/Chapel`
+- `/obj/structure/disposalpipe/sortjunction/Chemistry`
+- `/obj/structure/disposalpipe/sortjunction/Detective/mirrored`
+- `/obj/structure/disposalpipe/sortjunction/Disposals`
+- `/obj/structure/disposalpipe/sortjunction/Engineering`
+- `/obj/structure/disposalpipe/sortjunction/GenSecurity/mirrored`
+- `/obj/structure/disposalpipe/sortjunction/Genetics`
+- `/obj/structure/disposalpipe/sortjunction/HoP`
+- `/obj/structure/disposalpipe/sortjunction/HoS`
+- `/obj/structure/disposalpipe/sortjunction/Hydroponics`
+- `/obj/structure/disposalpipe/sortjunction/IAA/mirrored`
+- `/obj/structure/disposalpipe/sortjunction/Janitor`
+- `/obj/structure/disposalpipe/sortjunction/Kitchen`
+- `/obj/structure/disposalpipe/sortjunction/Library`
+- `/obj/structure/disposalpipe/sortjunction/Mechanics/mirrored`
+- `/obj/structure/disposalpipe/sortjunction/Medbay`
+- `/obj/structure/disposalpipe/sortjunction/QM`
+- `/obj/structure/disposalpipe/sortjunction/RD`
+- `/obj/structure/disposalpipe/sortjunction/Research`
+- `/obj/structure/disposalpipe/sortjunction/Robotics`
+- `/obj/structure/disposalpipe/sortjunction/Security`
+- `/obj/structure/disposalpipe/sortjunction/Telecomms`
+- `/obj/structure/disposalpipe/sortjunction/Telescience`
+- `/obj/structure/disposalpipe/sortjunction/Theatre`
+- `/obj/structure/disposalpipe/sortjunction/Warden/mirrored`
+- `/obj/structure/disposalpipe/trunk`
+- `/obj/structure/disposalpipe/wrapsortjunction`
+- `/obj/structure/easel`
+- `/obj/structure/filingcabinet/chestdrawer`
+- `/obj/structure/filingcabinet/chestdrawer/hop`
+- `/obj/structure/filingcabinet/medical`
+- `/obj/structure/girder/reinforced`
+- `/obj/structure/grille/window_spawner/reinforced`
+- `/obj/structure/grille/window_spawner/reinforced/full`
+- `/obj/structure/hanging_lantern`
+- `/obj/structure/kitchenspike`
+- `/obj/structure/lattice`
+- `/obj/structure/mannequin/wood`
+- `/obj/structure/mirror`
+- `/obj/structure/noticeboard`
+- `/obj/structure/ore_box`
+- `/obj/structure/painting`
+- `/obj/structure/painting/narsie`
+- `/obj/structure/painting/random`
+- `/obj/structure/particle_accelerator/particle_emitter/center`
+- `/obj/structure/particle_accelerator/particle_emitter/left`
+- `/obj/structure/particle_accelerator/particle_emitter/right`
+- `/obj/structure/piano`
+- `/obj/structure/plasticflaps`
+- `/obj/structure/plasticflaps/mining`
+- `/obj/structure/rack/crate_shelf`
+- `/obj/structure/rack/crate_shelf/centcomm_provided`
+- `/obj/structure/reagent_dispensers/beerkeg`
+- `/obj/structure/reagent_dispensers/corn_oil_tank`
+- `/obj/structure/reagent_dispensers/degreaser`
+- `/obj/structure/reagent_dispensers/fueltank`
+- `/obj/structure/reagent_dispensers/peppertank`
+- `/obj/structure/reagent_dispensers/silicate`
+- `/obj/structure/reagent_dispensers/virusfood`
+- `/obj/structure/safe`
+- `/obj/structure/shuttle/diag_wall/smooth`
+- `/obj/structure/shuttle/engine/heater`
+- `/obj/structure/shuttle/engine/propulsion`
+- `/obj/structure/shuttle/engine/propulsion/left`
+- `/obj/structure/shuttle/engine/propulsion/right`
+- `/obj/structure/sign/atmosplaque`
+- `/obj/structure/sign/chemtable`
+- `/obj/structure/sign/chinese/medbay`
+- `/obj/structure/sign/deathsposal`
+- `/obj/structure/sign/double/barsign/ghetto`
+- `/obj/structure/sign/goldenplaque`
+- `/obj/structure/sign/nosmoking_1`
+- `/obj/structure/sign/nosmoking_2`
+- `/obj/structure/sign/pods`
+- `/obj/structure/sign/poster`
+- `/obj/structure/sign/redcross`
+- `/obj/structure/sign/vacuum`
+- `/obj/structure/sign/xeno_warning_mining`
+- `/obj/structure/stacklifter`
+- `/obj/structure/table/flipped`
+- `/obj/structure/table/woodentable`
+- `/obj/structure/table/woodentable/poker`
+- `/obj/structure/target_stake`
+- `/obj/structure/wc/sink/kitchen`
+- `/obj/structure/wc/toilet`
+- `/obj/structure/wc/urinal`
+- `/obj/structure/window/barricade/full`
+- `/obj/structure/window/barricade/full/block`
+- `/obj/structure/window/full/reinforced`
+- `/obj/structure/window/full/reinforced/plasma`
+- `/obj/structure/window/full/reinforced/tinted`
+- `/obj/structure/window/reinforced`
+- `/obj/structure/window/reinforced/plasma`
+- `/obj/structure/window/reinforced/tinted`
+
+## turf (16)
+
+- `/turf/simulated/floor`
+- `/turf/simulated/floor/airless`
+- `/turf/simulated/floor/bluegrid`
+- `/turf/simulated/floor/carpet`
+- `/turf/simulated/floor/engine`
+- `/turf/simulated/floor/engine/n20`
+- `/turf/simulated/floor/engine/nitrogen`
+- `/turf/simulated/floor/engine/vacuum`
+- `/turf/simulated/floor/mineral/plasma`
+- `/turf/simulated/floor/plating/airless`
+- `/turf/simulated/floor/plating/damaged/broken`
+- `/turf/simulated/floor/server`
+- `/turf/simulated/floor/server/bluegrid`
+- `/turf/simulated/floor/shuttle`
+- `/turf/simulated/wall`
+- `/turf/simulated/wall/r_wall`
+
+## areas / skipped (150)
+
+- `/area` — areas have no direct SS14 atom equivalent
+- `/area/ai_monitored/storage/eva` — areas have no direct SS14 atom equivalent
+- `/area/bridge` — areas have no direct SS14 atom equivalent
+- `/area/bridge/meeting_room` — areas have no direct SS14 atom equivalent
+- `/area/chapel/main` — areas have no direct SS14 atom equivalent
+- `/area/chapel/office` — areas have no direct SS14 atom equivalent
+- `/area/comms` — areas have no direct SS14 atom equivalent
+- `/area/construction` — areas have no direct SS14 atom equivalent
+- `/area/construction/mommi_nest` — areas have no direct SS14 atom equivalent
+- `/area/crew_quarters/bar` — areas have no direct SS14 atom equivalent
+- `/area/crew_quarters/barber` — areas have no direct SS14 atom equivalent
+- `/area/crew_quarters/captain` — areas have no direct SS14 atom equivalent
+- `/area/crew_quarters/courtroom` — areas have no direct SS14 atom equivalent
+- `/area/crew_quarters/fitness` — areas have no direct SS14 atom equivalent
+- `/area/crew_quarters/hop` — areas have no direct SS14 atom equivalent
+- `/area/crew_quarters/kitchen` — areas have no direct SS14 atom equivalent
+- `/area/crew_quarters/locker` — areas have no direct SS14 atom equivalent
+- `/area/crew_quarters/locker/locker_toilet` — areas have no direct SS14 atom equivalent
+- `/area/crew_quarters/sleep` — areas have no direct SS14 atom equivalent
+- `/area/crew_quarters/theatre` — areas have no direct SS14 atom equivalent
+- `/area/crew_quarters/toilet` — areas have no direct SS14 atom equivalent
+- `/area/engineering/antimatter_room` — areas have no direct SS14 atom equivalent
+- `/area/engineering/atmos` — areas have no direct SS14 atom equivalent
+- `/area/engineering/atmos_control` — areas have no direct SS14 atom equivalent
+- `/area/engineering/break_room` — areas have no direct SS14 atom equivalent
+- `/area/engineering/burn_chamber` — areas have no direct SS14 atom equivalent
+- `/area/engineering/ce` — areas have no direct SS14 atom equivalent
+- `/area/engineering/engine` — areas have no direct SS14 atom equivalent
+- `/area/engineering/engine_storage` — areas have no direct SS14 atom equivalent
+- `/area/engineering/engineering_auxiliary` — areas have no direct SS14 atom equivalent
+- `/area/engineering/mechanics` — areas have no direct SS14 atom equivalent
+- `/area/engineering/supermatter_room` — areas have no direct SS14 atom equivalent
+- `/area/gateway` — areas have no direct SS14 atom equivalent
+- `/area/hallway/primary/aft` — areas have no direct SS14 atom equivalent
+- `/area/hallway/primary/central` — areas have no direct SS14 atom equivalent
+- `/area/hallway/primary/fore` — areas have no direct SS14 atom equivalent
+- `/area/hallway/primary/port` — areas have no direct SS14 atom equivalent
+- `/area/hallway/primary/starboard` — areas have no direct SS14 atom equivalent
+- `/area/hallway/secondary/entry` — areas have no direct SS14 atom equivalent
+- `/area/hallway/secondary/exit` — areas have no direct SS14 atom equivalent
+- `/area/holodeck/alphadeck` — areas have no direct SS14 atom equivalent
+- `/area/hydroponics` — areas have no direct SS14 atom equivalent
+- `/area/janitor` — areas have no direct SS14 atom equivalent
+- `/area/lawoffice` — areas have no direct SS14 atom equivalent
+- `/area/library` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/aft` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/aportsolar` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/asmaint` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/asmaint2` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/asmaint3` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/astarboardsolar` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/auxcharge` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/disposal` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/fpmaint` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/fpmaint2` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/fportsolar` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/fsmaint` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/fsmaint2` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/fstarboardsolar` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/ghettobar` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/ghettomorgue` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/ghettotheatre` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/incinerator` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/maintcentral` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/port` — areas have no direct SS14 atom equivalent
+- `/area/maintenance/virology_maint` — areas have no direct SS14 atom equivalent
+- `/area/medical/break_room` — areas have no direct SS14 atom equivalent
+- `/area/medical/chemistry` — areas have no direct SS14 atom equivalent
+- `/area/medical/cmo` — areas have no direct SS14 atom equivalent
+- `/area/medical/genetics` — areas have no direct SS14 atom equivalent
+- `/area/medical/medbay` — areas have no direct SS14 atom equivalent
+- `/area/medical/morgue` — areas have no direct SS14 atom equivalent
+- `/area/medical/paramedics` — areas have no direct SS14 atom equivalent
+- `/area/medical/patient_room1` — areas have no direct SS14 atom equivalent
+- `/area/medical/patient_room2` — areas have no direct SS14 atom equivalent
+- `/area/medical/sleeper` — areas have no direct SS14 atom equivalent
+- `/area/medical/storage` — areas have no direct SS14 atom equivalent
+- `/area/medical/surgery` — areas have no direct SS14 atom equivalent
+- `/area/medical/surgery_ghetto` — areas have no direct SS14 atom equivalent
+- `/area/medical/virology` — areas have no direct SS14 atom equivalent
+- `/area/medical/virology_break` — areas have no direct SS14 atom equivalent
+- `/area/science/breakroom` — areas have no direct SS14 atom equivalent
+- `/area/science/chargebay` — areas have no direct SS14 atom equivalent
+- `/area/science/hallway` — areas have no direct SS14 atom equivalent
+- `/area/science/lab` — areas have no direct SS14 atom equivalent
+- `/area/science/podbay` — areas have no direct SS14 atom equivalent
+- `/area/science/rd` — areas have no direct SS14 atom equivalent
+- `/area/science/robotics` — areas have no direct SS14 atom equivalent
+- `/area/science/server` — areas have no direct SS14 atom equivalent
+- `/area/science/shuttlebay` — areas have no direct SS14 atom equivalent
+- `/area/science/storage` — areas have no direct SS14 atom equivalent
+- `/area/science/telescience` — areas have no direct SS14 atom equivalent
+- `/area/science/xenobiology` — areas have no direct SS14 atom equivalent
+- `/area/science/xenobiology/specimen_1` — areas have no direct SS14 atom equivalent
+- `/area/science/xenobiology/specimen_2` — areas have no direct SS14 atom equivalent
+- `/area/science/xenobiology/specimen_3` — areas have no direct SS14 atom equivalent
+- `/area/science/xenobiology/specimen_4` — areas have no direct SS14 atom equivalent
+- `/area/science/xenobiology/specimen_5` — areas have no direct SS14 atom equivalent
+- `/area/science/xenobiology/specimen_6` — areas have no direct SS14 atom equivalent
+- `/area/security/armory` — areas have no direct SS14 atom equivalent
+- `/area/security/brig` — areas have no direct SS14 atom equivalent
+- `/area/security/checkpoint2` — areas have no direct SS14 atom equivalent
+- `/area/security/detectives_office` — areas have no direct SS14 atom equivalent
+- `/area/security/gas_chamber` — areas have no direct SS14 atom equivalent
+- `/area/security/hos` — areas have no direct SS14 atom equivalent
+- `/area/security/interrogation` — areas have no direct SS14 atom equivalent
+- `/area/security/lobby` — areas have no direct SS14 atom equivalent
+- `/area/security/main` — areas have no direct SS14 atom equivalent
+- `/area/security/medical` — areas have no direct SS14 atom equivalent
+- `/area/security/perma` — areas have no direct SS14 atom equivalent
+- `/area/security/prison` — areas have no direct SS14 atom equivalent
+- `/area/security/range` — areas have no direct SS14 atom equivalent
+- `/area/security/rec_room` — areas have no direct SS14 atom equivalent
+- `/area/security/toilet` — areas have no direct SS14 atom equivalent
+- `/area/security/vacantoffice` — areas have no direct SS14 atom equivalent
+- `/area/security/warden` — areas have no direct SS14 atom equivalent
+- `/area/server` — areas have no direct SS14 atom equivalent
+- `/area/shuttle/arrival/station` — areas have no direct SS14 atom equivalent
+- `/area/shuttle/escape_pod1` — areas have no direct SS14 atom equivalent
+- `/area/shuttle/escape_pod2` — areas have no direct SS14 atom equivalent
+- `/area/shuttle/escape_pod3` — areas have no direct SS14 atom equivalent
+- `/area/shuttle/escape_pod5` — areas have no direct SS14 atom equivalent
+- `/area/shuttle/exploration` — areas have no direct SS14 atom equivalent
+- `/area/shuttle/mining/station` — areas have no direct SS14 atom equivalent
+- `/area/shuttle/research/station` — areas have no direct SS14 atom equivalent
+- `/area/solar/aport` — areas have no direct SS14 atom equivalent
+- `/area/solar/astarboard` — areas have no direct SS14 atom equivalent
+- `/area/solar/fport` — areas have no direct SS14 atom equivalent
+- `/area/solar/fstarboard` — areas have no direct SS14 atom equivalent
+- `/area/storage/art` — areas have no direct SS14 atom equivalent
+- `/area/storage/emergency` — areas have no direct SS14 atom equivalent
+- `/area/storage/emergency2` — areas have no direct SS14 atom equivalent
+- `/area/storage/nuke_storage` — areas have no direct SS14 atom equivalent
+- `/area/storage/primary` — areas have no direct SS14 atom equivalent
+- `/area/storage/tech` — areas have no direct SS14 atom equivalent
+- `/area/storage/tools` — areas have no direct SS14 atom equivalent
+- `/area/supply/lobby` — areas have no direct SS14 atom equivalent
+- `/area/supply/miningdock` — areas have no direct SS14 atom equivalent
+- `/area/supply/miningstorage` — areas have no direct SS14 atom equivalent
+- `/area/supply/office` — areas have no direct SS14 atom equivalent
+- `/area/supply/qm` — areas have no direct SS14 atom equivalent
+- `/area/supply/sorting` — areas have no direct SS14 atom equivalent
+- `/area/supply/storage` — areas have no direct SS14 atom equivalent
+- `/area/tcomms/chamber` — areas have no direct SS14 atom equivalent
+- `/area/tcomms/storage` — areas have no direct SS14 atom equivalent
+- `/area/teleporter` — areas have no direct SS14 atom equivalent
+- `/area/turret_protected/ai` — areas have no direct SS14 atom equivalent
+- `/area/turret_protected/ai_upload` — areas have no direct SS14 atom equivalent
+- `/area/turret_protected/ai_upload_foyer` — areas have no direct SS14 atom equivalent
+- `/area/turret_protected/tcomms_control_room` — areas have no direct SS14 atom equivalent
+

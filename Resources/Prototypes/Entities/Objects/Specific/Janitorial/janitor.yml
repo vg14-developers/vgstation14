@@ -39,6 +39,13 @@
     sprite: Objects/Specific/Janitorial/mop.rsi
   - type: Absorbent
     useAbsorberSolution: true
+    # vgstation13 parity: wet-mop squish on a successful floor clean
+    # (get_sfx("mop"), volume 25 -> -6 dB; code/game/objects/items/weapons/mop.dm:47).
+    cleanSound:
+      collection: MopSquish
+      params:
+        volume: -6
+        variation: 0.125
   - type: UseDelay
     delay: 1
   - type: PhysicalComposition

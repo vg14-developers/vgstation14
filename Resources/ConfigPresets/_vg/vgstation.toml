@@ -1,0 +1,13 @@
+# Example /vg/station config preset.
+#
+# This is a working example of pointing the in-client server rules at the
+# /vg/-authored ruleset. The `server.rules_file` CVar takes the *id* of a
+# `guideEntry` prototype (NOT a file path); that prototype's `text` field is
+# what resolves to the rules document. See docs/vg/server-rules.md.
+#
+# Load this preset by listing it in the `config.presets` CVar (the path is
+# relative to the ConfigPresets/ resource dir, without the .toml extension):
+#   config.presets = "_vg/vgstation"
+
+[server]
+rules_file = "vgStationRuleset"

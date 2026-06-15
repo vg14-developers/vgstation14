@@ -1,0 +1,30 @@
+<DefaultWindow xmlns="https://spacestation14.io"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            MinSize="320 180" Title="{Loc photocopier-ui-title}">
+    <BoxContainer Orientation="Vertical" Margin="5 5 5 5" SeparationOverride="8">
+        <BoxContainer Orientation="Horizontal">
+            <Label Text="{Loc photocopier-ui-toner}"/>
+            <Label Name="TonerLabel" Align="Right" HorizontalExpand="True"/>
+        </BoxContainer>
+
+        <BoxContainer Orientation="Horizontal">
+            <Label Text="{Loc photocopier-ui-paper}"/>
+            <Label Name="PaperStatusLabel" Align="Right" HorizontalExpand="True"/>
+        </BoxContainer>
+
+        <PanelContainer StyleClasses="LowDivider"/>
+
+        <BoxContainer Orientation="Horizontal">
+            <Label Text="{Loc photocopier-ui-copies}"/>
+            <Control HorizontalExpand="True"/>
+            <Button Name="RemoveCopyButton" Text="-" StyleClasses="OpenRight" MinWidth="32"/>
+            <Label Name="CopyCountLabel" Align="Center" MinWidth="40"/>
+            <Button Name="AddCopyButton" Text="+" StyleClasses="OpenLeft" MinWidth="32"/>
+        </BoxContainer>
+
+        <BoxContainer Orientation="Horizontal">
+            <Button Name="CopyButton" Text="{Loc photocopier-ui-copy-button}" HorizontalExpand="True"/>
+            <Button Name="StopButton" Text="{Loc photocopier-ui-stop-button}" HorizontalExpand="True"/>
+        </BoxContainer>
+    </BoxContainer>
+</DefaultWindow>

@@ -1,0 +1,12 @@
+# vg13 parity: /datum/reagent/silicate
+# (code/modules/reagents/reagents/reagents_material.dm:272)
+# The compound the silicate sprayer sprays to repair and reinforce glass.
+
+- type: reagent
+  id: Silicate
+  name: reagent-name-silicate
+  group: Elements
+  desc: reagent-desc-silicate
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: metallic
+  color: "#C7FFFF" # vg13: color = "#C7FFFF"

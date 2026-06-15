@@ -1,0 +1,53 @@
+# vg: Build graphs for the cauldron and barrels. Mirrors vg13's metal/wood
+# stack recipes (code/game/objects/items/stacks/stack_recipes.dm:408,411,517):
+# 20 sheets, 5 s build. Deconstruction is the welder path on the entity itself
+# (WelderDeconstructible), matching vg13's cauldron attackby weld, so these
+# graphs are build-only.
+
+- type: constructionGraph
+  id: Cauldron
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: cauldron
+          completed:
+            - !type:SnapToGrid { }
+          steps:
+            - material: Steel
+              amount: 20
+              doAfter: 5
+    - node: cauldron
+      entity: Cauldron
+
+- type: constructionGraph
+  id: BarrelMetal
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: barrel
+          completed:
+            - !type:SnapToGrid { }
+          steps:
+            - material: Steel
+              amount: 20
+              doAfter: 5
+    - node: barrel
+      entity: BarrelMetal
+
+- type: constructionGraph
+  id: BarrelWood
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: barrel
+          completed:
+            - !type:SnapToGrid { }
+          steps:
+            - material: WoodPlank
+              amount: 20
+              doAfter: 5
+    - node: barrel
+      entity: BarrelWood

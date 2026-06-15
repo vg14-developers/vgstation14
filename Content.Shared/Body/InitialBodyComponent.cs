@@ -7,7 +7,9 @@ namespace Content.Shared.Body;
 /// Liable to change as the body becomes more complex.
 /// </summary>
 [RegisterComponent]
-[Access(typeof(InitialBodySystem))]
+// _vg: FrankensteinSystem re-rolls the organ map to a patchwork of donor species
+// before InitialBodySystem spawns it (see Content.Shared._vg.Body.FrankensteinSystem).
+[Access(typeof(InitialBodySystem), typeof(_vg.Body.FrankensteinSystem))]
 public sealed partial class InitialBodyComponent : Component
 {
     /// <summary>

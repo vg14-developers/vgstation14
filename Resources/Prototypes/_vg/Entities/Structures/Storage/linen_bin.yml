@@ -1,0 +1,64 @@
+# Linen bin — parity with vg13 /obj/structure/bedsheetbin
+# (code/game/objects/structures/bedsheet_bin.dm:236). A floor structure that
+# stores bedsheets; crew take and deposit sheets, and the sprite reflects how
+# full it is (empty / half / full).
+- type: entity
+  id: LinenBin
+  parent: BaseStructure
+  name: linen bin
+  description: A linen bin. It looks rather cosy.
+  components:
+  - type: Sprite
+    sprite: _vg/Structures/Storage/linen_bin.rsi
+    snapCardinals: true
+    noRot: true
+    layers:
+    - map: ["enum.StorageFillLayers.Fill"]
+      state: linenbin-2
+  - type: Appearance
+  - type: StorageFillVisualizer
+    maxFillLevels: 3
+    fillBaseName: linenbin
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          PartRodMetal1:
+            min: 3
+            max: 5
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Storage
+    grid:
+    - 0,0,9,3
+    maxItemSize: Small
+    whitelist:
+      tags:
+      - Bedsheet
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: BedsheetWhite
+          amount: 20
+  - type: InteractionOutline
+  - type: Anchorable
+  - type: Pullable

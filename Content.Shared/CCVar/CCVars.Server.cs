@@ -17,8 +17,14 @@ public sealed partial class CCVars
     /// <summary>
     ///     Guide Entry Prototype ID to be displayed as the server rules.
     /// </summary>
+    /// <remarks>
+    ///     vgstation14 ships the /vg/-authored ruleset (guideEntry id
+    ///     <c>vgStationRuleset</c>) as the out-of-the-box default instead of
+    ///     upstream's <c>DefaultRuleset</c> placeholder stub. See
+    ///     docs/vg/server-rules.md.
+    /// </remarks>
     public static readonly CVarDef<string> RulesFile =
-        CVarDef.Create("server.rules_file", "DefaultRuleset", CVar.REPLICATED | CVar.SERVER);
+        CVarDef.Create("server.rules_file", "vgStationRuleset", CVar.REPLICATED | CVar.SERVER);
 
     /// <summary>
     ///     Guide entry that is displayed by default when a guide is opened.

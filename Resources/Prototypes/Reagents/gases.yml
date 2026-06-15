@@ -21,15 +21,17 @@
       - !type:ModifyLungGas
         conditions:
         - !type:MetabolizerTypeCondition
-          type: [ Vox ]
+          type: [ Vox, Plasmaman ]
           inverted: true
         ratios:
           CarbonDioxide: 1.0
           Oxygen: -1.0
+      # vg: plasmamen breathe plasma, not oxygen (vg13 /datum/species/plasmaman
+      # breath_type = GAS_PLASMA); inhaled oxygen poisons them like it does Vox.
       - !type:HealthChange
         conditions:
         - !type:MetabolizerTypeCondition
-          type: [ Vox ]
+          type: [ Vox, Plasmaman ]
         ignoreResistances: true
         damage:
           types:
@@ -39,7 +41,7 @@
         minScale: 1
         conditions:
           - !type:MetabolizerTypeCondition
-            type: [ Vox ]
+            type: [ Vox, Plasmaman ]
         clear: true
         time: 5
     Respiration:
@@ -52,15 +54,17 @@
       - !type:ModifyLungGas
         conditions:
         - !type:MetabolizerTypeCondition
-          type: [ Vox ]
+          type: [ Vox, Plasmaman ]
           inverted: true
         ratios:
           CarbonDioxide: 1.0
           Oxygen: -1.0
+      # vg: plasmamen breathe plasma, not oxygen (vg13 /datum/species/plasmaman
+      # breath_type = GAS_PLASMA); inhaled oxygen poisons them like it does Vox.
       - !type:HealthChange
         conditions:
         - !type:MetabolizerTypeCondition
-          type: [ Vox ]
+          type: [ Vox, Plasmaman ]
         ignoreResistances: true
         damage:
           types:
@@ -70,7 +74,7 @@
         minScale: 0.5
         conditions:
           - !type:MetabolizerTypeCondition
-            type: [ Vox ]
+            type: [ Vox, Plasmaman ]
         clear: true
         time: 5
 
@@ -90,7 +94,13 @@
   metabolisms:
     Bloodstream:
       effects:
+      # vg: plasmamen run on plasma internals and take no plasma toxicity
+      # (vg13 /datum/species/plasmaman PLASMA_IMMUNE).
       - !type:HealthChange
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Plasmaman ]
+          inverted: true
         damage:
           types:
             Poison: 1.5
@@ -99,7 +109,17 @@
         amount: -2.0
     Respiration:
       effects:
+      # vg: plasmamen breathe plasma (vg13 /datum/species/plasmaman breath_type
+      # = GAS_PLASMA); inhaled plasma sustains them instead of suffocating them.
+      - !type:Oxygenate
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Plasmaman ]
       - !type:HealthChange
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Plasmaman ]
+          inverted: true
         ignoreResistances: true
         damage:
           types:

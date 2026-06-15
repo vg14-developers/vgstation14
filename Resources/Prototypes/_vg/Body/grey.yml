@@ -176,9 +176,17 @@
   parent: [ OrganBaseLungs, OrganGreyInternal, OrganAnimalMetabolizer ]
   id: OrganGreyLungs
 
+# vg13 greys carry the ACID4WATER anatomy flag (species.dm:592): sulphuric acid
+# metabolizes harmlessly and hydrates them instead. SS14 acid metabolizes in the
+# Bloodstream stage (the heart), so the grey heart is tagged with the Grey
+# metabolizer type. SulfuricAcid's Bloodstream effects (Reagents/toxins.yml) gate
+# their damage to non-Grey and hydrate Grey. The inherited Animal type is kept.
 - type: entity
   parent: [ OrganBaseHeart, OrganGreyInternal, OrganAnimalMetabolizer ]
   id: OrganGreyHeart
+  components:
+  - type: Metabolizer
+    metabolizerTypes: [ Animal, Grey ]
 
 - type: entity
   parent: [ OrganBaseStomach, OrganGreyInternal, OrganAnimalMetabolizer ]

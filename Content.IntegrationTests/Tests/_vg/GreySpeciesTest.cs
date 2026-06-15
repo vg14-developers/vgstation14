@@ -2,12 +2,17 @@ using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Shared.Body;
 using Content.Shared.Body.Components;
+using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Damage;
+using Content.Shared.EntityConditions.Conditions.Body;
+using Content.Shared.EntityEffects.Effects.Body;
+using Content.Shared.EntityEffects.Effects.Damage;
 using Content.Shared.FixedPoint;
 using Content.Shared.Hands.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
+using Content.Shared.Metabolism;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Weapons.Melee;
 using Robust.Shared.GameObjects;
@@ -31,6 +36,10 @@ public sealed class GreySpeciesTest : GameTest
     private const string MobProto = "MobGrey";
     private const string AppearanceProto = "AppearanceGrey";
     private const string MeatProto = "FoodMeatGrey";
+    private const string GreyMetabolizerType = "Grey";
+    private const string GreyHeartProto = "OrganGreyHeart";
+    private const string AcidReagent = "SulfuricAcid";
+    private const string AnimalMetabolizerType = "Animal";
 
     [Test]
     public async Task GreySpeciesPrototypeLoadsAndIsRoundStart()
@@ -205,6 +214,87 @@ public sealed class GreySpeciesTest : GameTest
                 "MobGrey should be butcherable.");
             Assert.That(butcherable!.SpawnedEntities.Any(e => e.PrototypeId == MeatProto), Is.True,
                 "Butchering a Grey should yield FoodMeatGrey (vg13 grey meat_type).");
+        });
+    }
+
+    [Test]
+    public async Task GreyMetabolizerTypeExists()
+    {
+        await Server.WaitIdleAsync();
+
+        await Server.WaitAssertion(() =>
+        {
+            // vg13 greys carry the ACID4WATER anatomy flag (species.dm:592). SS14
+            // models species-specific reagent metabolism with a metabolizer type;
+            // the Grey type is what SulfuricAcid keys off so it skips its damage.
+            Assert.That(Server.ProtoMan.HasIndex<MetabolizerTypePrototype>(GreyMetabolizerType), Is.True,
+                "Grey metabolizer type prototype should be registered.");
+        });
+    }
+
+    [Test]
+    public async Task GreyHeartCarriesGreyMetabolizerType()
+    {
+        await Server.WaitIdleAsync();
+
+        await Server.WaitAssertion(() =>
+        {
+            // SulfuricAcid metabolizes in the Bloodstream stage, which is processed
+            // by the heart. The grey heart must be tagged with the Grey metabolizer
+            // type (alongside the inherited Animal type) so the acid effects can key
+            // off it. This is what realizes ACID4WATER (species.dm:592) in SS14.
+            Assert.That(Server.ProtoMan.TryIndex<EntityPrototype>(GreyHeartProto, out var heartProto), Is.True,
+                "OrganGreyHeart prototype should exist.");
+            Assert.That(heartProto!.TryGetComponent<MetabolizerComponent>(out var metabolizer, SEntMan.ComponentFactory),
+                Is.True, "OrganGreyHeart should have a Metabolizer component.");
+            Assert.That(metabolizer!.MetabolizerTypes, Is.Not.Null);
+            Assert.That(metabolizer.MetabolizerTypes!.Contains(GreyMetabolizerType), Is.True,
+                "OrganGreyHeart should be a Grey metabolizer (so acid hydrates instead of harming).");
+            Assert.That(metabolizer.MetabolizerTypes.Contains(AnimalMetabolizerType), Is.True,
+                "OrganGreyHeart should keep the inherited Animal metabolizer type.");
+        });
+    }
+
+    [Test]
+    public async Task SulfuricAcidIsHarmlessAndHydratingForGrey()
+    {
+        await Server.WaitIdleAsync();
+
+        await Server.WaitAssertion(() =>
+        {
+            // vg13: with ACID4WATER, sulphuric acid's on_mob_life damage is gated
+            // behind dissolvable() == PACID, which returns WATER for greys, so the
+            // acid does no damage (reagents_tools.dm:280-286, human_defense.dm:638).
+            // The issue frames this as "hydrates instead of harming"; SS14 has a
+            // thirst system, so greys also get SatiateThirst (mirroring water).
+            Assert.That(Server.ProtoMan.TryIndex<ReagentPrototype>(AcidReagent, out var acid), Is.True,
+                "SulfuricAcid reagent should exist.");
+            Assert.That(acid!.Metabolisms, Is.Not.Null, "SulfuricAcid should have metabolisms.");
+            Assert.That(acid.Metabolisms!.Metabolisms.TryGetValue("Bloodstream", out var bloodstream), Is.True,
+                "SulfuricAcid should metabolize in the Bloodstream stage.");
+
+            // The damage effect must be present and gated to NOT apply to greys.
+            var healthChange = bloodstream!.Effects.OfType<HealthChange>().FirstOrDefault();
+            Assert.That(healthChange, Is.Not.Null, "SulfuricAcid should still deal HealthChange damage.");
+            var damageCondition = healthChange!.Conditions?.OfType<MetabolizerTypeCondition>().FirstOrDefault();
+            Assert.That(damageCondition, Is.Not.Null,
+                "SulfuricAcid damage should carry a MetabolizerTypeCondition.");
+            Assert.That(damageCondition!.Type.Contains("Grey"), Is.True,
+                "SulfuricAcid damage condition should reference the Grey metabolizer type.");
+            Assert.That(damageCondition.Inverted, Is.True,
+                "SulfuricAcid damage should be inverted (applies to everyone EXCEPT greys).");
+
+            // Greys get a SatiateThirst effect gated TO the Grey type.
+            var thirst = bloodstream.Effects.OfType<SatiateThirst>().FirstOrDefault();
+            Assert.That(thirst, Is.Not.Null,
+                "SulfuricAcid should hydrate greys (SatiateThirst), mirroring ACID4WATER water-swap.");
+            var thirstCondition = thirst!.Conditions?.OfType<MetabolizerTypeCondition>().FirstOrDefault();
+            Assert.That(thirstCondition, Is.Not.Null,
+                "SulfuricAcid hydration should be gated by a MetabolizerTypeCondition.");
+            Assert.That(thirstCondition!.Type.Contains("Grey"), Is.True,
+                "SulfuricAcid hydration should reference the Grey metabolizer type.");
+            Assert.That(thirstCondition.Inverted, Is.False,
+                "SulfuricAcid hydration should apply ONLY to greys (not inverted).");
         });
     }
 

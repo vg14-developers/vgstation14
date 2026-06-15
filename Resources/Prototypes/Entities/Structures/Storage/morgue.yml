@@ -67,6 +67,7 @@
           Empty: {visible: false}
           HasContents: {visible: true, state: morgue_nomob_light}
           HasMob: {visible: true, state: morgue_nosoul_light}
+          HasRevivable: {visible: true, state: morgue_revivable_light}
           HasSoul: {visible: true, state: morgue_soul_light}
   - type: Transform
     anchored: true

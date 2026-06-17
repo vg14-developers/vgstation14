@@ -44,6 +44,9 @@ public sealed class NewscasterBoundUserInterface : BoundUserInterface
 
         _window.ClearWantedPressed += () =>
             SendMessage(new NewscasterClearWantedMessage());
+
+        _window.PrintNewspaperPressed += () =>
+            SendMessage(new NewscasterPrintNewspaperMessage());
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

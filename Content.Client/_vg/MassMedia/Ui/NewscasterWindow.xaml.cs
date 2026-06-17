@@ -29,6 +29,7 @@ public sealed partial class NewscasterWindow : FancyWindow
     public event Action<string, bool>? DNoticePressed;                // channelName, dNotice
     public event Action<string, string, bool>? WantedPressed;         // criminal, description, attachPhoto
     public event Action? ClearWantedPressed;
+    public event Action? PrintNewspaperPressed;
 
     // ------------------------------------------------------------------
     // Client-side selection state
@@ -48,6 +49,7 @@ public sealed partial class NewscasterWindow : FancyWindow
         PostStoryButton.OnPressed += _ => OnPostStory();
         IssueWantedButton.OnPressed += _ => OnIssueWanted();
         ClearWantedButton.OnPressed += _ => ClearWantedPressed?.Invoke();
+        PrintNewspaperButton.OnPressed += _ => PrintNewspaperPressed?.Invoke();
     }
 
     // ------------------------------------------------------------------
@@ -71,6 +73,7 @@ public sealed partial class NewscasterWindow : FancyWindow
             _selectedChannelIndex = -1;
 
         PaperRemainingLabel.Text = state.PaperRemaining.ToString();
+        PrintNewspaperButton.Disabled = state.PaperRemaining <= 0;
 
         RebuildChannelList(state);
         RebuildStoryPane(state);

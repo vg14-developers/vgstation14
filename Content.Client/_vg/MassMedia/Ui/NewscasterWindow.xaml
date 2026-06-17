@@ -84,10 +84,11 @@
                 <Button Name="CreateChannelButton" Text="Create Channel" HorizontalAlignment="Left"/>
             </BoxContainer>
 
-            <!-- Paper remaining (read-only label; print action handled elsewhere) -->
-            <BoxContainer Orientation="Horizontal" Margin="0 4 0 0">
+            <!-- Paper remaining + print action -->
+            <BoxContainer Orientation="Horizontal" Margin="0 4 0 0" SeparationOverride="8">
                 <Label Text="Paper remaining: " FontColorOverride="Gray"/>
                 <Label Name="PaperRemainingLabel" Text="0" FontColorOverride="Gray"/>
+                <Button Name="PrintNewspaperButton" Text="{Loc 'newscaster-ui-print-newspaper'}" HorizontalAlignment="Left"/>
             </BoxContainer>
 
             <!-- ===== PRIVILEGED: Command controls (canCensor / canDNotice) ===== -->

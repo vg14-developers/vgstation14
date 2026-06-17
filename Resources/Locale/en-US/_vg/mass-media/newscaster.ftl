@@ -28,6 +28,13 @@ ent-ComputerFeedNetworkCircuitboard = feed network console board
 
 construction-graph-tag-newscaster-electronics = Newscaster Electronics
 
+## Newspaper
+
+newscaster-ui-print-newspaper = Print Newspaper
+newspaper-window-title = The Griffon
+newspaper-window-empty = No news to print.
+newspaper-window-wanted = WANTED
+
 ## Feed-reader PDA cartridge
 
 feed-reader-cartridge-notification-header = Station Feed

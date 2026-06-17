@@ -120,7 +120,7 @@
                 </BoxContainer>
                 <BoxContainer Orientation="Horizontal" SeparationOverride="8">
                     <Button Name="IssueWantedButton" Text="Issue Wanted"/>
-                    <Button Name="ClearWantedButton" Text="Clear Wanted" Disabled="True"/>
+                    <Button Name="ClearWantedButton" Text="Clear Wanted"/>
                 </BoxContainer>
             </BoxContainer>
 

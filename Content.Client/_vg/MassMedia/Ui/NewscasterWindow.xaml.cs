@@ -68,7 +68,7 @@ public sealed partial class NewscasterWindow : FancyWindow
         if (state.Channels.Length == 0)
             _selectedChannelIndex = -1;
         else if (_selectedChannelIndex >= state.Channels.Length)
-            _selectedChannelIndex = 0;
+            _selectedChannelIndex = -1;
 
         PaperRemainingLabel.Text = state.PaperRemaining.ToString();
 
@@ -100,7 +100,11 @@ public sealed partial class NewscasterWindow : FancyWindow
             btn.OnPressed += _ =>
             {
                 _selectedChannelIndex = idx;
-                UpdateState(_lastState!, _canCensor, _canDNotice, _canWanted);
+                if (_lastState is { } s)
+                {
+                    RebuildStoryPane(s);
+                    UpdatePrivilegedControls(s);
+                }
             };
             ChannelListContainer.AddChild(btn);
         }
@@ -192,7 +196,7 @@ public sealed partial class NewscasterWindow : FancyWindow
         if (msg.PhotoDescription != null)
         {
             var photoDesc = new RichTextLabel();
-            photoDesc.SetMarkup(msg.PhotoDescription);
+            photoDesc.SetMarkupPermissive(msg.PhotoDescription);
             inner.AddChild(photoDesc);
 
             if (msg.PhotoCaption != null)
@@ -276,7 +280,7 @@ public sealed partial class NewscasterWindow : FancyWindow
             var hasWanted = state.Wanted != null;
             ClearWantedButton.Disabled = !hasWanted;
 
-            if (hasWanted)
+            if (hasWanted && !WantedCriminalField.HasKeyboardFocus() && !WantedDescriptionField.HasKeyboardFocus())
             {
                 WantedCriminalField.Text = state.Wanted!.Criminal;
                 WantedDescriptionField.Text = state.Wanted.Description;

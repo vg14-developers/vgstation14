@@ -35,3 +35,6 @@ feed-reader-ui-off-station = Not connected to a station feed network.
 feed-reader-ui-notification-on = Notifications: On
 feed-reader-ui-notification-off = Notifications: Off
 feed-reader-ui-notification-tooltip = Toggle new-story PDA alerts for this cartridge.
+feed-reader-program-name = Feed Reader
+ent-FeedReaderCartridge = feed reader cartridge
+    .desc = A program for reading the station feed network. Read-only; pings on new stories.

@@ -1,0 +1,13 @@
+# vg13 parity: cargo supply entry for the FeedReaderCartridge PDA cartridge.
+# Allows players to order a feed reader cartridge via cargo.
+# Category mirrors cargo_brewery_keg.yml (cargoproduct-category-name-service).
+
+- type: cargoProduct
+  id: FeedReaderCartridge
+  icon:
+    sprite: Interface/Misc/program_icons.rsi
+    state: news_read
+  product: FeedReaderCartridge
+  cost: 500
+  category: cargoproduct-category-name-service
+  group: market

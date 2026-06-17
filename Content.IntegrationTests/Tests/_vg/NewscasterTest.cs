@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server._vg.MassMedia;
@@ -23,6 +24,10 @@ public sealed class NewscasterTest : GameTest
 - type: entity
   id: NewscasterTestStation
   parent: BaseStation
+- type: entity
+  id: NewscasterTestPaper
+  components:
+  - type: Item
 ";
 
     // ── Helpers ──────────────────────────────────────────────────────────────
@@ -290,6 +295,112 @@ public sealed class NewscasterTest : GameTest
             }
 
             SEntMan.DeleteEntity(caster);
+        });
+    }
+
+    // ── Newspaper print tests ─────────────────────────────────────────────────
+
+    /// <summary>
+    /// Printing a newspaper decrements <see cref="NewscasterComponent.PaperRemaining"/> by 1,
+    /// spawns a <see cref="NewspaperComponent"/> entity, and its snapshot includes only
+    /// non-censored channels.
+    /// </summary>
+    [Test]
+    public async Task PrintNewspaperDecrementsPaperAndSnapshotsNonCensoredChannels()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var (station, grid) = SetupStationGrid();
+            var caster = SEntMan.SpawnAtPosition(null, new EntityCoordinates(grid, 0, 0));
+            var comp = SEntMan.EnsureComponent<NewscasterComponent>(caster);
+            comp.NewspaperPrototype = "NewscasterTestPaper";
+
+            _feed.CreateChannel(station, "Open", "Alice", locked: false, out _);
+            _feed.PostStory(station, "Open", "Alice", "Hello", "Body", out _);
+            _feed.CreateChannel(station, "Hidden", "Bob", locked: false, out _);
+            _feed.PostStory(station, "Hidden", "Bob", "Secret", "Shh", out _);
+
+            // Censor the Hidden channel so it is excluded from the print.
+            // The real API: get the channel from the network and call CensorChannel.
+            var network = _feed.EnsureNetwork(station);
+            var hiddenChannel = _feed.GetChannel(network, "Hidden");
+            _feed.CensorChannel(hiddenChannel!);
+
+            var before = comp.PaperRemaining;
+            var ok = _newscaster.TryPrintNewspaperFrom((caster, comp), caster);
+
+            Assert.That(ok, Is.True);
+            Assert.That(comp.PaperRemaining, Is.EqualTo(before - 1));
+
+            // Find the spawned paper next to the caster and assert its snapshot.
+            NewspaperComponent paper = null!;
+            var q = SEntMan.EntityQueryEnumerator<NewspaperComponent>();
+            while (q.MoveNext(out _, out var p)) { paper = p; break; }
+            Assert.That(paper, Is.Not.Null);
+            Assert.That(paper.Channels.Any(c => c.Name == "Open"), Is.True, "non-censored channel present");
+            Assert.That(paper.Channels.Any(c => c.Name == "Hidden"), Is.False, "censored channel excluded");
+
+            SEntMan.DeleteEntity(caster);
+            SEntMan.DeleteEntity(station);
+        });
+    }
+
+    /// <summary>
+    /// <see cref="NewscasterSystem.TryPrintNewspaperFrom"/> returns false and does not decrement
+    /// paper when <see cref="NewscasterComponent.PaperRemaining"/> is already 0.
+    /// </summary>
+    [Test]
+    public async Task PrintNewspaperRefusedAtZeroPaper()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var (station, grid) = SetupStationGrid();
+            var caster = SEntMan.SpawnAtPosition(null, new EntityCoordinates(grid, 0, 0));
+            var comp = SEntMan.EnsureComponent<NewscasterComponent>(caster);
+            comp.NewspaperPrototype = "NewscasterTestPaper";
+            comp.PaperRemaining = 0;
+
+            var ok = _newscaster.TryPrintNewspaperFrom((caster, comp), caster);
+
+            Assert.That(ok, Is.False);
+            Assert.That(comp.PaperRemaining, Is.EqualTo(0));
+
+            SEntMan.DeleteEntity(caster);
+            SEntMan.DeleteEntity(station);
+        });
+    }
+
+    /// <summary>
+    /// The snapshot stored in <see cref="NewspaperComponent"/> is a deep copy: stories posted
+    /// to the live feed after printing must not appear in the already-printed newspaper.
+    /// </summary>
+    [Test]
+    public async Task PrintNewspaperSnapshotIsDeepCopyImmuneToLaterEdits()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var (station, grid) = SetupStationGrid();
+            var caster = SEntMan.SpawnAtPosition(null, new EntityCoordinates(grid, 0, 0));
+            var comp = SEntMan.EnsureComponent<NewscasterComponent>(caster);
+            comp.NewspaperPrototype = "NewscasterTestPaper";
+
+            _feed.CreateChannel(station, "Open", "Alice", locked: false, out _);
+            _feed.PostStory(station, "Open", "Alice", "Hello", "Body", out _);
+
+            _newscaster.TryPrintNewspaperFrom((caster, comp), caster);
+
+            // Mutate the LIVE feed after printing.
+            _feed.PostStory(station, "Open", "Alice", "Later", "After print", out _);
+
+            NewspaperComponent paper = null!;
+            var q = SEntMan.EntityQueryEnumerator<NewspaperComponent>();
+            while (q.MoveNext(out _, out var p)) { paper = p; break; }
+            var openSnapshot = paper.Channels.First(c => c.Name == "Open");
+            Assert.That(openSnapshot.Messages.Any(m => m.Headline == "Later"), Is.False,
+                "snapshot must be a deep copy frozen at print time");
+
+            SEntMan.DeleteEntity(caster);
+            SEntMan.DeleteEntity(station);
         });
     }
 }

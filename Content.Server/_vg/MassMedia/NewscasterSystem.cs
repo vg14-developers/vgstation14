@@ -7,6 +7,7 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Photography;
 using Robust.Server.GameObjects;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Timing;
 
 namespace Content.Server._vg.MassMedia;
@@ -27,6 +28,7 @@ public sealed partial class NewscasterSystem : EntitySystem
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedPointLightSystem _light = default!;
     [Dependency] private StationSystem _station = default!;
+    [Dependency] private ISerializationManager _serialization = default!;
 
     public override void Initialize()
     {
@@ -41,6 +43,7 @@ public sealed partial class NewscasterSystem : EntitySystem
             subs.Event<NewscasterDNoticeMessage>(OnDNotice);
             subs.Event<NewscasterWantedMessage>(OnWanted);
             subs.Event<NewscasterClearWantedMessage>(OnClearWanted);
+            subs.Event<NewscasterPrintNewspaperMessage>(OnPrintNewspaper);
         });
 
         SubscribeLocalEvent<FeedStoryPostedEvent>(OnStoryPosted);
@@ -151,6 +154,12 @@ public sealed partial class NewscasterSystem : EntitySystem
         UpdateUi(ent, msg.Actor);
     }
 
+    private void OnPrintNewspaper(Entity<NewscasterComponent> ent, ref NewscasterPrintNewspaperMessage msg)
+    {
+        TryPrintNewspaperFrom(ent, msg.Actor);
+        UpdateUi(ent, msg.Actor);
+    }
+
     // ── Public seams (testable without a real BUI round-trip) ────────────────
 
     /// <summary>Create a channel from the machine. Open to any user. vg13 submit_new_channel (newscaster.dm:616-643).</summary>
@@ -236,6 +245,35 @@ public sealed partial class NewscasterSystem : EntitySystem
             return false;
 
         _feed.ClearWanted(station);
+        return true;
+    }
+
+    /// <summary>Print a newspaper holding a deep-copied snapshot of the non-censored feed + active wanted. Returns false (no spawn, no decrement) when out of paper. vg13 print_paper.</summary>
+    public bool TryPrintNewspaperFrom(Entity<NewscasterComponent> ent, EntityUid actor)
+    {
+        if (ent.Comp.PaperRemaining <= 0)
+            return false;
+
+        var channels = new List<FeedChannel>();
+        WantedIssue? wanted = null;
+        if (_feed.TryGetNetwork(ent.Owner, out var network, out _) && network is not null)
+        {
+            foreach (var channel in network.Channels)
+            {
+                if (channel.Censored)
+                    continue;
+                channels.Add(_serialization.CreateCopy(channel, notNullableOverride: true));
+            }
+            if (network.Wanted is { Active: true } w)
+                wanted = _serialization.CreateCopy(w, notNullableOverride: true);
+        }
+
+        var paper = SpawnNextToOrDrop(ent.Comp.NewspaperPrototype, ent.Owner);
+        var paperComp = EnsureComp<NewspaperComponent>(paper);
+        paperComp.Channels = channels;
+        paperComp.Wanted = wanted;
+
+        ent.Comp.PaperRemaining--;
         return true;
     }
 

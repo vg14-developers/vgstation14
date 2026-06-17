@@ -1,3 +1,5 @@
+using Robust.Shared.Prototypes;
+
 namespace Content.Server._vg.MassMedia;
 
 /// <summary>A newscaster machine/console: the player-facing surface over the station feed network.
@@ -20,4 +22,8 @@ public sealed partial class NewscasterComponent : Component
     /// <summary>Remaining liquid-paper budget for printing. vg13 paper_remaining=15 (newscaster.dm:157).</summary>
     [DataField]
     public int PaperRemaining = 15;
+
+    /// <summary>Entity spawned by the print-newspaper action. Indirection lets tests point at a bare prototype.</summary>
+    [DataField]
+    public EntProtoId NewspaperPrototype = "Newspaper";
 }

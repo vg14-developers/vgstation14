@@ -329,4 +329,29 @@ public sealed class FeedNetworkTest : GameTest
             SEntMan.DeleteEntity(station);
         });
     }
+
+    /// <summary>A D-Noticed channel rejects new stories but keeps existing ones (vg13 <c>newscaster.dm:432-440</c>).</summary>
+    [Test]
+    public async Task DNoticeRejectsNewStoriesKeepsExisting()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var station = SEntMan.Spawn();
+            _feed.CreateChannel(station, "Daily", "Alice", locked: false, out var channel);
+            _feed.PostStory(station, "Daily", "Alice", "First", "Before the notice.", out _);
+
+            _feed.SetDNotice(channel!, true);
+            var blocked = _feed.PostStory(station, "Daily", "Alice", "Second", "After the notice.", out var blockedMsg);
+
+            Assert.That(blocked, Is.EqualTo(SharedFeedNetworkSystem.PostStoryResult.ChannelDNotice));
+            Assert.That(blockedMsg, Is.Null);
+            Assert.That(channel!.Messages, Has.Count.EqualTo(1), "Existing stories must be kept.");
+
+            _feed.SetDNotice(channel, false);
+            var allowed = _feed.PostStory(station, "Daily", "Alice", "Third", "Notice lifted.", out _);
+            Assert.That(allowed, Is.EqualTo(SharedFeedNetworkSystem.PostStoryResult.Success));
+
+            SEntMan.DeleteEntity(station);
+        });
+    }
 }

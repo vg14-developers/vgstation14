@@ -78,6 +78,15 @@ public sealed partial class FeedNetworkSystem : SharedFeedNetworkSystem
         return network.Channels.FirstOrDefault(c => c.Name == name);
     }
 
+    /// <summary>
+    /// Set or clear a channel's Nanotrasen D-Notice. A D-Noticed channel rejects new stories without
+    /// deleting existing ones. vg13 <c>newscaster.dm:432-440</c>.
+    /// </summary>
+    public void SetDNotice(FeedChannel channel, bool dNotice)
+    {
+        channel.DNotice = dNotice;
+    }
+
     public CreateChannelResult CreateChannel(EntityUid station, string name, string author, bool locked, out FeedChannel? channel)
         => CreateChannel(station, name, author, locked, anonymous: false, out channel);
 
@@ -138,6 +147,9 @@ public sealed partial class FeedNetworkSystem : SharedFeedNetworkSystem
 
         if (channel.Locked && channel.Author != author)
             return PostStoryResult.ChannelLocked;
+
+        if (channel.DNotice)
+            return PostStoryResult.ChannelDNotice;
 
         var displayAuthor = anonymous && channel.Anonymous ? "Anonymous" : author;
 

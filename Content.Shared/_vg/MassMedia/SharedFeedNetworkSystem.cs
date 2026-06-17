@@ -49,5 +49,11 @@ public abstract class SharedFeedNetworkSystem : EntitySystem
         /// (<c>newscaster.dm:651-653</c>).
         /// </summary>
         ChannelLocked,
+
+        /// <summary>
+        /// The channel is under a Nanotrasen D-Notice and rejects all new stories. vg13
+        /// D-Notice path (<c>newscaster.dm:432-440</c>).
+        /// </summary>
+        ChannelDNotice,
     }
 }

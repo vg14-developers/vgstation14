@@ -1,3 +1,5 @@
+using Robust.Shared.Serialization;
+
 namespace Content.Shared._vg.MassMedia;
 
 /// <summary>
@@ -53,4 +55,40 @@ public sealed partial class StationFeedNetworkComponent : Component
             IsAdminChannel = true,
         },
     };
+
+    /// <summary>
+    /// The station's active wanted/criminal alert, or null if none. vg13
+    /// <c>news_network.wanted_issue</c> (<c>newscaster.dm:112</c>); only security casters may
+    /// set it (<c>securityCaster</c>, <c>newscaster.dm:154</c>).
+    /// </summary>
+    [DataField]
+    public WantedIssue? Wanted;
+}
+
+/// <summary>
+/// A station-wide wanted/criminal alert issued from a security newscaster. Mirrors vg13's
+/// <c>wanted_issue</c> feed message (<c>code/game/machinery/newscaster.dm:112</c>).
+/// </summary>
+[Serializable, NetSerializable, DataDefinition]
+public sealed partial class WantedIssue
+{
+    /// <summary>Whether the alert is currently active.</summary>
+    [DataField]
+    public bool Active;
+
+    /// <summary>Name of the wanted person.</summary>
+    [DataField]
+    public string Criminal = "";
+
+    /// <summary>Description / crime text.</summary>
+    [DataField]
+    public string Description = "";
+
+    /// <summary>Issuing security officer.</summary>
+    [DataField]
+    public string Author = "";
+
+    /// <summary>Optional attached photo description (text-based, see <see cref="FeedMessage.PhotoDescription"/>).</summary>
+    [DataField]
+    public string? PhotoDescription;
 }

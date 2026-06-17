@@ -45,6 +45,32 @@ public sealed partial class FeedChannel
     /// </summary>
     [DataField]
     public bool IsAdminChannel;
+
+    /// <summary>
+    /// Nanotrasen D-Notice: when set the channel rejects all further stories without deleting
+    /// existing ones. vg13 <c>NEWSCASTER_D_NOTICE</c> path (<c>newscaster.dm:432-440</c>).
+    /// </summary>
+    [DataField]
+    public bool DNotice;
+
+    /// <summary>
+    /// True while the channel itself is command-censored. vg13 <c>/datum/feed_channel/censored</c>
+    /// (<c>newscaster.dm:50</c>). The channel <see cref="Name"/> is the network key and is kept
+    /// stable; only the displayed <see cref="Author"/> is redacted (reversible via the backup).
+    /// </summary>
+    [DataField]
+    public bool Censored;
+
+    /// <summary>Original author saved while the channel is censored. vg13 <c>backup_author</c> (<c>newscaster.dm:51-52</c>).</summary>
+    [DataField]
+    public string? BackupAuthor;
+
+    /// <summary>
+    /// Anonymous channel: author is shown as "Anonymous" and the one-channel-per-author rule is
+    /// skipped on creation. vg13 <c>anonymous</c> flag + <c>c_anonymous</c> (<c>newscaster.dm:56,631</c>).
+    /// </summary>
+    [DataField]
+    public bool Anonymous;
 }
 
 /// <summary>
@@ -70,4 +96,32 @@ public sealed partial class FeedMessage
     /// <summary>Story body. vg13 <c>body</c> (<c>newscaster.dm:31</c>).</summary>
     [DataField]
     public string Body = "";
+
+    /// <summary>
+    /// True while this story is command-censored. vg13 <c>/datum/feed_message/censored</c>
+    /// (<c>newscaster.dm:33</c>); the headline/body are swapped for "[REDACTED]" and the
+    /// originals kept in the backup fields so it is reversible (<c>newscaster.dm:34-37</c>).
+    /// </summary>
+    [DataField]
+    public bool Censored;
+
+    /// <summary>Original headline saved while censored. vg13 <c>backup_*</c> (<c>newscaster.dm:34-37</c>).</summary>
+    [DataField]
+    public string? BackupHeadline;
+
+    /// <summary>Original body saved while censored. vg13 <c>backup_*</c> (<c>newscaster.dm:34-37</c>).</summary>
+    [DataField]
+    public string? BackupBody;
+
+    /// <summary>
+    /// Self-contained copy of an attached photo's description text. vg13 stories carry an
+    /// <c>img</c> (<c>newscaster.dm:42-46</c>); SS14 photos are text-based
+    /// (<c>PhotographComponent.Description</c>), so we copy the markup here. Null = no photo.
+    /// </summary>
+    [DataField]
+    public string? PhotoDescription;
+
+    /// <summary>Identity caption of the attached photo (vg13 <c>img_info</c>, <c>newscaster.dm:44</c>).</summary>
+    [DataField]
+    public string? PhotoCaption;
 }

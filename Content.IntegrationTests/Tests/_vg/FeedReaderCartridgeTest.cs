@@ -6,6 +6,7 @@ using Content.Server._vg.MassMedia;
 using Content.Server.Station.Systems;
 using Content.Shared._vg.CartridgeLoader.Cartridges;
 using Content.Shared._vg.MassMedia;
+using Content.Shared.CartridgeLoader;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
@@ -93,6 +94,105 @@ public sealed class FeedReaderCartridgeTest : GameTest
 
             SEntMan.DeleteEntity(cart);
             SEntMan.DeleteEntity(station);
+        });
+    }
+
+    /// <summary>
+    /// When a story is posted on the same station the cartridge belongs to,
+    /// and <see cref="FeedReaderCartridgeComponent.NotificationOn"/> is true,
+    /// <see cref="FeedReaderCartridgeSystem.NotificationsSent"/> must increment by one.
+    /// </summary>
+    [Test]
+    public async Task PostingStoryNotifiesCartridgeOnSameStation()
+    {
+        int before = 0;
+
+        await Server.WaitAssertion(() =>
+        {
+            var (station, grid) = SetupStationGrid();
+
+            // Spawn a cartridge loader (PDA) entity so CartridgeLoaderComponent is present.
+            var loader = SEntMan.SpawnAtPosition(null, new EntityCoordinates(grid, 0, 0));
+            SEntMan.EnsureComponent<CartridgeLoaderComponent>(loader);
+
+            // Spawn cartridge and wire it to the loader.
+            var cart = SEntMan.SpawnAtPosition(null, new EntityCoordinates(grid, 0, 0));
+            var comp = SEntMan.EnsureComponent<FeedReaderCartridgeComponent>(cart);
+            SEntMan.EnsureComponent<CartridgeComponent>(cart).LoaderUid = loader;
+
+            // NotificationOn defaults to true; confirm before capturing the counter.
+            Assert.That(comp.NotificationOn, Is.True, "NotificationOn must default to true.");
+
+            before = _reader.NotificationsSent;
+
+            // Seed a channel and post a story → fires FeedStoryPostedEvent.
+            _feed.CreateChannel(station, "Alpha", "Alice", locked: false, out _);
+            _feed.PostStory(station, "Alpha", "Alice", "Breaking", "Body.", out _);
+
+            Assert.That(_reader.NotificationsSent, Is.EqualTo(before + 1),
+                "NotificationsSent must increment by 1 when a story is posted on the cartridge's station with NotificationOn=true.");
+        });
+    }
+
+    /// <summary>
+    /// When <see cref="FeedReaderCartridgeComponent.NotificationOn"/> is false the PDA notification
+    /// must be suppressed and <see cref="FeedReaderCartridgeSystem.NotificationsSent"/> must not change.
+    /// </summary>
+    [Test]
+    public async Task NotificationSuppressedWhenToggledOff()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var (station, grid) = SetupStationGrid();
+
+            var loader = SEntMan.SpawnAtPosition(null, new EntityCoordinates(grid, 0, 0));
+            SEntMan.EnsureComponent<CartridgeLoaderComponent>(loader);
+
+            var cart = SEntMan.SpawnAtPosition(null, new EntityCoordinates(grid, 0, 0));
+            var comp = SEntMan.EnsureComponent<FeedReaderCartridgeComponent>(cart);
+            SEntMan.EnsureComponent<CartridgeComponent>(cart).LoaderUid = loader;
+
+            comp.NotificationOn = false;
+
+            var before = _reader.NotificationsSent;
+
+            _feed.CreateChannel(station, "Beta", "Bob", locked: false, out _);
+            _feed.PostStory(station, "Beta", "Bob", "Quiet", "Silence.", out _);
+
+            Assert.That(_reader.NotificationsSent, Is.EqualTo(before),
+                "NotificationsSent must not change when NotificationOn=false.");
+        });
+    }
+
+    /// <summary>
+    /// A cartridge on station A must not receive a notification for a story posted on station B
+    /// (the station-scope guard in OnStoryPosted).
+    /// </summary>
+    [Test]
+    public async Task CartridgeOnOtherStationNotNotified()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            // Station A — cartridge lives here.
+            var (stationA, gridA) = SetupStationGrid();
+
+            var loader = SEntMan.SpawnAtPosition(null, new EntityCoordinates(gridA, 0, 0));
+            SEntMan.EnsureComponent<CartridgeLoaderComponent>(loader);
+
+            var cart = SEntMan.SpawnAtPosition(null, new EntityCoordinates(gridA, 0, 0));
+            SEntMan.EnsureComponent<FeedReaderCartridgeComponent>(cart);
+            SEntMan.EnsureComponent<CartridgeComponent>(cart).LoaderUid = loader;
+
+            // Station B — post here; A's cartridge must not be notified.
+            var (stationB, _gridB) = SetupStationGrid();
+
+            var before = _reader.NotificationsSent;
+
+            _feed.CreateChannel(stationB, "Gamma", "Charlie", locked: false, out _);
+            _feed.PostStory(stationB, "Gamma", "Charlie", "Remote", "Far away.", out _);
+
+            Assert.That(_reader.NotificationsSent, Is.EqualTo(before),
+                "NotificationsSent must not change when the story is posted on a different station.");
         });
     }
 }

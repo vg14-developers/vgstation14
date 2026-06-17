@@ -27,3 +27,7 @@ ent-ComputerFeedNetworkCircuitboard = feed network console board
 ## Construction graph step names
 
 construction-graph-tag-newscaster-electronics = Newscaster Electronics
+
+## Feed-reader PDA cartridge
+
+feed-reader-cartridge-notification-header = Station Feed

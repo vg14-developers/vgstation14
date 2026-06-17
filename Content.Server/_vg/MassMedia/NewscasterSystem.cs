@@ -1,6 +1,9 @@
 using System.Linq;
 using Content.Shared._vg.MassMedia;
 using Content.Shared.Access.Systems;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.IdentityManagement;
+using Content.Shared.Photography;
 using Robust.Server.GameObjects;
 using Robust.Shared.GameObjects;
 
@@ -16,6 +19,8 @@ public sealed partial class NewscasterSystem : EntitySystem
     [Dependency] private readonly FeedNetworkSystem _feed = default!;
     [Dependency] private readonly AccessReaderSystem _access = default!;
     [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private readonly IdentitySystem _identity = default!;
 
     public override void Initialize()
     {
@@ -23,23 +28,183 @@ public sealed partial class NewscasterSystem : EntitySystem
         Subs.BuiEvents<NewscasterComponent>(NewscasterUiKey.Key, subs =>
         {
             subs.Event<BoundUIOpenedEvent>(OnUiOpened);
+            subs.Event<NewscasterCreateChannelMessage>(OnCreateChannel);
+            subs.Event<NewscasterPostStoryMessage>(OnPostStory);
+            subs.Event<NewscasterCensorMessageMessage>(OnCensorMessage);
+            subs.Event<NewscasterCensorChannelMessage>(OnCensorChannel);
+            subs.Event<NewscasterDNoticeMessage>(OnDNotice);
+            subs.Event<NewscasterWantedMessage>(OnWanted);
+            subs.Event<NewscasterClearWantedMessage>(OnClearWanted);
         });
     }
 
     private void OnUiOpened(Entity<NewscasterComponent> ent, ref BoundUIOpenedEvent args)
     {
-        _ui.SetUiState(ent.Owner, NewscasterUiKey.Key, BuildState(ent, args.Actor));
+        UpdateUi(ent, args.Actor);
     }
 
-    /// <summary>Re-push state to all open viewers of this caster.</summary>
-    public void UpdateUi(Entity<NewscasterComponent> ent)
+    // ── BUI message handlers ─────────────────────────────────────────────────
+
+    private void OnCreateChannel(Entity<NewscasterComponent> ent, ref NewscasterCreateChannelMessage msg)
+    {
+        TryCreateChannelFrom(ent, msg.Actor, msg.Name, msg.Locked, msg.Anonymous);
+        UpdateUi(ent, msg.Actor);
+    }
+
+    private void OnPostStory(Entity<NewscasterComponent> ent, ref NewscasterPostStoryMessage msg)
+    {
+        var (photoDesc, photoCaption) = msg.AttachPhoto ? GetHeldPhotoText(msg.Actor) : (null, null);
+        var author = _identity.GetIdentityShortInfo(msg.Actor, ent.Owner) ?? Name(msg.Actor);
+        _feed.PostStory(ent.Owner, msg.ChannelName, author, msg.Headline, msg.Body,
+            msg.Anonymous, photoDesc, photoCaption, out _);
+        UpdateUi(ent, msg.Actor);
+    }
+
+    private void OnCensorMessage(Entity<NewscasterComponent> ent, ref NewscasterCensorMessageMessage msg)
+    {
+        TryCensorMessageFrom(ent, msg.Actor, msg.ChannelName, msg.MessageIndex);
+        UpdateUi(ent, msg.Actor);
+    }
+
+    private void OnCensorChannel(Entity<NewscasterComponent> ent, ref NewscasterCensorChannelMessage msg)
+    {
+        TryCensorChannelFrom(ent, msg.Actor, msg.ChannelName, msg.Censor);
+        UpdateUi(ent, msg.Actor);
+    }
+
+    private void OnDNotice(Entity<NewscasterComponent> ent, ref NewscasterDNoticeMessage msg)
+    {
+        TrySetDNoticeFrom(ent, msg.Actor, msg.ChannelName, msg.DNotice);
+        UpdateUi(ent, msg.Actor);
+    }
+
+    private void OnWanted(Entity<NewscasterComponent> ent, ref NewscasterWantedMessage msg)
+    {
+        var photoDesc = msg.AttachPhoto ? GetHeldPhotoText(msg.Actor).Description : null;
+        var author = _identity.GetIdentityShortInfo(msg.Actor, ent.Owner) ?? Name(msg.Actor);
+        TryIssueWantedFrom(ent, msg.Actor, msg.Criminal, msg.Description, photoDesc, author);
+        UpdateUi(ent, msg.Actor);
+    }
+
+    private void OnClearWanted(Entity<NewscasterComponent> ent, ref NewscasterClearWantedMessage msg)
+    {
+        TryClearWantedFrom(ent, msg.Actor);
+        UpdateUi(ent, msg.Actor);
+    }
+
+    // ── Public seams (testable without a real BUI round-trip) ────────────────
+
+    /// <summary>Create a channel from the machine. Open to any user. vg13 submit_new_channel (newscaster.dm:616-643).</summary>
+    public bool TryCreateChannelFrom(Entity<NewscasterComponent> ent, EntityUid user, string name, bool locked, bool anonymous)
+    {
+        var author = _identity.GetIdentityShortInfo(user, ent.Owner) ?? Name(user);
+        var result = _feed.CreateChannel(ent.Owner, name, author, locked, anonymous, out _);
+        return result == SharedFeedNetworkSystem.CreateChannelResult.Success;
+    }
+
+    /// <summary>Censor/uncensor a channel from the machine, gated on Command access. vg13 command censorship (newscaster.dm:50-52).</summary>
+    public bool TryCensorChannelFrom(Entity<NewscasterComponent> ent, EntityUid user, string channelName, bool censor)
+    {
+        if (!UserHasAccess(user, "Command"))
+            return false;
+        if (!_feed.TryGetNetwork(ent.Owner, out var network, out _))
+            return false;
+        if (_feed.GetChannel(network, channelName) is not { } channel)
+            return false;
+
+        if (censor)
+            _feed.CensorChannel(channel);
+        else
+            _feed.UncensorChannel(channel);
+
+        return true;
+    }
+
+    /// <summary>Toggle censor on a specific message, gated on Command access. vg13 newscaster.dm:33-37.</summary>
+    public bool TryCensorMessageFrom(Entity<NewscasterComponent> ent, EntityUid user, string channelName, int messageIndex)
+    {
+        if (!UserHasAccess(user, "Command"))
+            return false;
+        if (!_feed.TryGetNetwork(ent.Owner, out var network, out _))
+            return false;
+        if (_feed.GetChannel(network, channelName) is not { } channel)
+            return false;
+        if (messageIndex < 0 || messageIndex >= channel.Messages.Count)
+            return false;
+
+        var message = channel.Messages[messageIndex];
+        if (message.Censored)
+            _feed.UncensorMessage(message);
+        else
+            _feed.CensorMessage(message);
+
+        return true;
+    }
+
+    /// <summary>Set/clear a D-Notice on a channel, gated on Command access. vg13 newscaster.dm:432-440.</summary>
+    public bool TrySetDNoticeFrom(Entity<NewscasterComponent> ent, EntityUid user, string channelName, bool dNotice)
+    {
+        if (!UserHasAccess(user, "Command"))
+            return false;
+        if (!_feed.TryGetNetwork(ent.Owner, out var network, out _))
+            return false;
+        if (_feed.GetChannel(network, channelName) is not { } channel)
+            return false;
+
+        _feed.SetDNotice(channel, dNotice);
+        return true;
+    }
+
+    /// <summary>Issue a wanted alert from the machine, gated on SecurityUnit + Security access. vg13 securityCaster (newscaster.dm:154).</summary>
+    public bool TryIssueWantedFrom(Entity<NewscasterComponent> ent, EntityUid user, string criminal, string description, string? photoDescription, string? author = null)
+    {
+        if (!ent.Comp.SecurityUnit || !UserHasAccess(user, "Security"))
+            return false;
+        if (!_feed.TryGetNetwork(ent.Owner, out _, out var station))
+            return false;
+
+        author ??= _identity.GetIdentityShortInfo(user, ent.Owner) ?? Name(user);
+        _feed.IssueWanted(station, criminal, description, author, photoDescription);
+        return true;
+    }
+
+    /// <summary>Clear the active wanted alert from the machine, gated on SecurityUnit + Security access.</summary>
+    public bool TryClearWantedFrom(Entity<NewscasterComponent> ent, EntityUid user)
+    {
+        if (!ent.Comp.SecurityUnit || !UserHasAccess(user, "Security"))
+            return false;
+        if (!_feed.TryGetNetwork(ent.Owner, out _, out var station))
+            return false;
+
+        _feed.ClearWanted(station);
+        return true;
+    }
+
+    // ── Helpers ──────────────────────────────────────────────────────────────
+
+    /// <summary>
+    /// If the actor's active hand holds a photograph, return its description markup + caption text;
+    /// otherwise return (null, null).
+    /// </summary>
+    private (string? Description, string? Caption) GetHeldPhotoText(EntityUid actor)
+    {
+        if (!_hands.TryGetActiveItem(actor, out var heldItem))
+            return (null, null);
+
+        if (!TryComp<PhotographComponent>(heldItem, out var photo))
+            return (null, null);
+
+        var desc = photo.Description?.ToMarkup();
+        var caption = photo.NameText;
+        return (desc, caption);
+    }
+
+    /// <summary>Re-push state for the acting user to all open viewers of this caster.</summary>
+    public void UpdateUi(Entity<NewscasterComponent> ent, EntityUid actor)
     {
         if (!_ui.HasUi(ent.Owner, NewscasterUiKey.Key))
             return;
-        // Use the entity owner as the "user" fallback for broadcast refreshes; per-actor flags are
-        // recomputed on open. For simplicity re-push with no privileged flags here; message handlers
-        // that need actor context call BuildState(ent, actor) directly.
-        _ui.SetUiState(ent.Owner, NewscasterUiKey.Key, BuildState(ent, ent.Owner));
+        _ui.SetUiState(ent.Owner, NewscasterUiKey.Key, BuildState(ent, actor));
     }
 
     /// <summary>Build the BUI state: the station's channels plus the opening user's capabilities.</summary>

@@ -354,4 +354,50 @@ public sealed class FeedNetworkTest : GameTest
             SEntMan.DeleteEntity(station);
         });
     }
+
+    /// <summary>Censoring a story redacts headline+body reversibly (vg13 <c>newscaster.dm:33-37</c>).</summary>
+    [Test]
+    public async Task CensorMessageRedactsAndRestores()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var station = SEntMan.Spawn();
+            _feed.CreateChannel(station, "Daily", "Alice", locked: false, out _);
+            _feed.PostStory(station, "Daily", "Alice", "Scandal", "The real story.", out var message);
+
+            _feed.CensorMessage(message!);
+            Assert.That(message!.Censored, Is.True);
+            Assert.That(message.Headline, Is.EqualTo("[REDACTED]"));
+            Assert.That(message.Body, Is.EqualTo("[REDACTED]"));
+
+            _feed.UncensorMessage(message);
+            Assert.That(message.Censored, Is.False);
+            Assert.That(message.Headline, Is.EqualTo("Scandal"));
+            Assert.That(message.Body, Is.EqualTo("The real story."));
+
+            SEntMan.DeleteEntity(station);
+        });
+    }
+
+    /// <summary>Censoring a channel redacts its author reversibly, keeping Name as the stable key (vg13 <c>newscaster.dm:50-52</c>).</summary>
+    [Test]
+    public async Task CensorChannelRedactsAuthorAndRestores()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var station = SEntMan.Spawn();
+            _feed.CreateChannel(station, "Daily", "Alice", locked: false, out var channel);
+
+            _feed.CensorChannel(channel!);
+            Assert.That(channel!.Censored, Is.True);
+            Assert.That(channel.Author, Is.EqualTo("[REDACTED]"));
+            Assert.That(channel.Name, Is.EqualTo("Daily"), "Channel name stays the stable network key.");
+
+            _feed.UncensorChannel(channel);
+            Assert.That(channel.Censored, Is.False);
+            Assert.That(channel.Author, Is.EqualTo("Alice"));
+
+            SEntMan.DeleteEntity(station);
+        });
+    }
 }

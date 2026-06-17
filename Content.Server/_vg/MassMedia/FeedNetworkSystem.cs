@@ -21,6 +21,9 @@ public sealed partial class FeedNetworkSystem : SharedFeedNetworkSystem
 {
     [Dependency] private StationSystem _station = default!;
 
+    /// <summary>Text shown in place of censored content. vg13 swaps to a redacted string (<c>newscaster.dm:34-37</c>).</summary>
+    public const string Redacted = "[REDACTED]";
+
     /// <summary>
     /// Ensure the given station has a seeded feed network and return it. Mirrors vg13
     /// <c>setup_news()</c> seeding the global network with its preset channels
@@ -85,6 +88,54 @@ public sealed partial class FeedNetworkSystem : SharedFeedNetworkSystem
     public void SetDNotice(FeedChannel channel, bool dNotice)
     {
         channel.DNotice = dNotice;
+    }
+
+    /// <summary>Command-censor a story: back up and redact its headline + body. Idempotent. vg13 <c>newscaster.dm:33-37</c>.</summary>
+    public void CensorMessage(FeedMessage message)
+    {
+        if (message.Censored)
+            return;
+
+        message.BackupHeadline = message.Headline;
+        message.BackupBody = message.Body;
+        message.Headline = Redacted;
+        message.Body = Redacted;
+        message.Censored = true;
+    }
+
+    /// <summary>Reverse <see cref="CensorMessage"/>, restoring the backed-up headline + body.</summary>
+    public void UncensorMessage(FeedMessage message)
+    {
+        if (!message.Censored)
+            return;
+
+        message.Headline = message.BackupHeadline ?? message.Headline;
+        message.Body = message.BackupBody ?? message.Body;
+        message.BackupHeadline = null;
+        message.BackupBody = null;
+        message.Censored = false;
+    }
+
+    /// <summary>Command-censor a channel: back up and redact its author (Name kept as key). vg13 <c>newscaster.dm:50-52</c>.</summary>
+    public void CensorChannel(FeedChannel channel)
+    {
+        if (channel.Censored)
+            return;
+
+        channel.BackupAuthor = channel.Author;
+        channel.Author = Redacted;
+        channel.Censored = true;
+    }
+
+    /// <summary>Reverse <see cref="CensorChannel"/>, restoring the backed-up author.</summary>
+    public void UncensorChannel(FeedChannel channel)
+    {
+        if (!channel.Censored)
+            return;
+
+        channel.Author = channel.BackupAuthor ?? channel.Author;
+        channel.BackupAuthor = null;
+        channel.Censored = false;
     }
 
     public CreateChannelResult CreateChannel(EntityUid station, string name, string author, bool locked, out FeedChannel? channel)

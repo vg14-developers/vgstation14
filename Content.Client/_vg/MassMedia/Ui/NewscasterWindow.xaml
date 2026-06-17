@@ -1,0 +1,129 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="Newscaster"
+                      MinSize="680 500"
+                      SetSize="680 500"
+                      Resizable="True">
+
+    <!-- Root horizontal split: left channel list + right content pane -->
+    <BoxContainer Orientation="Horizontal" VerticalExpand="True">
+
+        <!-- ===== LEFT: channel list ===== -->
+        <BoxContainer Orientation="Vertical" MinWidth="160" Margin="4 4 4 4">
+            <Label Text="Channels" StyleClasses="LabelHeading" Margin="0 0 0 4"/>
+            <ScrollContainer VerticalExpand="True" HScrollEnabled="False" MinHeight="200">
+                <BoxContainer Name="ChannelListContainer" Orientation="Vertical"
+                              HorizontalExpand="True" SeparationOverride="2"/>
+            </ScrollContainer>
+        </BoxContainer>
+
+        <!-- Divider -->
+        <PanelContainer MinWidth="2" StyleClasses="LowDivider"/>
+
+        <!-- ===== RIGHT: story pane + action forms ===== -->
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="6 4 4 4">
+
+            <!-- Selected channel header -->
+            <Label Name="SelectedChannelLabel" Text="(no channel selected)"
+                   StyleClasses="LabelHeading" Margin="0 0 0 2"/>
+            <Label Name="SelectedChannelAuthorLabel" Text="" FontColorOverride="Gray"
+                   Margin="0 0 0 4" Visible="False"/>
+
+            <!-- Channel status badges (D-notice / Censored) -->
+            <BoxContainer Name="ChannelStatusRow" Orientation="Horizontal"
+                          Margin="0 0 0 4" Visible="False" SeparationOverride="8">
+                <Label Name="DNoticeBadge" Text="[D-NOTICE]" FontColorOverride="Orange" Visible="False"/>
+                <Label Name="CensoredBadge" Text="[CENSORED]" FontColorOverride="Red" Visible="False"/>
+            </BoxContainer>
+
+            <!-- Stories scroll area -->
+            <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                <BoxContainer Name="StoryListContainer" Orientation="Vertical"
+                              HorizontalExpand="True" SeparationOverride="6"/>
+            </ScrollContainer>
+
+            <!-- Divider before forms -->
+            <PanelContainer StyleClasses="LowDivider" Margin="0 6 0 6"/>
+
+            <!-- ===== Action forms ===== -->
+
+            <!-- Submit Story form (shown when a channel is selected) -->
+            <BoxContainer Name="SubmitStoryPanel" Orientation="Vertical"
+                          Margin="0 0 0 6" Visible="False">
+                <Label Text="Post Story" StyleClasses="LabelHeading" Margin="0 0 0 4"/>
+                <BoxContainer Orientation="Horizontal" Margin="0 0 0 2">
+                    <Label Text="Headline:" MinWidth="72"/>
+                    <LineEdit Name="StoryHeadlineField" HorizontalExpand="True"
+                              PlaceHolder="Headline"/>
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal" Margin="0 0 0 2">
+                    <Label Text="Body:" MinWidth="72"/>
+                    <LineEdit Name="StoryBodyField" HorizontalExpand="True"
+                              PlaceHolder="Story body"/>
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="0 0 0 4">
+                    <CheckBox Name="StoryAnonCheckBox" Text="Anonymous"/>
+                    <CheckBox Name="StoryAttachPhotoCheckBox" Text="Attach held photo"/>
+                </BoxContainer>
+                <Button Name="PostStoryButton" Text="Post Story" HorizontalAlignment="Left"/>
+            </BoxContainer>
+
+            <!-- New Channel form -->
+            <BoxContainer Name="NewChannelPanel" Orientation="Vertical" Margin="0 0 0 6">
+                <Label Text="New Channel" StyleClasses="LabelHeading" Margin="0 0 0 4"/>
+                <BoxContainer Orientation="Horizontal" Margin="0 0 0 2">
+                    <Label Text="Name:" MinWidth="72"/>
+                    <LineEdit Name="NewChannelNameField" HorizontalExpand="True"
+                              PlaceHolder="Channel name"/>
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="0 0 0 4">
+                    <CheckBox Name="NewChannelLockedCheckBox" Text="Locked (owner only)"/>
+                    <CheckBox Name="NewChannelAnonCheckBox" Text="Anonymous"/>
+                </BoxContainer>
+                <Button Name="CreateChannelButton" Text="Create Channel" HorizontalAlignment="Left"/>
+            </BoxContainer>
+
+            <!-- Paper remaining (read-only label; print action handled elsewhere) -->
+            <BoxContainer Orientation="Horizontal" Margin="0 4 0 0">
+                <Label Text="Paper remaining: " FontColorOverride="Gray"/>
+                <Label Name="PaperRemainingLabel" Text="0" FontColorOverride="Gray"/>
+            </BoxContainer>
+
+            <!-- ===== PRIVILEGED: Command controls (canCensor / canDNotice) ===== -->
+            <BoxContainer Name="CommandControlsPanel" Orientation="Vertical"
+                          Margin="0 6 0 6" Visible="False">
+                <PanelContainer StyleClasses="LowDivider" Margin="0 0 0 4"/>
+                <Label Text="Command Controls" StyleClasses="LabelHeading" Margin="0 0 0 4"/>
+                <!-- Per-channel censor / D-notice buttons built dynamically in code -->
+                <BoxContainer Name="ChannelCommandButtonsRow" Orientation="Horizontal"
+                              SeparationOverride="8"/>
+            </BoxContainer>
+
+            <!-- ===== PRIVILEGED: Wanted controls (canWanted) ===== -->
+            <BoxContainer Name="WantedPanel" Orientation="Vertical"
+                          Margin="0 0 0 6" Visible="False">
+                <PanelContainer StyleClasses="LowDivider" Margin="0 0 0 4"/>
+                <Label Text="Wanted Issue" StyleClasses="LabelHeading" Margin="0 0 0 4"/>
+                <BoxContainer Orientation="Horizontal" Margin="0 0 0 2">
+                    <Label Text="Criminal:" MinWidth="96"/>
+                    <LineEdit Name="WantedCriminalField" HorizontalExpand="True"
+                              PlaceHolder="Suspect name"/>
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal" Margin="0 0 0 2">
+                    <Label Text="Description:" MinWidth="96"/>
+                    <LineEdit Name="WantedDescriptionField" HorizontalExpand="True"
+                              PlaceHolder="Crime / description"/>
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="12" Margin="0 0 0 4">
+                    <CheckBox Name="WantedAttachPhotoCheckBox" Text="Attach held photo"/>
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                    <Button Name="IssueWantedButton" Text="Issue Wanted"/>
+                    <Button Name="ClearWantedButton" Text="Clear Wanted" Disabled="True"/>
+                </BoxContainer>
+            </BoxContainer>
+
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

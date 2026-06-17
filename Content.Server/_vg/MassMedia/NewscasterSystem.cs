@@ -256,7 +256,7 @@ public sealed partial class NewscasterSystem : EntitySystem
 
         var channels = new List<FeedChannel>();
         WantedIssue? wanted = null;
-        if (_feed.TryGetNetwork(ent.Owner, out var network, out _) && network is not null)
+        if (_feed.TryGetNetwork(ent.Owner, out var network, out _))
         {
             foreach (var channel in network.Channels)
             {

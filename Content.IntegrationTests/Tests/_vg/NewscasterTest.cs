@@ -324,6 +324,7 @@ public sealed class NewscasterTest : GameTest
             // The real API: get the channel from the network and call CensorChannel.
             var network = _feed.EnsureNetwork(station);
             var hiddenChannel = _feed.GetChannel(network, "Hidden");
+            Assert.That(hiddenChannel, Is.Not.Null, "Hidden channel must exist before censoring");
             _feed.CensorChannel(hiddenChannel!);
 
             var before = comp.PaperRemaining;
@@ -364,6 +365,11 @@ public sealed class NewscasterTest : GameTest
 
             Assert.That(ok, Is.False);
             Assert.That(comp.PaperRemaining, Is.EqualTo(0));
+
+            var anyPaper = false;
+            var q = SEntMan.EntityQueryEnumerator<NewspaperComponent>();
+            while (q.MoveNext(out _, out _)) { anyPaper = true; break; }
+            Assert.That(anyPaper, Is.False, "refused print must not spawn a newspaper");
 
             SEntMan.DeleteEntity(caster);
             SEntMan.DeleteEntity(station);

@@ -29,4 +29,3 @@
     interfaces:
       enum.NewscasterUiKey.Key:
         type: NewscasterBoundUserInterface
-  - type: DeviceNetworkRequiresPower

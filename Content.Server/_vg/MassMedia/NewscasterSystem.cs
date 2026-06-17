@@ -279,7 +279,8 @@ public sealed partial class NewscasterSystem : EntitySystem
         var canWanted = ent.Comp.SecurityUnit && UserHasAccess(user, "Security");
 
         return new NewscasterBoundUserInterfaceState(channels, canCensor, canDNotice, canWanted,
-            ent.Comp.SecurityUnit, ent.Comp.PaperRemaining, network?.Wanted);
+            ent.Comp.SecurityUnit, ent.Comp.PaperRemaining,
+            network?.Wanted is { Active: true } ? network.Wanted : null);
     }
 
     /// <summary>

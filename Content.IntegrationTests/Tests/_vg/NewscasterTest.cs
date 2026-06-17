@@ -204,6 +204,52 @@ public sealed class NewscasterTest : GameTest
     }
 
     /// <summary>
+    /// <see cref="NewscasterSystem.BuildState"/> must present a cleared wanted as <c>null</c>.
+    /// After <see cref="FeedNetworkSystem.ClearWanted"/> sets <see cref="WantedIssue.Active"/>
+    /// to <c>false</c>, the BUI state's <c>Wanted</c> field must be <c>null</c> — not the
+    /// stale <see cref="WantedIssue"/> object — so consumers see no active alert.
+    /// </summary>
+    [Test]
+    public async Task ClearedWantedPresentsAsNullInBuildState()
+    {
+        EntityUid caster = default;
+        NewscasterComponent comp = default!;
+        EntityUid station = default;
+
+        await Server.WaitAssertion(() =>
+        {
+            var (st, grid) = SetupStationGrid();
+            station = st;
+
+            // Spawn a security caster on the station grid so BuildState can resolve the network.
+            caster = SEntMan.SpawnAtPosition(null, new EntityCoordinates(grid, 0, 0));
+            comp = SEntMan.EnsureComponent<NewscasterComponent>(caster);
+            comp.SecurityUnit = true;
+
+            // Issue a wanted alert directly on the station.
+            _feed.IssueWanted(station, "John Doe", "Assault with sulphuric acid.", "Officer Bob", photoDescription: null);
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            var user = SEntMan.Spawn();
+
+            // While active, Wanted must be non-null.
+            var activeState = _newscaster.BuildState((caster, comp), user);
+            Assert.That(activeState.Wanted, Is.Not.Null,
+                "BuildState must carry the WantedIssue while it is active.");
+
+            // Clear the wanted alert; BuildState must now return null for Wanted.
+            _feed.ClearWanted(station);
+            var clearedState = _newscaster.BuildState((caster, comp), user);
+            Assert.That(clearedState.Wanted, Is.Null,
+                "BuildState must return null Wanted after ClearWanted deactivates it.");
+
+            SEntMan.DeleteEntity(user);
+        });
+    }
+
+    /// <summary>
     /// When <see cref="NewscasterComponent.AlertUntil"/> is in the past the next
     /// <see cref="NewscasterSystem.Update"/> tick must clear it back to <c>null</c> and
     /// reset the visual to <see cref="NewscasterVisualState.Normal"/>.

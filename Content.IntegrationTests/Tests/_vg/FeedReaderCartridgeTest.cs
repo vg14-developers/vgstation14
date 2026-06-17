@@ -131,6 +131,10 @@ public sealed class FeedReaderCartridgeTest : GameTest
 
             Assert.That(_reader.NotificationsSent, Is.EqualTo(before + 1),
                 "NotificationsSent must increment by 1 when a story is posted on the cartridge's station with NotificationOn=true.");
+
+            SEntMan.DeleteEntity(cart);
+            SEntMan.DeleteEntity(loader);
+            SEntMan.DeleteEntity(station);
         });
     }
 
@@ -161,6 +165,10 @@ public sealed class FeedReaderCartridgeTest : GameTest
 
             Assert.That(_reader.NotificationsSent, Is.EqualTo(before),
                 "NotificationsSent must not change when NotificationOn=false.");
+
+            SEntMan.DeleteEntity(cart);
+            SEntMan.DeleteEntity(loader);
+            SEntMan.DeleteEntity(station);
         });
     }
 
@@ -193,6 +201,11 @@ public sealed class FeedReaderCartridgeTest : GameTest
 
             Assert.That(_reader.NotificationsSent, Is.EqualTo(before),
                 "NotificationsSent must not change when the story is posted on a different station.");
+
+            SEntMan.DeleteEntity(cart);
+            SEntMan.DeleteEntity(loader);
+            SEntMan.DeleteEntity(stationA);
+            SEntMan.DeleteEntity(stationB);
         });
     }
 }

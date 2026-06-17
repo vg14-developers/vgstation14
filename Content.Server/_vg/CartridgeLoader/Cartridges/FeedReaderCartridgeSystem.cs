@@ -23,7 +23,6 @@ public sealed partial class FeedReaderCartridgeSystem : EntitySystem
 
         // Handler signatures match upstream NewsSystem reader subscriptions (Entity<T>, ref TEvent).
         SubscribeLocalEvent<FeedReaderCartridgeComponent, CartridgeUiReadyEvent>(OnUiReady);
-        SubscribeLocalEvent<FeedReaderCartridgeComponent, CartridgeActivatedEvent>(OnActivated);
         SubscribeLocalEvent<FeedReaderCartridgeComponent, CartridgeMessageEvent>(OnUiMessage);
         SubscribeLocalEvent<FeedStoryPostedEvent>(OnStoryPosted);
     }
@@ -31,14 +30,11 @@ public sealed partial class FeedReaderCartridgeSystem : EntitySystem
     private void OnUiReady(Entity<FeedReaderCartridgeComponent> ent, ref CartridgeUiReadyEvent args)
         => UpdateUi(ent, args.Loader);
 
-    private void OnActivated(Entity<FeedReaderCartridgeComponent> ent, ref CartridgeActivatedEvent args)
-        => UpdateUi(ent, args.Loader);
-
     private void OnUiMessage(Entity<FeedReaderCartridgeComponent> ent, ref CartridgeMessageEvent args)
     {
         if (args is not FeedReaderCartridgeMessageEvent msg)
             return;
-        if (Comp<CartridgeComponent>(ent).LoaderUid is not { } loaderUid)
+        if (!TryComp<CartridgeComponent>(ent, out var cartComp) || cartComp.LoaderUid is not { } loaderUid)
             return;
 
         switch (msg.Action)
@@ -61,9 +57,9 @@ public sealed partial class FeedReaderCartridgeSystem : EntitySystem
             return new FeedReaderCartridgeEmptyBoundUserInterfaceState(ent.Comp.NotificationOn);
 
         var channels = network.Channels.ToArray();
-        var selected = Math.Clamp(ent.Comp.SelectedChannel, 0, Math.Max(0, channels.Length - 1));
         if (channels.Length == 0)
             return new FeedReaderCartridgeEmptyBoundUserInterfaceState(ent.Comp.NotificationOn);
+        var selected = Math.Clamp(ent.Comp.SelectedChannel, 0, channels.Length - 1);
 
         return new FeedReaderCartridgeBoundUserInterfaceState(channels, selected, ent.Comp.NotificationOn);
     }

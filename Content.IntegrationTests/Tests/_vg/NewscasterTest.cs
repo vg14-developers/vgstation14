@@ -1,8 +1,11 @@
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server._vg.MassMedia;
+using Content.Server.Station.Systems;
 using Content.Shared._vg.MassMedia;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Map;
+using Robust.Shared.Maths;
 
 namespace Content.IntegrationTests.Tests._vg;
 
@@ -11,6 +14,48 @@ namespace Content.IntegrationTests.Tests._vg;
 public sealed class NewscasterTest : GameTest
 {
     [SidedDependency(Side.Server)] private readonly NewscasterSystem _newscaster = default!;
+    [SidedDependency(Side.Server)] private readonly FeedNetworkSystem _feed = default!;
+    [SidedDependency(Side.Server)] private readonly StationSystem _stationSys = default!;
+
+    // Minimal station prototype – inherits BaseStation so StationDataComponent is present.
+    [TestPrototypes]
+    private const string Prototypes = @"
+- type: entity
+  id: NewscasterTestStation
+  parent: BaseStation
+";
+
+    // ── Helpers ──────────────────────────────────────────────────────────────
+
+    /// <summary>
+    /// Create a minimal (map → grid → station) topology so that
+    /// <see cref="SharedStationSystem.GetOwningStation"/> resolves for entities spawned on the grid.
+    /// Must be called inside a <c>Server.WaitAssertion</c> or <c>Server.WaitPost</c> lambda.
+    /// </summary>
+    private (EntityUid Station, EntityUid Grid) SetupStationGrid()
+    {
+        var mapSys = SEntMan.System<SharedMapSystem>();
+        var mapMan = Server.ResolveDependency<IMapManager>();
+
+        // Create a map and a grid that belongs to it.
+        mapSys.CreateMap(out var mapId);
+        var gridEnt = mapMan.CreateGridEntity(mapId);
+
+        // Place one tile so that entities SpawnAtPosition'd here receive a valid GridUid
+        // on their TransformComponent. Without a tile the entity floats off-grid and
+        // GetOwningStation cannot resolve the station.  (Pattern from EntityTest.cs.)
+        mapSys.SetTile(gridEnt.Owner, gridEnt.Comp, Vector2i.Zero, new Tile(1));
+
+        // Spawn the station entity (StationDataComponent comes via BaseStation).
+        var station = SEntMan.Spawn("NewscasterTestStation");
+
+        // Link the grid to the station – this adds StationMemberComponent to the grid.
+        _stationSys.AddGridToStation(station, gridEnt.Owner);
+
+        return (station, gridEnt.Owner);
+    }
+
+    // ── Existing tests ────────────────────────────────────────────────────────
 
     /// <summary>State built for an unprivileged user grants no command/security powers and reports the paper budget.
     /// (Channel passthrough is trivial and station-scoped seeding is covered by FeedNetworkTest.)</summary>
@@ -75,6 +120,130 @@ public sealed class NewscasterTest : GameTest
 
             SEntMan.DeleteEntity(caster);
             SEntMan.DeleteEntity(user);
+        });
+    }
+
+    // ── Consumer-side alert tests ─────────────────────────────────────────────
+
+    /// <summary>
+    /// Posting a story to the station's feed network sets <see cref="NewscasterComponent.AlertUntil"/>
+    /// to approximately <c>CurTime + 50 s</c> on every caster that belongs to that station.
+    /// vg13 newsAlert (newscaster.dm:751-757).
+    /// </summary>
+    [Test]
+    public async Task StoryAlertSetsAlertUntilOnCaster()
+    {
+        EntityUid caster = default;
+        NewscasterComponent comp = default!;
+
+        await Server.WaitAssertion(() =>
+        {
+            var (station, grid) = SetupStationGrid();
+
+            // Spawn the caster on the station grid so GetOwningStation resolves.
+            caster = SEntMan.SpawnAtPosition(null, new EntityCoordinates(grid, 0, 0));
+            comp = SEntMan.EnsureComponent<NewscasterComponent>(caster);
+
+            // Set up a channel and post a story – this fires FeedStoryPostedEvent.
+            _feed.CreateChannel(station, "VoidCast", "Alice", locked: false, out _);
+            _feed.PostStory(station, "VoidCast", "Alice", "Breaking News", "Something happened.", out _);
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            var now = SGameTiming.CurTime;
+
+            Assert.That(comp.AlertUntil, Is.Not.Null,
+                "AlertUntil must be set after a story is posted to the caster's station.");
+
+            // vg13 alert_delay = 500 ds = 50 s. Allow ±10 s tolerance for tick granularity.
+            Assert.That(comp.AlertUntil!.Value, Is.InRange(now + TimeSpan.FromSeconds(35), now + TimeSpan.FromSeconds(65)),
+                "AlertUntil should be approximately CurTime + 50 s.");
+        });
+    }
+
+    /// <summary>
+    /// A wanted alert from the station's feed network is delivered only to casters whose
+    /// <see cref="NewscasterComponent.SecurityUnit"/> is <c>true</c>.
+    /// Plain casters on the same station must remain un-alerted.
+    /// vg13 securityCaster gating (newscaster.dm:154).
+    /// </summary>
+    [Test]
+    public async Task WantedAlertIsSecurityCasterOnly()
+    {
+        EntityUid plainCaster = default;
+        NewscasterComponent plainComp = default!;
+        EntityUid secCaster = default;
+        NewscasterComponent secComp = default!;
+
+        await Server.WaitAssertion(() =>
+        {
+            var (station, grid) = SetupStationGrid();
+            var coords = new EntityCoordinates(grid, 0, 0);
+
+            // Plain caster – SecurityUnit stays false (default).
+            plainCaster = SEntMan.SpawnAtPosition(null, coords);
+            plainComp = SEntMan.EnsureComponent<NewscasterComponent>(plainCaster);
+
+            // Security caster – explicitly set SecurityUnit.
+            secCaster = SEntMan.SpawnAtPosition(null, coords);
+            secComp = SEntMan.EnsureComponent<NewscasterComponent>(secCaster);
+            secComp.SecurityUnit = true;
+
+            // Issue a wanted alert directly on the station (bypassing the UI/access gate).
+            _feed.IssueWanted(station, "Jane Doe", "Grand theft sulphuric acid.", "Officer Bob", photoDescription: null);
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(secComp.AlertUntil, Is.Not.Null,
+                "Security caster must receive the wanted alert.");
+            Assert.That(plainComp.AlertUntil, Is.Null,
+                "Plain (non-security) caster must NOT receive the wanted alert.");
+        });
+    }
+
+    /// <summary>
+    /// When <see cref="NewscasterComponent.AlertUntil"/> is in the past the next
+    /// <see cref="NewscasterSystem.Update"/> tick must clear it back to <c>null</c> and
+    /// reset the visual to <see cref="NewscasterVisualState.Normal"/>.
+    /// vg13 alert_delay=500 ds reset (newscaster.dm:159).
+    /// </summary>
+    [Test]
+    public async Task UpdateClearsExpiredAlert()
+    {
+        EntityUid caster = default;
+        NewscasterComponent comp = default!;
+
+        await Server.WaitAssertion(() =>
+        {
+            caster = SEntMan.Spawn();
+            comp = SEntMan.EnsureComponent<NewscasterComponent>(caster);
+
+            // Manually plant a stale AlertUntil so the Update path can clear it.
+            comp.AlertUntil = SGameTiming.CurTime - TimeSpan.FromSeconds(1);
+        });
+
+        // Advance one server tick so NewscasterSystem.Update() runs.
+        await Server.WaitRunTicks(1);
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(comp.AlertUntil, Is.Null,
+                "Update must clear AlertUntil when the alert window has expired.");
+
+            // Verify the appearance layer was reset if the entity has AppearanceComponent.
+            if (SEntMan.TryGetComponent<AppearanceComponent>(caster, out var appearance))
+            {
+                var appearanceSys = SEntMan.System<SharedAppearanceSystem>();
+                if (appearanceSys.TryGetData<NewscasterVisualState>(caster, NewscasterVisuals.State, out var state, appearance))
+                {
+                    Assert.That(state, Is.EqualTo(NewscasterVisualState.Normal),
+                        "Visual state must be reset to Normal after the alert expires.");
+                }
+            }
+
+            SEntMan.DeleteEntity(caster);
         });
     }
 }

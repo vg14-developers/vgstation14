@@ -237,4 +237,96 @@ public sealed class FeedNetworkTest : GameTest
             SEntMan.DeleteEntity(station);
         });
     }
+
+    /// <summary>An anonymous channel stores its author as "Anonymous" (vg13 <c>newscaster.dm:638</c>).</summary>
+    [Test]
+    public async Task CreateAnonymousChannelHidesAuthor()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var station = SEntMan.Spawn();
+            var result = _feed.CreateChannel(station, "Whispers", "Alice", locked: false, anonymous: true, out var channel);
+
+            Assert.That(result, Is.EqualTo(SharedFeedNetworkSystem.CreateChannelResult.Success));
+            Assert.That(channel!.Anonymous, Is.True);
+            Assert.That(channel.Author, Is.EqualTo("Anonymous"));
+
+            SEntMan.DeleteEntity(station);
+        });
+    }
+
+    /// <summary>Anonymous creation is exempt from the one-channel-per-author rule (vg13 <c>!c_anonymous</c>, <c>newscaster.dm:631</c>).</summary>
+    [Test]
+    public async Task AnonymousCreationExemptFromOneChannelRule()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var station = SEntMan.Spawn();
+            _feed.CreateChannel(station, "Alice's Channel", "Alice", locked: false, out _);
+
+            var result = _feed.CreateChannel(station, "Alice's Secret", "Alice", locked: false, anonymous: true, out var channel);
+
+            Assert.That(result, Is.EqualTo(SharedFeedNetworkSystem.CreateChannelResult.Success),
+                "Anonymous creation must bypass the one-channel-per-author check.");
+            Assert.That(channel!.Author, Is.EqualTo("Anonymous"));
+
+            SEntMan.DeleteEntity(station);
+        });
+    }
+
+    /// <summary>Anonymous posting to an anonymous channel hides the poster (vg13 <c>newscaster.dm:744-747</c>).</summary>
+    [Test]
+    public async Task AnonymousPostHidesAuthorOnAnonymousChannel()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var station = SEntMan.Spawn();
+            _feed.CreateChannel(station, "Anon Board", "Alice", locked: false, anonymous: true, out _);
+
+            var result = _feed.PostStory(station, "Anon Board", "Bob", "H", "Body", anonymous: true,
+                photoDescription: null, photoCaption: null, out var message);
+
+            Assert.That(result, Is.EqualTo(SharedFeedNetworkSystem.PostStoryResult.Success));
+            Assert.That(message!.Author, Is.EqualTo("Anonymous"));
+
+            SEntMan.DeleteEntity(station);
+        });
+    }
+
+    /// <summary>Anonymous posting is ignored on a non-anonymous channel (real author kept).</summary>
+    [Test]
+    public async Task AnonymousPostIgnoredOnNormalChannel()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var station = SEntMan.Spawn();
+            _feed.CreateChannel(station, "Public Board", "Alice", locked: false, out _);
+
+            _feed.PostStory(station, "Public Board", "Bob", "H", "Body", anonymous: true,
+                photoDescription: null, photoCaption: null, out var message);
+
+            Assert.That(message!.Author, Is.EqualTo("Bob"), "A normal channel does not permit anonymous posting.");
+
+            SEntMan.DeleteEntity(station);
+        });
+    }
+
+    /// <summary>A posted story carries the copied photo description + caption (vg13 attached <c>img</c>, <c>newscaster.dm:42-46</c>).</summary>
+    [Test]
+    public async Task PostStoryCarriesPhoto()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var station = SEntMan.Spawn();
+            _feed.CreateChannel(station, "Photo Channel", "Alice", locked: false, out _);
+
+            _feed.PostStory(station, "Photo Channel", "Alice", "Look", "See attached.", anonymous: false,
+                photoDescription: "A picture of the singularity.", photoCaption: "the singularity", out var message);
+
+            Assert.That(message!.PhotoDescription, Is.EqualTo("A picture of the singularity."));
+            Assert.That(message.PhotoCaption, Is.EqualTo("the singularity"));
+
+            SEntMan.DeleteEntity(station);
+        });
+    }
 }

@@ -78,18 +78,14 @@ public sealed partial class FeedNetworkSystem : SharedFeedNetworkSystem
         return network.Channels.FirstOrDefault(c => c.Name == name);
     }
 
-    /// <summary>
-    /// Create a new channel on the station's network, reproducing vg13's
-    /// <c>submit_new_channel</c> validation (<c>code/game/machinery/newscaster.dm:616-643</c>):
-    /// reject empty names, duplicate channel names, and authors who already own a channel; on
-    /// success append a new channel to <c>network_channels</c> (<c>newscaster.dm:636-642</c>).
-    /// </summary>
-    /// <param name="station">The station whose feed network receives the channel.</param>
-    /// <param name="name">Requested channel name.</param>
-    /// <param name="author">Verified author (the scanned user in vg13).</param>
-    /// <param name="locked">If true the channel refuses public feeds. vg13 <c>c_locked</c> (<c>newscaster.dm:639</c>).</param>
-    /// <param name="channel">The created channel on success.</param>
     public CreateChannelResult CreateChannel(EntityUid station, string name, string author, bool locked, out FeedChannel? channel)
+        => CreateChannel(station, name, author, locked, anonymous: false, out channel);
+
+    /// <summary>
+    /// Create a channel. Anonymous channels store their author as "Anonymous" and are exempt from
+    /// the one-channel-per-author rule (vg13 <c>!c_anonymous</c>, <c>newscaster.dm:631,638</c>).
+    /// </summary>
+    public CreateChannelResult CreateChannel(EntityUid station, string name, string author, bool locked, bool anonymous, out FeedChannel? channel)
     {
         channel = null;
         var network = EnsureNetwork(station);
@@ -98,20 +94,20 @@ public sealed partial class FeedNetworkSystem : SharedFeedNetworkSystem
         if (string.IsNullOrEmpty(name))
             return CreateChannelResult.EmptyName;
 
-        // vg13: duplicate channel-name check (newscaster.dm:626-629).
         if (network.Channels.Any(c => c.Name == name))
             return CreateChannelResult.DuplicateName;
 
-        // vg13: one channel per author (newscaster.dm:620-624,631).
-        if (network.Channels.Any(c => c.Author == author))
+        // vg13: one channel per author, EXCEPT anonymous creation (newscaster.dm:620-624,631).
+        if (!anonymous && network.Channels.Any(c => c.Author == author))
             return CreateChannelResult.AuthorHasChannel;
 
         channel = new FeedChannel
         {
             Name = name,
-            Author = author,
+            Author = anonymous ? "Anonymous" : author,
             Locked = locked,
             IsAdminChannel = false,
+            Anonymous = anonymous,
             Messages = new List<FeedMessage>(),
         };
 
@@ -119,20 +115,15 @@ public sealed partial class FeedNetworkSystem : SharedFeedNetworkSystem
         return CreateChannelResult.Success;
     }
 
-    /// <summary>
-    /// Post a story to a named channel, reproducing vg13's <c>submit_new_message</c>
-    /// validation (<c>code/game/machinery/newscaster.dm:725-757</c>): reject empty bodies and
-    /// missing channels, honour the locked/public receiving filter
-    /// (<c>newscaster.dm:651-653</c>), then append the message to that channel's story list
-    /// (<c>newscaster.dm:757</c>).
-    /// </summary>
-    /// <param name="station">The station whose feed network holds the channel.</param>
-    /// <param name="channelName">Target channel name.</param>
-    /// <param name="author">Story author (the scanned user in vg13).</param>
-    /// <param name="headline">Story headline. vg13 <c>hdln</c> (<c>newscaster.dm:751</c>).</param>
-    /// <param name="body">Story body. vg13 <c>msg</c> (<c>newscaster.dm:752</c>).</param>
-    /// <param name="message">The posted message on success.</param>
     public PostStoryResult PostStory(EntityUid station, string channelName, string author, string headline, string body, out FeedMessage? message)
+        => PostStory(station, channelName, author, headline, body, anonymous: false, photoDescription: null, photoCaption: null, out message);
+
+    /// <summary>
+    /// Post a story. The locked-channel access check always uses the real <paramref name="author"/>;
+    /// the stored display author is "Anonymous" only when posting anonymously to an anonymous channel
+    /// (vg13 <c>newscaster.dm:744-747</c>). Optional photo text is copied onto the story.
+    /// </summary>
+    public PostStoryResult PostStory(EntityUid station, string channelName, string author, string headline, string body, bool anonymous, string? photoDescription, string? photoCaption, out FeedMessage? message)
     {
         message = null;
         var network = EnsureNetwork(station);
@@ -145,16 +136,18 @@ public sealed partial class FeedNetworkSystem : SharedFeedNetworkSystem
         if (channel == null)
             return PostStoryResult.NoSuchChannel;
 
-        // vg13 receiving-channel filter: a locked channel only accepts its own author's
-        // stories (newscaster.dm:651-653).
         if (channel.Locked && channel.Author != author)
             return PostStoryResult.ChannelLocked;
 
+        var displayAuthor = anonymous && channel.Anonymous ? "Anonymous" : author;
+
         message = new FeedMessage
         {
-            Author = author,
+            Author = displayAuthor,
             Headline = headline.Trim(),
             Body = body,
+            PhotoDescription = photoDescription,
+            PhotoCaption = photoCaption,
         };
 
         channel.Messages.Add(message);

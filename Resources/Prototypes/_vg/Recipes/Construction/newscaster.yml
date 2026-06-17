@@ -1,0 +1,15 @@
+# vg: Construction recipe that surfaces the Newscaster in the build menu.
+# Mirrors the SignalTimer recipe in utilities.yml, using WallmountCondition so players
+# must target a wall tile (parity with vg13 newscaster placement).
+
+- type: construction
+  id: Newscaster
+  graph: Newscaster
+  startNode: start
+  targetNode: newscaster
+  category: construction-category-utilities
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition

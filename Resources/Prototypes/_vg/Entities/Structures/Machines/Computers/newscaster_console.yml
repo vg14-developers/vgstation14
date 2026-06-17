@@ -1,0 +1,32 @@
+# vg: Feed network computer — the desk-mounted editorial console for the station news network.
+# Parity with vg13 /obj/machinery/computer/newscaster (code/modules/newscaster/newscaster.dm).
+# Built from ComputerFeedNetworkCircuitboard via the generic computer construction graph.
+
+- type: entity
+  parent: BaseComputer
+  id: ComputerFeedNetwork
+  name: feed network console
+  description: An editorial console connected to the station feed network. Manage channels, post stories, and issue wanted bulletins.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "computerLayerBody" ]
+      state: computer
+    - map: [ "computerLayerKeyboard" ]
+      state: generic_keyboard
+    - map: [ "computerLayerScreen" ]
+      state: service
+    - map: [ "computerLayerKeys" ]
+      state: service_keys
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: Computer
+    board: ComputerFeedNetworkCircuitboard
+  - type: Newscaster
+  - type: ActivatableUI
+    key: enum.NewscasterUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.NewscasterUiKey.Key:
+        type: NewscasterBoundUserInterface
+  - type: DeviceNetworkRequiresPower

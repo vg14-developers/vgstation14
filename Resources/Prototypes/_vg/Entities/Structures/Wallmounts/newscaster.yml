@@ -1,0 +1,94 @@
+# vg: Newscaster wall-mount machine and its security variant.
+# Parity with vg13 /obj/machinery/newscaster (code/modules/newscaster/newscaster.dm:131,188).
+# Construction graph: Newscaster (see _vg/Recipes/Construction/Graphs/newscaster.yml).
+
+- type: entity
+  parent: BaseWallmountMachine
+  id: Newscaster
+  name: newscaster
+  description: A wall-mounted news terminal. Tune in to the station feed, post stories, and get alerts.
+  components:
+  - type: WallMount
+    arc: 360
+  - type: Sprite
+    drawdepth: WallMountedItems
+    sprite: _vg/Objects/Machinery/newscaster.rsi
+    layers:
+    - state: newscaster_normal
+      map: [ "newscasterState" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.NewscasterVisuals.State:
+        newscasterState:
+          enum.NewscasterVisualState.Normal: { state: newscaster_normal }
+          enum.NewscasterVisualState.Alert: { state: newscaster_alert }
+          enum.NewscasterVisualState.Wanted: { state: newscaster_wanted }
+          enum.NewscasterVisualState.Off: { state: newscaster_off }
+  - type: Newscaster
+  - type: ActivatableUI
+    key: enum.NewscasterUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.NewscasterUiKey.Key:
+        type: NewscasterBoundUserInterface
+  - type: ActivatableUIRequiresPower
+  - type: PointLight
+    enabled: false
+    radius: 1.5
+    energy: 2.0
+    color: "#ffcc00"
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 2
+  - type: Construction
+    graph: Newscaster
+    node: newscaster
+    containers:
+    - board
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+  - type: ContainerFill
+    containers:
+      board: [ NewscasterElectronics ]
+
+# Construction frame — intermediate entity used by the Newscaster graph during build.
+- type: entity
+  id: NewscasterFrame
+  name: newscaster frame
+  description: A construction frame for a newscaster.
+  components:
+  - type: Sprite
+    drawdepth: WallMountedItems
+    sprite: Structures/Wallmounts/signalscreen.rsi
+    state: signalscreen
+  - type: Construction
+    graph: Newscaster
+    node: frame
+  - type: WallMount
+    arc: 360
+
+- type: entity
+  parent: Newscaster
+  id: NewscasterSecurity
+  name: security newscaster
+  description: A wall-mounted security terminal. Can broadcast wanted alerts across the station feed network.
+  components:
+  - type: Newscaster
+    securityUnit: true
+  - type: AccessReader
+    access: [[ "Security" ]]

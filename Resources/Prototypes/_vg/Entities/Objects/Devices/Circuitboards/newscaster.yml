@@ -1,0 +1,15 @@
+# vg: Feed network console circuitboard — inserted into a computer frame to build the
+# ComputerFeedNetwork console via the standard computer construction graph.
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: ComputerFeedNetworkCircuitboard
+  name: feed network console board
+  description: A computer printed circuit board for a feed network console.
+  components:
+  - type: Sprite
+    state: cpu_service
+  - type: StaticPrice
+    price: 150
+  - type: ComputerBoard
+    prototype: ComputerFeedNetwork

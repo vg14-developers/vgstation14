@@ -1,0 +1,91 @@
+# vg: Construction graph for the Newscaster wall-mount machine.
+# Mirrors the Timer graph (Resources/Prototypes/Recipes/Construction/Graphs/utilities/timer.yml):
+# start → frame → parts (wired) → electronics (board inserted) → newscaster (complete).
+# A single electronics tag branch keeps this simple — the newscaster has one board type.
+
+- type: constructionGraph
+  id: Newscaster
+  start: start
+  graph:
+    - node: start
+      edges:
+      - to: frame
+        steps:
+        - material: Steel
+          amount: 5
+          doAfter: 2
+
+    - node: frame
+      entity: NewscasterFrame
+      edges:
+      - to: start
+        steps:
+        - tool: Welding
+          doAfter: 4
+        completed:
+        - !type:GivePrototype
+          prototype: SheetSteel1
+          amount: 5
+        - !type:DeleteEntity {}
+      - to: parts
+        steps:
+        - material: Cable
+          amount: 2
+          doAfter: 2
+        - tool: Screwing
+          doAfter: 2
+
+    - node: parts
+      entity: NewscasterFrame
+      edges:
+      - to: newscasterElectronics
+        steps:
+        - tag: NewscasterElectronics
+          store: board
+          name: construction-graph-tag-newscaster-electronics
+          icon:
+            sprite: "Objects/Misc/module.rsi"
+            state: "charger_APC"
+          doAfter: 1
+      - to: frame
+        steps:
+        - tool: Cutting
+          doAfter: 1
+        completed:
+        - !type:GivePrototype
+          prototype: CableApcStack1
+          amount: 2
+
+    - node: newscasterElectronics
+      entity: NewscasterFrame
+      edges:
+      - to: newscaster
+        steps:
+        - tool: Screwing
+          doAfter: 1
+      - to: parts
+        steps:
+        - tool: Prying
+          doAfter: 1
+        conditions:
+        - !type:ContainerNotEmpty
+          container: board
+        completed:
+        - !type:EmptyAllContainers
+          pickup: true
+          emptyAtUser: true
+
+    - node: newscaster
+      entity: Newscaster
+      edges:
+      - to: newscasterElectronics
+        steps:
+        - tool: Screwing
+          doAfter: 2
+
+- type: constructionGraph
+  id: NewscasterElectronics
+  start: newscaster
+  graph:
+  - node: newscaster
+    entity: NewscasterElectronics

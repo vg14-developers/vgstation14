@@ -1,0 +1,21 @@
+# vg: Newscaster electronics board — installed during construction to unlock the wall-mount machine.
+# Parity with vg13 electronics object for the newscaster (code/modules/newscaster/newscaster.dm).
+
+- type: entity
+  parent: BaseElectronics
+  id: NewscasterElectronics
+  name: newscaster electronics
+  description: An electronics board for newscaster circuitry. Can be swapped with a screwdriver.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: charger_APC
+  - type: Construction
+    deconstructionTarget: null
+    graph: NewscasterElectronics
+    node: newscaster
+  - type: Tag
+    tags:
+    - NewscasterElectronics
+  - type: StaticPrice
+    price: 30

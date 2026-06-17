@@ -35,6 +35,9 @@ newspaper-window-title = The Griffon
 newspaper-window-empty = No news to print.
 newspaper-window-wanted = WANTED
 
+ent-Newspaper = newspaper
+    .desc = An issue of The Griffon, the station newspaper.
+
 ## Feed-reader PDA cartridge
 
 feed-reader-cartridge-notification-header = Station Feed

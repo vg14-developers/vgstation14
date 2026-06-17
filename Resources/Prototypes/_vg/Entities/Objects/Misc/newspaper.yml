@@ -1,0 +1,19 @@
+- type: entity
+  parent: BaseItem
+  id: Newspaper
+  name: newspaper
+  description: An issue of The Griffon, the station newspaper.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    state: newspaper
+  - type: Item
+    size: Small
+  - type: Newspaper
+  - type: ActivatableUI
+    key: enum.NewspaperUiKey.Key
+    requiresComplex: false
+  - type: UserInterface
+    interfaces:
+      enum.NewspaperUiKey.Key:
+        type: NewspaperBoundUserInterface

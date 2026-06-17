@@ -125,6 +125,11 @@ public sealed class NewscasterClearWantedMessage : BoundUserInterfaceMessage
 {
 }
 
+[Serializable, NetSerializable]
+public sealed class NewscasterPrintNewspaperMessage : BoundUserInterfaceMessage
+{
+}
+
 /// <summary>Raised broadcast when a story is posted, so casters flash an alert and PDA
 /// cartridges notify. vg13 newsAlert (newscaster.dm:751-757).</summary>
 [ByRefEvent]

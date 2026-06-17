@@ -24,6 +24,11 @@ public sealed partial class FeedNetworkSystem : SharedFeedNetworkSystem
     /// <summary>Text shown in place of censored content. vg13 swaps to a redacted string (<c>newscaster.dm:34-37</c>).</summary>
     public const string Redacted = "[REDACTED]";
 
+    // Integration-test seam: the event bus is permanently locked after startup so tests cannot
+    // subscribe directly. These counters let tests assert the events fire without bus subscription.
+    internal int _storyPostedEventCount;
+    internal int _wantedIssuedEventCount;
+
     /// <summary>
     /// Ensure the given station has a seeded feed network and return it. Mirrors vg13
     /// <c>setup_news()</c> seeding the global network with its preset channels
@@ -153,6 +158,11 @@ public sealed partial class FeedNetworkSystem : SharedFeedNetworkSystem
             Author = author,
             PhotoDescription = photoDescription,
         };
+
+        var wev = new FeedWantedIssuedEvent(station, network.Wanted);
+        RaiseLocalEvent(ref wev);
+        _wantedIssuedEventCount++;
+
         return network.Wanted;
     }
 
@@ -242,6 +252,11 @@ public sealed partial class FeedNetworkSystem : SharedFeedNetworkSystem
         };
 
         channel.Messages.Add(message);
+
+        var ev = new FeedStoryPostedEvent(station, channel, message);
+        RaiseLocalEvent(ref ev);
+        _storyPostedEventCount++;
+
         return PostStoryResult.Success;
     }
 }

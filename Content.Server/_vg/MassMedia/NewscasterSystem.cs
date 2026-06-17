@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Server.Station.Systems;
 using Content.Shared._vg.MassMedia;
 using Content.Shared.Access.Systems;
 using Content.Shared.Hands.EntitySystems;
@@ -6,6 +7,7 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Photography;
 using Robust.Server.GameObjects;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Timing;
 
 namespace Content.Server._vg.MassMedia;
 
@@ -16,11 +18,15 @@ namespace Content.Server._vg.MassMedia;
 /// </summary>
 public sealed partial class NewscasterSystem : EntitySystem
 {
-    [Dependency] private readonly FeedNetworkSystem _feed = default!;
-    [Dependency] private readonly AccessReaderSystem _access = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly IdentitySystem _identity = default!;
+    [Dependency] private FeedNetworkSystem _feed = default!;
+    [Dependency] private AccessReaderSystem _access = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private IdentitySystem _identity = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedPointLightSystem _light = default!;
+    [Dependency] private StationSystem _station = default!;
 
     public override void Initialize()
     {
@@ -36,6 +42,59 @@ public sealed partial class NewscasterSystem : EntitySystem
             subs.Event<NewscasterWantedMessage>(OnWanted);
             subs.Event<NewscasterClearWantedMessage>(OnClearWanted);
         });
+
+        SubscribeLocalEvent<FeedStoryPostedEvent>(OnStoryPosted);
+        SubscribeLocalEvent<FeedWantedIssuedEvent>(OnWantedIssued);
+    }
+
+    // ── Alert handlers ───────────────────────────────────────────────────────
+
+    private void OnStoryPosted(ref FeedStoryPostedEvent ev)
+    {
+        var query = EntityQueryEnumerator<NewscasterComponent>();
+        while (query.MoveNext(out var uid, out var comp))
+        {
+            if (_station.GetOwningStation(uid) != ev.Station)
+                continue;
+
+            comp.AlertUntil = _timing.CurTime + TimeSpan.FromSeconds(50);
+            _appearance.SetData(uid, NewscasterVisuals.State, NewscasterVisualState.Alert);
+            _light.SetEnabled(uid, true);
+        }
+    }
+
+    private void OnWantedIssued(ref FeedWantedIssuedEvent ev)
+    {
+        var query = EntityQueryEnumerator<NewscasterComponent>();
+        while (query.MoveNext(out var uid, out var comp))
+        {
+            if (!comp.SecurityUnit)
+                continue;
+            if (_station.GetOwningStation(uid) != ev.Station)
+                continue;
+
+            comp.AlertUntil = _timing.CurTime + TimeSpan.FromSeconds(50);
+            _appearance.SetData(uid, NewscasterVisuals.State, NewscasterVisualState.Wanted);
+            _light.SetEnabled(uid, true);
+        }
+    }
+
+    /// <summary>Reset casters whose alert has timed out back to Normal. vg13 alert_delay=500 ds (newscaster.dm:159).</summary>
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var now = _timing.CurTime;
+        var query = EntityQueryEnumerator<NewscasterComponent>();
+        while (query.MoveNext(out var uid, out var comp))
+        {
+            if (comp.AlertUntil is not { } until || until > now)
+                continue;
+
+            comp.AlertUntil = null;
+            _appearance.SetData(uid, NewscasterVisuals.State, NewscasterVisualState.Normal);
+            _light.SetEnabled(uid, false);
+        }
     }
 
     private void OnUiOpened(Entity<NewscasterComponent> ent, ref BoundUIOpenedEvent args)

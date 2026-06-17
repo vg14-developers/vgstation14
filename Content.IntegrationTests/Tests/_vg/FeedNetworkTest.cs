@@ -427,4 +427,47 @@ public sealed class FeedNetworkTest : GameTest
             SEntMan.DeleteEntity(station);
         });
     }
+
+    /// <summary>Posting a story raises <see cref="FeedStoryPostedEvent"/> so casters can flash the alert visual.
+    /// vg13 newsAlert (newscaster.dm:751-757).
+    /// Note: the event bus is permanently locked after startup, so we verify via FeedNetworkSystem._storyPostedEventCount
+    /// rather than subscribing at test time.</summary>
+    [Test]
+    public async Task PostStoryRaisesFeedStoryPostedEvent()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var before = _feed._storyPostedEventCount;
+
+            var station = SEntMan.Spawn();
+            _feed.CreateChannel(station, "Open", "Alice", locked: false, out _);
+            _feed.PostStory(station, "Open", "Alice", "H", "B", out _);
+
+            Assert.That(_feed._storyPostedEventCount, Is.EqualTo(before + 1),
+                "PostStory must raise FeedStoryPostedEvent once per successful post.");
+
+            SEntMan.DeleteEntity(station);
+        });
+    }
+
+    /// <summary>Issuing a wanted alert raises <see cref="FeedWantedIssuedEvent"/> so security casters flash the wanted visual.
+    /// vg13 wanted-issue alert (newscaster.dm:751-757).
+    /// Note: the event bus is permanently locked after startup, so we verify via FeedNetworkSystem._wantedIssuedEventCount
+    /// rather than subscribing at test time.</summary>
+    [Test]
+    public async Task IssueWantedRaisesFeedWantedIssuedEvent()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var before = _feed._wantedIssuedEventCount;
+
+            var station = SEntMan.Spawn();
+            _feed.IssueWanted(station, "Jane Doe", "Theft.", "Officer Bob", photoDescription: null);
+
+            Assert.That(_feed._wantedIssuedEventCount, Is.EqualTo(before + 1),
+                "IssueWanted must raise FeedWantedIssuedEvent once per call.");
+
+            SEntMan.DeleteEntity(station);
+        });
+    }
 }

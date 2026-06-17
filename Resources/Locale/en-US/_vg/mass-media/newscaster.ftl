@@ -31,3 +31,7 @@ construction-graph-tag-newscaster-electronics = Newscaster Electronics
 ## Feed-reader PDA cartridge
 
 feed-reader-cartridge-notification-header = Station Feed
+feed-reader-ui-off-station = Not connected to a station feed network.
+feed-reader-ui-notification-on = Notifications: On
+feed-reader-ui-notification-off = Notifications: Off
+feed-reader-ui-notification-tooltip = Toggle new-story PDA alerts for this cartridge.

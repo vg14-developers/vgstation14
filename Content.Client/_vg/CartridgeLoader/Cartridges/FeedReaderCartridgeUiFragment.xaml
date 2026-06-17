@@ -1,0 +1,68 @@
+<cartridges:FeedReaderCartridgeUiFragment xmlns:cartridges="clr-namespace:Content.Client._vg.CartridgeLoader.Cartridges"
+                                         xmlns="https://spacestation14.io"
+                                         Orientation="Vertical"
+                                         HorizontalExpand="True"
+                                         VerticalExpand="True"
+                                         Margin="1 0 2 0">
+
+    <!-- Main content area: channel list on left, story pane on right -->
+    <BoxContainer Name="MainPane"
+                  Orientation="Horizontal"
+                  HorizontalExpand="True"
+                  VerticalExpand="True">
+
+        <!-- Left: channel list -->
+        <BoxContainer Name="ChannelListContainer"
+                      Orientation="Vertical"
+                      MinWidth="120"
+                      VerticalExpand="True"
+                      Margin="0 0 4 0"/>
+
+        <!-- Right: story pane -->
+        <BoxContainer Name="StoryPane"
+                      Orientation="Vertical"
+                      HorizontalExpand="True"
+                      VerticalExpand="True">
+
+            <!-- Selected channel header -->
+            <Label Name="SelectedChannelLabel"
+                   StyleClasses="LabelHeading"
+                   Text=""
+                   Margin="0 0 0 2"/>
+            <Label Name="SelectedChannelAuthorLabel"
+                   FontColorOverride="#808080"
+                   Text=""
+                   Margin="0 0 0 4"/>
+
+            <!-- Scrollable story list -->
+            <ScrollContainer Name="StoryScroll"
+                             HScrollEnabled="False"
+                             HorizontalExpand="True"
+                             VerticalExpand="True"
+                             MinSize="0 0">
+                <BoxContainer Name="StoryListContainer"
+                              Orientation="Vertical"
+                              HorizontalExpand="True"
+                              MinSize="0 0"/>
+            </ScrollContainer>
+        </BoxContainer>
+    </BoxContainer>
+
+    <!-- Empty / off-station state -->
+    <Label Name="EmptyLabel"
+           Text="{Loc 'feed-reader-ui-off-station'}"
+           Visible="False"
+           Align="Center"
+           Margin="0 8 0 8"/>
+
+    <!-- Bottom bar: notification toggle -->
+    <BoxContainer Orientation="Horizontal"
+                  HorizontalExpand="True"
+                  Margin="5 5 5 5">
+        <Button Name="NotificationToggle"
+                Text="{Loc 'feed-reader-ui-notification-off'}"
+                ToolTip="{Loc 'feed-reader-ui-notification-tooltip'}"
+                MinWidth="20"/>
+    </BoxContainer>
+
+</cartridges:FeedReaderCartridgeUiFragment>

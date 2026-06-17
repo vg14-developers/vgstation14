@@ -180,6 +180,7 @@ public sealed partial class FeedNetworkSystem : SharedFeedNetworkSystem
         if (string.IsNullOrEmpty(name))
             return CreateChannelResult.EmptyName;
 
+        // vg13: duplicate channel-name check (newscaster.dm:626-629).
         if (network.Channels.Any(c => c.Name == name))
             return CreateChannelResult.DuplicateName;
 
@@ -222,6 +223,7 @@ public sealed partial class FeedNetworkSystem : SharedFeedNetworkSystem
         if (channel == null)
             return PostStoryResult.NoSuchChannel;
 
+        // vg13 receiving-channel filter: a locked channel only accepts its own author's stories (newscaster.dm:651-653).
         if (channel.Locked && channel.Author != author)
             return PostStoryResult.ChannelLocked;
 

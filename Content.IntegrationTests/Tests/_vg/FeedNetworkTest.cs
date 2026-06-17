@@ -302,9 +302,11 @@ public sealed class FeedNetworkTest : GameTest
             var station = SEntMan.Spawn();
             _feed.CreateChannel(station, "Public Board", "Alice", locked: false, out _);
 
-            _feed.PostStory(station, "Public Board", "Bob", "H", "Body", anonymous: true,
+            var result = _feed.PostStory(station, "Public Board", "Bob", "H", "Body", anonymous: true,
                 photoDescription: null, photoCaption: null, out var message);
 
+            Assert.That(result, Is.EqualTo(SharedFeedNetworkSystem.PostStoryResult.Success));
+            Assert.That(message, Is.Not.Null);
             Assert.That(message!.Author, Is.EqualTo("Bob"), "A normal channel does not permit anonymous posting.");
 
             SEntMan.DeleteEntity(station);
@@ -409,13 +411,15 @@ public sealed class FeedNetworkTest : GameTest
         {
             var station = SEntMan.Spawn();
 
-            var issue = _feed.IssueWanted(station, "John Doe", "Wanted for grand theft.", "Officer Bob", photoDescription: null);
+            var issue = _feed.IssueWanted(station, "John Doe", "Wanted for grand theft.", "Officer Bob", photoDescription: "A mugshot of John Doe.");
             Assert.That(issue.Active, Is.True);
 
             var network = _feed.EnsureNetwork(station);
             Assert.That(network.Wanted, Is.Not.Null);
             Assert.That(network.Wanted!.Criminal, Is.EqualTo("John Doe"));
             Assert.That(network.Wanted.Author, Is.EqualTo("Officer Bob"));
+            Assert.That(network.Wanted!.Description, Is.EqualTo("Wanted for grand theft."));
+            Assert.That(network.Wanted!.PhotoDescription, Is.EqualTo("A mugshot of John Doe."));
 
             _feed.ClearWanted(station);
             Assert.That(network.Wanted!.Active, Is.False, "Clearing deactivates the issue.");

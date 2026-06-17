@@ -400,4 +400,27 @@ public sealed class FeedNetworkTest : GameTest
             SEntMan.DeleteEntity(station);
         });
     }
+
+    /// <summary>Issuing and clearing a wanted alert sets/deactivates the network's wanted issue (vg13 <c>wanted_issue</c>, <c>newscaster.dm:112</c>).</summary>
+    [Test]
+    public async Task IssueAndClearWanted()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var station = SEntMan.Spawn();
+
+            var issue = _feed.IssueWanted(station, "John Doe", "Wanted for grand theft.", "Officer Bob", photoDescription: null);
+            Assert.That(issue.Active, Is.True);
+
+            var network = _feed.EnsureNetwork(station);
+            Assert.That(network.Wanted, Is.Not.Null);
+            Assert.That(network.Wanted!.Criminal, Is.EqualTo("John Doe"));
+            Assert.That(network.Wanted.Author, Is.EqualTo("Officer Bob"));
+
+            _feed.ClearWanted(station);
+            Assert.That(network.Wanted!.Active, Is.False, "Clearing deactivates the issue.");
+
+            SEntMan.DeleteEntity(station);
+        });
+    }
 }

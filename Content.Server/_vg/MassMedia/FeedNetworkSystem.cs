@@ -138,6 +138,32 @@ public sealed partial class FeedNetworkSystem : SharedFeedNetworkSystem
         channel.Censored = false;
     }
 
+    /// <summary>
+    /// Issue a station-wide wanted alert. vg13 <c>news_network.wanted_issue</c> (<c>newscaster.dm:112</c>);
+    /// security-caster gating is applied by the UI layer (vg13 <c>securityCaster</c>, <c>newscaster.dm:154</c>).
+    /// </summary>
+    public WantedIssue IssueWanted(EntityUid station, string criminal, string description, string author, string? photoDescription)
+    {
+        var network = EnsureNetwork(station);
+        network.Wanted = new WantedIssue
+        {
+            Active = true,
+            Criminal = criminal.Trim(),
+            Description = description.Trim(),
+            Author = author,
+            PhotoDescription = photoDescription,
+        };
+        return network.Wanted;
+    }
+
+    /// <summary>Deactivate the station's wanted alert, if any.</summary>
+    public void ClearWanted(EntityUid station)
+    {
+        var network = EnsureNetwork(station);
+        if (network.Wanted != null)
+            network.Wanted.Active = false;
+    }
+
     public CreateChannelResult CreateChannel(EntityUid station, string name, string author, bool locked, out FeedChannel? channel)
         => CreateChannel(station, name, author, locked, anonymous: false, out channel);
 

@@ -63,7 +63,7 @@ public sealed partial class NamingSystem
         // else (10%): the humanized name — always first + last from the humanized pools.
         return Loc.GetString("namepreset-firstlast",
             ("first", GetGreyHumanizedFirstName(gender)),
-            ("last", _random.Pick(_prototypeManager.Index(GreyLastHumanized))));
+            ("last", _random.Pick(ProtoMan.Index(GreyLastHumanized))));
     }
 
     private string GetGreyHumanizedFirstName(Gender? gender = null)
@@ -71,15 +71,15 @@ public sealed partial class NamingSystem
         switch (gender)
         {
             case Gender.Male:
-                return _random.Pick(_prototypeManager.Index(GreyMaleFirstHumanized));
+                return _random.Pick(ProtoMan.Index(GreyMaleFirstHumanized));
             case Gender.Female:
-                return _random.Pick(_prototypeManager.Index(GreyFemaleFirstHumanized));
+                return _random.Pick(ProtoMan.Index(GreyFemaleFirstHumanized));
             default:
                 // No concrete gender (round-start greys always supply one); fall back
                 // to the upstream GetFirstName convention of a 50/50 pool split.
                 return _random.Prob(0.5f)
-                    ? _random.Pick(_prototypeManager.Index(GreyMaleFirstHumanized))
-                    : _random.Pick(_prototypeManager.Index(GreyFemaleFirstHumanized));
+                    ? _random.Pick(ProtoMan.Index(GreyMaleFirstHumanized))
+                    : _random.Pick(ProtoMan.Index(GreyFemaleFirstHumanized));
         }
     }
 }

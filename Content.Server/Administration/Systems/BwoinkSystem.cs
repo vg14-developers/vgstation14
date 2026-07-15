@@ -714,6 +714,10 @@ namespace Content.Server.Administration.Systems
 
             if (_rateLimit.CountAction(eventArgs.SenderSession, RateLimitKey) != RateLimitStatus.Allowed)
                 return;
+                
+            _afkManager.PlayerDidAction(senderSession);
+
+            _afkManager.PlayerDidAction(senderSession);
 
             _afkManager.PlayerDidAction(senderSession);
 

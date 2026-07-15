@@ -66,10 +66,7 @@
   # and chitter via insectoid_chitter_sound (hiss1-3.ogg). Both are ported into
   # UnisexInsectoid; see _vg/Voice/insectoid_sounds.yml.
   - type: Vocal
-    sounds:
-      Male: UnisexInsectoid
-      Female: UnisexInsectoid
-      Unsexed: UnisexInsectoid
+    emoteSounds: UnisexInsectoid
   - type: InsectoidAccent
   # vg13 insectoids bleed white (INSECT_BLOOD #EBECE6); InsectoidBlood is a
   # dedicated white reagent so moths/bug NPCs keep upstream olive InsectBlood.

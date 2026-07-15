@@ -28,7 +28,6 @@ public sealed partial class HarnessSystem : EntitySystem
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private SharedMapSystem _map = default!;
-    [Dependency] private IMapManager _mapMan = default!;
     [Dependency] private SharedEyeSystem _eye = default!;
     [Dependency] private ITileDefinitionManager _tileDef = default!;
     [Dependency] private IBaseServer _server = default!;
@@ -107,7 +106,7 @@ public sealed partial class HarnessSystem : EntitySystem
     {
         var env = _scenario!.Environment ?? new HarnessEnvironment();
         _map.CreateMap(out var mapId);
-        var grid = _mapMan.CreateGridEntity(mapId);
+        var grid = _map.CreateGridEntity(mapId);
 
         var tile = new Tile(_tileDef[env.Tiles].TileId);
         var half = env.Size / 2;

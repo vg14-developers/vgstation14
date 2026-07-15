@@ -33,7 +33,6 @@ public sealed class TriChannelApcInterfaceTest : GameTest
     [SidedDependency(Side.Server)] private readonly ApcSystem _apcSys = default!;
     [SidedDependency(Side.Server)] private readonly ExtensionCableSystem _cable = default!;
     [SidedDependency(Side.Server)] private readonly SharedMapSystem _mapSys = default!;
-    [SidedDependency(Side.Server)] private readonly IMapManager _mapMan = default!;
 
     [TestPrototypes]
     private const string Prototypes = @"
@@ -191,7 +190,7 @@ public sealed class TriChannelApcInterfaceTest : GameTest
         await Server.WaitPost(() =>
         {
             _mapSys.CreateMap(out var mapId);
-            var grid = _mapMan.CreateGridEntity(mapId);
+            var grid = _mapSys.CreateGridEntity(mapId);
 
             const int len = 5;
             for (var i = 0; i < len; i++)
